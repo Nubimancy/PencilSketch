@@ -1,0 +1,36 @@
+{
+  "id": "46a108f4-1aed-4f00-8170-7e09ad8f1d10",
+  "name": "Delyra's Multi-planar Work Centers",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Time stream workshop management with temporal acceleration",
+  "description": "Multi-dimensional manufacturing for Delyra's Art of Facts shops. Time stream acceleration, extra-dimensional production, temporal safety protocols.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 59799,
+      "from": 59000
+    }
+  ],
+  "internalsVisibleTo": [
+    "NimbusCoreFoundation",
+    "NimbusManufacturing"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

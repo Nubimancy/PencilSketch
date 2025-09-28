@@ -1,0 +1,32 @@
+{
+  "id": "a1a763e4-949f-4bd2-8fcd-5aa7e0cdb9a1",
+  "name": "Thorin's Tavern Network Relationship Management (Test)",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Test suite for Regional hub coordination and brewery partnerships",
+  "description": "Comprehensive test coverage for Comprehensive network management for Thorin's ale distribution. Caskwarden hub operations, brewery partnerships, tavern-specific curation, guild performance tracking.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 63999,
+      "from": 63800
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

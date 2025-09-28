@@ -1,0 +1,35 @@
+{
+  "id": "2eabad7c-8e84-4267-a87f-ec1074d3b0af",
+  "name": "Nimbus Exhibition - Events & Services Suite",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Comprehensive event, tournament, and service management",
+  "description": "Epic 13 - Service & Project Management AppSource Suite for Rini & Weltina's domain. Event management, registration, facility scheduling, educational programs.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 67999,
+      "from": 60000
+    }
+  ],
+  "internalsVisibleTo": [
+    "NimbusCoreFoundation"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "810ae21c-318f-4853-ba63-81dcc549ecc5",
+  "name": "Nimbus Supply - Logistics & Distribution Suite (Test)",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Test suite for Advanced multi-location supply chain and logistics management",
+  "description": "Comprehensive test coverage for Epic 12 - Supply Chain & Logistics AppSource Suite for Bran & Thorin's domain. Multi-location inventory, route planning, warehouse management, shipping coordination.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 78999,
+      "from": 78000
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

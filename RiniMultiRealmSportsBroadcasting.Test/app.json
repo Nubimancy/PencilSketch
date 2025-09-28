@@ -1,0 +1,32 @@
+{
+  "id": "8fd0ba48-55b3-4539-9033-143783f09efa",
+  "name": "Rini's Multi-Realm Sports Broadcasting (Test)",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Test suite for Cross-realm tournament broadcasting and audience engagement",
+  "description": "Comprehensive test coverage for Multi-realm broadcasting system for Rini's tournaments. Cross-cultural audience engagement, real-time rankings, portal-based arena access coordination.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 55999,
+      "from": 55800
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

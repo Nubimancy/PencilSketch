@@ -1,0 +1,37 @@
+{
+  "id": "2ed328c3-0c3f-4d51-a8d4-1d8677ed3f49",
+  "name": "Nimbus Core Foundation",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "The foundational AppSource solution powering the magical business empire of Nimbuspire",
+  "description": "Nimbus Core Foundation provides the essential infrastructure for magical businesses including city management, guild coordination, inter-realm communication, and cultural commerce rules. This AppSource solution serves as the foundation for all hero business operations in the floating city of Nimbuspire.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "26.0.0.0",
+  "application": "26.0.0.0",
+  "idRanges": [
+    {
+      "from": 80000,
+      "to": 87999
+    }
+  ],
+  "internalsVisibleTo": [
+    {
+      "id": "b0e99a70-4c1f-4cce-8ebd-5a384191ddb5",
+      "name": "TEST Nimbus Core Foundation",
+      "publisher": "Aethernet Assembly"
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": ["NoImplicitWith"]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "377fed02-8b99-40dc-920f-6779ee9c917c",
+  "name": "Bran's Arcane Scroll Processing",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Magical communication integration for order processing",
+  "description": "Magical scroll order parsing and integration for Bran's caravan operations. Real-time scrying-based updates, cross-realm communication protocols.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 51799,
+      "from": 51000
+    }
+  ],
+  "internalsVisibleTo": [
+    "NimbusCoreFoundation",
+    "NimbusSupply"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

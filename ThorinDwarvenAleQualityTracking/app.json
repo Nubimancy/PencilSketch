@@ -1,0 +1,36 @@
+{
+  "id": "51b011e0-124a-475d-8376-c08f90759b5e",
+  "name": "Thorin's Dwarven Ale Quality Tracking",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Magical preservation and enchanted barrel lifecycle management",
+  "description": "Advanced ale preservation for Thorin's Port & Pour distribution. Enchanted barrel tracking, preservation spell renewal, quality control across climate zones.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 62799,
+      "from": 62000
+    }
+  ],
+  "internalsVisibleTo": [
+    "NimbusCoreFoundation",
+    "NimbusSupply"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

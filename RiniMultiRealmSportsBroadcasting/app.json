@@ -1,0 +1,36 @@
+{
+  "id": "07962a81-9ebf-4e4c-b78f-bc02213e5216",
+  "name": "Rini's Multi-Realm Sports Broadcasting",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Cross-realm tournament broadcasting and audience engagement",
+  "description": "Multi-realm broadcasting system for Rini's tournaments. Cross-cultural audience engagement, real-time rankings, portal-based arena access coordination.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 55799,
+      "from": 55000
+    }
+  ],
+  "internalsVisibleTo": [
+    "NimbusCoreFoundation",
+    "NimbusExhibition"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

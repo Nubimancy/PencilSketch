@@ -1,0 +1,36 @@
+{
+  "id": "0fb8da66-7fb6-45bc-baa9-ff44d272ef3a",
+  "name": "Rini's Fighter Progression Analytics",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Performance analytics and career progression tracking",
+  "description": "Advanced fighter analytics for Rini's tournament system. Skill assessment, career progression, environmental combat specialization, mentorship network coordination.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 54799,
+      "from": 54000
+    }
+  ],
+  "internalsVisibleTo": [
+    "NimbusCoreFoundation",
+    "NimbusExhibition"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

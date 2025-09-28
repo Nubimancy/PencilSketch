@@ -1,0 +1,35 @@
+{
+  "id": "b0e99a70-4c1f-4cce-8ebd-5a384191ddb5",
+  "name": "Nimbus Supply - Logistics & Distribution Suite",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Advanced multi-location supply chain and logistics management",
+  "description": "Epic 12 - Supply Chain & Logistics AppSource Suite for Bran & Thorin's domain. Multi-location inventory, route planning, warehouse management, shipping coordination.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 77999,
+      "from": 70000
+    }
+  ],
+  "internalsVisibleTo": [
+    "NimbusCoreFoundation"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

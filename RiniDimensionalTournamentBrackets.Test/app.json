@@ -1,0 +1,32 @@
+{
+  "id": "54b1513d-dcd5-4120-ae86-d43402ecb8d9",
+  "name": "Rini's Dimensional Tournament Brackets (Test)",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Test suite for Complex tournament management across five unique arenas",
+  "description": "Comprehensive test coverage for Multi-arena tournament coordination for Rini's Pinnacle League. Arena-specific rules, environmental factors, cross-arena rankings, championship qualification.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 53999,
+      "from": 53800
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "fb53db67-ebce-4f0b-b613-16d73528bd12",
+  "name": "Delyra's Enchantment Refresh Services",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Complex magical process workflow management",
+  "description": "Advanced enchantment services for Delyra's custom magical items. Multi-step magical workflows, rare material tracking, dimensional stability monitoring.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 60799,
+      "from": 60000
+    }
+  ],
+  "internalsVisibleTo": [
+    "NimbusCoreFoundation",
+    "NimbusManufacturing"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

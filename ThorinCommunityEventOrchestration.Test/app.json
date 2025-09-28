@@ -1,0 +1,32 @@
+{
+  "id": "a8559f9d-232d-4325-a62f-2ac0478fb8cf",
+  "name": "Thorin's Community Event Orchestration (Test)",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Test suite for Multi-modal logistics and collaborative shipping coordination",
+  "description": "Comprehensive test coverage for Event and logistics coordination for Thorin's community initiatives. Multi-modal transport optimization, portal delivery coordination, cross-hero collaboration with Bran's caravans.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 64999,
+      "from": 64800
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

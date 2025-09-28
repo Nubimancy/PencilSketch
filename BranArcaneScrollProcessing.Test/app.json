@@ -1,0 +1,32 @@
+{
+  "id": "5a489c36-7238-4fa0-a328-22402be84090",
+  "name": "Bran's Arcane Scroll Processing (Test)",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Test suite for Magical communication integration for order processing",
+  "description": "Comprehensive test coverage for Magical scroll order parsing and integration for Bran's caravan operations. Real-time scrying-based updates, cross-realm communication protocols.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 51999,
+      "from": 51800
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

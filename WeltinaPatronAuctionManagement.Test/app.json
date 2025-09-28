@@ -1,0 +1,32 @@
+{
+  "id": "d48474a8-bb04-4cd9-931b-a5ed29056a06",
+  "name": "Weltina's Patron Auction Management (Test)",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Test suite for Ethical funding and conservation impact tracking",
+  "description": "Comprehensive test coverage for Sophisticated patronage system for Weltina's conservation work. Ethical constraint management, sustainability tracking, donor recognition, impact reporting.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 57999,
+      "from": 57800
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "b54cfa8d-9b64-4777-9c1e-8ddd0f15f17b",
+  "name": "Delyra's Portal Shop Management (Test)",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Test suite for Multi-dimensional retail coordination across shop network",
+  "description": "Comprehensive test coverage for Portal-connected retail management for Delyra's shop network. Cross-dimensional inventory sync, portal-based customer service, dimensional gateway maintenance.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 61999,
+      "from": 61800
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

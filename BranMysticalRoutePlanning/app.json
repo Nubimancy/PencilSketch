@@ -1,0 +1,36 @@
+{
+  "id": "327b783b-d732-427b-b4f2-842a9058f5a2",
+  "name": "Bran's Mystical Route Planning",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Inter-realm route calculation with geographic challenge algorithms",
+  "description": "Advanced route planning for Bran's Caravans of Fortune. Portal-based shipping, multi-dimensional delivery tracking, geographic hazard management.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 50799,
+      "from": 50000
+    }
+  ],
+  "internalsVisibleTo": [
+    "NimbusCoreFoundation",
+    "NimbusSupply"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

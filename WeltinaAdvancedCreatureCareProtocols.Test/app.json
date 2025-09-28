@@ -1,0 +1,32 @@
+{
+  "id": "d35bbefa-5680-45d7-9a96-197a2e6b04db",
+  "name": "Weltina's Advanced Creature Care Protocols (Test)",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Test suite for Living inventory system with health and lifecycle tracking",
+  "description": "Comprehensive test coverage for Comprehensive creature management for Weltina's Haven Wildlife Preserve. Health monitoring, lifecycle tracking, habitat optimization, species compatibility.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 56999,
+      "from": 56800
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

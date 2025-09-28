@@ -1,0 +1,32 @@
+{
+  "id": "0785ab22-d9e9-4c25-9925-b5d0b622ec21",
+  "name": "Nimbus Manufacturing - Production & Retail Suite (Test)",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Test suite for Advanced manufacturing planning with retail integration",
+  "description": "Comprehensive test coverage for Epic 14 - Manufacturing & Retail AppSource Suite for Delyra's domain. Production planning, work center management, custom orders, retail integration.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 98999,
+      "from": 98000
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

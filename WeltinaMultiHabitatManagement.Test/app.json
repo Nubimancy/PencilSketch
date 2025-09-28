@@ -1,0 +1,32 @@
+{
+  "id": "1243b2ce-7e2c-4f82-96a0-21b8f004d44f",
+  "name": "Weltina's Multi-Habitat Management (Test)",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Test suite for Educational integration and research collaboration",
+  "description": "Comprehensive test coverage for Multi-institutional educational coordination for Weltina's preserve. Curriculum development, research partnerships, conservation education, warden guild coordination.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 58999,
+      "from": 58800
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

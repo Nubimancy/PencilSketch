@@ -1,0 +1,32 @@
+{
+  "id": "f83165f1-d58e-4bda-b46d-0301f469898a",
+  "name": "Bran's Caravan Festival Coordination (Test)",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Test suite for Dynamic meetup scheduling and trade opportunity management",
+  "description": "Comprehensive test coverage for Sophisticated trade coordination for Bran's caravan meetups. Market analysis, cultural commerce rules, profitability calculations, guild performance tracking.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 52999,
+      "from": 52800
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

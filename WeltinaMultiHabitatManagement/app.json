@@ -1,0 +1,36 @@
+{
+  "id": "3fa0b022-5335-4fbe-988f-ba1109d4ac1a",
+  "name": "Weltina's Multi-Habitat Management",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Educational integration and research collaboration",
+  "description": "Multi-institutional educational coordination for Weltina's preserve. Curriculum development, research partnerships, conservation education, warden guild coordination.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 58799,
+      "from": 58000
+    }
+  ],
+  "internalsVisibleTo": [
+    "NimbusCoreFoundation",
+    "NimbusExhibition"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

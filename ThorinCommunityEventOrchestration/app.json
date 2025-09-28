@@ -1,0 +1,36 @@
+{
+  "id": "7cd7c85f-0c99-4301-a3b0-b57a3c5266ba",
+  "name": "Thorin's Community Event Orchestration",
+  "publisher": "Aethernet Assembly",
+  "version": "1.0.0.0",
+  "brief": "Multi-modal logistics and collaborative shipping coordination",
+  "description": "Event and logistics coordination for Thorin's community initiatives. Multi-modal transport optimization, portal delivery coordination, cross-hero collaboration with Bran's caravans.",
+  "privacyStatement": "https://nubimancy.com/privacy",
+  "EULA": "https://nubimancy.com/eula",
+  "help": "https://nubimancy.com/help/nimbus-core",
+  "url": "https://nubimancy.com",
+  "logo": "logo.png",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "22.0.0.0",
+  "idRanges": [
+    {
+      "to": 64799,
+      "from": 64000
+    }
+  ],
+  "internalsVisibleTo": [
+    "NimbusCoreFoundation",
+    "NimbusSupply"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}
