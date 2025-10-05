@@ -10,10 +10,17 @@
   "help": "https://nubimancy.com/help/nimbus-core",
   "url": "https://nubimancy.com",
   "logo": "logo.png",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "id": "2ed328c3-0c3f-4d51-a8d4-1d8677ed3f49",
+      "name": "Nimbus Core Foundation",
+      "publisher": "Aethernet Assembly",
+      "version": "1.0.0.0"
+    }
+  ],
   "screenshots": [],
-  "platform": "1.0.0.0",
-  "application": "22.0.0.0",
+  "platform": "26.0.0.0",
+  "application": "26.0.0.0",
   "idRanges": [
     {
       "from": 82000,
@@ -21,7 +28,11 @@
     }
   ],
   "internalsVisibleTo": [
-    "NimbusCoreFoundation"
+    {
+      "id": "918c7a2e-9ecf-442f-8308-a6ec8948e7ae",
+      "name": "Nimbus Exhibition (Test)",
+      "publisher": "Aethernet Assembly"
+    }
   ],
   "resourceExposurePolicy": {
     "allowDebugging": true,
