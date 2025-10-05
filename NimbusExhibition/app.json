@@ -16,8 +16,8 @@
   "application": "22.0.0.0",
   "idRanges": [
     {
-      "to": 67999,
-      "from": 60000
+      "from": 82000,
+      "to": 82799
     }
   ],
   "internalsVisibleTo": [

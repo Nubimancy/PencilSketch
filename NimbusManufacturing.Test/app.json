@@ -16,8 +16,8 @@
   "application": "22.0.0.0",
   "idRanges": [
     {
-      "to": 98999,
-      "from": 98000
+      "from": 83800,
+      "to": 83999
     }
   ],
   "resourceExposurePolicy": {

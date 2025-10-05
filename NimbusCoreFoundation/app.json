@@ -17,7 +17,7 @@
   "idRanges": [
     {
       "from": 80000,
-      "to": 87999
+      "to": 80799
     }
   ],
   "internalsVisibleTo": [
