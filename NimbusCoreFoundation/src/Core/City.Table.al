@@ -1,12 +1,15 @@
+namespace Nimbus.Core.Foundation;
+
 /// <summary>
-/// Table Nub City (ID 80001) - Master registry of all cities in the magical realm network
+/// Table City (ID 80001) - Master registry of all cities in the magical realm network
+/// Supports cross-realm trade routing, guild coordination, and cultural commerce rules
 /// </summary>
-table 80001 "Nub City"
+table 80001 "City"  // Object ID allocated from range 80000-87999
 {
     Caption = 'City';
     DataClassification = CustomerContent;
-    LookupPageId = "Nub City List";
-    DrillDownPageId = "Nub City List";
+    LookupPageId = "City List";
+    DrillDownPageId = "City List";
 
     fields
     {
@@ -26,7 +29,7 @@ table 80001 "Nub City"
         {
             Caption = 'Realm Code';
             DataClassification = CustomerContent;
-            TableRelation = "Nub Realm";
+            TableRelation = "Realm";
         }
         field(4; "Population"; Integer)
         {
@@ -44,7 +47,7 @@ table 80001 "Nub City"
             Caption = 'Portal Gateway Available';
             DataClassification = CustomerContent;
         }
-        field(7; "Cultural Affinity"; Enum "Nub Cultural Affinity")
+        field(7; "Cultural Affinity"; Enum "Cultural Affinity")
         {
             Caption = 'Cultural Affinity';
             DataClassification = CustomerContent;
@@ -53,7 +56,7 @@ table 80001 "Nub City"
         {
             Caption = 'Commerce Rules';
             DataClassification = CustomerContent;
-            TableRelation = "Nub Commerce Rules";
+            TableRelation = "Commerce Rules";
         }
         field(9; "Mayor Contact"; Text[100])
         {

@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 53800,
+      "description": "RiniDimensionalTournamentBrackets test object range",
+      "to": 53999
+    }
+  ]
+}

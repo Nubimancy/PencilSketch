@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 81000,
+      "description": "NimbusSupply object range",
+      "to": 81799
+    }
+  ]
+}

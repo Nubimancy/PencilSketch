@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 56800,
+      "description": "WeltinaAdvancedCreatureCareProtocols test object range",
+      "to": 56999
+    }
+  ]
+}

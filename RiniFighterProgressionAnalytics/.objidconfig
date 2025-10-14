@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 54000,
+      "description": "RiniFighterProgressionAnalytics main object range",
+      "to": 54799
+    }
+  ]
+}

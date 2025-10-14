@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 80000,
+      "description": "NimbusCoreFoundation object range",
+      "to": 80799
+    }
+  ]
+}

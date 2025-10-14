@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 63000,
+      "description": "ThorinTavernNetworkRelationshipManagement main object range",
+      "to": 63799
+    }
+  ]
+}

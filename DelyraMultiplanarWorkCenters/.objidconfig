@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 59000,
+      "description": "DelyraMultiplanarWorkCenters main object range",
+      "to": 59799
+    }
+  ]
+}

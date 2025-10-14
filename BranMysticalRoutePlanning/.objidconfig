@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 50000,
+      "description": "BranMysticalRoutePlanning main object range",
+      "to": 50799
+    }
+  ]
+}
