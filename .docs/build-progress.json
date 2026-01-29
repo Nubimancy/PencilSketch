@@ -87,10 +87,18 @@
         },
         "Phase5-Communication": {
           "name": "Phase 5 - Communication & Trade Relationships",
-          "status": "not-started",
+          "status": "completed",
           "blockedBy": ["NimbusCoreFoundation.Phase4-LunarCycle"],
           "description": "TradeRelationship, GeographicChallenge, InteractionLogEntry extensions, CommunicationManager",
-          "tasks": {}
+          "tasks": {
+            "GeographicChallengeType-enum": {"status": "completed", "completedAt": "2026-01-29T16:00:00Z"},
+            "TradeRelationship-table": {"status": "completed", "completedAt": "2026-01-29T16:00:00Z"},
+            "GeographicChallenge-table": {"status": "completed", "completedAt": "2026-01-29T16:00:00Z"},
+            "CommunicationProtocol-table": {"status": "completed", "completedAt": "2026-01-29T16:00:00Z"},
+            "InteractionLogEntry-tableext": {"status": "completed", "completedAt": "2026-01-29T16:00:00Z"},
+            "CommunicationManager-codeunit": {"status": "completed", "completedAt": "2026-01-29T16:00:00Z"},
+            "Pages": {"status": "completed", "completedAt": "2026-01-29T16:00:00Z"}
+          }
         },
         "Phase6-MultiHeroUI": {
           "name": "Phase 6 - Multi-Hero UI Pattern Implementation",
