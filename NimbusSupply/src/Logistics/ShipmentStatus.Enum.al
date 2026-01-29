@@ -1,34 +1,28 @@
 namespace Nubimancy.Supply.Logistics;
 
-/// <summary>
-/// Defines status values for shipment tracking.
-/// </summary>
-enum 81003 ShipmentStatus
+enum 81003 "Shipment Status"
 {
+    Caption = 'Shipment Status';
     Extensible = true;
 
-    value(0; " ")
-    {
-        Caption = ' ';
-    }
-    value(1; Planned)
+    value(0; "Planned")
     {
         Caption = 'Planned';
     }
-    value(2; InTransit)
+    value(1; "In Transit")
     {
         Caption = 'In Transit';
     }
-    value(3; Delivered)
-    {
-        Caption = 'Delivered';
-    }
-    value(4; Delayed)
+    value(2; "Delayed")
     {
         Caption = 'Delayed';
     }
-    value(5; Failed)
+    value(3; "Delivered")
     {
-        Caption = 'Failed';
+        Caption = 'Delivered';
+    }
+    value(4; "Cancelled")
+    {
+        Caption = 'Cancelled';
     }
 }

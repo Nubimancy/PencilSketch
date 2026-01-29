@@ -148,10 +148,17 @@
         },
         "Phase3-ShippingLogistics": {
           "name": "Phase 3 - Shipping & Logistics",
-          "status": "blocked",
+          "status": "completed",
           "blockedBy": ["NimbusSupply.Phase2-RoutePlanning"],
           "description": "ShippingAgent extension, ShipmentHeader/Line/Tracking, ShippingCostCalculator",
-          "tasks": {}
+          "tasks": {
+            "ShippingAgent-tableext": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"},
+            "ShipmentHeader-table": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"},
+            "ShipmentLine-table": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"},
+            "ShipmentTrackingEntry-table": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"},
+            "Codeunits": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"},
+            "Pages": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"}
+          }
         },
         "Phase4-Warehouse": {
           "name": "Phase 4 - Warehouse Management",
@@ -210,10 +217,15 @@
         },
         "Phase3-FacilityScheduling": {
           "name": "Phase 3 - Facility & Resource Scheduling",
-          "status": "blocked",
+          "status": "completed",
           "blockedBy": ["NimbusExhibition.Phase2-EventManagement"],
           "description": "FacilityProfile, Resource extension, ResourceBookingManager",
-          "tasks": {}
+          "tasks": {
+            "FacilityProfile-table": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"},
+            "Resource-tableext": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"},
+            "ResourceBookingManager-codeunit": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"},
+            "Pages": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"}
+          }
         },
         "Phase4-ProjectManagement": {
           "name": "Phase 4 - Service Project Management",
@@ -273,10 +285,15 @@
         },
         "Phase3-WorkCenter": {
           "name": "Phase 3 - Work Center & Resource Management",
-          "status": "blocked",
+          "status": "completed",
           "blockedBy": ["NimbusManufacturing.Phase2-ProductionPlanning"],
           "description": "WorkCenter/ProdOrderRoutingLine extensions, WorkCenterScheduler",
-          "tasks": {}
+          "tasks": {
+            "WorkCenter-tableext": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"},
+            "ProdOrderRoutingLine-tableext": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"},
+            "WorkCenterScheduler-codeunit": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"},
+            "Pages": {"status": "completed", "completedAt": "2026-01-29T17:00:00Z"}
+          }
         },
         "Phase4-QualityControl": {
           "name": "Phase 4 - Quality Control & Testing",
