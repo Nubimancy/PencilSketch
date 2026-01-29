@@ -1,0 +1,40 @@
+namespace Nubimancy.Supply.Logistics;
+
+using Microsoft.Inventory.Location;
+using Nubimancy.Supply.Route;
+
+/// <summary>
+/// Extends the Location table with supply chain and logistics capabilities.
+/// </summary>
+tableextension 81000 Location extends Location
+{
+    fields
+    {
+        field(81000; "Location Type"; Enum LocationType)
+        {
+            Caption = 'Location Type';
+            ToolTip = 'Specifies the type of location in the supply chain (Distribution Center, Regional Hub, etc.).';
+            DataClassification = CustomerContent;
+        }
+        field(81001; Capacity; Integer)
+        {
+            Caption = 'Capacity';
+            ToolTip = 'Specifies the storage or handling capacity for this location.';
+            DataClassification = CustomerContent;
+            MinValue = 0;
+
+            trigger OnValidate()
+            begin
+                if Capacity < 0 then
+                    Error('Capacity cannot be negative.');
+            end;
+        }
+        field(81002; "Geographic Challenge Ref"; Code[20])
+        {
+            Caption = 'Geographic Challenge Ref';
+            ToolTip = 'Specifies the geographic challenge or route difficulty reference for accessing this location.';
+            DataClassification = CustomerContent;
+            TableRelation = RouteDifficulty;
+        }
+    }
+}

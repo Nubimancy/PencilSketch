@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-01-29T15:00:00Z",
+  "lastUpdated": "2026-01-29T16:30:00Z",
   "extensions": {
     "NimbusCoreFoundation": {
       "objectRange": "80000-80799",
@@ -117,15 +117,22 @@
     },
     "NimbusSupply": {
       "objectRange": "81000-81799",
-      "status": "blocked",
+      "status": "in-progress",
       "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusCoreFoundation.Phase2-GuildCultural"],
       "phases": {
         "Phase1-CoreSupplyData": {
           "name": "Phase 1 - Core Supply Data Model",
-          "status": "blocked",
+          "status": "completed",
           "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusCoreFoundation.Phase2-GuildCultural"],
           "description": "SupplySetup, enums, Location extension with climate, RouteDifficulty",
-          "tasks": {}
+          "tasks": {
+            "SupplySetup-table": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"},
+            "SupplySetup-page": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"},
+            "Enums": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"},
+            "Location-tableext": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"},
+            "RouteDifficulty-table": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"},
+            "RouteDifficulty-pages": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"}
+          }
         },
         "Phase2-RoutePlanning": {
           "name": "Phase 2 - Route Planning System",
@@ -166,15 +173,21 @@
     },
     "NimbusExhibition": {
       "objectRange": "82000-82799",
-      "status": "blocked",
+      "status": "in-progress",
       "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusCoreFoundation.Phase2-GuildCultural"],
       "phases": {
         "Phase1-CoreExhibitionData": {
           "name": "Phase 1 - Core Exhibition Data Model",
-          "status": "blocked",
+          "status": "completed",
           "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusCoreFoundation.Phase2-GuildCultural"],
           "description": "ExhibitionSetup, enums, Contact/InteractionLogEntry extensions",
-          "tasks": {}
+          "tasks": {
+            "ExhibitionSetup-table": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"},
+            "ExhibitionSetup-page": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"},
+            "Enums": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"},
+            "Contact-tableext": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"},
+            "InteractionLogEntry-tableext": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"}
+          }
         },
         "Phase2-EventManagement": {
           "name": "Phase 2 - Event & Tournament Management",
@@ -215,15 +228,21 @@
     },
     "NimbusManufacturing": {
       "objectRange": "83000-83799",
-      "status": "blocked",
+      "status": "in-progress",
       "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusCoreFoundation.Phase2-GuildCultural"],
       "phases": {
         "Phase1-CoreManufacturingData": {
           "name": "Phase 1 - Core Manufacturing Data Model",
-          "status": "blocked",
+          "status": "completed",
           "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusCoreFoundation.Phase2-GuildCultural"],
           "description": "ManufacturingSetup, enums, Item/Location extensions",
-          "tasks": {}
+          "tasks": {
+            "ManufacturingSetup-table": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"},
+            "ManufacturingSetup-page": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"},
+            "Enums": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"},
+            "Item-tableext": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"},
+            "Location-tableext": {"status": "completed", "completedAt": "2026-01-29T16:30:00Z"}
+          }
         },
         "Phase2-ProductionPlanning": {
           "name": "Phase 2 - Production Planning & BOM Management",
