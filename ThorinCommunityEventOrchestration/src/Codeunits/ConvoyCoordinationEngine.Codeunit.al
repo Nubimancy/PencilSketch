@@ -1,0 +1,111 @@
+namespace Nubimancy.CommunityEvent.Collaboration;
+
+using Nubimancy.CommunityEvent.Collaboration;
+using Nubimancy.CommunityEvent.Transport;
+
+codeunit 64002 "Convoy Coordination Engine"
+{
+    /// <summary>
+    /// Aligns Port & Pour deliveries with Bran's Caravan routes for efficiency.
+    /// Convoy coordination rules: minimum shared route length, safety requirements, scheduling alignment.
+    /// </summary>
+    procedure ProposeNewConvoy()
+    var
+        ConvoySchedule: Record "Shared Convoy Schedule";
+        ConvoyNo: Code[20];
+    begin
+        // Generate convoy number
+        ConvoyNo := 'CONVOY-' + Format(CurrentDateTime, 0, '<Year4><Month,2><Day,2><Hours24,2><Minutes,2>');
+
+        // Create new convoy proposal
+        ConvoySchedule.Init();
+        ConvoySchedule."Convoy No." := ConvoyNo;
+        ConvoySchedule.Description := 'Proposed Shared Convoy';
+        ConvoySchedule.Status := ConvoySchedule.Status::Proposed;
+        ConvoySchedule."Departure Date" := CalcDate('<+7D>', Today); // Propose 7 days from now
+        ConvoySchedule."Shared Security Level" := ConvoySchedule."Shared Security Level"::Medium;
+        ConvoySchedule.Insert(true);
+
+        Message('New convoy %1 proposed for departure on %2.', ConvoyNo, ConvoySchedule."Departure Date");
+        Page.Run(Page::"Shared Convoy Coordinator", ConvoySchedule);
+    end;
+
+    /// <summary>
+    /// Identifies opportunities for shared convoys based on overlapping routes and schedules.
+    /// </summary>
+    procedure IdentifySharedConvoyOpportunities()
+    var
+        ConvoySchedule: Record "Shared Convoy Schedule";
+        OpportunityCount: Integer;
+    begin
+        OpportunityCount := 0;
+
+        // In production, this would analyze:
+        // - Thorin's pending transfer orders
+        // - Bran's caravan schedules
+        // - Overlapping routes (minimum shared route length requirement)
+        // - Compatible timing windows (scheduling alignment)
+        // - Safety requirements and threat assessments
+
+        Message('Found %1 shared convoy opportunities. Review proposals in Convoy Coordinator.', OpportunityCount);
+    end;
+
+    /// <summary>
+    /// Assigns Alebound Courier and Caravan Captain to a confirmed convoy.
+    /// Cross-guild coordination for shared routes.
+    /// </summary>
+    procedure AssignGuildMembers(ConvoySchedule: Record "Shared Convoy Schedule")
+    var
+        GuildAssignment: Record "Cross-Guild Assignment";
+        AssignmentNo: Code[20];
+    begin
+        if ConvoySchedule.Status <> ConvoySchedule.Status::Confirmed then
+            Error('Convoy %1 must be confirmed before assigning guild members.', ConvoySchedule."Convoy No.");
+
+        // Generate assignment number
+        AssignmentNo := 'ASSIGN-' + ConvoySchedule."Convoy No.";
+
+        // Create guild assignment
+        GuildAssignment.Init();
+        GuildAssignment."Assignment No." := AssignmentNo;
+        GuildAssignment."Convoy No." := ConvoySchedule."Convoy No.";
+        GuildAssignment."Assignment Date" := Today;
+        // In production, would select optimal courier and captain based on:
+        // - Territory expertise
+        // - Past performance ratings
+        // - Current workload
+        // - Threat level requirements
+        GuildAssignment."Alebound Courier Code" := 'COURIER-001';
+        GuildAssignment."Alebound Courier Name" := 'Thora Swiftbarrel';
+        GuildAssignment."Caravan Captain Code" := 'CAPTAIN-001';
+        GuildAssignment."Caravan Captain Name" := 'Roderic Ironpath';
+        GuildAssignment."Route Segment" := 'Hub A to Mountain Fortress';
+        GuildAssignment.Insert(true);
+
+        Message('Guild members assigned to convoy %1: Courier=%2, Captain=%3',
+            ConvoySchedule."Convoy No.",
+            GuildAssignment."Alebound Courier Name",
+            GuildAssignment."Caravan Captain Name");
+    end;
+
+    /// <summary>
+    /// Updates threat assessment for convoy based on Bran's route intelligence.
+    /// Joint route intelligence: Bran's threat data + Thorin's delivery schedules.
+    /// </summary>
+    procedure UpdateThreatAssessment(var ConvoySchedule: Record "Shared Convoy Schedule"; ThreatLevel: Text[250])
+    begin
+        ConvoySchedule."Threat Assessment" := ThreatLevel;
+
+        // Adjust security level based on threat
+        if StrPos(ThreatLevel, 'HIGH') > 0 then
+            ConvoySchedule."Shared Security Level" := ConvoySchedule."Shared Security Level"::"Very High"
+        else if StrPos(ThreatLevel, 'MODERATE') > 0 then
+            ConvoySchedule."Shared Security Level" := ConvoySchedule."Shared Security Level"::High
+        else
+            ConvoySchedule."Shared Security Level" := ConvoySchedule."Shared Security Level"::Medium;
+
+        ConvoySchedule.Modify(true);
+
+        Message('Threat assessment updated for convoy %1: %2', ConvoySchedule."Convoy No.", ThreatLevel);
+    end;
+}

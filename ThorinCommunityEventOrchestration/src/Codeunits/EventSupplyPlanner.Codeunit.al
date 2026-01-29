@@ -1,0 +1,149 @@
+namespace Nubimancy.CommunityEvent.Event;
+
+using Nubimancy.CommunityEvent.Event;
+
+codeunit 64010 "Event Supply Planner"
+{
+    /// <summary>
+    /// Generates delivery schedule from event contract requirements.
+    /// Event supply staging timelines: tournament: 3 days pre-event, festival: 7 days.
+    /// </summary>
+    procedure GenerateDeliveryPlan(var EventContract: Record "Event Supply Contract")
+    var
+        EventDelivery: Record "Event Supply Delivery";
+        StagingDays: Integer;
+        DeliveryNo: Code[20];
+    begin
+        if EventContract."Contract No." = '' then
+            Error('Event contract number must be specified.');
+
+        if EventContract."Event Date" = 0D then
+            Error('Event date must be specified for contract %1.', EventContract."Contract No.");
+
+        // Determine staging timeline based on event type
+        case EventContract."Event Type" of
+            EventContract."Event Type"::Tournament:
+                StagingDays := 3; // Tournament: 3 days pre-event
+            EventContract."Event Type"::Festival,
+            EventContract."Event Type"::Celebration:
+                StagingDays := 7; // Festival: 7 days pre-event
+            EventContract."Event Type"::Diplomatic:
+                StagingDays := 5; // Diplomatic: 5 days pre-event
+            else
+                StagingDays := 3; // Default: 3 days
+        end;
+
+        // Update contract with staging requirements
+        EventContract."Staging Required Days" := StagingDays;
+        EventContract."Staging Date" := CalcDate(StrSubstNo('<-%1D>', StagingDays), EventContract."Event Date");
+        EventContract.Modify(true);
+
+        // Generate delivery number
+        DeliveryNo := 'DEL-' + EventContract."Contract No.";
+
+        // Create sample delivery lines (in production, would be based on actual contract items)
+        CreateDeliveryLine(EventDelivery, DeliveryNo, EventContract."Contract No.", 10000,
+            'ALE-PREMIUM', 'Premium Ale', 50, EventContract."Staging Date");
+        CreateDeliveryLine(EventDelivery, DeliveryNo, EventContract."Contract No.", 20000,
+            'ALE-STANDARD', 'Standard Ale', 30, EventContract."Staging Date");
+        CreateDeliveryLine(EventDelivery, DeliveryNo, EventContract."Contract No.", 30000,
+            'ALE-SEASONAL', 'Limited Edition Seasonal', 20, EventContract."Staging Date");
+
+        // Update contract status
+        if EventContract.Status = EventContract.Status::Contracted then begin
+            EventContract.Status := EventContract.Status::Planned;
+            EventContract.Modify(true);
+        end;
+
+        Message('Delivery plan generated for event %1. Staging date: %2 (%3 days before event).',
+            EventContract."Event Name",
+            EventContract."Staging Date",
+            StagingDays);
+    end;
+
+    /// <summary>
+    /// Calculates event profitability: actual vs. contracted, returns, breakage.
+    /// Post-event accounting and profitability analysis.
+    /// </summary>
+    procedure CalculateProfitability(var EventContract: Record "Event Supply Contract")
+    var
+        EventDelivery: Record "Event Supply Delivery";
+        TotalRevenue: Decimal;
+        TotalCosts: Decimal;
+        Profitability: Decimal;
+    begin
+        if EventContract."Contract No." = '' then
+            Error('Event contract number must be specified.');
+
+        // Calculate total revenue from deliveries
+        TotalRevenue := 0;
+        EventDelivery.SetRange("Contract No.", EventContract."Contract No.");
+        if EventDelivery.FindSet() then
+            repeat
+                TotalRevenue += EventDelivery."Line Amount";
+            until EventDelivery.Next() = 0;
+
+        // Calculate total costs (simplified - in production would include all cost components)
+        TotalCosts := 0;
+        // Transport costs
+        TotalCosts += EventContract."Total Barrels Delivered" * 10; // Assume $10 per barrel transport
+        // Breakage costs
+        TotalCosts += EventContract."Breakage Count" * 50; // Assume $50 per broken barrel
+        // Staging costs
+        TotalCosts += EventContract."Staging Required Days" * 20; // Assume $20 per day staging
+
+        // Calculate profitability
+        Profitability := TotalRevenue - TotalCosts;
+
+        // Update contract
+        EventContract."Actual Revenue" := TotalRevenue;
+        EventContract."Total Costs" := TotalCosts;
+        EventContract.Profitability := Profitability;
+        EventContract.Modify(true);
+
+        Message('Event %1 profitability calculated:\Revenue: %2\Costs: %3\Profit: %4',
+            EventContract."Event Name",
+            TotalRevenue,
+            TotalCosts,
+            Profitability);
+    end;
+
+    /// <summary>
+    /// Reconciles post-event actuals with contracted amounts.
+    /// </summary>
+    procedure ReconcilePostEvent(var EventContract: Record "Event Supply Contract"; ActualDelivered: Integer; ActualReturned: Integer; BreakageCount: Integer)
+    begin
+        EventContract."Total Barrels Delivered" := ActualDelivered;
+        EventContract."Total Barrels Returned" := ActualReturned;
+        EventContract."Breakage Count" := BreakageCount;
+
+        // Update status to settled
+        EventContract.Status := EventContract.Status::Settled;
+        EventContract.Modify(true);
+
+        // Calculate profitability
+        CalculateProfitability(EventContract);
+
+        Message('Event %1 reconciled: Delivered=%2, Returned=%3, Breakage=%4',
+            EventContract."Event Name",
+            ActualDelivered,
+            ActualReturned,
+            BreakageCount);
+    end;
+
+    local procedure CreateDeliveryLine(var EventDelivery: Record "Event Supply Delivery"; DeliveryNo: Code[20]; ContractNo: Code[20]; LineNo: Integer; ItemNo: Code[20]; ItemDesc: Text[100]; Quantity: Integer; DeliveryDate: Date)
+    begin
+        EventDelivery.Init();
+        EventDelivery."Delivery No." := DeliveryNo;
+        EventDelivery."Contract No." := ContractNo;
+        EventDelivery."Line No." := LineNo;
+        EventDelivery."Item No." := ItemNo;
+        EventDelivery."Item Description" := ItemDesc;
+        EventDelivery."Quantity Contracted" := Quantity;
+        EventDelivery."Delivery Date" := DeliveryDate;
+        EventDelivery."Delivery Status" := EventDelivery."Delivery Status"::Planned;
+        EventDelivery."Unit Price" := 100; // Simplified pricing
+        EventDelivery."Line Amount" := Quantity * 100;
+        EventDelivery.Insert(true);
+    end;
+}
