@@ -169,10 +169,10 @@
         },
         "Phase5-TransferOrder": {
           "name": "Phase 5 - Transfer & Order Processing",
-          "status": "blocked",
+          "status": "completed",
           "blockedBy": ["NimbusSupply.Phase4-Warehouse"],
           "description": "TransferHeader/SalesHeader extensions, TransferOrderManager",
-          "tasks": {}
+          "tasks": {"all": {"status": "completed", "completedAt": "2026-01-29T17:30:00Z"}}
         },
         "Phase6-MultiHeroIntegration": {
           "name": "Phase 6 - Multi-Hero Integration Points",
@@ -236,10 +236,10 @@
         },
         "Phase5-EducationalProgram": {
           "name": "Phase 5 - Educational Program Coordination",
-          "status": "blocked",
+          "status": "completed",
           "blockedBy": ["NimbusExhibition.Phase4-ProjectManagement"],
           "description": "ServiceHeader extension, ProgramSession/Enrollment, ProgramCoordinator",
-          "tasks": {}
+          "tasks": {"all": {"status": "completed", "completedAt": "2026-01-29T17:30:00Z"}}
         },
         "Phase6-CRMIntegration": {
           "name": "Phase 6 - CRM & Multi-Hero Integration",
@@ -304,10 +304,10 @@
         },
         "Phase5-CustomOrder": {
           "name": "Phase 5 - Custom Order & Commission Management",
-          "status": "blocked",
+          "status": "completed",
           "blockedBy": ["NimbusManufacturing.Phase4-QualityControl"],
           "description": "CustomOrder/Specification, CustomOrderProcessor, client approval workflows",
-          "tasks": {}
+          "tasks": {"all": {"status": "completed", "completedAt": "2026-01-29T17:30:00Z"}}
         },
         "Phase6-RetailIntegration": {
           "name": "Phase 6 - Multi-Location Retail Integration",
