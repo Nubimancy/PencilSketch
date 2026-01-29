@@ -1,17 +1,31 @@
 {
-  "lastUpdated": "2026-01-29T00:00:00Z",
+  "lastUpdated": "2026-01-29T15:00:00Z",
   "extensions": {
     "NimbusCoreFoundation": {
       "objectRange": "80000-80799",
-      "status": "not-started",
+      "status": "in-progress",
       "blockedBy": [],
       "phases": {
         "Phase1-CoreDataModel": {
           "name": "Phase 1 - Core Data Model",
-          "status": "not-started",
+          "status": "completed",
           "blockedBy": [],
           "description": "GeneralSetup, enums, CountryRegion extension with climate zones, City master table, PostCode/Customer/Vendor/Location extensions",
-          "tasks": {}
+          "tasks": {
+            "ClimateZone-enum": {"status": "completed", "completedAt": "2026-01-29T15:00:00Z"},
+            "RealmType-enum": {"status": "completed", "completedAt": "2026-01-29T15:00:00Z"},
+            "GuildType-enum": {"status": "completed", "completedAt": "2026-01-29T15:00:00Z"},
+            "GeneralSetup-table": {"status": "completed", "completedAt": "2026-01-29T15:00:00Z"},
+            "GeneralSetup-page": {"status": "completed", "completedAt": "2026-01-29T15:00:00Z"},
+            "City-table": {"status": "completed", "completedAt": "2026-01-29T15:00:00Z"},
+            "CityList-page": {"status": "completed", "completedAt": "2026-01-29T15:00:00Z"},
+            "CityCard-page": {"status": "completed", "completedAt": "2026-01-29T15:00:00Z"},
+            "CountryRegion-tableext": {"status": "completed", "completedAt": "2026-01-29T15:00:00Z"},
+            "PostCode-tableext": {"status": "completed", "completedAt": "2026-01-29T15:00:00Z"},
+            "Customer-tableext": {"status": "completed", "completedAt": "2026-01-29T15:00:00Z"},
+            "Vendor-tableext": {"status": "completed", "completedAt": "2026-01-29T15:00:00Z"},
+            "Location-tableext": {"status": "completed", "completedAt": "2026-01-29T15:00:00Z"}
+          }
         },
         "Phase2-GuildCultural": {
           "name": "Phase 2 - Guild & Cultural Systems",
