@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 61800,
+      "description": "DelyraPortalShopManagement test object range",
+      "to": 61999
+    }
+  ]
+}

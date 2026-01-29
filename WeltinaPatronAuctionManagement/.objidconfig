@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 57000,
+      "description": "WeltinaPatronAuctionManagement main object range",
+      "to": 57799
+    }
+  ]
+}

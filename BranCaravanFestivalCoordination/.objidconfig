@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 52000,
+      "description": "BranCaravanFestivalCoordination main object range",
+      "to": 52799
+    }
+  ]
+}

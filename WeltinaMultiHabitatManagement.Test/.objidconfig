@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 58800,
+      "description": "WeltinaMultiHabitatManagement test object range",
+      "to": 58999
+    }
+  ]
+}

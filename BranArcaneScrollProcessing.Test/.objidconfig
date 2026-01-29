@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 51800,
+      "description": "BranArcaneScrollProcessing test object range",
+      "to": 51999
+    }
+  ]
+}

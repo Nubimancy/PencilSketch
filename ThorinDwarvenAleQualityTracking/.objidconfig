@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 62000,
+      "description": "ThorinDwarvenAleQualityTracking main object range",
+      "to": 62799
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 82000,
+      "description": "NimbusExhibition object range",
+      "to": 82799
+    }
+  ]
+}

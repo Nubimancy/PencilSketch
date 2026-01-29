@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 64000,
+      "description": "ThorinCommunityEventOrchestration main object range",
+      "to": 64799
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 60000,
+      "description": "DelyraEnchantmentRefreshServices main object range",
+      "to": 60799
+    }
+  ]
+}

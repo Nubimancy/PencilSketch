@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 55000,
+      "description": "RiniMultiRealmSportsBroadcasting main object range",
+      "to": 55799
+    }
+  ]
+}

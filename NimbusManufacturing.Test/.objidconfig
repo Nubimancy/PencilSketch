@@ -1,0 +1,9 @@
+{
+  "idRanges": [
+    {
+      "from": 83800,
+      "description": "NimbusManufacturing test object range",
+      "to": 83999
+    }
+  ]
+}
