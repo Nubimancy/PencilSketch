@@ -136,10 +136,15 @@
         },
         "Phase2-RoutePlanning": {
           "name": "Phase 2 - Route Planning System",
-          "status": "blocked",
+          "status": "completed",
           "blockedBy": ["NimbusSupply.Phase1-CoreSupplyData"],
           "description": "RouteHeader, RouteSegment, RouteCalculationEngine",
-          "tasks": {}
+          "tasks": {
+            "RouteHeader-table": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "RouteSegment-table": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "RouteCalculationEngine-codeunit": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "Pages": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"}
+          }
         },
         "Phase3-ShippingLogistics": {
           "name": "Phase 3 - Shipping & Logistics",
@@ -191,10 +196,17 @@
         },
         "Phase2-EventManagement": {
           "name": "Phase 2 - Event & Tournament Management",
-          "status": "blocked",
+          "status": "completed",
           "blockedBy": ["NimbusExhibition.Phase1-CoreExhibitionData"],
           "description": "EventHeader, EventScheduleEntry, RegistrationEntry, EventManagement",
-          "tasks": {}
+          "tasks": {
+            "EventHeader-table": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "EventScheduleEntry-table": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "RegistrationEntry-table": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "EventManagement-codeunit": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "RegistrationProcessor-codeunit": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "Pages": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"}
+          }
         },
         "Phase3-FacilityScheduling": {
           "name": "Phase 3 - Facility & Resource Scheduling",
@@ -246,10 +258,18 @@
         },
         "Phase2-ProductionPlanning": {
           "name": "Phase 2 - Production Planning & BOM Management",
-          "status": "blocked",
+          "status": "completed",
           "blockedBy": ["NimbusManufacturing.Phase1-CoreManufacturingData"],
           "description": "ProductionOrder/Line extensions, ProductionBOM extensions, ProductionOrderManager",
-          "tasks": {}
+          "tasks": {
+            "ProductionOrder-tableext": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "ProductionOrderLine-tableext": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "ProductionBOMHeader-tableext": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "ProductionBOMLine-tableext": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "ProductionOrderManager-codeunit": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "BOMManagement-codeunit": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"},
+            "PageExtensions": {"status": "completed", "completedAt": "2026-01-29T16:45:00Z"}
+          }
         },
         "Phase3-WorkCenter": {
           "name": "Phase 3 - Work Center & Resource Management",
