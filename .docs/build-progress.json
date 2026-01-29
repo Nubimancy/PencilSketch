@@ -1,0 +1,901 @@
+{
+  "lastUpdated": "2026-01-29T00:00:00Z",
+  "extensions": {
+    "NimbusCoreFoundation": {
+      "objectRange": "80000-80799",
+      "status": "not-started",
+      "blockedBy": [],
+      "phases": {
+        "Phase1-CoreDataModel": {
+          "name": "Phase 1 - Core Data Model",
+          "status": "not-started",
+          "blockedBy": [],
+          "description": "GeneralSetup, enums, CountryRegion extension with climate zones, City master table, PostCode/Customer/Vendor/Location extensions",
+          "tasks": {}
+        },
+        "Phase2-GuildCultural": {
+          "name": "Phase 2 - Guild & Cultural Systems",
+          "status": "not-started",
+          "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel"],
+          "description": "Guild tables, GuildMember, CultureAffinity, CommerceRule, CulturalRuleEngine",
+          "tasks": {}
+        },
+        "Phase3-TradeCompliance": {
+          "name": "Phase 3 - Trade Compliance Engine",
+          "status": "not-started",
+          "blockedBy": ["NimbusCoreFoundation.Phase2-GuildCultural"],
+          "description": "TradeRestriction, ComplianceAuditLog, ApprovalEntry extensions, TradeComplianceEngine",
+          "tasks": {}
+        },
+        "Phase4-LunarCycle": {
+          "name": "Phase 4 - Lunar Cycle System",
+          "status": "not-started",
+          "blockedBy": ["NimbusCoreFoundation.Phase3-TradeCompliance"],
+          "description": "LunarCycle, MoonPhase, BusinessImpactAlert, IngredientAvailability",
+          "tasks": {}
+        },
+        "Phase5-Communication": {
+          "name": "Phase 5 - Communication & Trade Relationships",
+          "status": "not-started",
+          "blockedBy": ["NimbusCoreFoundation.Phase4-LunarCycle"],
+          "description": "TradeRelationship, GeographicChallenge, InteractionLogEntry extensions, CommunicationManager",
+          "tasks": {}
+        },
+        "Phase6-MultiHeroUI": {
+          "name": "Phase 6 - Multi-Hero UI Pattern Implementation",
+          "status": "not-started",
+          "blockedBy": ["NimbusCoreFoundation.Phase5-Communication"],
+          "description": "ApplicationArea definitions, Profile configurations, FastTab organization",
+          "tasks": {}
+        }
+      }
+    },
+    "NimbusSupply": {
+      "objectRange": "81000-81799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusCoreFoundation.Phase2-GuildCultural"],
+      "phases": {
+        "Phase1-CoreSupplyData": {
+          "name": "Phase 1 - Core Supply Data Model",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusCoreFoundation.Phase2-GuildCultural"],
+          "description": "SupplySetup, enums, Location extension with climate, RouteDifficulty",
+          "tasks": {}
+        },
+        "Phase2-RoutePlanning": {
+          "name": "Phase 2 - Route Planning System",
+          "status": "blocked",
+          "blockedBy": ["NimbusSupply.Phase1-CoreSupplyData"],
+          "description": "RouteHeader, RouteSegment, RouteCalculationEngine",
+          "tasks": {}
+        },
+        "Phase3-ShippingLogistics": {
+          "name": "Phase 3 - Shipping & Logistics",
+          "status": "blocked",
+          "blockedBy": ["NimbusSupply.Phase2-RoutePlanning"],
+          "description": "ShippingAgent extension, ShipmentHeader/Line/Tracking, ShippingCostCalculator",
+          "tasks": {}
+        },
+        "Phase4-Warehouse": {
+          "name": "Phase 4 - Warehouse Management",
+          "status": "blocked",
+          "blockedBy": ["NimbusSupply.Phase3-ShippingLogistics"],
+          "description": "WarehouseZone, WarehouseWorkflowManager, shared warehouse cost allocation",
+          "tasks": {}
+        },
+        "Phase5-TransferOrder": {
+          "name": "Phase 5 - Transfer & Order Processing",
+          "status": "blocked",
+          "blockedBy": ["NimbusSupply.Phase4-Warehouse"],
+          "description": "TransferHeader/SalesHeader extensions, TransferOrderManager",
+          "tasks": {}
+        },
+        "Phase6-MultiHeroIntegration": {
+          "name": "Phase 6 - Multi-Hero Integration Points",
+          "status": "blocked",
+          "blockedBy": ["NimbusSupply.Phase5-TransferOrder"],
+          "description": "ApplicationArea setup, Profile configurations, FastTab organization",
+          "tasks": {}
+        }
+      }
+    },
+    "NimbusExhibition": {
+      "objectRange": "82000-82799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusCoreFoundation.Phase2-GuildCultural"],
+      "phases": {
+        "Phase1-CoreExhibitionData": {
+          "name": "Phase 1 - Core Exhibition Data Model",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusCoreFoundation.Phase2-GuildCultural"],
+          "description": "ExhibitionSetup, enums, Contact/InteractionLogEntry extensions",
+          "tasks": {}
+        },
+        "Phase2-EventManagement": {
+          "name": "Phase 2 - Event & Tournament Management",
+          "status": "blocked",
+          "blockedBy": ["NimbusExhibition.Phase1-CoreExhibitionData"],
+          "description": "EventHeader, EventScheduleEntry, RegistrationEntry, EventManagement",
+          "tasks": {}
+        },
+        "Phase3-FacilityScheduling": {
+          "name": "Phase 3 - Facility & Resource Scheduling",
+          "status": "blocked",
+          "blockedBy": ["NimbusExhibition.Phase2-EventManagement"],
+          "description": "FacilityProfile, Resource extension, ResourceBookingManager",
+          "tasks": {}
+        },
+        "Phase4-ProjectManagement": {
+          "name": "Phase 4 - Service Project Management",
+          "status": "blocked",
+          "blockedBy": ["NimbusExhibition.Phase3-FacilityScheduling"],
+          "description": "Job/JobTask extensions, ProjectMilestone, ProjectManagement",
+          "tasks": {}
+        },
+        "Phase5-EducationalProgram": {
+          "name": "Phase 5 - Educational Program Coordination",
+          "status": "blocked",
+          "blockedBy": ["NimbusExhibition.Phase4-ProjectManagement"],
+          "description": "ServiceHeader extension, ProgramSession/Enrollment, ProgramCoordinator",
+          "tasks": {}
+        },
+        "Phase6-CRMIntegration": {
+          "name": "Phase 6 - CRM & Multi-Hero Integration",
+          "status": "blocked",
+          "blockedBy": ["NimbusExhibition.Phase5-EducationalProgram"],
+          "description": "CRMManager, ApplicationArea setup, Profile configurations",
+          "tasks": {}
+        }
+      }
+    },
+    "NimbusManufacturing": {
+      "objectRange": "83000-83799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusCoreFoundation.Phase2-GuildCultural"],
+      "phases": {
+        "Phase1-CoreManufacturingData": {
+          "name": "Phase 1 - Core Manufacturing Data Model",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusCoreFoundation.Phase2-GuildCultural"],
+          "description": "ManufacturingSetup, enums, Item/Location extensions",
+          "tasks": {}
+        },
+        "Phase2-ProductionPlanning": {
+          "name": "Phase 2 - Production Planning & BOM Management",
+          "status": "blocked",
+          "blockedBy": ["NimbusManufacturing.Phase1-CoreManufacturingData"],
+          "description": "ProductionOrder/Line extensions, ProductionBOM extensions, ProductionOrderManager",
+          "tasks": {}
+        },
+        "Phase3-WorkCenter": {
+          "name": "Phase 3 - Work Center & Resource Management",
+          "status": "blocked",
+          "blockedBy": ["NimbusManufacturing.Phase2-ProductionPlanning"],
+          "description": "WorkCenter/ProdOrderRoutingLine extensions, WorkCenterScheduler",
+          "tasks": {}
+        },
+        "Phase4-QualityControl": {
+          "name": "Phase 4 - Quality Control & Testing",
+          "status": "blocked",
+          "blockedBy": ["NimbusManufacturing.Phase3-WorkCenter"],
+          "description": "QualityCheckpoint, QualityMeasurement/Incident, QualityControlEngine",
+          "tasks": {}
+        },
+        "Phase5-CustomOrder": {
+          "name": "Phase 5 - Custom Order & Commission Management",
+          "status": "blocked",
+          "blockedBy": ["NimbusManufacturing.Phase4-QualityControl"],
+          "description": "CustomOrder/Specification, CustomOrderProcessor, client approval workflows",
+          "tasks": {}
+        },
+        "Phase6-RetailIntegration": {
+          "name": "Phase 6 - Multi-Location Retail Integration",
+          "status": "blocked",
+          "blockedBy": ["NimbusManufacturing.Phase5-CustomOrder"],
+          "description": "RetailLocationProfile, RetailInventoryManager, ApplicationArea setup",
+          "tasks": {}
+        }
+      }
+    },
+    "MysticalRoutePlanning": {
+      "objectRange": "50000-50799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase4-LunarCycle", "NimbusSupply.Phase2-RoutePlanning"],
+      "phases": {
+        "Phase1-GeographicChallenge": {
+          "name": "Phase 1 - Geographic Challenge & Difficulty Engine",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase4-LunarCycle", "NimbusSupply.Phase2-RoutePlanning"],
+          "description": "Enums, GeographicChallengeSetup, GeographicDifficultyEngine, Lunar Cycle integration",
+          "tasks": {}
+        },
+        "Phase2-RouteCalculation": {
+          "name": "Phase 2 - Route Calculation System",
+          "status": "blocked",
+          "blockedBy": ["MysticalRoutePlanning.Phase1-GeographicChallenge"],
+          "description": "RouteSegmentDetail, AdvancedRouteCalculator, LocationExt, RoutePlanningWorkspace",
+          "tasks": {}
+        },
+        "Phase3-PortalShipping": {
+          "name": "Phase 3 - Portal Shipping Integration",
+          "status": "blocked",
+          "blockedBy": ["MysticalRoutePlanning.Phase2-RouteCalculation"],
+          "description": "PortalService/Reservation, ShippingAgentExt, PortalServiceIntegration",
+          "tasks": {}
+        },
+        "Phase4-TrackingEvent": {
+          "name": "Phase 4 - Tracking & Event Management",
+          "status": "blocked",
+          "blockedBy": ["MysticalRoutePlanning.Phase3-PortalShipping"],
+          "description": "TrackingEvent, TransferHeaderExt, TrackingEventManager, ShipmentTrackingPortal",
+          "tasks": {}
+        },
+        "Phase5-MultiHeroUI": {
+          "name": "Phase 5 - Multi-Hero UI Pattern",
+          "status": "blocked",
+          "blockedBy": ["MysticalRoutePlanning.Phase4-TrackingEvent"],
+          "description": "ApplicationArea setup, Profile configuration, FastTab organization",
+          "tasks": {}
+        }
+      }
+    },
+    "ArcaneScrollProcessing": {
+      "objectRange": "51000-51799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase5-Communication", "NimbusSupply.Phase1-CoreSupplyData"],
+      "phases": {
+        "Phase1-ClimatePreservation": {
+          "name": "Phase 1 - Climate & Preservation Foundation",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase5-Communication", "NimbusSupply.Phase1-CoreSupplyData"],
+          "description": "Enums, ClimateZone, PreservationRequirement/Effectiveness, ItemExt, LocationExt",
+          "tasks": {}
+        },
+        "Phase2-ScryingIntegration": {
+          "name": "Phase 2 - Scrying Integration System",
+          "status": "blocked",
+          "blockedBy": ["ArcaneScrollProcessing.Phase1-ClimatePreservation"],
+          "description": "ScryingUpdateLog/ServiceProvider, ScryingIntegration, ScryingUpdateManagement",
+          "tasks": {}
+        },
+        "Phase3-PreservationMonitoring": {
+          "name": "Phase 3 - Preservation Monitoring",
+          "status": "blocked",
+          "blockedBy": ["ArcaneScrollProcessing.Phase2-ScryingIntegration"],
+          "description": "PreservationManager, ClimateCompatibilityEngine, ItemLedgerEntryExt, PreservationMonitoringDashboard",
+          "tasks": {}
+        },
+        "Phase4-ScrollOrder": {
+          "name": "Phase 4 - Scroll Order Processing",
+          "status": "blocked",
+          "blockedBy": ["ArcaneScrollProcessing.Phase3-PreservationMonitoring"],
+          "description": "ScrollOrder/Sender, ScrollParser/Authenticator, SalesHeaderExt, ScrollOrderProcessing",
+          "tasks": {}
+        },
+        "Phase5-MultiHeroIntegration": {
+          "name": "Phase 5 - Multi-Hero Integration Points",
+          "status": "blocked",
+          "blockedBy": ["ArcaneScrollProcessing.Phase4-ScrollOrder"],
+          "description": "ApplicationArea setup, Bran/Thorin profiles, preservation alerts",
+          "tasks": {}
+        }
+      }
+    },
+    "CaravanFestivalCoordination": {
+      "objectRange": "52000-52799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase2-GuildCultural", "NimbusSupply.Phase2-RoutePlanning", "MysticalRoutePlanning.Phase3-PortalShipping"],
+      "phases": {
+        "Phase1-MarketAnalysis": {
+          "name": "Phase 1 - Market Analysis Foundation",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase2-GuildCultural", "NimbusSupply.Phase2-RoutePlanning", "MysticalRoutePlanning.Phase3-PortalShipping"],
+          "description": "Enums, CityMarketAnalysis, SeasonalDemandPattern, CityExt, MarketAnalysisEngine",
+          "tasks": {}
+        },
+        "Phase2-CulturalCompliance": {
+          "name": "Phase 2 - Cultural Compliance System",
+          "status": "blocked",
+          "blockedBy": ["CaravanFestivalCoordination.Phase1-MarketAnalysis"],
+          "description": "CulturalComplianceRule, ComplianceCheckLog, SalesHeaderExt, CulturalRuleValidator",
+          "tasks": {}
+        },
+        "Phase3-RouteProfitability": {
+          "name": "Phase 3 - Route Profitability Analysis",
+          "status": "blocked",
+          "blockedBy": ["CaravanFestivalCoordination.Phase2-CulturalCompliance"],
+          "description": "RouteProfitability, RouteCostComponent, TransferHeaderExt, ProfitabilityCalculator",
+          "tasks": {}
+        },
+        "Phase4-TradeOpportunity": {
+          "name": "Phase 4 - Trade Opportunity Detection",
+          "status": "blocked",
+          "blockedBy": ["CaravanFestivalCoordination.Phase3-RouteProfitability"],
+          "description": "TradeOpportunity, CompetitiveIntelligence, OpportunityDetectionEngine, SeasonalPatternAnalyzer",
+          "tasks": {}
+        },
+        "Phase5-MultiHeroIntegration": {
+          "name": "Phase 5 - Multi-Hero Integration Points",
+          "status": "blocked",
+          "blockedBy": ["CaravanFestivalCoordination.Phase4-TradeOpportunity"],
+          "description": "ApplicationArea setup, Profile configuration, FastTab organization",
+          "tasks": {}
+        }
+      }
+    },
+    "EnchantmentRefreshServices": {
+      "objectRange": "60000-60799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase4-LunarCycle", "NimbusManufacturing.Phase3-WorkCenter"],
+      "phases": {
+        "Phase1-CoreRefreshData": {
+          "name": "Phase 1 - Core Refresh Data Model",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase4-LunarCycle", "NimbusManufacturing.Phase3-WorkCenter"],
+          "description": "Enums, EnchantmentType, DegradationMeasurement, ServiceContract/Line/Item extensions",
+          "tasks": {}
+        },
+        "Phase2-RefreshProcess": {
+          "name": "Phase 2 - Refresh Process Management",
+          "status": "blocked",
+          "blockedBy": ["EnchantmentRefreshServices.Phase1-CoreRefreshData"],
+          "description": "RefreshProcessTemplate/Step, RefreshOrder, RefreshProcessEngine, Lunar Cycle integration",
+          "tasks": {}
+        },
+        "Phase3-DegradationTracking": {
+          "name": "Phase 3 - Degradation Tracking System",
+          "status": "blocked",
+          "blockedBy": ["EnchantmentRefreshServices.Phase2-RefreshProcess"],
+          "description": "DegradationPredictor, EnchantmentDegradationMonitor, RefreshScheduleEntry, ServiceContractScheduler",
+          "tasks": {}
+        },
+        "Phase4-RareMaterial": {
+          "name": "Phase 4 - Rare Material Management",
+          "status": "blocked",
+          "blockedBy": ["EnchantmentRefreshServices.Phase3-DegradationTracking"],
+          "description": "MaterialPotencyRecord/Provenance, MaterialPotencyMonitor, MaterialPotencyDashboard, Weltina integration",
+          "tasks": {}
+        },
+        "Phase5-ServiceContract": {
+          "name": "Phase 5 - Service Contract Lifecycle",
+          "status": "blocked",
+          "blockedBy": ["EnchantmentRefreshServices.Phase4-RareMaterial"],
+          "description": "ServiceContractManagement, contract renewal workflows, profitability analysis",
+          "tasks": {}
+        },
+        "Phase6-CrossPTE": {
+          "name": "Phase 6 - Cross-PTE Integration",
+          "status": "blocked",
+          "blockedBy": ["EnchantmentRefreshServices.Phase5-ServiceContract"],
+          "description": "Multi-planar Work Centers integration, Portal Shop Management coordination",
+          "tasks": {}
+        }
+      }
+    },
+    "PortalShopManagement": {
+      "objectRange": "61000-61799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase2-GuildCultural", "NimbusManufacturing.Phase2-ProductionPlanning"],
+      "phases": {
+        "Phase1-PortalGateway": {
+          "name": "Phase 1 - Portal Gateway Infrastructure",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase2-GuildCultural", "NimbusManufacturing.Phase2-ProductionPlanning"],
+          "description": "Enums, PortalGateway, GatewayMaintenanceLog, Location extension, GatewayStatusMonitor",
+          "tasks": {}
+        },
+        "Phase2-CrossShopInventory": {
+          "name": "Phase 2 - Cross-Shop Inventory Management",
+          "status": "blocked",
+          "blockedBy": ["PortalShopManagement.Phase1-PortalGateway"],
+          "description": "CrossLocationReservation, Location extension, CrossLocationInventorySearch, CrossShopInventoryBrowser",
+          "tasks": {}
+        },
+        "Phase3-PortalTransfer": {
+          "name": "Phase 3 - Portal Transfer Operations",
+          "status": "blocked",
+          "blockedBy": ["PortalShopManagement.Phase2-CrossShopInventory"],
+          "description": "PortalTransferOrder, PortalTransferProcessor, PortalTransferManagement, gateway capacity tracking",
+          "tasks": {}
+        },
+        "Phase4-CustomerCrossLocation": {
+          "name": "Phase 4 - Customer Cross-Location Service",
+          "status": "blocked",
+          "blockedBy": ["PortalShopManagement.Phase3-PortalTransfer"],
+          "description": "PortalPickupSchedule, Customer/SalesHeader extensions, PortalPickupScheduling, portal delivery coordination",
+          "tasks": {}
+        },
+        "Phase5-LocationOptimization": {
+          "name": "Phase 5 - Location-Specific Optimization",
+          "status": "blocked",
+          "blockedBy": ["PortalShopManagement.Phase4-CustomerCrossLocation"],
+          "description": "LocationDemandProfile, ShopProfile, Item extension, LocationDemandAnalyzer",
+          "tasks": {}
+        },
+        "Phase6-CrossPTE": {
+          "name": "Phase 6 - Cross-PTE Integration",
+          "status": "blocked",
+          "blockedBy": ["PortalShopManagement.Phase5-LocationOptimization"],
+          "description": "Multi-planar Work Centers integration, Enchantment Refresh integration, demand-driven production",
+          "tasks": {}
+        }
+      }
+    },
+    "MultiPlanarWorkCenters": {
+      "objectRange": "59000-59799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusManufacturing.Phase3-WorkCenter"],
+      "phases": {
+        "Phase1-DimensionalWorkCenter": {
+          "name": "Phase 1 - Dimensional Work Center Foundation",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusManufacturing.Phase3-WorkCenter"],
+          "description": "Enums, DimensionalWorkCenter, TemporalAnchorStatus, WorkCenter extension, DimensionalWorkCenterManagement",
+          "tasks": {}
+        },
+        "Phase2-TemporalScheduling": {
+          "name": "Phase 2 - Temporal Scheduling System",
+          "status": "blocked",
+          "blockedBy": ["MultiPlanarWorkCenters.Phase1-DimensionalWorkCenter"],
+          "description": "TemporalSchedule, TemporalScheduleCalculator, ProductionOrder extension, TemporalProductionScheduler",
+          "tasks": {}
+        },
+        "Phase3-CrossDimensionalResource": {
+          "name": "Phase 3 - Cross-Dimensional Resource Tracking",
+          "status": "blocked",
+          "blockedBy": ["MultiPlanarWorkCenters.Phase2-TemporalScheduling"],
+          "description": "DimensionalTransitLog, MaterialStabilityRecord, Item/BOMLine extensions, DimensionalTransitManager",
+          "tasks": {}
+        },
+        "Phase4-QualityAssurance": {
+          "name": "Phase 4 - Reality-Grounded Quality Assurance",
+          "status": "blocked",
+          "blockedBy": ["MultiPlanarWorkCenters.Phase3-CrossDimensionalResource"],
+          "description": "DimensionalQualityTest, DimensionalQualityValidator, CrossDimensionalQualityDashboard",
+          "tasks": {}
+        },
+        "Phase5-MaterialStability": {
+          "name": "Phase 5 - Material Stability Management",
+          "status": "blocked",
+          "blockedBy": ["MultiPlanarWorkCenters.Phase4-QualityAssurance"],
+          "description": "Material behavior tracking, substitution recommendations, provenance tracking",
+          "tasks": {}
+        },
+        "Phase6-ProductionShopIntegration": {
+          "name": "Phase 6 - Production-to-Shop Integration",
+          "status": "blocked",
+          "blockedBy": ["MultiPlanarWorkCenters.Phase5-MaterialStability"],
+          "description": "Portal Shop Management integration, finished goods transfer, capacity allocation",
+          "tasks": {}
+        }
+      }
+    },
+    "DimensionalTournamentBrackets": {
+      "objectRange": "53000-53799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase2-GuildCultural", "NimbusExhibition.Phase6-CRMIntegration"],
+      "phases": {
+        "Phase1-ArenaMasterData": {
+          "name": "Phase 1 - Arena Master Data",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase2-GuildCultural", "NimbusExhibition.Phase6-CRMIntegration"],
+          "description": "Enums, ArenaProfile, CityExt, ArenaProfileCard",
+          "tasks": {}
+        },
+        "Phase2-TournamentStructure": {
+          "name": "Phase 2 - Tournament Structure",
+          "status": "blocked",
+          "blockedBy": ["DimensionalTournamentBrackets.Phase1-ArenaMasterData"],
+          "description": "TournamentTemplate, ArenaRuleSet, EventHeaderExt, BracketGenerationEngine",
+          "tasks": {}
+        },
+        "Phase3-MatchManagement": {
+          "name": "Phase 3 - Match Management",
+          "status": "blocked",
+          "blockedBy": ["DimensionalTournamentBrackets.Phase2-TournamentStructure"],
+          "description": "TournamentBracket, MatchRecord, EnvironmentalConditionLog, MatchResultProcessor, EnvironmentalSafetyValidator",
+          "tasks": {}
+        },
+        "Phase4-QualificationSystem": {
+          "name": "Phase 4 - Qualification System",
+          "status": "blocked",
+          "blockedBy": ["DimensionalTournamentBrackets.Phase3-MatchManagement"],
+          "description": "QualificationPointLedger, RegistrationEntryExt, QualificationCalculator, QualificationStandingsDashboard",
+          "tasks": {}
+        },
+        "Phase5-CrossPTE": {
+          "name": "Phase 5 - Cross-PTE Integration",
+          "status": "blocked",
+          "blockedBy": ["DimensionalTournamentBrackets.Phase4-QualificationSystem"],
+          "description": "Fighter Progression Analytics feed, Sports Broadcasting feed, environmental monitoring integration",
+          "tasks": {}
+        }
+      }
+    },
+    "FighterProgressionAnalytics": {
+      "objectRange": "54000-54799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase2-GuildCultural", "NimbusExhibition.Phase6-CRMIntegration", "DimensionalTournamentBrackets.Phase3-MatchManagement"],
+      "phases": {
+        "Phase1-FighterProfile": {
+          "name": "Phase 1 - Fighter Profile Foundation",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase2-GuildCultural", "NimbusExhibition.Phase6-CRMIntegration", "DimensionalTournamentBrackets.Phase3-MatchManagement"],
+          "description": "Enums, Resource/Contact extension, FighterCareerDashboard, RegistrationEntry integration",
+          "tasks": {}
+        },
+        "Phase2-PerformanceAnalytics": {
+          "name": "Phase 2 - Performance Analytics",
+          "status": "blocked",
+          "blockedBy": ["FighterProgressionAnalytics.Phase1-FighterProfile"],
+          "description": "PerformanceMetric, MatchRecord extension, PerformanceNormalizationEngine, PerformanceAnalyticsWorkspace",
+          "tasks": {}
+        },
+        "Phase3-SkillTranslation": {
+          "name": "Phase 3 - Skill Translation System",
+          "status": "blocked",
+          "blockedBy": ["FighterProgressionAnalytics.Phase2-PerformanceAnalytics"],
+          "description": "SkillAssessment, SkillTranslationRule, SkillTranslationEngine, SkillDevelopmentPlanner",
+          "tasks": {}
+        },
+        "Phase4-HealthInjury": {
+          "name": "Phase 4 - Health & Injury Management",
+          "status": "blocked",
+          "blockedBy": ["FighterProgressionAnalytics.Phase3-SkillTranslation"],
+          "description": "InjuryRecord, MedicalClearance, InjuryMedicalManagement, healer sign-off workflow",
+          "tasks": {}
+        },
+        "Phase5-Mentorship": {
+          "name": "Phase 5 - Mentorship Network",
+          "status": "blocked",
+          "blockedBy": ["FighterProgressionAnalytics.Phase4-HealthInjury"],
+          "description": "MentorshipAssignment, MentorshipMatchingAlgorithm, MentorshipManagement, mentor compensation tracking",
+          "tasks": {}
+        },
+        "Phase6-CareerTransition": {
+          "name": "Phase 6 - Career Transition Management",
+          "status": "blocked",
+          "blockedBy": ["FighterProgressionAnalytics.Phase5-Mentorship"],
+          "description": "CareerTransitionPlan, PlacementOpportunity, CareerTransitionEvaluator, PlacementMatchingEngine, Bran integration",
+          "tasks": {}
+        }
+      }
+    },
+    "MultiRealmSportsBroadcasting": {
+      "objectRange": "55000-55799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase5-Communication", "NimbusExhibition.Phase6-CRMIntegration", "DimensionalTournamentBrackets.Phase4-QualificationSystem", "FighterProgressionAnalytics.Phase2-PerformanceAnalytics"],
+      "phases": {
+        "Phase1-CrossArenaCommunication": {
+          "name": "Phase 1 - Cross-Arena Communication Foundation",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase5-Communication", "NimbusExhibition.Phase6-CRMIntegration", "DimensionalTournamentBrackets.Phase4-QualificationSystem", "FighterProgressionAnalytics.Phase2-PerformanceAnalytics"],
+          "description": "BroadcastMessage, BroadcastDistributionEngine, BroadcastManagementConsole, InteractionLogEntry integration",
+          "tasks": {}
+        },
+        "Phase2-CulturalEventPromotion": {
+          "name": "Phase 2 - Cultural Event Promotion",
+          "status": "blocked",
+          "blockedBy": ["MultiRealmSportsBroadcasting.Phase1-CrossArenaCommunication"],
+          "description": "PromotionalCampaign, LoyaltyProgram, CityExt, CulturalPromotionValidator, Thorin integration",
+          "tasks": {}
+        },
+        "Phase3-PortalCoordination": {
+          "name": "Phase 3 - Portal Coordination for The Peak",
+          "status": "blocked",
+          "blockedBy": ["MultiRealmSportsBroadcasting.Phase2-CulturalEventPromotion"],
+          "description": "PortalReservation, PortalMageService, PortalCapacityOptimizer, PeakPortalCoordination, Delyra integration",
+          "tasks": {}
+        },
+        "Phase4-SeasonNarrative": {
+          "name": "Phase 4 - Season Narrative Management",
+          "status": "blocked",
+          "blockedBy": ["MultiRealmSportsBroadcasting.Phase3-PortalCoordination"],
+          "description": "SeasonNarrative, FanEngagementMetric, HallOfFameEntry, TournamentBracketExt, NarrativeTracker",
+          "tasks": {}
+        },
+        "Phase5-EventFeed": {
+          "name": "Phase 5 - Event Feed Integration",
+          "status": "blocked",
+          "blockedBy": ["MultiRealmSportsBroadcasting.Phase4-SeasonNarrative"],
+          "description": "EventHeaderExt, bracket update feeds, career milestone feeds, match result broadcasting",
+          "tasks": {}
+        },
+        "Phase6-CrossPTECoordination": {
+          "name": "Phase 6 - Cross-PTE Coordination",
+          "status": "blocked",
+          "blockedBy": ["MultiRealmSportsBroadcasting.Phase5-EventFeed"],
+          "description": "Tavern network promotion, Portal service coordination, guard placement news",
+          "tasks": {}
+        }
+      }
+    },
+    "DwarvenAleQualityTracking": {
+      "objectRange": "62000-62799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase4-LunarCycle", "NimbusSupply.Phase1-CoreSupplyData", "ArcaneScrollProcessing.Phase1-ClimatePreservation"],
+      "phases": {
+        "Phase1-BarrelAssetTracking": {
+          "name": "Phase 1 - Barrel Asset Tracking",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase4-LunarCycle", "NimbusSupply.Phase1-CoreSupplyData", "ArcaneScrollProcessing.Phase1-ClimatePreservation"],
+          "description": "Enums, BarrelAsset, BarrelEnchantmentRecord, FixedAsset extension, BarrelFleetDashboard",
+          "tasks": {}
+        },
+        "Phase2-PreservationMonitoring": {
+          "name": "Phase 2 - Preservation Monitoring",
+          "status": "blocked",
+          "blockedBy": ["DwarvenAleQualityTracking.Phase1-BarrelAssetTracking"],
+          "description": "PreservationMeasurement, PreservationDegradationPredictor, QualityThresholdMonitor, PreservationMonitoringConsole",
+          "tasks": {}
+        },
+        "Phase3-AleTypeCompatibility": {
+          "name": "Phase 3 - Ale Type & Compatibility",
+          "status": "blocked",
+          "blockedBy": ["DwarvenAleQualityTracking.Phase2-PreservationMonitoring"],
+          "description": "AleTypeProfile, PreservationCompatibilityMatrix, Item extension, Lunar Cycle integration",
+          "tasks": {}
+        },
+        "Phase4-BatchQualityTracking": {
+          "name": "Phase 4 - Batch Quality Tracking",
+          "status": "blocked",
+          "blockedBy": ["DwarvenAleQualityTracking.Phase3-AleTypeCompatibility"],
+          "description": "BatchQualityRecord, QualityCheckpoint, QualityIncident, ItemLedgerEntry extension, BatchTraceabilityEngine",
+          "tasks": {}
+        },
+        "Phase5-BreweryPartner": {
+          "name": "Phase 5 - Brewery Partner Management",
+          "status": "blocked",
+          "blockedBy": ["DwarvenAleQualityTracking.Phase4-BatchQualityTracking"],
+          "description": "BreweryQualityScore, Vendor extension, BreweryQualityScorecard, Tavern Network feedback loop",
+          "tasks": {}
+        },
+        "Phase6-ReenchantmentCoordination": {
+          "name": "Phase 6 - Re-enchantment Coordination",
+          "status": "blocked",
+          "blockedBy": ["DwarvenAleQualityTracking.Phase5-BreweryPartner"],
+          "description": "BarrelReenchantmentScheduler, Delyra integration, barrel swap logistics",
+          "tasks": {}
+        }
+      }
+    },
+    "TavernNetworkRelationshipManagement": {
+      "objectRange": "63000-63799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusSupply.Phase1-CoreSupplyData", "DwarvenAleQualityTracking.Phase4-BatchQualityTracking"],
+      "phases": {
+        "Phase1-TavernProfile": {
+          "name": "Phase 1 - Tavern Profile Foundation",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase1-CoreDataModel", "NimbusSupply.Phase1-CoreSupplyData", "DwarvenAleQualityTracking.Phase4-BatchQualityTracking"],
+          "description": "Enums, Customer extension, TavernAlePreference, TavernFeedback, TavernNetworkDashboard",
+          "tasks": {}
+        },
+        "Phase2-PartnershipTier": {
+          "name": "Phase 2 - Partnership Tier Management",
+          "status": "blocked",
+          "blockedBy": ["TavernNetworkRelationshipManagement.Phase1-TavernProfile"],
+          "description": "PartnershipTier, TierEvaluationEngine, PartnershipTierSetup, Customer tier assignment",
+          "tasks": {}
+        },
+        "Phase3-AleCuration": {
+          "name": "Phase 3 - Ale Curation & Clientele Analysis",
+          "status": "blocked",
+          "blockedBy": ["TavernNetworkRelationshipManagement.Phase2-PartnershipTier"],
+          "description": "AleCurationRecommendation, ClienteleAnalysisEngine, Ale Quality Tracking integration, AleCurationWorkspace",
+          "tasks": {}
+        },
+        "Phase4-CaskwardenPerformance": {
+          "name": "Phase 4 - Caskwarden Hub Performance",
+          "status": "blocked",
+          "blockedBy": ["TavernNetworkRelationshipManagement.Phase3-AleCuration"],
+          "description": "CaskwardenPerformanceRecord, Resource/GuildMember extension, Location extension, CaskwardenPerformanceCalculator",
+          "tasks": {}
+        },
+        "Phase5-AleboundCourier": {
+          "name": "Phase 5 - Alebound Courier Management",
+          "status": "blocked",
+          "blockedBy": ["TavernNetworkRelationshipManagement.Phase4-CaskwardenPerformance"],
+          "description": "CourierPerformanceRecord, Resource/GuildMember extension, CourierRouteOptimizer, CrossGuildAssignment with Bran",
+          "tasks": {}
+        },
+        "Phase6-CrossPTE": {
+          "name": "Phase 6 - Cross-PTE Integration",
+          "status": "blocked",
+          "blockedBy": ["TavernNetworkRelationshipManagement.Phase5-AleboundCourier"],
+          "description": "SalesHeader extension, Community Event Orchestration integration, Rini's Broadcasting integration",
+          "tasks": {}
+        }
+      }
+    },
+    "CommunityEventOrchestration": {
+      "objectRange": "64000-64799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase3-TradeCompliance", "NimbusSupply.Phase1-CoreSupplyData", "ArcaneScrollProcessing.Phase1-ClimatePreservation", "DwarvenAleQualityTracking.Phase2-PreservationMonitoring", "TavernNetworkRelationshipManagement.Phase1-TavernProfile"],
+      "phases": {
+        "Phase1-MultiModalRoute": {
+          "name": "Phase 1 - Multi-Modal Route Foundation",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase3-TradeCompliance", "NimbusSupply.Phase1-CoreSupplyData", "ArcaneScrollProcessing.Phase1-ClimatePreservation", "DwarvenAleQualityTracking.Phase2-PreservationMonitoring", "TavernNetworkRelationshipManagement.Phase1-TavernProfile"],
+          "description": "Enums, TransportMode, MultiModalRoutePlan, TransferHeader/ShippingAgent/Location extensions",
+          "tasks": {}
+        },
+        "Phase2-MultiModalOptimization": {
+          "name": "Phase 2 - Multi-Modal Route Optimization",
+          "status": "blocked",
+          "blockedBy": ["CommunityEventOrchestration.Phase1-MultiModalRoute"],
+          "description": "MultiModalRouteOptimizer, Arcane Scroll Processing integration, Ale Quality Tracking integration, MultiModalRoutePlanner",
+          "tasks": {}
+        },
+        "Phase3-CrossHeroLogistics": {
+          "name": "Phase 3 - Cross-Hero Logistics Collaboration",
+          "status": "blocked",
+          "blockedBy": ["CommunityEventOrchestration.Phase2-MultiModalOptimization"],
+          "description": "SharedConvoySchedule, SharedLogisticsCostAllocation, CrossGuildAssignment, ConvoyCoordinationEngine, SharedLogisticsCostAllocator",
+          "tasks": {}
+        },
+        "Phase4-EventSupply": {
+          "name": "Phase 4 - Event Supply Management",
+          "status": "blocked",
+          "blockedBy": ["CommunityEventOrchestration.Phase3-CrossHeroLogistics"],
+          "description": "EventSupplyContract/Delivery, SalesHeader extension, EventSupplyPlanner, EventSupplyManagement",
+          "tasks": {}
+        },
+        "Phase5-EventIntegration": {
+          "name": "Phase 5 - Event Integration",
+          "status": "blocked",
+          "blockedBy": ["CommunityEventOrchestration.Phase4-EventSupply"],
+          "description": "Rini's Broadcasting integration, Tavern Network integration, Cultural Calendar integration, post-event accounting",
+          "tasks": {}
+        },
+        "Phase6-CrossPTERouteIntelligence": {
+          "name": "Phase 6 - Cross-PTE Route Intelligence",
+          "status": "blocked",
+          "blockedBy": ["CommunityEventOrchestration.Phase5-EventIntegration"],
+          "description": "Bran's Mystical Route Planning integration, threat data integration, coordinated scheduling",
+          "tasks": {}
+        }
+      }
+    },
+    "AdvancedCreatureCareProtocols": {
+      "objectRange": "56000-56799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase4-LunarCycle", "NimbusExhibition.Phase6-CRMIntegration"],
+      "phases": {
+        "Phase1-SpeciesDataModel": {
+          "name": "Phase 1 - Species Data Model",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase4-LunarCycle", "NimbusExhibition.Phase6-CRMIntegration"],
+          "description": "Enums, SpeciesProfile, LifecycleStageDefinition, SpeciesCompatibilityMatrix, SpeciesProfileSetup",
+          "tasks": {}
+        },
+        "Phase2-CreatureTracking": {
+          "name": "Phase 2 - Creature Tracking Core",
+          "status": "blocked",
+          "blockedBy": ["AdvancedCreatureCareProtocols.Phase1-SpeciesDataModel"],
+          "description": "Resource extension, CreatureHealthLog, CreatureBehavioralLog, CreatureLifecycleEngine, CreatureProfileCard",
+          "tasks": {}
+        },
+        "Phase3-HealthVeterinary": {
+          "name": "Phase 3 - Health & Veterinary",
+          "status": "blocked",
+          "blockedBy": ["AdvancedCreatureCareProtocols.Phase2-CreatureTracking"],
+          "description": "VeterinaryRecord, MedicationRecord, HealthRiskAssessor, Lunar Cycle integration, VeterinaryWorkspace",
+          "tasks": {}
+        },
+        "Phase4-Breeding": {
+          "name": "Phase 4 - Breeding Management",
+          "status": "blocked",
+          "blockedBy": ["AdvancedCreatureCareProtocols.Phase3-HealthVeterinary"],
+          "description": "BreedingRecord, BreedingCompatibilityCalculator, BreedingProgramManagement",
+          "tasks": {}
+        },
+        "Phase5-FeedingCare": {
+          "name": "Phase 5 - Feeding & Care Operations",
+          "status": "blocked",
+          "blockedBy": ["AdvancedCreatureCareProtocols.Phase4-Breeding"],
+          "description": "FeedingRecord, Item extension, FeedingSchedule",
+          "tasks": {}
+        },
+        "Phase6-CrossPTE": {
+          "name": "Phase 6 - Cross-PTE Integration",
+          "status": "blocked",
+          "blockedBy": ["AdvancedCreatureCareProtocols.Phase5-FeedingCare"],
+          "description": "Multi-Habitat Management integration, Patron Auction Management integration, species health data feeds sustainability",
+          "tasks": {}
+        }
+      }
+    },
+    "PatronAuctionManagement": {
+      "objectRange": "57000-57799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase3-TradeCompliance", "NimbusExhibition.Phase6-CRMIntegration", "AdvancedCreatureCareProtocols.Phase3-HealthVeterinary"],
+      "phases": {
+        "Phase1-PatronageFoundation": {
+          "name": "Phase 1 - Patronage Foundation",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase3-TradeCompliance", "NimbusExhibition.Phase6-CRMIntegration", "AdvancedCreatureCareProtocols.Phase3-HealthVeterinary"],
+          "description": "Enums, Customer/Contact extensions, PatronageTier, PatronagePledge, ConservationSponsorship, PatronManagementDashboard",
+          "tasks": {}
+        },
+        "Phase2-SustainabilityQuota": {
+          "name": "Phase 2 - Sustainability Quota System",
+          "status": "blocked",
+          "blockedBy": ["PatronAuctionManagement.Phase1-PatronageFoundation"],
+          "description": "HarvestingQuota/Log, SustainabilityQuotaEnforcer, Creature Care integration, SustainabilityQuotaManagement",
+          "tasks": {}
+        },
+        "Phase3-AuctionCore": {
+          "name": "Phase 3 - Auction Management Core",
+          "status": "blocked",
+          "blockedBy": ["PatronAuctionManagement.Phase2-SustainabilityQuota"],
+          "description": "AuctionEvent, AuctionLot, AuctionBid, ComponentProvenance, ProvenanceChainBuilder, AuctionPlanningWorkspace",
+          "tasks": {}
+        },
+        "Phase4-AuctionExecution": {
+          "name": "Phase 4 - Auction Execution",
+          "status": "blocked",
+          "blockedBy": ["PatronAuctionManagement.Phase3-AuctionCore"],
+          "description": "AuctionExecutionConsole, AuctionSettlementProcessor, SalesHeader integration, ComponentProvenanceViewer",
+          "tasks": {}
+        },
+        "Phase5-ImpactReporting": {
+          "name": "Phase 5 - Impact Reporting",
+          "status": "blocked",
+          "blockedBy": ["PatronAuctionManagement.Phase4-AuctionExecution"],
+          "description": "ImpactReport, PatronImpactCalculator, ImpactReportGenerator, Cross-PTE data aggregation",
+          "tasks": {}
+        },
+        "Phase6-TradeCompliance": {
+          "name": "Phase 6 - Trade Compliance Integration",
+          "status": "blocked",
+          "blockedBy": ["PatronAuctionManagement.Phase5-ImpactReporting"],
+          "description": "Trade Compliance Engine integration, Delyra partnership, standing order management",
+          "tasks": {}
+        }
+      }
+    },
+    "MultiHabitatManagement": {
+      "objectRange": "58000-58799",
+      "status": "blocked",
+      "blockedBy": ["NimbusCoreFoundation.Phase2-GuildCultural", "NimbusExhibition.Phase6-CRMIntegration", "AdvancedCreatureCareProtocols.Phase3-HealthVeterinary"],
+      "phases": {
+        "Phase1-HabitatEnvironmental": {
+          "name": "Phase 1 - Habitat Environmental Foundation",
+          "status": "blocked",
+          "blockedBy": ["NimbusCoreFoundation.Phase2-GuildCultural", "NimbusExhibition.Phase6-CRMIntegration", "AdvancedCreatureCareProtocols.Phase3-HealthVeterinary"],
+          "description": "Enums, HabitatProfile, HabitatConditionLog, HabitatCreatureAssignment, HabitatAssignmentValidator, HabitatManagementDashboard",
+          "tasks": {}
+        },
+        "Phase2-EducationalProgram": {
+          "name": "Phase 2 - Educational Program Integration",
+          "status": "blocked",
+          "blockedBy": ["MultiHabitatManagement.Phase1-HabitatEnvironmental"],
+          "description": "EducationalProgramTemplate, EducationalPartnership, EducationalSession, EducationalAvailabilityEngine, City extension",
+          "tasks": {}
+        },
+        "Phase3-WardenGuildCoordination": {
+          "name": "Phase 3 - Warden Guild Coordination",
+          "status": "blocked",
+          "blockedBy": ["MultiHabitatManagement.Phase2-EducationalProgram"],
+          "description": "WardenTerritory, WardenMission, WardenPerformanceRecord, GuildMemberExt, WardenDeploymentOptimizer, MissionComplianceChecker",
+          "tasks": {}
+        },
+        "Phase4-ResearchCollaboration": {
+          "name": "Phase 4 - Research Collaboration",
+          "status": "blocked",
+          "blockedBy": ["MultiHabitatManagement.Phase3-WardenGuildCoordination"],
+          "description": "ResearchProject, ResearchPublication, Exhibition Project Management integration, ResearchProjectTracker",
+          "tasks": {}
+        },
+        "Phase5-CrossPTE": {
+          "name": "Phase 5 - Cross-PTE Integration",
+          "status": "blocked",
+          "blockedBy": ["MultiHabitatManagement.Phase4-ResearchCollaboration"],
+          "description": "CreatureProfileExt, Patron Auction integration, Bran's Caravans coordination",
+          "tasks": {}
+        }
+      }
+    }
+  }
+}
