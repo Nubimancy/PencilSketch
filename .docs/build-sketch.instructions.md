@@ -83,39 +83,69 @@ If the specification is unclear or you need additional context:
 
 ### Step 4: Implement the Phase
 
-Create AL code files following Business Central best practices:
+Create AL code files following modern Business Central best practices:
 
-**File Organization:**
+**File Organization (Functional Module Pattern):**
 ```
 NubimancyPencilSketch\
 ├── src\
-│   ├── Tables\
-│   │   ├── Table<ObjectID>.<TableName>.al
-│   │   └── TableExt<ObjectID>.<TableName>.al
-│   ├── Pages\
-│   │   ├── Page<ObjectID>.<PageName>.al
-│   │   └── PageExt<ObjectID>.<PageName>.al
-│   ├── Codeunits\
-│   │   └── Codeunit<ObjectID>.<CodeunitName>.al
-│   └── Enums\
-│       └── Enum<ObjectID>.<EnumName>.al
+│   ├── Geographic\          # City, realm, climate hierarchy
+│   │   ├── City.Table.al
+│   │   ├── CityList.Page.al
+│   │   ├── CountryRegion.TableExt.al
+│   │   └── ClimateZone.Enum.al
+│   ├── Guild\               # Guild system, members, certifications
+│   │   ├── Guild.Table.al
+│   │   ├── GuildMember.Table.al
+│   │   └── GuildCoordination.Codeunit.al
+│   ├── Trade\               # Trade restrictions, compliance
+│   │   ├── TradeRestriction.Table.al
+│   │   ├── TradeComplianceEngine.Codeunit.al
+│   │   └── RestrictionType.Enum.al
+│   ├── Lunar\               # Lunar cycle system
+│   │   ├── LunarCycle.Table.al
+│   │   ├── LunarCycleEngine.Codeunit.al
+│   │   └── MoonPhase.Enum.al
+│   └── Setup\               # Configuration tables
+│       ├── GeneralSetup.Table.al
+│       └── GeneralSetup.Page.al
 ```
 
+**Namespace Convention:**
+Every AL file must declare a namespace following this pattern:
+- **Format:** `namespace Nubimancy.[Extension].[Module];`
+- **Examples:**
+  - Core Foundation Geographic module: `namespace Nubimancy.CoreFoundation.Geographic;`
+  - Supply Route Planning module: `namespace Nubimancy.Supply.RoutePlanning;`
+  - Bran's Mystical Route module: `namespace Nubimancy.Bran.MysticalRoutes;`
+
 **Naming Conventions:**
-- Use PascalCase for all identifiers
-- No abbreviations (write "Customer" not "Cust")
-- Object names should be descriptive (e.g., "CityMasterData" not "City1")
-- Field names follow BC conventions (e.g., "City Code" not "CityCode" or "city_code")
+- **Files:** `[ObjectName].[ObjectType].al` (NO object numbers, NO vendor prefixes)
+  - ✓ Good: `City.Table.al`, `CityList.Page.al`, `TradeComplianceEngine.Codeunit.al`
+  - ✗ Bad: `Table80010.City.al`, `NUB_City.Table.al`, `80010City.al`
+- **Objects:** Clean names without vendor prefixes
+  - ✓ Good: `table City`, `page "City List"`, `codeunit "Trade Compliance Engine"`
+  - ✗ Bad: `table "NUB City"`, `table City_NUB`, `table 80010 "City"`
+- **Identifiers:** Use PascalCase, no abbreviations
+  - ✓ Good: `Customer`, `TradeRestriction`, `LunarCycleEngine`
+  - ✗ Bad: `Cust`, `TrdRest`, `LCE`
+- **Fields:** Follow BC conventions with spaces
+  - ✓ Good: `"City Code"`, `"Climate Zone"`, `"Trade Hub"`
+  - ✗ Bad: `CityCode`, `climate_zone`, `TRADEHUB`
 
 **Key Implementation Guidelines:**
-1. **Respect Object Ranges:** Each extension has a specific range (see spec "Object Range" section)
-2. **Use BC Native Tables:** Extend existing BC tables where possible (don't recreate Customer, Item, Location)
-3. **Table Relations:** Define all foreign key relationships with `TableRelation` property
-4. **Validation Logic:** Implement in table `OnValidate` triggers, not page controls
-5. **ApplicationArea:** Set correctly per hero (e.g., 'Nubimancy-Core', 'Nubimancy-Logistics', 'Nubimancy-Distribution')
-6. **DataClassification:** Use `CustomerContent` for business data
-7. **Enums Before Tables:** Always create enum definitions before tables that reference them
-8. **Error Messages:** Clear and actionable (use `FieldCaption()` in error messages)
+1. **Namespace Declaration:** Every AL file MUST start with `namespace Nubimancy.[Extension].[Module];`
+   - Follow the pattern: `Nubimancy.CoreFoundation.Geographic`, `Nubimancy.Supply.RoutePlanning`, etc.
+   - Keep module names concise and functional (Geographic, Guild, Trade, Lunar, Setup, etc.)
+2. **Respect Object Ranges:** Each extension has a specific range (see spec "Object Range" section)
+3. **Use BC Native Tables:** Extend existing BC tables where possible (don't recreate Customer, Item, Location)
+4. **Table Relations:** Define all foreign key relationships with `TableRelation` property
+5. **Validation Logic:** Implement in table `OnValidate` triggers, not page controls
+6. **ApplicationArea:** Set correctly per hero (e.g., 'Nubimancy-Core', 'Nubimancy-Logistics', 'Nubimancy-Distribution')
+7. **DataClassification:** Use `CustomerContent` for business data
+8. **Enums Before Tables:** Always create enum definitions before tables that reference them
+9. **Error Messages:** Clear and actionable (use `FieldCaption()` in error messages)
+10. **Clean Object Names:** No vendor prefixes (use `table City` not `table "NUB City"`)
 
 **Security Guidelines:**
 - Never hard-code credentials or API keys
@@ -359,16 +389,34 @@ Verify:
    - PostCode/Customer/Vendor/Location extensions
 
 3. **Implement Phase 1:**
-   Create files in `NubimancyPencilSketch\src\`:
-   - `Enums\Enum80000.ClimateZone.al`
-   - `Enums\Enum80001.RealmType.al`
-   - `Tables\Table80000.GeneralSetup.al`
-   - `Tables\TableExt80001.CountryRegion.al`
-   - `Tables\Table80010.City.al`
-   - `Tables\TableExt80011.PostCode.al`
-   - `Pages\Page80000.GeneralSetup.al`
-   - `Pages\Page80010.CityList.al`
-   - (etc. per spec)
+   Create files in `NubimancyPencilSketch\src\` organized by functional module:
+
+   **Geographic module:**
+   - `Geographic\ClimateZone.Enum.al`
+     ```al
+     namespace Nubimancy.CoreFoundation.Geographic;
+
+     enum 80000 "Climate Zone"
+     {
+         value(0; Temperate) { Caption = 'Temperate'; }
+         value(1; Arctic) { Caption = 'Arctic'; }
+         // ... etc.
+     }
+     ```
+   - `Geographic\RealmType.Enum.al` (namespace: `Nubimancy.CoreFoundation.Geographic`)
+   - `Geographic\City.Table.al` (namespace: `Nubimancy.CoreFoundation.Geographic`)
+   - `Geographic\CityList.Page.al` (namespace: `Nubimancy.CoreFoundation.Geographic`)
+   - `Geographic\CountryRegion.TableExt.al` (namespace: `Nubimancy.CoreFoundation.Geographic`)
+   - `Geographic\PostCode.TableExt.al` (namespace: `Nubimancy.CoreFoundation.Geographic`)
+
+   **Setup module:**
+   - `Setup\GeneralSetup.Table.al` (namespace: `Nubimancy.CoreFoundation.Setup`)
+   - `Setup\GeneralSetup.Page.al` (namespace: `Nubimancy.CoreFoundation.Setup`)
+
+   **Extensions module (for Customer, Vendor, Location):**
+   - `Extensions\Customer.TableExt.al` (namespace: `Nubimancy.CoreFoundation.Extensions`)
+   - `Extensions\Vendor.TableExt.al` (namespace: `Nubimancy.CoreFoundation.Extensions`)
+   - `Extensions\Location.TableExt.al` (namespace: `Nubimancy.CoreFoundation.Extensions`)
 
 4. **Validate Against Checklist:**
    - ✓ All objects in 80000-80799 range
