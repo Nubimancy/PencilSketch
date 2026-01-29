@@ -1,0 +1,175 @@
+namespace Nubimancy.ArcaneScroll.Climate;
+
+codeunit 51001 "Preservation Manager"
+{
+    Caption = 'Preservation Manager';
+
+    var
+        FullThreshold: Label '95', Locked = true;
+        GoodThreshold: Label '90', Locked = true;
+        DegradedThreshold: Label '50', Locked = true;
+        RenewalAlertMsg: Label 'Preservation renewal recommended within 30 days for item %1 at location %2. Current effectiveness: %3%.', Comment = '%1 = Item No., %2 = Location, %3 = Effectiveness';
+        CriticalAlertMsg: Label 'Critical preservation mismatch for item %1 at location %2 - immediate action required. Effectiveness: %3%.', Comment = '%1 = Item No., %2 = Location, %3 = Effectiveness';
+        IncompatibleClimateMsg: Label 'Item %1 requires %2 preservation, incompatible with %3 climate (zone %4).', Comment = '%1 = Item No., %2 = Preservation Type, %3 = Climate Type, %4 = Zone Code';
+
+    procedure CalculateEffectiveness(var PreservationEffectiveness: Record "Preservation Effectiveness")
+    var
+        DaysElapsed: Integer;
+        MonthsElapsed: Decimal;
+        DegradationRate: Decimal;
+        NewEffectiveness: Decimal;
+    begin
+        if PreservationEffectiveness."Spell Applied Date" = 0D then
+            exit;
+
+        DaysElapsed := Today() - PreservationEffectiveness."Spell Applied Date";
+        MonthsElapsed := DaysElapsed / 30;
+
+        DegradationRate := PreservationEffectiveness."Degradation Rate Applied";
+        NewEffectiveness := PreservationEffectiveness."Initial Effectiveness Pct" - (MonthsElapsed * DegradationRate);
+
+        if NewEffectiveness < 0 then
+            NewEffectiveness := 0;
+
+        PreservationEffectiveness."Current Effectiveness Pct" := NewEffectiveness;
+        PreservationEffectiveness."Last Calculated Date" := Today();
+        PreservationEffectiveness."Preservation Status" := DetermineStatus(NewEffectiveness);
+
+        CalculateNextRenewalDate(PreservationEffectiveness);
+        PreservationEffectiveness.Modify();
+    end;
+
+    procedure CalculateAllEffectiveness()
+    var
+        PreservationEffectiveness: Record "Preservation Effectiveness";
+    begin
+        if PreservationEffectiveness.FindSet() then
+            repeat
+                CalculateEffectiveness(PreservationEffectiveness);
+            until PreservationEffectiveness.Next() = 0;
+    end;
+
+    local procedure DetermineStatus(EffectivenessPct: Decimal): Enum "Preservation Status"
+    begin
+        if EffectivenessPct >= 95 then
+            exit("Preservation Status"::Full);
+        if EffectivenessPct >= 90 then
+            exit("Preservation Status"::Good);
+        if EffectivenessPct >= 50 then
+            exit("Preservation Status"::Degraded);
+        if EffectivenessPct > 0 then
+            exit("Preservation Status"::Critical);
+        exit("Preservation Status"::Expired);
+    end;
+
+    local procedure CalculateNextRenewalDate(var PreservationEffectiveness: Record "Preservation Effectiveness")
+    var
+        PreservationReq: Record "Preservation Requirement";
+        RemainingPct: Decimal;
+        MonthsToThreshold: Decimal;
+    begin
+        PreservationReq.SetRange("Item No.", PreservationEffectiveness."Item No.");
+        PreservationReq.SetRange("Climate Zone Code", PreservationEffectiveness."Climate Zone Code");
+        if not PreservationReq.FindFirst() then
+            exit;
+
+        if PreservationEffectiveness."Degradation Rate Applied" <= 0 then
+            exit;
+
+        RemainingPct := PreservationEffectiveness."Current Effectiveness Pct" - PreservationReq."Renewal Threshold Pct";
+        if RemainingPct <= 0 then begin
+            PreservationEffectiveness."Next Renewal Date" := Today();
+            exit;
+        end;
+
+        MonthsToThreshold := RemainingPct / PreservationEffectiveness."Degradation Rate Applied";
+        PreservationEffectiveness."Next Renewal Date" := CalcDate('<' + Format(Round(MonthsToThreshold * 30, 1)) + 'D>', Today());
+    end;
+
+    procedure CheckPreservationAlerts()
+    var
+        PreservationEffectiveness: Record "Preservation Effectiveness";
+    begin
+        PreservationEffectiveness.SetFilter("Current Effectiveness Pct", '<%1', 95);
+        if PreservationEffectiveness.FindSet() then
+            repeat
+                if not PreservationEffectiveness."Is Climate Compatible" then
+                    Message(CriticalAlertMsg,
+                        PreservationEffectiveness."Item No.",
+                        PreservationEffectiveness."Location Code",
+                        PreservationEffectiveness."Current Effectiveness Pct")
+                else
+                    if PreservationEffectiveness."Current Effectiveness Pct" < 90 then
+                        Message(RenewalAlertMsg,
+                            PreservationEffectiveness."Item No.",
+                            PreservationEffectiveness."Location Code",
+                            PreservationEffectiveness."Current Effectiveness Pct");
+            until PreservationEffectiveness.Next() = 0;
+    end;
+
+    procedure CalculateMonthlyPreservationCost(ItemNo: Code[20]): Decimal
+    var
+        PreservationEffectiveness: Record "Preservation Effectiveness";
+        PreservationReq: Record "Preservation Requirement";
+        TotalCost: Decimal;
+    begin
+        PreservationEffectiveness.SetRange("Item No.", ItemNo);
+        if PreservationEffectiveness.FindSet() then
+            repeat
+                PreservationReq.SetRange("Item No.", ItemNo);
+                PreservationReq.SetRange("Climate Zone Code", PreservationEffectiveness."Climate Zone Code");
+                if PreservationReq.FindFirst() then
+                    TotalCost += PreservationReq."Material Cost Per Unit" * PreservationEffectiveness.Quantity;
+            until PreservationEffectiveness.Next() = 0;
+
+        exit(TotalCost);
+    end;
+
+    procedure ApplyPreservationSpell(ItemNo: Code[20]; LocationCode: Code[10]; PreservationType: Enum "Preservation Type"; Qty: Decimal)
+    var
+        PreservationEffectiveness: Record "Preservation Effectiveness";
+        PreservationReq: Record "Preservation Requirement";
+        ClimateZoneCode: Code[20];
+        DegradationRate: Decimal;
+        IsCompatible: Boolean;
+    begin
+        ClimateZoneCode := GetLocationClimateZone(LocationCode);
+
+        PreservationReq.SetRange("Item No.", ItemNo);
+        PreservationReq.SetRange("Climate Zone Code", ClimateZoneCode);
+        if PreservationReq.FindFirst() then begin
+            IsCompatible := PreservationReq."Is Compatible";
+            if IsCompatible then
+                DegradationRate := PreservationReq."Degradation Rate Per Month"
+            else
+                DegradationRate := PreservationReq."Incompatible Degradation Rate";
+        end else begin
+            IsCompatible := true;
+            DegradationRate := 2; // default 2% per month
+        end;
+
+        PreservationEffectiveness.Init();
+        PreservationEffectiveness."Item No." := ItemNo;
+        PreservationEffectiveness."Location Code" := LocationCode;
+        PreservationEffectiveness."Preservation Type" := PreservationType;
+        PreservationEffectiveness."Spell Applied Date" := Today();
+        PreservationEffectiveness."Initial Effectiveness Pct" := 100;
+        PreservationEffectiveness."Current Effectiveness Pct" := 100;
+        PreservationEffectiveness."Preservation Status" := "Preservation Status"::Full;
+        PreservationEffectiveness."Last Calculated Date" := Today();
+        PreservationEffectiveness."Climate Zone Code" := ClimateZoneCode;
+        PreservationEffectiveness."Is Climate Compatible" := IsCompatible;
+        PreservationEffectiveness."Degradation Rate Applied" := DegradationRate;
+        PreservationEffectiveness.Quantity := Qty;
+        PreservationEffectiveness.Insert(true);
+    end;
+
+    local procedure GetLocationClimateZone(LocationCode: Code[10]): Code[20]
+    var
+        Location: Record Location;
+    begin
+        if Location.Get(LocationCode) then;
+        // Climate zone field added via table extension
+        exit('');
+    end;
+}

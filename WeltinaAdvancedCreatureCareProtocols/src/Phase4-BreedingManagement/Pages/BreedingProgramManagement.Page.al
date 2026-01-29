@@ -1,0 +1,123 @@
+namespace Nubimancy.CreatureCare.Breeding;
+
+using Nubimancy.CreatureCare.Species;
+
+page 56007 "Breeding Program Management"
+{
+    ApplicationArea = All;
+    Caption = 'Breeding Program Management';
+    PageType = List;
+    SourceTable = "Breeding Record";
+    UsageCategory = Tasks;
+
+    layout
+    {
+        area(Content)
+        {
+            repeater(General)
+            {
+                field("Entry No."; Rec."Entry No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the unique entry number.';
+                }
+                field("Species Code"; Rec."Species Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the species involved.';
+                }
+                field("Parent A Resource No."; Rec."Parent A Resource No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the first parent creature.';
+                }
+                field("Parent B Resource No."; Rec."Parent B Resource No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the second parent creature.';
+                }
+                field("Mating Date"; Rec."Mating Date")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the date of the mating event.';
+                }
+                field("Expected Hatch Date"; Rec."Expected Hatch Date")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the expected hatch or birth date.';
+                }
+                field("Actual Hatch Date"; Rec."Actual Hatch Date")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the actual hatch or birth date.';
+                }
+                field("Genetic Diversity Score"; Rec."Genetic Diversity Score")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the genetic diversity score for this pairing.';
+                }
+                field("Breeding Status"; Rec."Breeding Status")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the current breeding status.';
+                }
+                field("Offspring Count"; Rec."Offspring Count")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the number of offspring produced.';
+                }
+                field("Medical Clearance A"; Rec."Medical Clearance A")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies whether Parent A has medical clearance.';
+                }
+                field("Medical Clearance B"; Rec."Medical Clearance B")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies whether Parent B has medical clearance.';
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(Processing)
+        {
+            action(ValidatePairing)
+            {
+                ApplicationArea = All;
+                Caption = 'Validate Pairing';
+                ToolTip = 'Validates the breeding compatibility of the selected pairing.';
+                Image = CheckList;
+
+                trigger OnAction()
+                var
+                    BreedingCalc: Codeunit "Breeding Compat. Calculator";
+                begin
+                    if BreedingCalc.ValidateBreedingPair(Rec."Parent A Resource No.", Rec."Parent B Resource No.", Rec."Species Code") then
+                        Message('Breeding pair validated successfully. Genetic diversity and medical clearances confirmed.');
+                end;
+            }
+            action(CalculateHatchDate)
+            {
+                ApplicationArea = All;
+                Caption = 'Calculate Hatch Date';
+                ToolTip = 'Calculates the expected hatch date based on species gestation period.';
+                Image = CalculateCalendar;
+
+                trigger OnAction()
+                var
+                    BreedingCalc: Codeunit "Breeding Compat. Calculator";
+                begin
+                    if Rec."Mating Date" <> 0D then begin
+                        Rec."Expected Hatch Date" := BreedingCalc.CalculateExpectedHatchDate(Rec."Species Code", Rec."Mating Date");
+                        Rec.Modify(true);
+                        Message('Expected hatch date calculated: %1', Rec."Expected Hatch Date");
+                    end else
+                        Error('Please enter a mating date first.');
+                end;
+            }
+        }
+    }
+}

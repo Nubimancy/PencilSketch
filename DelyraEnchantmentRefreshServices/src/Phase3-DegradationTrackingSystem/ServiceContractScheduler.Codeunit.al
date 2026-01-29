@@ -1,0 +1,97 @@
+namespace Nubimancy.EnchantRefresh.Degradation;
+
+using Nubimancy.EnchantRefresh.CoreModel;
+
+codeunit 60021 "Service Contract Scheduler"
+{
+    /// Generates refresh schedule entries from active service contracts.
+    /// Checks all contracts with refresh frequency and creates upcoming appointments.
+    procedure GenerateScheduleEntries()
+    var
+        ContractHeader: Record "Service Contract Header";
+    begin
+        ContractHeader.SetRange("Enchant Contract Status", "Enchant Contract Status"::Active);
+        ContractHeader.SetFilter("Refresh Frequency (Days)", '>0');
+        if ContractHeader.FindSet() then
+            repeat
+                GenerateEntriesForContract(ContractHeader);
+            until ContractHeader.Next() = 0;
+    end;
+
+    /// Generates schedule entries for a single contract.
+    procedure GenerateEntriesForContract(ContractHeader: Record "Service Contract Header")
+    var
+        ScheduleEntry: Record "Refresh Schedule Entry";
+        NextRefreshDate: Date;
+        NotificationLeadDays: Integer;
+    begin
+        NotificationLeadDays := 10;
+
+        if ContractHeader."Refresh Frequency (Days)" <= 0 then
+            exit;
+
+        // Calculate next refresh date
+        if ContractHeader."Next Scheduled Refresh" <> 0D then
+            NextRefreshDate := ContractHeader."Next Scheduled Refresh"
+        else if ContractHeader."Last Refresh Date" <> 0D then
+            NextRefreshDate := ContractHeader."Last Refresh Date" + ContractHeader."Refresh Frequency (Days)"
+        else
+            NextRefreshDate := Today() + ContractHeader."Refresh Frequency (Days)";
+
+        // Check if entry already exists
+        ScheduleEntry.SetRange("Service Contract No.", ContractHeader."Contract No.");
+        ScheduleEntry.SetRange("Scheduled Date", NextRefreshDate);
+        ScheduleEntry.SetFilter(Status, '%1|%2', ScheduleEntry.Status::Scheduled, ScheduleEntry.Status::Confirmed);
+        if not ScheduleEntry.IsEmpty() then
+            exit;
+
+        // Create new schedule entry
+        ScheduleEntry.Init();
+        ScheduleEntry."Service Contract No." := ContractHeader."Contract No.";
+        ScheduleEntry."Customer No." := ContractHeader."Customer No.";
+        ScheduleEntry."Scheduled Date" := NextRefreshDate;
+        ScheduleEntry.Status := ScheduleEntry.Status::Scheduled;
+        ScheduleEntry."Priority Level" := ContractHeader."Enchant Priority Level";
+        ScheduleEntry.Insert(true);
+
+        // Send advance notification
+        if (NextRefreshDate - Today()) <= NotificationLeadDays then
+            SendScheduleNotification(ScheduleEntry, ContractHeader);
+    end;
+
+    /// Checks for contracts approaching renewal and generates reminders.
+    procedure CheckContractRenewals()
+    var
+        ContractHeader: Record "Service Contract Header";
+        RenewalReminderDays: Integer;
+    begin
+        RenewalReminderDays := 30;
+
+        ContractHeader.SetRange("Enchant Contract Status", "Enchant Contract Status"::Active);
+        ContractHeader.SetFilter("Renewal Reminder Date", '<>%1', 0D);
+        ContractHeader.SetFilter("Renewal Reminder Date", '..%1', Today() + RenewalReminderDays);
+        if ContractHeader.FindSet() then
+            repeat
+                SendRenewalReminder(ContractHeader);
+            until ContractHeader.Next() = 0;
+    end;
+
+    /// Sends a notification for an upcoming scheduled refresh.
+    local procedure SendScheduleNotification(ScheduleEntry: Record "Refresh Schedule Entry"; ContractHeader: Record "Service Contract Header")
+    begin
+        ScheduleEntry."Notification Sent" := true;
+        ScheduleEntry."Notification Date" := Today();
+        ScheduleEntry.Modify(true);
+        // Integration: Nimbus Core Communication Hub sends client notification
+        Message('Notification sent: Scheduled refresh approaching for Contract %1 on %2.',
+            ContractHeader."Contract No.", ScheduleEntry."Scheduled Date");
+    end;
+
+    /// Sends a renewal reminder for an expiring contract.
+    local procedure SendRenewalReminder(ContractHeader: Record "Service Contract Header")
+    begin
+        // Integration: Nimbus Core Communication Hub sends renewal reminder
+        Message('Renewal reminder: Contract %1 approaching expiry. Recommend renewal with updated terms.',
+            ContractHeader."Contract No.");
+    end;
+}

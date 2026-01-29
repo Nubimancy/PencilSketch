@@ -1,0 +1,61 @@
+namespace Nubimancy.Tournament.Qualification;
+
+using Nubimancy.Exhibition.Event;
+using Nubimancy.Tournament.Arena;
+
+tableextension 53030 "Reg. Entry - Qualification Ext." extends "Registration Entry"
+{
+    fields
+    {
+        field(53030; "Total Qualification Points"; Decimal)
+        {
+            Caption = 'Total Qualification Points';
+            ToolTip = 'Specifies the total qualification points for this fighter across all arenas.';
+            ApplicationArea = All;
+            DataClassification = CustomerContent;
+            DecimalPlaces = 2;
+        }
+        field(53031; "Qualification Status"; Enum "Qualification Status")
+        {
+            Caption = 'Qualification Status';
+            ToolTip = 'Specifies the current qualification status of this fighter.';
+            ApplicationArea = All;
+            DataClassification = CustomerContent;
+        }
+        field(53032; "Preferred Arena Type"; Enum "Arena Type")
+        {
+            Caption = 'Preferred Arena Type';
+            ToolTip = 'Specifies the fighter preferred arena type.';
+            ApplicationArea = All;
+            DataClassification = CustomerContent;
+        }
+        field(53033; "Secondary Arena Type"; Enum "Arena Type")
+        {
+            Caption = 'Secondary Arena Type';
+            ToolTip = 'Specifies the fighter secondary arena preference.';
+            ApplicationArea = All;
+            DataClassification = CustomerContent;
+        }
+        field(53034; "Combat Style"; Text[100])
+        {
+            Caption = 'Combat Style';
+            ToolTip = 'Specifies the fighter primary combat style.';
+            ApplicationArea = All;
+            DataClassification = CustomerContent;
+        }
+        field(53035; "Weight Class"; Text[50])
+        {
+            Caption = 'Weight Class';
+            ToolTip = 'Specifies the fighter weight class.';
+            ApplicationArea = All;
+            DataClassification = CustomerContent;
+        }
+        field(53036; "Season Code"; Code[20])
+        {
+            Caption = 'Season Code';
+            ToolTip = 'Specifies the qualification season.';
+            ApplicationArea = All;
+            DataClassification = CustomerContent;
+        }
+    }
+}

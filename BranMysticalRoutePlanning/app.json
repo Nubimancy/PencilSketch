@@ -1,28 +1,45 @@
 {
-  "id": "327b783b-d732-427b-b4f2-842a9058f5a2",
-  "name": "Bran's Mystical Route Planning",
+  "id": "a1c7e3b9-5d42-4f8a-9b6e-2c8d0f4a7e31",
+  "name": "Mystical Route Planning",
   "publisher": "Aethernet Assembly",
   "version": "1.0.0.0",
   "brief": "Inter-realm route calculation with geographic challenge algorithms",
   "description": "Advanced route planning for Bran's Caravans of Fortune. Portal-based shipping, multi-dimensional delivery tracking, geographic hazard management.",
   "privacyStatement": "https://nubimancy.com/privacy",
   "EULA": "https://nubimancy.com/eula",
-  "help": "https://nubimancy.com/help/nimbus-core",
+  "help": "https://nubimancy.com/help/mystical-route",
   "url": "https://nubimancy.com",
   "logo": "logo.png",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "id": "2ed328c3-0c3f-4d51-a8d4-1d8677ed3f49",
+      "name": "Nimbus Core Foundation",
+      "publisher": "Aethernet Assembly",
+      "version": "1.0.0.0"
+    },
+    {
+      "id": "b0e99a70-4c1f-4cce-8ebd-5a384191ddb5",
+      "name": "Nimbus Supply - Logistics & Distribution Suite",
+      "publisher": "Aethernet Assembly",
+      "version": "1.0.0.0"
+    }
+  ],
   "screenshots": [],
-  "platform": "1.0.0.0",
-  "application": "22.0.0.0",
+  "platform": "26.0.0.0",
+  "application": "26.0.0.0",
+  "target": "Cloud",
   "idRanges": [
     {
-      "to": 50799,
-      "from": 50000
+      "from": 50000,
+      "to": 50799
     }
   ],
   "internalsVisibleTo": [
-    "NimbusCoreFoundation",
-    "NimbusSupply"
+    {
+      "id": "f2d8b6a1-3e54-4c79-a0d1-9e7f5b2c8d43",
+      "name": "Mystical Route Planning (Test)",
+      "publisher": "Aethernet Assembly"
+    }
   ],
   "resourceExposurePolicy": {
     "allowDebugging": true,
@@ -30,7 +47,5 @@
     "includeSourceInSymbolFile": true
   },
   "runtime": "15.0",
-  "features": [
-    "NoImplicitWith"
-  ]
+  "features": ["NoImplicitWith"]
 }
