@@ -1,0 +1,110 @@
+namespace Nubimancy.FighterProgression.SkillTranslation;
+
+using Nubimancy.FighterProgression.FighterProfile;
+
+codeunit 54001 "Skill Translation Engine"
+{
+    /// Analyzes arena compatibility for a fighter based on their skill profile.
+    /// Returns a text description of strength/weakness for the target arena.
+    procedure AnalyzeArenaCompatibility(FighterResourceNo: Code[20]; TargetArenaType: Text[50]): Text[250]
+    var
+        SkillAssessment: Record "Skill Assessment";
+        TranslationRule: Record "Skill Translation Rule";
+        StrongCount: Integer;
+        WeakCount: Integer;
+        ResultText: Text[250];
+    begin
+        SkillAssessment.SetRange("Fighter Resource No.", FighterResourceNo);
+        if SkillAssessment.FindSet() then
+            repeat
+                TranslationRule.SetRange("Source Skill Code", SkillAssessment."Skill Code");
+                TranslationRule.SetRange("Target Arena Type", TargetArenaType);
+                if TranslationRule.FindFirst() then
+                    case TranslationRule."Arena Compatibility" of
+                        'Strong':
+                            StrongCount += 1;
+                        'Weak':
+                            WeakCount += 1;
+                    end;
+            until SkillAssessment.Next() = 0;
+
+        if StrongCount > WeakCount then
+            ResultText := 'Strong fit for ' + TargetArenaType
+        else
+            if StrongCount = WeakCount then
+                ResultText := 'Moderate fit for ' + TargetArenaType
+            else
+                ResultText := 'Weak fit for ' + TargetArenaType;
+
+        ResultText += StrSubstNo(' (%1 strengths, %2 weaknesses)', StrongCount, WeakCount);
+        exit(ResultText);
+    end;
+
+    /// Returns skill gap analysis recommendations for a fighter in a target arena.
+    procedure GetGapAnalysis(FighterResourceNo: Code[20]; TargetArenaType: Text[50]; var TempSkillAssessment: Record "Skill Assessment" temporary)
+    var
+        SkillAssessment: Record "Skill Assessment";
+        TranslationRule: Record "Skill Translation Rule";
+        EntryNo: Integer;
+    begin
+        TempSkillAssessment.Reset();
+        TempSkillAssessment.DeleteAll();
+        EntryNo := 0;
+
+        SkillAssessment.SetRange("Fighter Resource No.", FighterResourceNo);
+        if SkillAssessment.FindSet() then
+            repeat
+                TranslationRule.SetRange("Source Skill Code", SkillAssessment."Skill Code");
+                TranslationRule.SetRange("Target Arena Type", TargetArenaType);
+                if TranslationRule.FindFirst() then
+                    if TranslationRule."Arena Compatibility" = 'Weak' then begin
+                        EntryNo += 1;
+                        TempSkillAssessment.Init();
+                        TempSkillAssessment."Entry No." := EntryNo;
+                        TempSkillAssessment."Fighter Resource No." := FighterResourceNo;
+                        TempSkillAssessment."Skill Code" := SkillAssessment."Skill Code";
+                        TempSkillAssessment."Skill Name" := SkillAssessment."Skill Name";
+                        TempSkillAssessment."Skill Level" := SkillAssessment."Skill Level";
+                        TempSkillAssessment."Gap Analysis Notes" := TranslationRule."Gap Description";
+                        TempSkillAssessment."Training Recommendation" := TranslationRule."Training Recommendation";
+                        TempSkillAssessment.Insert();
+                    end;
+            until SkillAssessment.Next() = 0;
+    end;
+
+    /// Determines the recommended skill level based on match count.
+    /// Novice < 20 matches, Apprentice 20-50, Journeyman 50-100, Expert 100-200, Master > 200
+    procedure GetRecommendedSkillLevel(MatchCount: Integer): Enum "Skill Level"
+    begin
+        if MatchCount > 200 then
+            exit("Skill Level"::Master);
+        if MatchCount > 100 then
+            exit("Skill Level"::Expert);
+        if MatchCount > 50 then
+            exit("Skill Level"::Journeyman);
+        if MatchCount >= 20 then
+            exit("Skill Level"::Apprentice);
+        exit("Skill Level"::Novice);
+    end;
+
+    /// Checks if cross-cultural mentorship has a cultural style conflict.
+    /// Returns true if the mentor and fighter have conflicting cultural traditions.
+    procedure HasCulturalStyleConflict(FighterResourceNo: Code[20]; MentorResourceNo: Code[20]): Boolean
+    var
+        FighterResource: Record Resource;
+        MentorResource: Record Resource;
+    begin
+        if not FighterResource.Get(FighterResourceNo) then
+            exit(false);
+        if not MentorResource.Get(MentorResourceNo) then
+            exit(false);
+
+        if (FighterResource."Cultural Tradition" <> '') and
+           (MentorResource."Cultural Tradition" <> '') and
+           (FighterResource."Cultural Tradition" <> MentorResource."Cultural Tradition")
+        then
+            exit(true);
+
+        exit(false);
+    end;
+}
