@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la \"C:\\\\Work\\\\nubi-gh\\\\public\\\\Knowledge\\\\hero-businesses\"\" 2>&1 || ls -la \"C:/Work/nubi-gh/public/Knowledge/hero-businesses/ \")",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nComplete Nimbus Core Foundation Phase 1: Core Data Model\n\n- Created enum definitions: ClimateZone, RealmType, GuildType\n- Created GeneralSetup table and configuration page\n- Created City master table with climate zone inheritance logic\n- Created CityList and CityCard pages\n- Extended CountryRegion for realm support with base climate zones\n- Extended PostCode, Customer, Vendor, Location with City Code linking\n- Implemented climate inheritance chain: Location -> City -> Realm\n- Validated against quality checklist\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(grep:*)"
+    ],
+    "additionalDirectories": [
+      "C:\\Work\\nubi-gh\\public\\Knowledge\\hero-businesses\\delyra-art-of-facts",
+      "C:\\Work\\nubi-gh\\public\\Knowledge\\hero-businesses\\thorin-port-and-pour"
+    ]
+  }
+}
