@@ -1,0 +1,1281 @@
+{
+  "reviewMetadata": {
+    "project": "NubimancyPencilSketch",
+    "bcVersion": "BC26",
+    "createdDate": "2026-02-01",
+    "lastUpdated": "2026-02-02",
+    "totalFiles": 701,
+    "totalExtensions": 20,
+    "reviewStatus": "completed",
+    "reviewCategories": {
+      "naming": "Object/field/file naming per ArchitecturePlanning.md standards (no spaces, no affixes on base, NIM/PTE on extensions)",
+      "dataModel": "Enums vs Text fields, setup tables vs hardcoded values, proper supporting setup tables rather than hard values",
+      "businessLogic": "Magic numbers, hardcoded thresholds (should be setup driven), configurable rules via setup tables",
+      "performance": "SetLoadFields, SIFT indexes, CalcFields, loop optimization, bulk operations, telemetry emission",
+      "security": "Permission sets, data classification, IsTemporary safeguards",
+      "errorHandling": "ErrorInfo patterns, suggested actions or navigations, proper validation, user-facing messages with Labels",
+      "extensibility": "Events, interfaces, Extensible enums, proper extension patterns, no fixed texts (Labels) for tranlations",
+      "ux": "Page design, actions, FactBoxes, promoted fields, use of AboutTitle and AboutText, promoted actions",
+      "Sustainability": "Code comments, function/object documentation, non-redundant tooltips (table level, not on pages)"
+    }
+  },
+  "extensions": {
+    "NimbusCoreFoundation": {
+      "type": "AppSource",
+      "objectIdRange": "80000-80799",
+      "status": "completed",
+      "modules": {
+        "Communication": {
+          "fileCount": 4,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 17, "severity": "high" },
+            { "category": "dataModel", "count": 2, "severity": "high" },
+            { "category": "businessLogic", "count": 0, "severity": "none" },
+            { "category": "performance", "count": 9, "severity": "high" },
+            { "category": "security", "count": 9, "severity": "high" },
+            { "category": "errorHandling", "count": 15, "severity": "high" },
+            { "category": "extensibility", "count": 6, "severity": "high" },
+            { "category": "ux", "count": 6, "severity": "high" },
+            { "category": "Sustainability", "count": 18, "severity": "medium" }
+          ],
+          "notes": "82 total issues (21 high, 25 medium, 36 low). All objects use spaces in names. Missing permission sets and DataClassification. Protocol Type should be extensible Enum. Missing SetLoadFields, keys, events, validation, and UI pages. See .docs/Reviews/NimbusCoreFoundation-Communication.md"
+        },
+        "Cultural": {
+          "fileCount": 8,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 22, "severity": "high" },
+            { "category": "dataModel", "count": 5, "severity": "high" },
+            { "category": "businessLogic", "count": 2, "severity": "medium" },
+            { "category": "performance", "count": 12, "severity": "high" },
+            { "category": "security", "count": 15, "severity": "high" },
+            { "category": "errorHandling", "count": 18, "severity": "critical" },
+            { "category": "extensibility", "count": 10, "severity": "critical" },
+            { "category": "ux", "count": 8, "severity": "critical" },
+            { "category": "Sustainability", "count": 12, "severity": "medium" }
+          ],
+          "notes": "94 total issues (27 high, 38 medium, 29 low). All objects use spaces. 23 fields missing DataClassification. Rule Type and Risk Level should be Enums. Missing SetLoadFields (6x), duplicate query logic, events, validation, Card pages. See .docs/Reviews/NimbusCoreFoundation-Cultural.md"
+        },
+        "Extensions": {
+          "fileCount": 3,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 7, "severity": "high" },
+            { "category": "dataModel", "count": 5, "severity": "high" },
+            { "category": "businessLogic", "count": 0, "severity": "none" },
+            { "category": "performance", "count": 12, "severity": "high" },
+            { "category": "security", "count": 1, "severity": "medium" },
+            { "category": "errorHandling", "count": 7, "severity": "high" },
+            { "category": "extensibility", "count": 5, "severity": "high" },
+            { "category": "ux", "count": 8, "severity": "critical" },
+            { "category": "Sustainability", "count": 8, "severity": "medium" }
+          ],
+          "notes": "45 total issues (8 high, 18 medium, 19 low). CRITICAL: NO PAGE EXTENSIONS - fields invisible to users! All objects use spaces, missing NIM prefix. Missing keys, events, ErrorInfo. Redundant validation code. See .docs/Reviews/NimbusCoreFoundation-Extensions.md"
+        },
+        "Geographic": {
+          "fileCount": 10,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 5, "severity": "high" },
+            { "category": "dataModel", "count": 9, "severity": "critical" },
+            { "category": "businessLogic", "count": 5, "severity": "high" },
+            { "category": "performance", "count": 5, "severity": "high" },
+            { "category": "security", "count": 3, "severity": "medium" },
+            { "category": "errorHandling", "count": 5, "severity": "critical" },
+            { "category": "extensibility", "count": 5, "severity": "medium" },
+            { "category": "ux", "count": 5, "severity": "medium" },
+            { "category": "Sustainability", "count": 5, "severity": "medium" }
+          ],
+          "notes": "31 total issues (2 critical, 8 high, 12 medium, 9 low). Critical issues: Missing coordinate validation (latitude/longitude ranges), no error handling in GetEffectiveClimateZone procedure. Import/export specializations use Text instead of structured data. Missing Geographic Challenge UI pages. Good foundation with proper enums and relationships, but needs data validation and UI completeness. Overall Module Health: 7/10. See .docs/Reviews/NimbusCoreFoundation-Geographic.md"
+        },
+        "Guild": {
+          "fileCount": 7,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 14, "severity": "high" },
+            { "category": "dataModel", "count": 4, "severity": "high" },
+            { "category": "businessLogic", "count": 2, "severity": "high" },
+            { "category": "performance", "count": 11, "severity": "high" },
+            { "category": "security", "count": 8, "severity": "high" },
+            { "category": "errorHandling", "count": 12, "severity": "critical" },
+            { "category": "extensibility", "count": 8, "severity": "critical" },
+            { "category": "ux", "count": 10, "severity": "critical" },
+            { "category": "Sustainability", "count": 18, "severity": "medium" }
+          ],
+          "notes": "71 total issues (19 high, 23 medium, 29 low). CRITICAL BUG: FindCertifiedMembers ignores CertificationCode parameter. Missing GuildMemberCertification table prevents proper certification tracking. All objects use spaces in names. Missing DataClassification on 16 fields in Guild, 7 in GuildMember, 6 in GuildCertification. Skill Level should be extensible Enum. Missing SetLoadFields, events, OnDelete validation triggers. No UI pages for GuildCertification. GuildType.Enum.al in wrong namespace (Geographic instead of Guild). See .docs/Reviews/NimbusCoreFoundation-Guild.md"
+        },
+        "Lunar": {
+          "fileCount": 13,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 3, "severity": "minor" },
+            { "category": "dataModel", "count": 3, "severity": "high" },
+            { "category": "businessLogic", "count": 2, "severity": "medium" },
+            { "category": "performance", "count": 6, "severity": "high" },
+            { "category": "security", "count": 5, "severity": "high" },
+            { "category": "errorHandling", "count": 5, "severity": "critical" },
+            { "category": "extensibility", "count": 4, "severity": "medium" },
+            { "category": "ux", "count": 7, "severity": "medium" },
+            { "category": "Sustainability", "count": 5, "severity": "medium" }
+          ],
+          "notes": "40 total issues across 9 categories. Excellent mathematically accurate dual-moon tracking system (Silvara 28-day, Coprus 20-day cycles). Strong: precise astronomical calculations, comprehensive business impact logic, extensible enums, cross-module integration ready. Critical gaps: no input validation in public procedures, no error handling with try-catch, missing permission sets, unbounded audit log growth needs retention policy. Performance issues: inefficient conjunction detection loop (O(n) vs mathematical LCM approach), no phase calculation caching, no bulk operations. Missing visual severity styling, notification system, and multi-select acknowledge. Overall Grade: A- (8.5/10). Production-ready with critical fixes. See .docs/Reviews/NimbusCoreFoundation-Lunar.md"
+        },
+        "Setup": {
+          "fileCount": 2,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 9, "severity": "high" },
+            { "category": "dataModel", "count": 0, "severity": "none" },
+            { "category": "businessLogic", "count": 0, "severity": "none" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 6, "severity": "high" },
+            { "category": "errorHandling", "count": 2, "severity": "medium" },
+            { "category": "extensibility", "count": 6, "severity": "high" },
+            { "category": "ux", "count": 4, "severity": "medium" },
+            { "category": "Sustainability", "count": 9, "severity": "medium" }
+          ],
+          "notes": "CRITICAL: All objects/fields use spaces violating naming standards. Missing DataClassification on 5 fields. 39 total issues (15 high, 7 medium, 17 low). See .docs/Reviews/NimbusCoreFoundation-Setup.md for details."
+        },
+        "Trade": {
+          "fileCount": 13,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 7, "severity": "high" },
+            { "category": "dataModel", "count": 6, "severity": "critical" },
+            { "category": "businessLogic", "count": 7, "severity": "critical" },
+            { "category": "performance", "count": 8, "severity": "high" },
+            { "category": "security", "count": 8, "severity": "critical" },
+            { "category": "errorHandling", "count": 9, "severity": "critical" },
+            { "category": "extensibility", "count": 6, "severity": "major" },
+            { "category": "ux", "count": 8, "severity": "medium" },
+            { "category": "Sustainability", "count": 5, "severity": "major" }
+          ],
+          "notes": "64 total issues (9 critical, 28 major, 27 minor). Overall Grade: B+ (85/100). Strong: dual-layer restriction system (legal + ethical), comprehensive audit trail, clean separation of concerns. Critical issues: no permission sets, no security filtering on audit logs, missing date range validation (Expiry >= Effective), conflicting restriction handling bug, hardcoded document type in validation, incomplete approval entry creation, no parameter validation, silent audit log failures, unbounded audit log growth. Major issues: inconsistent terminology (realm vs country/region), magic number return values, missing Item No./Customer granularity, missing Hero table reference, inefficient FindSet usage, no restriction caching, no event publishers. Must fix all Critical issues before production. See .docs/Reviews/NimbusCoreFoundation-Trade.md"
+        },
+        "UI": {
+          "fileCount": 5,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 6, "severity": "high" },
+            { "category": "dataModel", "count": 0, "severity": "none" },
+            { "category": "businessLogic", "count": 0, "severity": "none" },
+            { "category": "performance", "count": 12, "severity": "high" },
+            { "category": "security", "count": 1, "severity": "medium" },
+            { "category": "errorHandling", "count": 11, "severity": "high" },
+            { "category": "extensibility", "count": 11, "severity": "high" },
+            { "category": "ux", "count": 8, "severity": "medium" },
+            { "category": "Sustainability", "count": 5, "severity": "medium" }
+          ],
+          "notes": "54 total issues (9 high, 18 medium, 27 low). Overall Module Score: 6.9/10. All objects use spaces in names violating standards. Missing SetLoadFields on all 6 City.Get() calls across Customer/Vendor/LocationCard extensions impacts performance. Silent failures on City.Get() without user notification. Missing integration events in InstallationManagement prevents extension hooks. Positive: clean page extension architecture, consistent patterns, proper use of local variables, good separation of concerns. Critical fixes needed: refactor object names, add SetLoadFields, implement ErrorInfo pattern, add integration events. Missing permission sets, DrillDown triggers, telemetry. Redundant ToolTips duplicate table field definitions. See .docs/Reviews/NimbusCoreFoundation-UI.md"
+        }
+      }
+    },
+    "NimbusSupply": {
+      "type": "AppSource",
+      "objectIdRange": "81000-81799",
+      "status": "completed",
+      "modules": {
+        "Integration": {
+          "fileCount": 6,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 1, "severity": "low" },
+            { "category": "dataModel", "count": 1, "severity": "medium" },
+            { "category": "businessLogic", "count": 0, "severity": "none" },
+            { "category": "performance", "count": 1, "severity": "low" },
+            { "category": "security", "count": 0, "severity": "none" },
+            { "category": "errorHandling", "count": 1, "severity": "medium" },
+            { "category": "extensibility", "count": 1, "severity": "medium" },
+            { "category": "ux", "count": 2, "severity": "medium" },
+            { "category": "Sustainability", "count": 1, "severity": "high" }
+          ],
+          "notes": "8 total issues (1 high, 4 medium, 3 low). Integration module provides essential hooks into standard BC objects. Empty SalesOrderSubform extension should be removed (technical debt). Installation management lacks extensibility events. Profile captions couple UI to specific Heroes. See .docs/Reviews/NimbusSupply-Integration.md"
+        },
+        "Logistics": {
+          "fileCount": 14,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 2, "severity": "low" },
+            { "category": "dataModel", "count": 4, "severity": "high" },
+            { "category": "businessLogic", "count": 3, "severity": "high" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 2, "severity": "medium" },
+            { "category": "errorHandling", "count": 2, "severity": "medium" },
+            { "category": "extensibility", "count": 1, "severity": "medium" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "18 total issues (3 high, 8 medium, 7 low). Core shipment tracking functionality with major concerns: (1) Hardcoded multipliers conflict with RouteDifficulty table design, (2) Missing state machine validation for shipment status, (3) Redundant validation logic that can't execute, (4) Missing extensibility events. Well-structured but needs business rule validation. See .docs/Reviews/NimbusSupply-Logistics.md"
+        },
+        "Orders": {
+          "fileCount": 3,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 1, "severity": "low" },
+            { "category": "dataModel", "count": 3, "severity": "high" },
+            { "category": "businessLogic", "count": 4, "severity": "high" },
+            { "category": "performance", "count": 1, "severity": "medium" },
+            { "category": "security", "count": 0, "severity": "none" },
+            { "category": "errorHandling", "count": 1, "severity": "medium" },
+            { "category": "extensibility", "count": 1, "severity": "medium" },
+            { "category": "ux", "count": 0, "severity": "none" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "12 total issues (2 high, 7 medium, 3 low). CRITICAL: Route-Transfer validation gap - routes can be assigned without validating they match transfer origin/destination. Demo-quality GenerateShipmentNo() uses counter instead of Number Series. Shipping Priority uses Option instead of Enum. Orphaned Difficulty Rating field populated but never used. See .docs/Reviews/NimbusSupply-Orders.md"
+        },
+        "Route": {
+          "fileCount": 9,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 1, "severity": "low" },
+            { "category": "dataModel", "count": 4, "severity": "high" },
+            { "category": "businessLogic", "count": 2, "severity": "medium" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 0, "severity": "none" },
+            { "category": "errorHandling", "count": 1, "severity": "medium" },
+            { "category": "extensibility", "count": 2, "severity": "medium" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 1, "severity": "medium" }
+          ],
+          "notes": "15 total issues (2 high, 7 medium, 6 low). CRITICAL ARCHITECTURAL ISSUE: Dual difficulty systems - RouteDifficultyLevel enum (Green/Yellow/Orange/Red) vs ShippingCostCalculator references (Easy/Moderate/Difficult/Hazardous/Extreme) are incompatible. Multiplier inconsistency across codebase. No validation of route segment continuity. Missing extensibility events. See .docs/Reviews/NimbusSupply-Route.md"
+        },
+        "Setup": {
+          "fileCount": 3,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 3, "severity": "high" },
+            { "category": "businessLogic", "count": 1, "severity": "low" },
+            { "category": "performance", "count": 0, "severity": "none" },
+            { "category": "security", "count": 1, "severity": "medium" },
+            { "category": "errorHandling", "count": 1, "severity": "medium" },
+            { "category": "extensibility", "count": 1, "severity": "low" },
+            { "category": "ux", "count": 0, "severity": "none" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "8 total issues (1 high, 4 medium, 3 low). Setup module provides configuration but has data integrity concerns: (1) Singleton record pattern fragile in concurrent scenarios, (2) Missing namespace imports for TransportMode enum, (3) Default values lack validation. Clean 4-value RouteDifficultyLevel enum but confusion elsewhere about difficulty systems. See .docs/Reviews/NimbusSupply-Setup.md"
+        },
+        "Warehouse": {
+          "fileCount": 4,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 2, "severity": "low" },
+            { "category": "dataModel", "count": 2, "severity": "medium" },
+            { "category": "businessLogic", "count": 3, "severity": "high" },
+            { "category": "performance", "count": 1, "severity": "low" },
+            { "category": "security", "count": 0, "severity": "none" },
+            { "category": "errorHandling", "count": 1, "severity": "medium" },
+            { "category": "extensibility", "count": 1, "severity": "medium" },
+            { "category": "ux", "count": 1, "severity": "high" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "11 total issues (2 high, 5 medium, 4 low). Only module using legacy Cod/Pag/Tab file naming. Missing business logic validation: no prevention of over-capacity, no validation that cost allocation % sums correctly. Disconnected UI - WarehouseWorkflowManager calculations not exposed in pages. Primary key (Code, Location Code) logically backwards. Zone Type should be Enum. See .docs/Reviews/NimbusSupply-Warehouse.md"
+        }
+      }
+    },
+    "NimbusExhibition": {
+      "type": "AppSource",
+      "objectIdRange": "82000-82799",
+      "status": "completed",
+      "modules": {
+        "CRM": {
+          "fileCount": 6,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 3, "severity": "high" },
+            { "category": "businessLogic", "count": 4, "severity": "high" },
+            { "category": "performance", "count": 5, "severity": "medium" },
+            { "category": "security", "count": 4, "severity": "high" },
+            { "category": "errorHandling", "count": 4, "severity": "medium" },
+            { "category": "extensibility", "count": 5, "severity": "high" },
+            { "category": "ux", "count": 4, "severity": "medium" },
+            { "category": "Sustainability", "count": 6, "severity": "medium" }
+          ],
+          "notes": "31 total issues (9 high, 12 medium, 10 low). CRITICAL CONFIRMED: Hardcoded Text for Patron Classification and magic number tier thresholds. Missing integration events, permission sets. EventCard.PageExt.al misplaced in CRM folder. See .docs/Reviews/NimbusExhibition-CRM.md"
+        },
+        "Education": {
+          "fileCount": 7,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 2, "severity": "medium" },
+            { "category": "businessLogic", "count": 3, "severity": "high" },
+            { "category": "performance", "count": 8, "severity": "high" },
+            { "category": "security", "count": 7, "severity": "high" },
+            { "category": "errorHandling", "count": 6, "severity": "high" },
+            { "category": "extensibility", "count": 7, "severity": "high" },
+            { "category": "ux", "count": 3, "severity": "medium" },
+            { "category": "Sustainability", "count": 3, "severity": "low" }
+          ],
+          "notes": "39 total issues (7 high, 18 medium, 14 low). POSITIVE: Excellent XML documentation (best in extension). CRITICAL: Legacy Error() patterns, missing events, Options should be Enums. IsSessionFull logic flaw counts Attended/Completed against capacity. CompleteSession assumes all enrolled attended. See .docs/Reviews/NimbusExhibition-Education.md"
+        },
+        "Event": {
+          "fileCount": 15,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 1, "severity": "medium" },
+            { "category": "dataModel", "count": 4, "severity": "critical" },
+            { "category": "businessLogic", "count": 4, "severity": "high" },
+            { "category": "performance", "count": 8, "severity": "high" },
+            { "category": "security", "count": 8, "severity": "high" },
+            { "category": "errorHandling", "count": 5, "severity": "high" },
+            { "category": "extensibility", "count": 7, "severity": "high" },
+            { "category": "ux", "count": 5, "severity": "medium" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "43 total issues (9 high, 19 medium, 15 low). CRITICAL BUG: InteractionType Enum missing 'Donation' value referenced in CRMManager (runtime error). Invalid status transition logic, IsEventAtCapacity uses >= instead of >. ProjectStatus.Enum.al in wrong folder. Good use of extensible Enums. See .docs/Reviews/NimbusExhibition-Event.md"
+        },
+        "Facility": {
+          "fileCount": 7,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 3, "severity": "medium" },
+            { "category": "businessLogic", "count": 4, "severity": "high" },
+            { "category": "performance", "count": 10, "severity": "high" },
+            { "category": "security", "count": 7, "severity": "high" },
+            { "category": "errorHandling", "count": 4, "severity": "medium" },
+            { "category": "extensibility", "count": 5, "severity": "high" },
+            { "category": "ux", "count": 5, "severity": "medium" },
+            { "category": "Sustainability", "count": 3, "severity": "low" }
+          ],
+          "notes": "37 total issues (6 high, 17 medium, 14 low). CRITICAL: CheckBookingConflict only checks date, not time overlap. BookResource creates entries without validation. Inefficient nested loops in GetAvailableResources (O(n*m*p)). Maintenance Schedule and Capability Tags should be structured tables. See .docs/Reviews/NimbusExhibition-Facility.md"
+        },
+        "Project": {
+          "fileCount": 7,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 4, "severity": "medium" },
+            { "category": "businessLogic", "count": 5, "severity": "high" },
+            { "category": "performance", "count": 7, "severity": "high" },
+            { "category": "security", "count": 6, "severity": "high" },
+            { "category": "errorHandling", "count": 4, "severity": "high" },
+            { "category": "extensibility", "count": 6, "severity": "high" },
+            { "category": "ux", "count": 5, "severity": "medium" },
+            { "category": "Sustainability", "count": 2, "severity": "low" }
+          ],
+          "notes": "35 total issues (5 high, 17 medium, 13 low). CRITICAL: UpdateMilestoneStatus accepts Integer instead of Option (no validation). IsProjectOnTrack double-counts overdue milestones. Task Template Code field exists but no template table. Options should be Enums. Missing events. See .docs/Reviews/NimbusExhibition-Project.md"
+        },
+        "Setup": {
+          "fileCount": 2,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 3, "severity": "high" },
+            { "category": "businessLogic", "count": 2, "severity": "medium" },
+            { "category": "performance", "count": 1, "severity": "low" },
+            { "category": "security", "count": 4, "severity": "high" },
+            { "category": "errorHandling", "count": 2, "severity": "medium" },
+            { "category": "extensibility", "count": 3, "severity": "medium" },
+            { "category": "ux", "count": 2, "severity": "medium" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "18 total issues (2 high, 9 medium, 7 low). CRITICAL DATA MODEL GAP: Missing tier threshold fields (root cause of CRM magic numbers). Default Patron Classification as Text instead of Enum. Clean structure but needs: Platinum/Gold/Silver event/donation thresholds, validation, events. See .docs/Reviews/NimbusExhibition-Setup.md"
+        }
+      }
+    },
+    "NimbusManufacturing": {
+      "type": "AppSource",
+      "objectIdRange": "83000-83799",
+      "status": "completed",
+      "modules": {
+        "CustomOrder": {
+          "fileCount": 6,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 2, "severity": "low" },
+            { "category": "dataModel", "count": 3, "severity": "medium" },
+            { "category": "businessLogic", "count": 4, "severity": "high" },
+            { "category": "performance", "count": 2, "severity": "medium" },
+            { "category": "security", "count": 2, "severity": "low" },
+            { "category": "errorHandling", "count": 2, "severity": "medium" },
+            { "category": "extensibility", "count": 1, "severity": "low" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "17 total issues (2 high, 8 medium, 7 low). Clean naming and proper separation of concerns. KEY IMPROVEMENTS NEEDED: (1) Hardcoded 30% deposit should move to Manufacturing Setup, (2) Convert Approval Status and Specification Type Options to Extensible Enums, (3) Migrate to ErrorInfo pattern with suggested actions, (4) Add XML documentation to public procedures. Good use of TableRelations and Label variables. See .docs/Reviews/NimbusManufacturing-CustomOrder.md"
+        },
+        "Production": {
+          "fileCount": 19,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 3, "severity": "low" },
+            { "category": "dataModel", "count": 4, "severity": "medium" },
+            { "category": "businessLogic", "count": 5, "severity": "high" },
+            { "category": "performance", "count": 5, "severity": "medium" },
+            { "category": "security", "count": 2, "severity": "low" },
+            { "category": "errorHandling", "count": 3, "severity": "medium" },
+            { "category": "extensibility", "count": 3, "severity": "low" },
+            { "category": "ux", "count": 2, "severity": "medium" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "24 total issues (1 high, 11 medium, 12 low). EXCELLENT XML documentation (best practice example). KEY IMPROVEMENTS: (1) Convert Text fields to Enums (Production Category, Enchantment Classification, Workshop Type), (2) Move hardcoded ranges (priority 1-5, enchantment 0-10) to Manufacturing Setup, (3) Add SetLoadFields to nested loops, (4) Migrate to ErrorInfo with Labels, (5) Add event publishers for extensibility. Comprehensive work center scheduling and BOM management. See .docs/Reviews/NimbusManufacturing-Production.md"
+        },
+        "Quality": {
+          "fileCount": 8,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 2, "severity": "medium" },
+            { "category": "dataModel", "count": 3, "severity": "medium" },
+            { "category": "businessLogic", "count": 4, "severity": "high" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 2, "severity": "medium" },
+            { "category": "extensibility", "count": 2, "severity": "medium" },
+            { "category": "ux", "count": 2, "severity": "medium" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "18 total issues (1 high, 9 medium, 8 low). CRITICAL BUG: QualityControlEngine line 25 returns Result::Pending but enum doesn't have this value - runtime error. File naming inconsistency with Tab/Cod/Pag prefixes breaks convention. Namespace reference mismatch. URGENT FIXES: (1) Fix enum value mismatch, (2) Rename files to follow conventions, (3) Convert Options to extensible Enums (Check Type, Severity), (4) Add SetLoadFields to nested loops. Comprehensive quality management with checkpoints, measurements, and incidents. See .docs/Reviews/NimbusManufacturing-Quality.md"
+        },
+        "Retail": {
+          "fileCount": 7,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 2, "severity": "low" },
+            { "category": "dataModel", "count": 4, "severity": "medium" },
+            { "category": "businessLogic", "count": 4, "severity": "medium" },
+            { "category": "performance", "count": 4, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 1, "severity": "medium" },
+            { "category": "extensibility", "count": 2, "severity": "medium" },
+            { "category": "ux", "count": 3, "severity": "medium" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "18 total issues (0 high, 9 medium, 9 low). EXCELLENT XML documentation on all codeunit procedures. MAJOR UX ISSUE: Multiple Message() popups in loops create poor experience - should use results page or notification API. KEY IMPROVEMENTS: (1) Replace Message() loops with proper UI, (2) Add SetLoadFields to nested loops (triple nested in SuggestTransfers), (3) Convert Demand Pattern to extensible Enum, (4) Add event publishers. Good helper methods and proper keys. Custom Workshop Manager profile. See .docs/Reviews/NimbusManufacturing-Retail.md"
+        },
+        "Setup": {
+          "fileCount": 2,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 1, "severity": "low" },
+            { "category": "dataModel", "count": 3, "severity": "medium" },
+            { "category": "businessLogic", "count": 2, "severity": "high" },
+            { "category": "performance", "count": 0, "severity": "none" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 1, "severity": "low" },
+            { "category": "extensibility", "count": 1, "severity": "medium" },
+            { "category": "ux", "count": 1, "severity": "medium" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "10 total issues (1 high, 4 medium, 5 low). CRITICAL ISSUE: Setup table exists but is NOT USED by any other module. All hardcoded values in other modules should reference this setup. CustomOrder should read deposit % from setup, ProductionOrderManager should read priority ranges from setup. Missing TableRelations (Work Center, Quality Profile). Clean structure but needs: (1) Implementation of actual usage across all modules, (2) Add missing TableRelations, (3) Add validation for dependent settings, (4) Add event publishers. Recommended new fields for deposit %, priority ranges, enchantment levels. See .docs/Reviews/NimbusManufacturing-Setup.md"
+        }
+      }
+    },
+    "BranMysticalRoutePlanning": {
+      "type": "PTE",
+      "hero": "Bran",
+      "objectIdRange": "50000-50799",
+      "status": "completed",
+      "modules": {
+        "Geographic": {
+          "fileCount": 6,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 2, "severity": "medium" },
+            { "category": "businessLogic", "count": 3, "severity": "medium" },
+            { "category": "performance", "count": 2, "severity": "low" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 1, "severity": "low" },
+            { "category": "extensibility", "count": 2, "severity": "low" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "12 total issues (5 medium, 7 low). Excellent lunar integration and setup-driven configuration. Minor improvements: move hardcoded thresholds to setup, add integration events. Grade: A- (9.0/10). See .docs/Reviews/BranMysticalRoutePlanning-Geographic.md"
+        },
+        "Integration": {
+          "fileCount": 5,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 0, "severity": "none" },
+            { "category": "businessLogic", "count": 0, "severity": "none" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 3, "severity": "high" },
+            { "category": "extensibility", "count": 2, "severity": "low" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "10 total issues (2 high, 3 medium, 5 low). Excellent UI design with visual difficulty indicators. CRITICAL: 2 Error() calls need conversion to ErrorInfo. Missing SetLoadFields. Grade: A- (8.5/10). See .docs/Reviews/BranMysticalRoutePlanning-Integration.md"
+        },
+        "Portal": {
+          "fileCount": 7,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 1, "severity": "low" },
+            { "category": "businessLogic", "count": 0, "severity": "none" },
+            { "category": "performance", "count": 4, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 8, "severity": "high" },
+            { "category": "extensibility", "count": 3, "severity": "low" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "18 total issues (8 high, 4 medium, 6 low). CRITICAL: 8 Error() calls in PortalServiceIntegration.Codeunit.al (lines 90, 93, 97, 103, 108, 136, 152, 182) must be converted to ErrorInfo. Good business logic for capacity/validation. Grade: B+ (8.0/10). See .docs/Reviews/BranMysticalRoutePlanning-Portal.md"
+        },
+        "Route": {
+          "fileCount": 6,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 0, "severity": "none" },
+            { "category": "businessLogic", "count": 0, "severity": "none" },
+            { "category": "performance", "count": 5, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 0, "severity": "none" },
+            { "category": "extensibility", "count": 2, "severity": "low" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "9 total issues (3 medium, 6 low). Excellent integration with Geographic Difficulty Engine. NO Error() calls. Missing SetLoadFields, should consolidate aggregation loops. Grade: A (9.0/10). See .docs/Reviews/BranMysticalRoutePlanning-Route.md"
+        },
+        "Tracking": {
+          "fileCount": 5,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 0, "severity": "none" },
+            { "category": "businessLogic", "count": 0, "severity": "none" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 0, "severity": "none" },
+            { "category": "extensibility", "count": 2, "severity": "low" },
+            { "category": "ux", "count": 2, "severity": "low" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "8 total issues (2 medium, 6 low). Clean event tracking with timeline visualization. NO Error() calls. Missing SetLoadFields, needs integration events. Grade: A (9.0/10). See .docs/Reviews/BranMysticalRoutePlanning-Tracking.md"
+        }
+      }
+    },
+    "BranArcaneScrollProcessing": {
+      "type": "PTE",
+      "hero": "Bran",
+      "objectIdRange": "51000-51799",
+      "status": "completed",
+      "modules": {
+        "Climate": {
+          "fileCount": 15,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 1, "severity": "low" },
+            { "category": "businessLogic", "count": 3, "severity": "medium" },
+            { "category": "performance", "count": 4, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 1, "severity": "high" },
+            { "category": "extensibility", "count": 3, "severity": "medium" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "15 total issues (1 high, 5 medium, 9 low). EXEMPLARY Label usage - MODEL FOR OTHER MODULES. All user-facing messages use Labels with Comments. 1 Error() in ClimateCompatibilityEngine.Codeunit.al:39. Hardcoded thresholds (95, 90, 50) should move to setup table. Grade: A- (8.5/10). See .docs/Reviews/BranArcaneScrollProcessing-Climate.md"
+        },
+        "Integration": {
+          "fileCount": 5,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 0, "severity": "none" },
+            { "category": "businessLogic", "count": 0, "severity": "none" },
+            { "category": "performance", "count": 2, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 0, "severity": "none" },
+            { "category": "extensibility", "count": 1, "severity": "low" },
+            { "category": "ux", "count": 2, "severity": "low" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "6 total issues (1 medium, 5 low). Clean profile and role center design. NO Error() calls. Good event subscriber pattern. Grade: A (9.0/10). See .docs/Reviews/BranArcaneScrollProcessing-Integration.md"
+        },
+        "ScrollOrder": {
+          "fileCount": 10,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 1, "severity": "low" },
+            { "category": "businessLogic", "count": 1, "severity": "low" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 0, "severity": "none" },
+            { "category": "extensibility", "count": 4, "severity": "medium" },
+            { "category": "ux", "count": 2, "severity": "low" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "12 total issues (4 medium, 8 low). OUTSTANDING: NO Error() calls - uses graceful fallback to manual review. EXEMPLARY Label usage. Clean parsing/authentication separation. Grade: A (9.0/10). See .docs/Reviews/BranArcaneScrollProcessing-ScrollOrder.md"
+        },
+        "Scrying": {
+          "fileCount": 8,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 0, "severity": "none" },
+            { "category": "businessLogic", "count": 1, "severity": "low" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 0, "severity": "none" },
+            { "category": "extensibility", "count": 3, "severity": "medium" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "10 total issues (3 medium, 7 low). Clean external service integration. NO Error() calls. Good logging and audit trail. Grade: A- (8.5/10). See .docs/Reviews/BranArcaneScrollProcessing-Scrying.md"
+        }
+      }
+    },
+    "BranCaravanFestivalCoordination": {
+      "type": "PTE",
+      "hero": "Bran",
+      "objectIdRange": "52000-52799",
+      "status": "completed",
+      "modules": {
+        "Compliance": {
+          "fileCount": 5,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 0, "severity": "none" },
+            { "category": "businessLogic", "count": 1, "severity": "low" },
+            { "category": "performance", "count": 2, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 0, "severity": "none" },
+            { "category": "extensibility", "count": 2, "severity": "medium" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "8 total issues (2 medium, 6 low). Clean rule validation with audit trail. NO Error() calls. Good Label usage. Grade: A- (8.5/10). See .docs/Reviews/BranCaravanFestivalCoordination-Compliance.md"
+        },
+        "Integration": {
+          "fileCount": 6,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 0, "severity": "none" },
+            { "category": "businessLogic", "count": 0, "severity": "none" },
+            { "category": "performance", "count": 2, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 0, "severity": "none" },
+            { "category": "extensibility", "count": 1, "severity": "low" },
+            { "category": "ux", "count": 2, "severity": "low" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "7 total issues (1 medium, 6 low). Excellent UI integration with two specialized role centers (Market Analyst, Logistics Coordinator). NO Error() calls. Grade: A (9.0/10). See .docs/Reviews/BranCaravanFestivalCoordination-Integration.md"
+        },
+        "MarketAnalysis": {
+          "fileCount": 12,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 1, "severity": "low" },
+            { "category": "businessLogic", "count": 3, "severity": "medium" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 0, "severity": "none" },
+            { "category": "extensibility", "count": 3, "severity": "low" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "13 total issues (4 medium, 9 low). NO Error() calls. EXEMPLARY Label usage. Clean market analysis algorithms. Hardcoded thresholds (80, 50, 20, 80%) should move to setup. Grade: A (9.0/10). See .docs/Reviews/BranCaravanFestivalCoordination-MarketAnalysis.md"
+        },
+        "Opportunity": {
+          "fileCount": 7,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 0, "severity": "none" },
+            { "category": "businessLogic", "count": 1, "severity": "low" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 0, "severity": "none" },
+            { "category": "extensibility", "count": 2, "severity": "low" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "9 total issues (2 medium, 7 low). Clean opportunity detection with competitive intelligence. NO Error() calls. Good status workflow. Grade: A- (8.5/10). See .docs/Reviews/BranCaravanFestivalCoordination-Opportunity.md"
+        },
+        "Profitability": {
+          "fileCount": 6,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 1, "severity": "low" },
+            { "category": "businessLogic", "count": 0, "severity": "none" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "low" },
+            { "category": "errorHandling", "count": 0, "severity": "none" },
+            { "category": "extensibility", "count": 3, "severity": "medium" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "10 total issues (3 medium, 7 low). OUTSTANDING: Excellent formula documentation (lines 8-12 in ProfitabilityCalculator) - MODEL FOR OTHER MODULES. NO Error() calls. Comprehensive cost breakdown with trend analysis. Grade: A (9.5/10). See .docs/Reviews/BranCaravanFestivalCoordination-Profitability.md"
+        }
+      }
+    },
+    "RiniDimensionalTournamentBrackets": {
+      "type": "PTE",
+      "hero": "Rini",
+      "objectIdRange": "53000-53799",
+      "status": "completed",
+      "modules": {
+        "Arena": {
+          "fileCount": 7,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 3, "severity": "high" },
+            { "category": "businessLogic", "count": 2, "severity": "medium" },
+            { "category": "performance", "count": 4, "severity": "low" },
+            { "category": "security", "count": 1, "severity": "high" },
+            { "category": "errorHandling", "count": 0, "severity": "none" },
+            { "category": "extensibility", "count": 3, "severity": "medium" },
+            { "category": "ux", "count": 4, "severity": "medium" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "17 total issues (3 high, 8 medium, 6 low). Overall Health: 7.5/10. EXCELLENT field-level documentation. CRITICAL: (1) Cultural rules stored as free text instead of normalized tables, (2) Missing permission set, (3) No Arena Profile List page. Clean naming (no spaces, proper PTE prefixes). Comprehensive environmental risk management. IMPROVEMENTS: Create permission set, normalize cultural rules/restrictions/rituals, add validation for capacity/percentage fields, add event publishers, create List page. See .docs/Reviews/RiniDimensionalTournamentBrackets-Arena.md"
+        },
+        "Integration": {
+          "fileCount": 2,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 1, "severity": "low" },
+            { "category": "businessLogic", "count": 3, "severity": "medium" },
+            { "category": "performance", "count": 3, "severity": "high" },
+            { "category": "security", "count": 1, "severity": "high" },
+            { "category": "errorHandling", "count": 2, "severity": "medium" },
+            { "category": "extensibility", "count": 2, "severity": "medium" },
+            { "category": "ux", "count": 0, "severity": "none" },
+            { "category": "Sustainability", "count": 2, "severity": "medium" }
+          ],
+          "notes": "14 total issues (2 high, 6 medium, 6 low). Overall Health: 6.5/10. CRITICAL: UpdateArenaBaselineFromClimate INCOMPLETE - does nothing despite documentation. Missing permission set. No error handling around event publishing (could cause rollbacks). EXCELLENT event-driven architecture in TournamentDataPublisher with clear cross-PTE integration docs (Fighter Progression 54xxx, Broadcasting 55xxx). URGENT: (1) Implement UpdateArenaBaselineFromClimate or remove, (2) Add try-catch around event publishers, (3) Create permission set, (4) Add SetLoadFields. See .docs/Reviews/RiniDimensionalTournamentBrackets-Integration.md"
+        },
+        "Match": {
+          "fileCount": 6,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 5, "severity": "high" },
+            { "category": "businessLogic", "count": 6, "severity": "critical" },
+            { "category": "performance", "count": 6, "severity": "high" },
+            { "category": "security", "count": 1, "severity": "high" },
+            { "category": "errorHandling", "count": 4, "severity": "medium" },
+            { "category": "extensibility", "count": 3, "severity": "medium" },
+            { "category": "ux", "count": 3, "severity": "medium" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "28 total issues (5 high, 12 medium, 11 low). Overall Health: 6.8/10. CRITICAL: (1) Hardcoded scoring (Win=15, Loss=5, Draw=8) and severity thresholds (20%, 40%, 60%, 80%) should come from Setup table, (2) Missing permission set, (3) Options instead of Enums limits extensibility, (4) No SetLoadFields causing performance issues. Cultural validation incomplete (only checks if rules exist). GetCurrentRiskPercentage stub returns static baseline. EXCELLENT double-elimination bracket logic. URGENT: Create Tournament Setup table, convert Options to Enums, add SetLoadFields, add integration events for Fighter Progression PTE. See .docs/Reviews/RiniDimensionalTournamentBrackets-Match.md"
+        },
+        "Qualification": {
+          "fileCount": 6,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 5, "severity": "critical" },
+            { "category": "businessLogic", "count": 7, "severity": "critical" },
+            { "category": "performance", "count": 5, "severity": "high" },
+            { "category": "security", "count": 1, "severity": "high" },
+            { "category": "errorHandling", "count": 2, "severity": "medium" },
+            { "category": "extensibility", "count": 3, "severity": "medium" },
+            { "category": "ux", "count": 3, "severity": "medium" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "26 total issues (6 high, 11 medium, 9 low). Overall Health: 6.2/10. CRITICAL: (1) DUPLICATE MAGIC NUMBERS - same arena weighting as MatchResultProcessor (Volcanic=1.5, etc.) - DRY violation, (2) Hardcoded PeakQualificationThreshold=400 and PeakCapacity=16, (3) MISSING SIFT KEYS - CalcSums without SumIndexFields = performance disaster for leaderboards, (4) Combat Style and Weight Class as free text, (5) InitializeConstants anti-pattern (called on every method). Missing permission set. URGENT: Create Tournament Setup table, add SIFT keys, convert Combat Style/Weight Class to Enums, replace stored Total Qualification Points with FlowField, add events, create Season table. See .docs/Reviews/RiniDimensionalTournamentBrackets-Qualification.md"
+        },
+        "Structure": {
+          "fileCount": 7,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 5, "severity": "high" },
+            { "category": "businessLogic", "count": 6, "severity": "critical" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "high" },
+            { "category": "errorHandling", "count": 4, "severity": "medium" },
+            { "category": "extensibility", "count": 2, "severity": "medium" },
+            { "category": "ux", "count": 2, "severity": "medium" },
+            { "category": "Sustainability", "count": 0, "severity": "none" }
+          ],
+          "notes": "23 total issues (4 high, 11 medium, 8 low). Overall Health: 5.5/10. CRITICAL: (1) INCOMPLETE BRACKET GENERATION - only creates Round 1 flat list, not actual bracket tree with Match No/Next Slot assignments, (2) NO BRACKET FORMAT LOGIC - Template field (Single/Double/Round Robin) exists but unused, (3) INCOMPLETE RULE VALIDATION - ValidateArenaRules loops but doesn't enforce. Missing permission set. Options should be Enums. URGENT: Implement complete bracket generation (seeding, Match No, slot linkage, Round 2/3/Final), implement ValidateArenaRules enforcement, convert Options to Enums, add SetLoadFields, add events, create Season table. Breaks integration with Match module. See .docs/Reviews/RiniDimensionalTournamentBrackets-Structure.md"
+        }
+      }
+    },
+    "RiniFighterProgressionAnalytics": {
+      "type": "PTE",
+      "hero": "Rini",
+      "objectIdRange": "54000-54799",
+      "status": "completed",
+      "modules": {
+        "CareerTransition": {
+          "fileCount": 6,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 42, "severity": "high" },
+            { "category": "dataModel", "count": 15, "severity": "high" },
+            { "category": "businessLogic", "count": 35, "severity": "critical" },
+            { "category": "performance", "count": 13, "severity": "high" },
+            { "category": "security", "count": 39, "severity": "high" },
+            { "category": "errorHandling", "count": 13, "severity": "high" },
+            { "category": "extensibility", "count": 21, "severity": "high" },
+            { "category": "ux", "count": 17, "severity": "high" },
+            { "category": "Sustainability", "count": 42, "severity": "medium" }
+          ],
+          "notes": "137 total issues (82 high, 47 medium, 8 low). Module Health: 5.5/10. CRITICAL: 100% naming non-compliance - all objects/fields use spaces (42 violations). ZERO setup integration - 35 magic numbers for thresholds/weights. Missing DataClassification on all 37 table fields. STRENGTHS: Sophisticated 4-factor evaluation algorithm, role-specific matching (Guard vs Trainer), excellent XML documentation on procedures, extensible Career Stage/Skill Level enums. CRITICAL PATH: (1) Refactor names, (2) Add DataClassification, (3) Create Career Transition Setup table with configurable weights/thresholds, (4) Convert Text fields to Enums (Role Type, Post-Career Status, Route Difficulty), (5) Add permission sets, (6) Convert strings to Labels. Good domain logic but needs 2-3 weeks refactoring for production readiness. See .docs/Reviews/RiniFighterProgressionAnalytics-CareerTransition.md"
+        },
+        "FighterProfile": {
+          "fileCount": 6,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 22, "severity": "high" },
+            { "category": "dataModel", "count": 10, "severity": "high" },
+            { "category": "businessLogic", "count": 12, "severity": "high" },
+            { "category": "performance", "count": 15, "severity": "critical" },
+            { "category": "security", "count": 1, "severity": "high" },
+            { "category": "errorHandling", "count": 8, "severity": "medium" },
+            { "category": "extensibility", "count": 5, "severity": "medium" },
+            { "category": "ux", "count": 5, "severity": "medium" },
+            { "category": "Sustainability", "count": 29, "severity": "warning" }
+          ],
+          "notes": "86 total issues (22 high, 35 medium, 29 low). Module Health: 4.5/10. CRITICAL: 100% naming non-compliance - all objects/fields use spaces, missing RIN prefix on all 16 extension fields. ZERO setup integration - 35+ magic numbers across CareerTransition, Mentorship, Performance modules. Missing permission sets for sensitive health data. Critical nested loop performance issue O(N*M). No validation logic for calculated fields (Win Rate %, Active Injuries, Normalized Performance Score). STRENGTHS: All enums Extensible = true, comprehensive data model, sophisticated multi-factor algorithms. URGENT: Refactor names, create Fighter Progression Setup table, implement validation triggers, create permission sets, add SetLoadFields. Estimated refactoring: 2-3 weeks. See .docs/Reviews/RiniFighterProgressionAnalytics-FighterProfile.md"
+        },
+        "HealthInjury": {
+          "fileCount": 4,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 6, "severity": "error" },
+            { "category": "dataModel", "count": 7, "severity": "high" },
+            { "category": "businessLogic", "count": 5, "severity": "high" },
+            { "category": "performance", "count": 4, "severity": "high" },
+            { "category": "security", "count": 14, "severity": "critical" },
+            { "category": "errorHandling", "count": 11, "severity": "high" },
+            { "category": "extensibility", "count": 7, "severity": "high" },
+            { "category": "ux", "count": 11, "severity": "medium" },
+            { "category": "Sustainability", "count": 9, "severity": "medium" }
+          ],
+          "notes": "55 total issues (19 high, 25 medium, 11 low). Module Health: 6.0/10. SECURITY CRISIS: NO permission sets, 12+ fields missing DataClassification on sensitive medical data. All 4 objects and 30+ fields use spaces violating naming standards. Hardcoded business rules: '2 per year' pattern threshold, '12-month' lookback. Missing data model: Injury Type/Body Region should be Enums, Restricted Arena Codes stores CSV instead of junction table. No validation triggers for foreign keys, cross-field logic. STRENGTHS: Sophisticated DetectInjuryPattern(), comprehensive injury lifecycle tracking, conditional styling. URGENT: Create permission sets, add DataClassification, refactor names, create Enums, setup table, validation triggers, normalize data. Estimated refactoring: 1-2 weeks. NOT PRODUCTION-READY due to security gaps. See .docs/Reviews/RiniFighterProgressionAnalytics-HealthInjury.md"
+        },
+        "Mentorship": {
+          "fileCount": 3,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 4, "severity": "high" },
+            { "category": "businessLogic", "count": 5, "severity": "high" },
+            { "category": "performance", "count": 5, "severity": "medium" },
+            { "category": "security", "count": 0, "severity": "none" },
+            { "category": "errorHandling", "count": 5, "severity": "medium" },
+            { "category": "extensibility", "count": 5, "severity": "medium" },
+            { "category": "ux", "count": 3, "severity": "medium" },
+            { "category": "Sustainability", "count": 2, "severity": "low" }
+          ],
+          "notes": "29 total issues (7 high, 14 medium, 8 low). Grade: B+ (7.5/10). EXCELLENT naming compliance. Sophisticated 4-factor mentorship matching algorithm with clear business logic. CRITICAL: NO setup integration - all weighting factors (40%, 30%, 15%, 15%), experience thresholds (5/3/1 assignments), effectiveness threshold (200%) are hardcoded. Text fields need Enum conversion (Combat Style Focus, Specialization, Compensation Frequency). Missing SetLoadFields on 5 FindSet loops. Good XML documentation, conditional styling, proper security. See .docs/Reviews/RiniFighterProgressionAnalytics-Mentorship.md"
+        },
+        "PerformanceAnalytics": {
+          "fileCount": 3,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 3, "severity": "medium" },
+            { "category": "businessLogic", "count": 3, "severity": "high" },
+            { "category": "performance", "count": 4, "severity": "high" },
+            { "category": "security", "count": 0, "severity": "none" },
+            { "category": "errorHandling", "count": 2, "severity": "medium" },
+            { "category": "extensibility", "count": 3, "severity": "medium" },
+            { "category": "ux", "count": 2, "severity": "medium" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "18 total issues (4 high, 9 medium, 5 low). Grade: B (7.0/10). CRITICAL DRY VIOLATION: Arena difficulty multipliers (Volcanic=1.5, Sea=1.3, Desert=1.2, Underground=1.1, Mountain=1.0) DUPLICATED from RiniDimensionalTournamentBrackets:53005 MatchResultProcessor. MUST consolidate to single source of truth. Hardcoded opponent strength factors (Difficult=1.2, Moderate=1.1, Easy=0.9) and rivalry threshold (3 matches). O(N*M) nested loop in DetectRivalry = performance killer. Text fields need Enums (Technique Used, Peer Rank Tier). Missing SetLoadFields on 4 FindSet loops. See .docs/Reviews/RiniFighterProgressionAnalytics-PerformanceAnalytics.md"
+        },
+        "SkillTranslation": {
+          "fileCount": 4,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 3, "severity": "medium" },
+            { "category": "businessLogic", "count": 2, "severity": "high" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 0, "severity": "none" },
+            { "category": "errorHandling", "count": 2, "severity": "low" },
+            { "category": "extensibility", "count": 3, "severity": "medium" },
+            { "category": "ux", "count": 1, "severity": "low" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "15 total issues (2 high, 7 medium, 6 low). Grade: B+ (7.5/10). Innovative cross-cultural skill translation matrix design. CRITICAL: Hardcoded skill level thresholds (Master>200, Expert>100, Journeyman>50, Apprentice>=20 matches) should be setup-driven. 6 Text fields need Enum conversion (Skill Category, Cultural Tradition, Arena Type, Arena Compatibility). Nested loops without SetLoadFields (2 instances). Hardcoded 'Volcanic' in page action should use RequestPage. Good XML documentation, proper security. Cross-module integration with Mentorship (HasCulturalStyleConflict). See .docs/Reviews/RiniFighterProgressionAnalytics-SkillTranslation.md"
+        }
+      }
+    },
+    "RiniMultiRealmSportsBroadcasting": {
+      "type": "PTE",
+      "hero": "Rini",
+      "objectIdRange": "55000-55799",
+      "status": "completed",
+      "modules": {
+        "Communication": {
+          "fileCount": 11,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 3, "severity": "medium" },
+            { "category": "businessLogic", "count": 5, "severity": "high" },
+            { "category": "performance", "count": 11, "severity": "high" },
+            { "category": "security", "count": 3, "severity": "high" },
+            { "category": "errorHandling", "count": 12, "severity": "high" },
+            { "category": "extensibility", "count": 11, "severity": "high" },
+            { "category": "ux", "count": 6, "severity": "medium" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "52 total issues (14 high, 19 medium, 19 low). Overall Grade: B (7.5/10). EXCELLENT: 100% naming compliance - all objects/fields use no spaces, proper file naming, correct namespace. All 6 enums Extensible=true. CRITICAL: Missing permission set (BLOCKER), 5 stub procedures with hardcoded values (95% success rate, always-true validation, placeholder returns), 3 missing SetLoadFields causing performance issues, legacy Error() instead of ErrorInfo, no integration events. STRENGTHS: Clean architecture (tables/codeunit/pages separation), proper Blob handling, good keys, comprehensive ToolTips. GAPS: No Broadcasting Setup table for business rules, stored counts instead of FlowFields, missing List page, no FactBoxes, incomplete integrations (Interaction Log, Tavern Network, Communication Hub). Estimated 2-3 days to resolve critical issues. NOT PRODUCTION-READY. See .docs/Reviews/RiniMultiRealmSportsBroadcasting-Communication.md"
+        },
+        "Enums": {
+          "fileCount": 8,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 0, "severity": "none" },
+            { "category": "businessLogic", "count": 0, "severity": "none" },
+            { "category": "performance", "count": 0, "severity": "none" },
+            { "category": "security", "count": 0, "severity": "none" },
+            { "category": "errorHandling", "count": 0, "severity": "none" },
+            { "category": "extensibility", "count": 1, "severity": "medium" },
+            { "category": "ux", "count": 8, "severity": "low" },
+            { "category": "Sustainability", "count": 2, "severity": "low" }
+          ],
+          "notes": "11 total issues (0 high, 1 medium, 10 low). Overall Grade: A+ (9.5/10). EXEMPLARY: 100% naming compliance, all 8 enums marked Extensible=true, consistent blank value(0) pattern, centralized namespace promotes cross-module reuse. ZERO critical/high issues. Rich domain modeling (NarrativeType with 7 storytelling archetypes, AttendeeTier with 6 audience segments, BroadcastChannel with 5 communication methods). Minor gaps: Missing XML documentation (2 low), namespace centralization should be documented (1 medium), multi-word value names are valid but verbose (8 low cosmetic). PRODUCTION READY - use as reference implementation for other modules. See .docs/Reviews/RiniMultiRealmSportsBroadcasting-Enums.md"
+        },
+        "Integration": {
+          "fileCount": 6,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 6, "severity": "medium" },
+            { "category": "businessLogic", "count": 5, "severity": "critical" },
+            { "category": "performance", "count": 9, "severity": "high" },
+            { "category": "security", "count": 3, "severity": "critical" },
+            { "category": "errorHandling", "count": 8, "severity": "high" },
+            { "category": "extensibility", "count": 10, "severity": "high" },
+            { "category": "ux", "count": 5, "severity": "high" },
+            { "category": "Sustainability", "count": 6, "severity": "high" }
+          ],
+          "notes": "47 total issues (2 critical, 7 high, 18 medium, 20 low). Overall Grade: B+ (8.0/10). EXCELLENT: 100% naming compliance, proper event subscriber pattern, comprehensive XML documentation, cross-PTE integration design. CRITICAL: Missing permission set (BLOCKER), hardcoded tavern list breaks integration with Thorin's PTE (63xxx). HIGH: Extension fields not visible in UI (7 fields added to Event Header but no PageExtension), missing SetLoadFields (7 occurrences), no error handling for cross-PTE calls (Portal/Tavern/Fighter/Caravan integrations). Integration hub coordinates with NimbusExhibition (82xxx), ThorinTavernNetworkRelationshipManagement (63xxx), DelyraPortalShopManagement (61xxx), BranMysticalRoutePlanning (50xxx), RiniFighterProgressionAnalytics (54xxx). MUST FIX: Create permission set, fix tavern query, create PageExtension for Event Card, add status check in event subscriber, add try-catch for cross-PTE calls. Time to production: 2-3 days. See .docs/Reviews/RiniMultiRealmSportsBroadcasting-Integration.md"
+        },
+        "Narrative": {
+          "fileCount": 16,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 3, "severity": "medium" },
+            { "category": "businessLogic", "count": 9, "severity": "high" },
+            { "category": "performance", "count": 5, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "critical" },
+            { "category": "errorHandling", "count": 3, "severity": "medium" },
+            { "category": "extensibility", "count": 6, "severity": "medium" },
+            { "category": "ux", "count": 3, "severity": "low" },
+            { "category": "Sustainability", "count": 2, "severity": "low" }
+          ],
+          "notes": "32 total issues (1 critical, 9 high, 18 medium, 4 low). Overall Grade: B+ (8.5/10). PERFECT: 100% naming compliance (16 files), all 5 enums Extensible=true, sophisticated business logic (multi-factor trending score, rivalry detection, career milestones). CRITICAL: Missing permission set (BLOCKER). HIGH: Missing Broadcasting Setup table (9 hardcoded thresholds: rivalry detection 3/10/150%, trending weights 40/30/20/10%, peak threshold 150, promotional priorities 7/8), non-functional stub procedures (GetMatchupCount/GetAverageScoreDifferential/GetMatchupFanEngagement), stored aggregates instead of FlowFields (Match Count, Avg Score Differential, Fan Engagement Score), missing SIFT keys for aggregations (O(N) loop vs CalcSums). STRENGTHS: Excellent Blob handling, 3-5 keys per table, comprehensive ToolTips on 46 fields, clean page design. MUST FIX: Create permission set (1h), create setup table (4h), implement stub integrations with Tournament Brackets (53xxx) and Fighter Progression (54xxx) PTEs (6h), convert to FlowFields (3h), add SIFT keys (2h). Total: 19 hours critical path. Production-ready in 2-3 days. See .docs/Reviews/RiniMultiRealmSportsBroadcasting-Narrative.md"
+        },
+        "Portal": {
+          "fileCount": 9,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 4, "severity": "medium" },
+            { "category": "businessLogic", "count": 5, "severity": "high" },
+            { "category": "performance", "count": 4, "severity": "medium" },
+            { "category": "security", "count": 1, "severity": "high" },
+            { "category": "errorHandling", "count": 3, "severity": "high" },
+            { "category": "extensibility", "count": 6, "severity": "medium" },
+            { "category": "ux", "count": 6, "severity": "medium" },
+            { "category": "Sustainability", "count": 2, "severity": "low" }
+          ],
+          "notes": "31 total issues (0 critical, 3 high, 14 medium, 14 low). Overall Grade: B+ (8.5/10). PRODUCTION-READY after Phase 1 fixes. EXCELLENT: 100% naming compliance, all 4 enums Extensible=true, sophisticated priority-based capacity allocation (Fighters > Judges > VIPs > Spectators by tier), good key design (7 secondary keys). HIGH: Missing permission set (BLOCKER), legacy Error() pattern (3 occurrences in PeakPortalCoordination.Page.al lines 157/163/213), hardcoded business rules (16 fighters, 5 judges, tier capacities in PortalCapacityOptimizer.Codeunit.al:71-76). MEDIUM: Missing SetLoadFields (4 occurrences lines 27/144/157/118), stub procedure GetWaitlistCount (line 169-174). STRENGTHS: Clean separation, best-effort graceful degradation in capacity allocation, comprehensive XML docs. CRITICAL PATH: Create permission set (1-2h), convert Error() to ErrorInfo (2-3h), create Broadcasting Setup table (4-6h). Total: 7-11 hours. See .docs/Reviews/RiniMultiRealmSportsBroadcasting-Portal.md"
+        },
+        "Promotion": {
+          "fileCount": 14,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 6, "severity": "high" },
+            { "category": "businessLogic", "count": 5, "severity": "medium" },
+            { "category": "performance", "count": 8, "severity": "low" },
+            { "category": "security", "count": 3, "severity": "high" },
+            { "category": "errorHandling", "count": 8, "severity": "medium" },
+            { "category": "extensibility", "count": 6, "severity": "medium" },
+            { "category": "ux", "count": 3, "severity": "medium" },
+            { "category": "Sustainability", "count": 5, "severity": "low" }
+          ],
+          "notes": "38 total issues (0 critical, 5 high, 15 medium, 18 low). Overall Grade: A- (8.5/10). EXCELLENT: 100% naming compliance, all 6 enums Extensible=true, sophisticated cultural validation (mourning period checks, city preference handling). CRITICAL BLOCKER: Duplicate City extensions (55101 and 55010) with overlapping field names - Arena Promotion Preference defined as both Text[250] and Enum, Preferred Broadcast Channel as both Option and Enum - cannot compile. HIGH: Missing permission set, missing Broadcasting Setup table (loyalty tier thresholds stored per-program instead of centralized), incomplete cultural validation (calendar parsing stubbed out lines 101-103), no campaign distribution integration (Status::Active doesn't trigger broadcast). STRENGTHS: Clean data model with proper keys/TableRelations/Blob handling, good UI with conditional visibility, comprehensive ToolTips. MUST FIX: Resolve duplicate extensions (2-3h), create permission set (1h), add date range validation (30min), create setup table (2-3h), complete cultural validation (4-6h), add campaign activation integration (3-4h). Total: 26-38 hours critical path. 85% production-ready. See .docs/Reviews/RiniMultiRealmSportsBroadcasting-Promotion.md"
+        }
+      }
+    },
+    "WeltinaAdvancedCreatureCareProtocols": {
+      "type": "PTE",
+      "hero": "Weltina",
+      "objectIdRange": "56000-56799",
+      "status": "completed",
+      "modules": {
+        "Breeding": {
+          "fileCount": 3,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 10, "severity": "critical" },
+            { "category": "dataModel", "count": 7, "severity": "high" },
+            { "category": "businessLogic", "count": 8, "severity": "critical" },
+            { "category": "performance", "count": 6, "severity": "high" },
+            { "category": "security", "count": 5, "severity": "critical" },
+            { "category": "errorHandling", "count": 7, "severity": "critical" },
+            { "category": "extensibility", "count": 4, "severity": "high" },
+            { "category": "ux", "count": 6, "severity": "high" },
+            { "category": "Sustainability", "count": 4, "severity": "medium" }
+          ],
+          "notes": "42 issues. Grade: C-. CRITICAL: Missing WEL prefix on all objects, Text vs Enum (Breeding Status), magic numbers (0.05 multiplier), 6 legacy Error() calls, no permission set. Estimated 16-24h fix. See .docs/Reviews/WeltinaAdvancedCreatureCareProtocols-Breeding.md"
+        },
+        "Feeding": {
+          "fileCount": 3,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 9, "severity": "critical" },
+            { "category": "dataModel", "count": 11, "severity": "high" },
+            { "category": "businessLogic", "count": 4, "severity": "critical" },
+            { "category": "performance", "count": 3, "severity": "medium" },
+            { "category": "security", "count": 2, "severity": "critical" },
+            { "category": "errorHandling", "count": 2, "severity": "high" },
+            { "category": "extensibility", "count": 2, "severity": "high" },
+            { "category": "ux", "count": 3, "severity": "high" },
+            { "category": "Sustainability", "count": 2, "severity": "medium" }
+          ],
+          "notes": "34 issues. Grade: C-. BLOCKERS: Missing WEL prefix on 8 extension fields, no permission set. HIGH: 5 Text fields vs Enums, Text[250] for many-to-many (should be junction table), zero business logic codeunits. 40-60h refactoring needed. See .docs/Reviews/WeltinaAdvancedCreatureCareProtocols-Feeding.md"
+        },
+        "Integration": {
+          "fileCount": 3,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 1, "severity": "low" },
+            { "category": "dataModel", "count": 3, "severity": "medium" },
+            { "category": "businessLogic", "count": 3, "severity": "high" },
+            { "category": "performance", "count": 5, "severity": "high" },
+            { "category": "security", "count": 2, "severity": "medium" },
+            { "category": "errorHandling", "count": 6, "severity": "high" },
+            { "category": "extensibility", "count": 3, "severity": "medium" },
+            { "category": "ux", "count": 5, "severity": "critical" },
+            { "category": "Sustainability", "count": 5, "severity": "medium" }
+          ],
+          "notes": "28 issues. Grade: B+ (85%). BLOCKER: Missing page extensions - fields invisible to users (Resource, Countries/Regions). HIGH: Hardcoded conservation logic, 4 legacy Error() calls, missing SetLoadFields, no input validation. STRENGTHS: Clean integration, bidirectional compatibility, proper enums, integration events. See .docs/Reviews/WeltinaAdvancedCreatureCareProtocols-Integration.md"
+        },
+        "Species": {
+          "fileCount": 11,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 6, "severity": "critical" },
+            { "category": "businessLogic", "count": 8, "severity": "critical" },
+            { "category": "performance", "count": 7, "severity": "high" },
+            { "category": "security", "count": 2, "severity": "critical" },
+            { "category": "errorHandling", "count": 5, "severity": "critical" },
+            { "category": "extensibility", "count": 4, "severity": "medium" },
+            { "category": "ux", "count": 8, "severity": "critical" },
+            { "category": "Sustainability", "count": 6, "severity": "medium" }
+          ],
+          "notes": "46 issues. Grade: C+ (77%). PERFECT: 100% naming compliance. CRITICAL: 3 Text fields need Enums (Diet Type, Light, Terrain), no validation triggers for ranges, no compatibility symmetry, no permission sets, missing Lifecycle page. STRENGTHS: All 5 enums extensible, clean relationships, proper classification. 3-4 weeks fix. See .docs/Reviews/WeltinaAdvancedCreatureCareProtocols-Species.md"
+        },
+        "Tracking": {
+          "fileCount": 6,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 0, "severity": "none" },
+            { "category": "dataModel", "count": 4, "severity": "high" },
+            { "category": "businessLogic", "count": 2, "severity": "medium" },
+            { "category": "performance", "count": 5, "severity": "high" },
+            { "category": "security", "count": 1, "severity": "critical" },
+            { "category": "errorHandling", "count": 2, "severity": "medium" },
+            { "category": "extensibility", "count": 1, "severity": "low" },
+            { "category": "ux", "count": 3, "severity": "high" },
+            { "category": "Sustainability", "count": 1, "severity": "low" }
+          ],
+          "notes": "19 issues. Grade: B (83%). PERFECT: 100% naming. CRITICAL: No permission sets. HIGH: Missing SetLoadFields in daily batch, 4 Text fields need Enums (Gender, Acquisition, Status, Temperament), no Resource page extensions. Incomplete lunar integration. 3-4 days fix. See .docs/Reviews/WeltinaAdvancedCreatureCareProtocols-Tracking.md"
+        },
+        "Veterinary": {
+          "fileCount": 5,
+          "status": "completed",
+          "findings": [
+            { "category": "naming", "count": 9, "severity": "high" },
+            { "category": "dataModel", "count": 14, "severity": "critical" },
+            { "category": "businessLogic", "count": 8, "severity": "high" },
+            { "category": "performance", "count": 12, "severity": "high" },
+            { "category": "security", "count": 15, "severity": "critical" },
+            { "category": "errorHandling", "count": 11, "severity": "critical" },
+            { "category": "extensibility", "count": 8, "severity": "high" },
+            { "category": "ux", "count": 12, "severity": "critical" },
+            { "category": "Sustainability", "count": 10, "severity": "high" }
+          ],
+          "notes": "67 issues. Grade: B- (70%). CRITICAL SECURITY: No permission sets, inadequate DataClassification (11 sensitive medical fields use CustomerContent not Sensitive), 4 Text fields need Enums, hardcoded 'active' string, no validation triggers. HIGH: Missing SetLoadFields on ALL 8 queries, all objects use spaces. DO NOT DEPLOY until security fixed. See .docs/Reviews/WeltinaAdvancedCreatureCareProtocols-Veterinary.md"
+        }
+      }
+    },
+    "WeltinaPatronAuctionManagement": {
+      "type": "PTE",
+      "hero": "Weltina",
+      "objectIdRange": "57000-57799",
+      "status": "completed",
+      "modules": {
+        "Auction": { "fileCount": 11, "status": "completed", "findings": [], "notes": "" },
+        "Compliance": { "fileCount": 3, "status": "completed", "findings": [], "notes": "" },
+        "Patronage": { "fileCount": 8, "status": "completed", "findings": [], "notes": "" },
+        "Provenance": { "fileCount": 4, "status": "completed", "findings": [], "notes": "" },
+        "Reporting": { "fileCount": 3, "status": "completed", "findings": [], "notes": "" },
+        "Sustainability": { "fileCount": 6, "status": "completed", "findings": [], "notes": "" }
+      }
+    },
+    "WeltinaMultiHabitatManagement": {
+      "type": "PTE",
+      "hero": "Weltina",
+      "objectIdRange": "58000-58799",
+      "status": "completed",
+      "modules": {
+        "Education": { "fileCount": 7, "status": "completed", "findings": [], "notes": "" },
+        "Habitat": { "fileCount": 10, "status": "completed", "findings": [], "notes": "" },
+        "Integration": { "fileCount": 3, "status": "completed", "findings": [], "notes": "" },
+        "Research": { "fileCount": 4, "status": "completed", "findings": [], "notes": "" },
+        "Warden": { "fileCount": 9, "status": "completed", "findings": [], "notes": "" }
+      }
+    },
+    "DelyraMultiplanarWorkCenters": {
+      "type": "PTE",
+      "hero": "Delyra",
+      "objectIdRange": "59000-59799",
+      "status": "completed",
+      "modules": {
+        "Foundation": { "fileCount": 11, "status": "completed", "findings": [], "notes": "" },
+        "Integration": { "fileCount": 2, "status": "completed", "findings": [], "notes": "" },
+        "Quality": { "fileCount": 3, "status": "completed", "findings": [], "notes": "" },
+        "Resources": { "fileCount": 6, "status": "completed", "findings": [], "notes": "" },
+        "Scheduling": { "fileCount": 4, "status": "completed", "findings": [], "notes": "" },
+        "Stability": { "fileCount": 2, "status": "completed", "findings": [], "notes": "" }
+      }
+    },
+    "DelyraEnchantmentRefreshServices": {
+      "type": "PTE",
+      "hero": "Delyra",
+      "objectIdRange": "60000-60799",
+      "status": "completed",
+      "modules": {
+        "Contract": { "fileCount": 3, "status": "completed", "findings": [], "notes": "" },
+        "CoreModel": { "fileCount": 10, "status": "completed", "findings": [], "notes": "" },
+        "Degradation": { "fileCount": 4, "status": "completed", "findings": [], "notes": "" },
+        "Integration": { "fileCount": 3, "status": "completed", "findings": [], "notes": "" },
+        "Material": { "fileCount": 4, "status": "completed", "findings": [], "notes": "" },
+        "Process": { "fileCount": 6, "status": "completed", "findings": [], "notes": "" }
+      }
+    },
+    "DelyraPortalShopManagement": {
+      "type": "PTE",
+      "hero": "Delyra",
+      "objectIdRange": "61000-61799",
+      "status": "completed",
+      "modules": {
+        "Customer": { "fileCount": 4, "status": "completed", "findings": [], "notes": "" },
+        "Gateway": { "fileCount": 10, "status": "completed", "findings": [], "notes": "" },
+        "Integration": { "fileCount": 2, "status": "completed", "findings": [], "notes": "" },
+        "Inventory": { "fileCount": 3, "status": "completed", "findings": [], "notes": "" },
+        "Optimization": { "fileCount": 6, "status": "completed", "findings": [], "notes": "" },
+        "Transfer": { "fileCount": 4, "status": "completed", "findings": [], "notes": "" }
+      }
+    },
+    "ThorinDwarvenAleQualityTracking": {
+      "type": "PTE",
+      "hero": "Thorin",
+      "objectIdRange": "62000-62799",
+      "status": "completed",
+      "modules": {
+        "AleType": { "fileCount": 6, "status": "completed", "findings": [], "notes": "" },
+        "BarrelTracking": { "fileCount": 7, "status": "completed", "findings": [], "notes": "" },
+        "Brewery": { "fileCount": 3, "status": "completed", "findings": [], "notes": "" },
+        "Preservation": { "fileCount": 5, "status": "completed", "findings": [], "notes": "" },
+        "Quality": { "fileCount": 11, "status": "completed", "findings": [], "notes": "" },
+        "Reenchantment": { "fileCount": 1, "status": "completed", "findings": [], "notes": "" }
+      }
+    },
+    "ThorinTavernNetworkRelationshipManagement": {
+      "type": "PTE",
+      "hero": "Thorin",
+      "objectIdRange": "63000-63799",
+      "status": "completed",
+      "modules": {
+        "AleCuration": { "fileCount": 4, "status": "completed", "findings": [], "notes": "" },
+        "AleboundCourier": { "fileCount": 7, "status": "completed", "findings": [], "notes": "" },
+        "CaskwardenHub": { "fileCount": 7, "status": "completed", "findings": [], "notes": "" },
+        "CrossPTE": { "fileCount": 2, "status": "completed", "findings": [], "notes": "" },
+        "Foundation": { "fileCount": 4, "status": "completed", "findings": [], "notes": "" },
+        "PartnershipTier": { "fileCount": 3, "status": "completed", "findings": [], "notes": "" },
+        "TavernProfile": { "fileCount": 13, "status": "completed", "findings": [], "notes": "" }
+      }
+    },
+    "ThorinCommunityEventOrchestration": {
+      "type": "PTE",
+      "hero": "Thorin",
+      "objectIdRange": "64000-64799",
+      "status": "completed",
+      "modules": {
+        "Collaboration": { "fileCount": 11, "status": "completed", "findings": [], "notes": "" },
+        "Event": { "fileCount": 8, "status": "completed", "findings": [], "notes": "" },
+        "Transport": { "fileCount": 12, "status": "completed", "findings": [], "notes": "" }
+      }
+    }
+  },
+  "findingTemplates": {
+    "hardcodedText": {
+      "category": "dataModel",
+      "severity": "medium",
+      "title": "Hardcoded Text instead of Enum/Setup",
+      "description": "Field uses Text type with hardcoded string assignments instead of Enum or Setup table with Code PK"
+    },
+    "magicNumbers": {
+      "category": "businessLogic",
+      "severity": "medium",
+      "title": "Magic numbers in business logic",
+      "description": "Business thresholds/rules hardcoded as literal values instead of driven by a Setup table"
+    },
+    "missingSetLoadFields": {
+      "category": "performance",
+      "severity": "low",
+      "title": "Missing SetLoadFields",
+      "description": "Record access without SetLoadFields to limit SQL column selection"
+    },
+    "missingSIFT": {
+      "category": "performance",
+      "severity": "medium",
+      "title": "Missing SIFT index opportunity",
+      "description": "Aggregation query (Count, Sum) that could benefit from a SumIndexFields key"
+    },
+    "missingPermissionSet": {
+      "category": "security",
+      "severity": "high",
+      "title": "Missing permission set coverage",
+      "description": "Objects not covered by any permission set definition"
+    },
+    "legacyErrorPattern": {
+      "category": "errorHandling",
+      "severity": "low",
+      "title": "Legacy Error() instead of ErrorInfo",
+      "description": "Uses Error() with text instead of modern ErrorInfo pattern"
+    },
+    "missingLabels": {
+      "category": "extensibility",
+      "severity": "medium",
+      "title": "Hardcoded user-facing strings",
+      "description": "User-facing text not defined as Label for translation support"
+    },
+    "namingViolation": {
+      "category": "naming",
+      "severity": "low",
+      "title": "Naming convention violation",
+      "description": "Object, field, or file name doesn't follow ArchitecturePlanning.md standards"
+    },
+    "missingEvents": {
+      "category": "extensibility",
+      "severity": "low",
+      "title": "Missing integration/business events",
+      "description": "Key business logic procedures missing event publishers for extensibility"
+    }
+  }
+}
