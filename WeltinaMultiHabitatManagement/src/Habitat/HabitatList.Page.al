@@ -24,12 +24,10 @@ page 58002 "Habitat List"
                 field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the habitat.';
                 }
                 field("Habitat Type"; Rec."Habitat Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the type of habitat environment.';
                 }
                 field("Total Capacity (Sq M)"; Rec."Total Capacity (Sq M)")
                 {

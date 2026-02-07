@@ -17,7 +17,6 @@ page 52021 "Route Cost Component Subpage"
                 field("Component Type"; Rec."Component Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the type of cost component.';
                 }
                 field(Description; Rec.Description)
                 {

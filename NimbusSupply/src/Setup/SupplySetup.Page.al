@@ -26,12 +26,10 @@ page 81000 SupplySetup
                 field("Enable Route Planning"; Rec."Enable Route Planning")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether route planning features are enabled.';
                 }
                 field("Enable Logistics Tracking"; Rec."Enable Logistics Tracking")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether logistics tracking features are enabled.';
                 }
             }
             group(Defaults)
@@ -41,17 +39,14 @@ page 81000 SupplySetup
                 field("Default Route Difficulty"; Rec."Default Route Difficulty")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default route difficulty code to use for new routes.';
                 }
                 field("Default Transport Mode"; Rec."Default Transport Mode")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default transport mode for new shipments.';
                 }
                 field("Auto-Calculate Route Costs"; Rec."Auto-Calculate Route Costs")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether to automatically calculate route costs based on difficulty levels.';
                 }
             }
         }

@@ -22,7 +22,6 @@ page 53012 "Arena Rule Set Setup"
                 field("Arena Type"; Rec."Arena Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies which arena type this rule applies to.';
                 }
                 field("Arena Profile Code"; Rec."Arena Profile Code")
                 {
@@ -42,7 +41,6 @@ page 53012 "Arena Rule Set Setup"
                 field("Rule Category"; Rec."Rule Category")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the category of the rule.';
                 }
                 field("Modifier Value"; Rec."Modifier Value")
                 {

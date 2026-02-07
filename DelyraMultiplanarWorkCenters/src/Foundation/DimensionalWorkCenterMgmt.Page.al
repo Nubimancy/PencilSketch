@@ -18,13 +18,11 @@ page 59000 "Dimensional Work Center Mgmt."
                 field("Code"; Rec.Code)
                 {
                     Caption = 'Code';
-                    ToolTip = 'Specifies the unique code for the dimensional work center.';
                     ApplicationArea = All;
                 }
                 field("Name"; Rec.Name)
                 {
                     Caption = 'Name';
-                    ToolTip = 'Specifies the name of the dimensional work center.';
                     ApplicationArea = All;
                 }
                 field("Time Acceleration Ratio"; Rec."Time Acceleration Ratio")

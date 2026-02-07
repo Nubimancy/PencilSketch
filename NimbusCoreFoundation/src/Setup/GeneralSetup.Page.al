@@ -21,12 +21,10 @@ page 80000 "General Setup"
                 field("Default Climate Zone"; Rec."Default Climate Zone")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default climate zone used when no realm or city override exists.';
                 }
                 field("City Code Mandatory"; Rec."City Code Mandatory")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether a City Code is required on Customer, Vendor, and Location records.';
                 }
             }
             group(Features)
@@ -36,12 +34,10 @@ page 80000 "General Setup"
                 field("Enable Trade Compliance"; Rec."Enable Trade Compliance")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether real-time trade compliance validation is active on sales orders.';
                 }
                 field("Enable Lunar Cycle Alerts"; Rec."Enable Lunar Cycle Alerts")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether lunar cycle business impact alerts are generated automatically.';
                 }
             }
             group(Defaults)
@@ -51,7 +47,6 @@ page 80000 "General Setup"
                 field("Default Guild Type"; Rec."Default Guild Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default guild type assigned to new guilds.';
                 }
             }
         }

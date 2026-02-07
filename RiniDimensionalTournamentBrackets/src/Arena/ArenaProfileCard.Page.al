@@ -19,12 +19,10 @@ page 53000 "Arena Profile Card"
                 field("Code"; Rec."Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique code for the arena.';
                 }
                 field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the arena.';
                 }
                 field("Arena Type"; Rec."Arena Type")
                 {
@@ -34,7 +32,6 @@ page 53000 "Arena Profile Card"
                 field("City Code"; Rec."City Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the city where this arena is located.';
                 }
                 field(Description; Rec.Description)
                 {

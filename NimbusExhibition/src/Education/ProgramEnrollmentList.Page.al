@@ -21,32 +21,26 @@ page 82041 "Program Enrollment List"
                 field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique identifier for this enrollment record.';
                 }
                 field("Program No."; Rec."Program No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the service order number for the educational program.';
                 }
                 field("Session Entry No."; Rec."Session Entry No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the entry number of the program session for this enrollment.';
                 }
                 field("Participant Contact No."; Rec."Participant Contact No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the contact number of the participant enrolled in this session.';
                 }
                 field("Participant Name"; Rec."Participant Name")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the participant enrolled in this session.';
                 }
                 field("Enrollment Date"; Rec."Enrollment Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the date when the participant enrolled in the session.';
                 }
                 field(Status; Rec.Status)
                 {

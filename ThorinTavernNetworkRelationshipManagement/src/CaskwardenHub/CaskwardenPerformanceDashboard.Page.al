@@ -18,7 +18,6 @@ page 63030 "Caskwarden Perf. Dashboard"
                 field("Resource No."; Rec."Resource No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Caskwarden resource number.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {

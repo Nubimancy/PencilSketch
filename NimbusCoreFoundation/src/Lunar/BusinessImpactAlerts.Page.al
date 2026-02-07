@@ -39,12 +39,10 @@ page 80040 "Business Impact Alerts"
                 field("Silvara Phase"; Rec."Silvara Phase")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies Silvara''s phase.';
                 }
                 field("Coprus Phase"; Rec."Coprus Phase")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies Coprus''s phase.';
                 }
                 field(Acknowledged; Rec.Acknowledged)
                 {

@@ -17,7 +17,6 @@ page 50006 "Route Segment FactBox"
             field("Challenge Type"; Rec."Challenge Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the geographic challenge type for this segment.';
             }
             field("Elevation Gain (m)"; Rec."Elevation Gain (m)")
             {

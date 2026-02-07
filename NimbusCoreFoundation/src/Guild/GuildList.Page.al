@@ -24,7 +24,6 @@ page 80010 "Guild List"
                 field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the guild.';
                 }
                 field("Guild Type"; Rec."Guild Type")
                 {
@@ -34,7 +33,6 @@ page 80010 "Guild List"
                 field("City Code"; Rec."City Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the city where this guild is headquartered.';
                 }
                 field("Active Members"; Rec."Active Members")
                 {

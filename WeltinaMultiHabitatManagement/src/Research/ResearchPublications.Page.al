@@ -41,12 +41,10 @@ page 58010 "Research Publications"
                 field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the publication status.';
                 }
                 field("Publication Date"; Rec."Publication Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the publication date.';
                 }
                 field("Expected Publication Date"; Rec."Expected Publication Date")
                 {

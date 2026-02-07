@@ -38,7 +38,6 @@ page 80033 "Compliance Audit Log Page"
                 field("Country/Region Code"; Rec."Country/Region Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the destination realm.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {

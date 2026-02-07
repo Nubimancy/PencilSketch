@@ -20,7 +20,6 @@ page 59007 "Production Demand Planner"
                 field("Entry No."; Rec."Entry No.")
                 {
                     Caption = 'Entry No.';
-                    ToolTip = 'Specifies the entry number.';
                     ApplicationArea = All;
                 }
                 field("Production Order No."; Rec."Production Order No.")

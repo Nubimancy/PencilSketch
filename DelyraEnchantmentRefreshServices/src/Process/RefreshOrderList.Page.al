@@ -19,12 +19,10 @@ page 60011 "Refresh Order List"
                 field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique number for this refresh order.';
                 }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies a description of this refresh order.';
                 }
                 field("Customer No."; Rec."Customer No.")
                 {

@@ -16,12 +16,10 @@ page 81022 "Shipment Line List"
                 field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the line number for this shipment line.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the item number being shipped on this line.';
                 }
                 field(Description; Rec.Description)
                 {
@@ -36,17 +34,14 @@ page 81022 "Shipment Line List"
                 field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unit of measure for the item being shipped.';
                 }
                 field(Weight; Rec.Weight)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the weight of this shipment line.';
                 }
                 field("Line Cost"; Rec."Line Cost")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the cost for this shipment line.';
                 }
             }
         }

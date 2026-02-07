@@ -19,7 +19,6 @@ page 55000 "Broadcast Management Console"
                 field("Message No."; Rec."Message No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique identifier for this broadcast message.';
                 }
                 field("Message Type"; Rec."Message Type")
                 {
@@ -55,17 +54,14 @@ page 55000 "Broadcast Management Console"
                 field("Source Event No."; Rec."Source Event No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the event that triggered this broadcast message.';
                 }
                 field("Related Tournament Code"; Rec."Related Tournament Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the tournament related to this broadcast.';
                 }
                 field("Auto-Generated"; Rec."Auto-Generated")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether this message was automatically generated from an event.';
                     Editable = false;
                 }
             }
@@ -81,7 +77,6 @@ page 55000 "Broadcast Management Console"
                 field("Include Tavern Network"; Rec."Include Tavern Network")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether to distribute this message to the tavern network.';
                 }
             }
             group(MessageContent)
@@ -107,27 +102,22 @@ page 55000 "Broadcast Management Console"
                 field("Total Recipients"; Rec."Total Recipients")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the total number of recipients for this broadcast.';
                 }
                 field("Delivered Count"; Rec."Delivered Count")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the number of successfully delivered messages.';
                 }
                 field("In Transit Count"; Rec."In Transit Count")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the number of messages currently in transit.';
                 }
                 field("Failed Count"; Rec."Failed Count")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the number of messages that failed delivery.';
                 }
                 field("Sent Date Time"; Rec."Sent Date Time")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies when this broadcast message was sent.';
                 }
             }
             part(Recipients; "Broadcast Recipients Subform")

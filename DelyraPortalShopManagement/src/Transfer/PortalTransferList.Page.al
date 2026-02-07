@@ -21,19 +21,16 @@ page 61005 "Portal Transfer List"
                 field("No."; Rec."No.")
                 {
                     Caption = 'No.';
-                    ToolTip = 'Specifies the unique number for this portal transfer order.';
                     ApplicationArea = All;
                 }
                 field("Description"; Rec."Description")
                 {
                     Caption = 'Description';
-                    ToolTip = 'Specifies a description for this transfer order.';
                     ApplicationArea = All;
                 }
                 field("Status"; Rec."Status")
                 {
                     Caption = 'Status';
-                    ToolTip = 'Specifies the current status of the transfer order.';
                     ApplicationArea = All;
                 }
                 field("Origin Location Code"; Rec."Origin Location Code")
@@ -51,13 +48,11 @@ page 61005 "Portal Transfer List"
                 field("Item No."; Rec."Item No.")
                 {
                     Caption = 'Item No.';
-                    ToolTip = 'Specifies the item being transferred.';
                     ApplicationArea = All;
                 }
                 field("Quantity"; Rec."Quantity")
                 {
                     Caption = 'Quantity';
-                    ToolTip = 'Specifies the quantity to transfer.';
                     ApplicationArea = All;
                 }
                 field("Scheduled Date"; Rec."Scheduled Date")

@@ -39,12 +39,10 @@ page 51003 "Scrying Update Card"
                 field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the location that was scried.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the item that was scried.';
                 }
             }
             group(Quantities)

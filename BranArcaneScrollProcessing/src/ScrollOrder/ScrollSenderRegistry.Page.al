@@ -17,7 +17,6 @@ page 51008 "Scroll Sender Registry"
                 field("Code"; Rec."Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique code for the scroll sender.';
                 }
                 field(Name; Rec.Name)
                 {

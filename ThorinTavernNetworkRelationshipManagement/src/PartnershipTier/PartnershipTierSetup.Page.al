@@ -17,12 +17,10 @@ page 63010 "Partnership Tier Setup"
                 field("Code"; Rec."Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique code for this partnership tier.';
                 }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the description of this partnership tier.';
                 }
                 field("Partnership Level"; Rec."Partnership Level")
                 {

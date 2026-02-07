@@ -18,42 +18,34 @@ page 55034 "Hall of Fame"
                 field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique identifier for this Hall of Fame entry.';
                 }
                 field("Entry Type"; Rec."Entry Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the type of Hall of Fame entry.';
                 }
                 field("Inductee Name"; Rec."Inductee Name")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the inductee.';
                 }
                 field("Induction Date"; Rec."Induction Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies when this entry was inducted.';
                 }
                 field("Achievement Summary"; Rec."Achievement Summary")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies a summary of achievements.';
                 }
                 field("Championship Wins"; Rec."Championship Wins")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the number of championships won.';
                 }
                 field("Total Seasons"; Rec."Total Seasons")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the total number of seasons competed.';
                 }
                 field("Featured Entry"; Rec."Featured Entry")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether this is a featured entry.';
                 }
             }
         }

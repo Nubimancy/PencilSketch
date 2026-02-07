@@ -19,12 +19,10 @@ page 64000 "Transport Mode Setup"
                 field("Code"; Rec."Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique code for this transport mode.';
                 }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies a description of the transport mode.';
                 }
                 field("Mode Type"; Rec."Mode Type")
                 {

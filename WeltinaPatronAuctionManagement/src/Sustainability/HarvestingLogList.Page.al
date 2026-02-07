@@ -22,7 +22,6 @@ page 57011 "Harvesting Log List"
                 field("Species Code"; Rec."Species Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the species from which the component was harvested.';
                 }
                 field("Creature Code"; Rec."Creature Code")
                 {
@@ -32,17 +31,14 @@ page 57011 "Harvesting Log List"
                 field("Component Type"; Rec."Component Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the type of component harvested.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the quantity harvested.';
                 }
                 field("Harvest Date"; Rec."Harvest Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the date of harvesting.';
                 }
                 field("Collection Method"; Rec."Collection Method")
                 {

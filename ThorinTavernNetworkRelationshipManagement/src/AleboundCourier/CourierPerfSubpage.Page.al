@@ -32,7 +32,6 @@ page 63043 "Courier Perf. Subpage"
                 field("Quality Verification Pct."; Rec."Quality Verification Pct.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the quality verification compliance rate.';
                 }
                 field("Customer Feedback Score"; Rec."Customer Feedback Score")
                 {
@@ -47,7 +46,6 @@ page 63043 "Courier Perf. Subpage"
                 field("Total Compensation"; Rec."Total Compensation")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the total compensation for the period.';
                 }
                 field("Shared Route Deliveries"; Rec."Shared Route Deliveries")
                 {

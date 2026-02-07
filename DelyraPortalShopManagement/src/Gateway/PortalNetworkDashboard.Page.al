@@ -19,50 +19,42 @@ page 61000 "Portal Network Dashboard"
                 field("Code"; Rec."Code")
                 {
                     Caption = 'Code';
-                    ToolTip = 'Specifies the unique code for the portal gateway.';
                     ApplicationArea = All;
                 }
                 field("Description"; Rec."Description")
                 {
                     Caption = 'Description';
-                    ToolTip = 'Specifies the description of the portal gateway.';
                     ApplicationArea = All;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
                     Caption = 'Location Code';
-                    ToolTip = 'Specifies the location where this portal gateway is installed.';
                     ApplicationArea = All;
                 }
                 field("Status"; Rec."Status")
                 {
                     Caption = 'Status';
-                    ToolTip = 'Specifies the current operational status of the gateway.';
                     ApplicationArea = All;
                     StyleExpr = StatusStyle;
                 }
                 field("Max Transfers Per Hour"; Rec."Max Transfers Per Hour")
                 {
                     Caption = 'Max Transfers Per Hour';
-                    ToolTip = 'Specifies the maximum number of transfers this gateway can handle per hour.';
                     ApplicationArea = All;
                 }
                 field("Current Hour Transfers"; Rec."Current Hour Transfers")
                 {
                     Caption = 'Current Hour Transfers';
-                    ToolTip = 'Specifies the number of transfers scheduled in the current hour.';
                     ApplicationArea = All;
                 }
                 field("Next Maintenance Date"; Rec."Next Maintenance Date")
                 {
                     Caption = 'Next Maintenance Date';
-                    ToolTip = 'Specifies the scheduled date for the next maintenance.';
                     ApplicationArea = All;
                 }
                 field("Total Transfers"; Rec."Total Transfers")
                 {
                     Caption = 'Total Transfers';
-                    ToolTip = 'Specifies the total number of transfers processed by this gateway.';
                     ApplicationArea = All;
                 }
             }

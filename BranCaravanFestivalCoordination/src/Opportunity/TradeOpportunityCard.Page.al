@@ -95,7 +95,6 @@ page 52031 "Trade Opportunity Card"
                 field("Demand Level"; Rec."Demand Level")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the demand level at the target city.';
                 }
             }
             group(Timeline)

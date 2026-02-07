@@ -24,7 +24,6 @@ page 80001 "City List"
                 field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the city.';
                 }
                 field("Country/Region Code"; Rec."Country/Region Code")
                 {

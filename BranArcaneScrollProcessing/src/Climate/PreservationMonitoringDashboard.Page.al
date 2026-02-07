@@ -28,12 +28,10 @@ page 51005 "Preservation Monitor Dashboard"
                 field("Preservation Type"; Rec."Preservation Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the type of preservation spell applied.';
                 }
                 field("Climate Zone Code"; Rec."Climate Zone Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the climate zone of the storage location.';
                 }
                 field("Is Climate Compatible"; Rec."Is Climate Compatible")
                 {

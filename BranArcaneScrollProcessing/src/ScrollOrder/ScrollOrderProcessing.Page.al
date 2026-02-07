@@ -23,7 +23,6 @@ page 51006 "Scroll Order Processing"
                 field("Scroll Received Date"; Rec."Scroll Received Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the date the scroll was received.';
                 }
                 field("Sender Code"; Rec."Sender Code")
                 {

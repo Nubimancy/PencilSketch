@@ -32,7 +32,6 @@ page 58001 "Habitat Configuration Setup"
                 field("Habitat Type"; Rec."Habitat Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the type of habitat environment.';
                 }
                 field("Climate Zone"; Rec."Climate Zone")
                 {
@@ -42,7 +41,6 @@ page 58001 "Habitat Configuration Setup"
                 field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the BC Location associated with this habitat.';
                 }
             }
             group(EnvironmentalRequirements)
@@ -133,7 +131,6 @@ page 58001 "Habitat Configuration Setup"
                 field("Next Maintenance Date"; Rec."Next Maintenance Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the next scheduled maintenance date.';
                 }
             }
         }

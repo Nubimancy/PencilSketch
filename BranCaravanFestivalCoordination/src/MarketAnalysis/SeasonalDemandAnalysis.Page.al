@@ -18,7 +18,6 @@ page 52002 "Seasonal Demand Analysis"
                 field("City Code"; Rec."City Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the city for this seasonal pattern.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {

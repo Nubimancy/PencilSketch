@@ -29,7 +29,6 @@ page 51007 "Scroll Order Card"
                 field("Scroll Received Time"; Rec."Scroll Received Time")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the time the scroll was received.';
                 }
                 field("Sender Code"; Rec."Sender Code")
                 {
@@ -39,7 +38,6 @@ page 51007 "Scroll Order Card"
                 field("Source Realm"; Rec."Source Realm")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the realm the scroll was sent from.';
                 }
                 field(Priority; Rec.Priority)
                 {

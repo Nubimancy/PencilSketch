@@ -23,7 +23,6 @@ page 80011 "Guild Card"
                 field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the guild.';
                 }
                 field("Guild Type"; Rec."Guild Type")
                 {
@@ -38,12 +37,10 @@ page 80011 "Guild Card"
                 field("City Code"; Rec."City Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the city where this guild is headquartered.';
                 }
                 field("Country/Region Code"; Rec."Country/Region Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the realm this guild operates in.';
                 }
                 field("Established Date"; Rec."Established Date")
                 {

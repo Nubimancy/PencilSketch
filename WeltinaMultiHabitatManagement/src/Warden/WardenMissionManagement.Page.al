@@ -52,12 +52,10 @@ page 58008 "Warden Mission Management"
                 field("Planned Start Date"; Rec."Planned Start Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the planned start date.';
                 }
                 field("Planned End Date"; Rec."Planned End Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the planned end date.';
                 }
                 field("Mission Status2"; Rec."Mission Status")
                 {

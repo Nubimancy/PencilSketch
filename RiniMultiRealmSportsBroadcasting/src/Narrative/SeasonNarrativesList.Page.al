@@ -18,12 +18,10 @@ page 55031 "Season Narratives List"
                 field("Narrative Code"; Rec."Narrative Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique identifier for this season narrative.';
                 }
                 field(Title; Rec.Title)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the title of this narrative.';
                 }
                 field("Narrative Type"; Rec."Narrative Type")
                 {
@@ -33,17 +31,14 @@ page 55031 "Season Narratives List"
                 field("Primary Fighter Code"; Rec."Primary Fighter Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the primary fighter in this narrative.';
                 }
                 field("Secondary Fighter Code"; Rec."Secondary Fighter Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the secondary fighter (for rivalries).';
                 }
                 field("Fan Engagement Score"; Rec."Fan Engagement Score")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the fan engagement score for this narrative.';
                 }
                 field(Trending; Rec.Trending)
                 {

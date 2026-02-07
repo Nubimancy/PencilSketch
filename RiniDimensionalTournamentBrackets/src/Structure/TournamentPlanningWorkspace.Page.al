@@ -20,17 +20,14 @@ page 53010 "Tournament Planning Workspace"
                 field("Code"; Rec."Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique code for the tournament template.';
                 }
                 field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the tournament template.';
                 }
                 field("Arena Type"; Rec."Arena Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies which arena type this template is designed for.';
                 }
                 field("Bracket Format"; Rec."Bracket Format")
                 {

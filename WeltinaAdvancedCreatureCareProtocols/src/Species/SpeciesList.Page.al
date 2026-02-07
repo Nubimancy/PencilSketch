@@ -19,17 +19,14 @@ page 56001 "Species List"
                 field("Species Code"; Rec."Species Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique code identifying the species.';
                 }
                 field("Species Name"; Rec."Species Name")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the common name of the species.';
                 }
                 field("Diet Type"; Rec."Diet Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the dietary classification for this species.';
                 }
                 field("Conservation Priority"; Rec."Conservation Priority")
                 {
@@ -39,7 +36,6 @@ page 56001 "Species List"
                 field("Endangered Status"; Rec."Endangered Status")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether the species is considered endangered.';
                 }
                 field("Avg. Lifespan (Years)"; Rec."Avg. Lifespan (Years)")
                 {
@@ -49,7 +45,6 @@ page 56001 "Species List"
                 field("Origin Region Code"; Rec."Origin Region Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the region code where this species originates.';
                 }
             }
         }

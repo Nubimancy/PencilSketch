@@ -28,7 +28,6 @@ page 82021 "Facility Card"
                 field("Facility Type"; Rec."Facility Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the type of facility (Arena, Preserve, Workshop, Classroom, Venue).';
                 }
                 field(Active; Rec.Active)
                 {
@@ -48,28 +47,23 @@ page 82021 "Facility Card"
                 field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the location code for the facility.';
                 }
                 field(Capacity; Rec.Capacity)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the maximum capacity of the facility.';
                 }
                 field("Daily Rate"; Rec."Daily Rate")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the daily rental rate for the facility.';
                 }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies additional details about the facility.';
                     MultiLine = true;
                 }
                 field("Maintenance Schedule"; Rec."Maintenance Schedule")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the maintenance schedule for the facility.';
                 }
             }
         }

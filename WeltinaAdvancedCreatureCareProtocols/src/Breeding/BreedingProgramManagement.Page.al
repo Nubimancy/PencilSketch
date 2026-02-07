@@ -39,7 +39,6 @@ page 56007 "Breeding Program Management"
                 field("Mating Date"; Rec."Mating Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the date of the mating event.';
                 }
                 field("Expected Hatch Date"; Rec."Expected Hatch Date")
                 {
@@ -49,7 +48,6 @@ page 56007 "Breeding Program Management"
                 field("Actual Hatch Date"; Rec."Actual Hatch Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the actual hatch or birth date.';
                 }
                 field("Genetic Diversity Score"; Rec."Genetic Diversity Score")
                 {
@@ -64,7 +62,6 @@ page 56007 "Breeding Program Management"
                 field("Offspring Count"; Rec."Offspring Count")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the number of offspring produced.';
                 }
                 field("Medical Clearance A"; Rec."Medical Clearance A")
                 {

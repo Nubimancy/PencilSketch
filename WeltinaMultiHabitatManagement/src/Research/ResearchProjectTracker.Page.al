@@ -42,7 +42,6 @@ page 58009 "Research Project Tracker"
                 field("Species Focus"; Rec."Species Focus")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the species being studied.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {

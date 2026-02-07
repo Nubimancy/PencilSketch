@@ -21,17 +21,14 @@ page 53011 "Tournament Template Card"
                 field("Code"; Rec."Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique code for the tournament template.';
                 }
                 field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the tournament template.';
                 }
                 field("Arena Type"; Rec."Arena Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies which arena type this template is designed for.';
                 }
                 field("Arena Profile Code"; Rec."Arena Profile Code")
                 {
@@ -87,7 +84,6 @@ page 53011 "Tournament Template Card"
                 field("Combat Style Filter"; Rec."Combat Style Filter")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies combat style requirements or restrictions.';
                 }
                 field("Season Code"; Rec."Season Code")
                 {

@@ -25,56 +25,47 @@ page 61006 "Portal Pickup Scheduling"
                 field("Customer No."; Rec."Customer No.")
                 {
                     Caption = 'Customer No.';
-                    ToolTip = 'Specifies the customer for this pickup appointment.';
                     ApplicationArea = All;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
                     Caption = 'Location Code';
-                    ToolTip = 'Specifies the location for pickup.';
                     ApplicationArea = All;
                 }
                 field("Item No."; Rec."Item No.")
                 {
                     Caption = 'Item No.';
-                    ToolTip = 'Specifies the item for pickup.';
                     ApplicationArea = All;
                 }
                 field("Quantity"; Rec."Quantity")
                 {
                     Caption = 'Quantity';
-                    ToolTip = 'Specifies the quantity for pickup.';
                     ApplicationArea = All;
                 }
                 field("Pickup Date"; Rec."Pickup Date")
                 {
                     Caption = 'Pickup Date';
-                    ToolTip = 'Specifies the scheduled pickup date.';
                     ApplicationArea = All;
                 }
                 field("Pickup Time"; Rec."Pickup Time")
                 {
                     Caption = 'Pickup Time';
-                    ToolTip = 'Specifies the scheduled pickup time.';
                     ApplicationArea = All;
                 }
                 field("Status"; Rec."Status")
                 {
                     Caption = 'Status';
-                    ToolTip = 'Specifies the current status of the pickup.';
                     ApplicationArea = All;
                     StyleExpr = PickupStatusStyle;
                 }
                 field("Transfer Order No."; Rec."Transfer Order No.")
                 {
                     Caption = 'Transfer Order No.';
-                    ToolTip = 'Specifies the portal transfer order for this pickup.';
                     ApplicationArea = All;
                 }
                 field("Notes"; Rec."Notes")
                 {
                     Caption = 'Notes';
-                    ToolTip = 'Specifies any notes for this pickup appointment.';
                     ApplicationArea = All;
                 }
             }

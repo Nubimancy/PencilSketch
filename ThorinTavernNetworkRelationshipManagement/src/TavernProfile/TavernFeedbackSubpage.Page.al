@@ -16,7 +16,6 @@ page 63003 "Tavern Feedback Subpage"
                 field("Feedback Date"; Rec."Feedback Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the date this feedback was received.';
                 }
                 field("Feedback Type"; Rec."Feedback Type")
                 {

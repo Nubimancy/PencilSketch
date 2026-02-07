@@ -24,7 +24,6 @@ page 58000 "Habitat Management Dashboard"
                 field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the habitat.';
                 }
                 field("Habitat Type"; Rec."Habitat Type")
                 {

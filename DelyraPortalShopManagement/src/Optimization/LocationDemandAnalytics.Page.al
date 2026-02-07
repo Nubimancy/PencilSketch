@@ -24,7 +24,6 @@ page 61007 "Location Demand Analytics"
                 field("Location Code"; Rec."Location Code")
                 {
                     Caption = 'Location Code';
-                    ToolTip = 'Specifies the location for this demand profile.';
                     ApplicationArea = All;
                 }
                 field("Item Category Code"; Rec."Item Category Code")

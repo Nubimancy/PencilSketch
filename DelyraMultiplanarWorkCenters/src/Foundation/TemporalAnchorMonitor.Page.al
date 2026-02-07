@@ -18,7 +18,6 @@ page 59002 "Temporal Anchor Monitor"
                 field("Entry No."; Rec."Entry No.")
                 {
                     Caption = 'Entry No.';
-                    ToolTip = 'Specifies the entry number.';
                     ApplicationArea = All;
                 }
                 field("Dimensional Work Center"; Rec."Dimensional Work Center")

@@ -49,7 +49,6 @@ page 64020 "Event Supply Management"
                 field("Customer Name"; Rec."Customer Name")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the customer name.';
                 }
                 field("Contact Person"; Rec."Contact Person")
                 {
@@ -59,7 +58,6 @@ page 64020 "Event Supply Management"
                 field("Contact Email"; Rec."Contact Email")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the contact email.';
                 }
             }
             group(EventDetails)

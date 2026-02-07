@@ -22,7 +22,6 @@ page 52032 "Competitive Intelligence List"
                 field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the item category.';
                 }
                 field("Competitor Name"; Rec."Competitor Name")
                 {

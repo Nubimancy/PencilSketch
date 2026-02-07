@@ -26,22 +26,18 @@ page 56006 "Health Monitoring Dashboard"
                 field("Resource No."; Rec."Resource No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the resource number of the creature.';
                 }
                 field("Species Code"; Rec."Species Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the species of the creature.';
                 }
                 field("Observation Date"; Rec."Observation Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the date of the health observation.';
                 }
                 field("Health Status"; Rec."Health Status")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the health status observed.';
                 }
                 field("Condition Observed"; Rec."Condition Observed")
                 {
@@ -56,17 +52,14 @@ page 56006 "Health Monitoring Dashboard"
                 field("Injury Reported"; Rec."Injury Reported")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether an injury was reported.';
                 }
                 field("Lunar Phase"; Rec."Lunar Phase")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the lunar phase at the time of observation.';
                 }
                 field("Observer"; Rec."Observer")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the person who recorded this observation.';
                 }
             }
         }

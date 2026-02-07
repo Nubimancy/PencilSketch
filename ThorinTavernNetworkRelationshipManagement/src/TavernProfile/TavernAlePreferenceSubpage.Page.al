@@ -16,7 +16,6 @@ page 63002 "Tavern Ale Preference Subpage"
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the ale item number.';
                 }
                 field("Preference Type"; Rec."Preference Type")
                 {

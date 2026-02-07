@@ -17,7 +17,6 @@ page 59003 "Temporal Production Scheduler"
                 field("Entry No."; Rec."Entry No.")
                 {
                     Caption = 'Entry No.';
-                    ToolTip = 'Specifies the entry number.';
                     ApplicationArea = All;
                 }
                 field("Production Order No."; Rec."Production Order No.")

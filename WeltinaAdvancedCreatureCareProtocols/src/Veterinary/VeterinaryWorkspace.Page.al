@@ -24,17 +24,14 @@ page 56005 "Veterinary Workspace"
                 field("Resource No."; Rec."Resource No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the resource number of the creature.';
                 }
                 field("Species Code"; Rec."Species Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the species of the creature.';
                 }
                 field("Examination Date"; Rec."Examination Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the date of the veterinary examination.';
                 }
                 field("Examination Type"; Rec."Examination Type")
                 {
@@ -44,17 +41,14 @@ page 56005 "Veterinary Workspace"
                 field("Veterinarian"; Rec."Veterinarian")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the veterinarian who conducted the examination.';
                 }
                 field("Diagnosis"; Rec."Diagnosis")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the diagnosis from the examination.';
                 }
                 field("Treatment Plan"; Rec."Treatment Plan")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the treatment plan prescribed.';
                 }
                 field("Treatment Status"; Rec."Treatment Status")
                 {
@@ -64,17 +58,14 @@ page 56005 "Veterinary Workspace"
                 field("Follow-up Date"; Rec."Follow-up Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the scheduled follow-up date.';
                 }
                 field("Medical Clearance Granted"; Rec."Medical Clearance Granted")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether medical clearance was granted.';
                 }
                 field("Health Status After"; Rec."Health Status After")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the health status after the examination.';
                 }
             }
         }

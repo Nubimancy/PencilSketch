@@ -18,7 +18,6 @@ page 59005 "Cross-Dim. Quality Dashboard"
                 field("Entry No."; Rec."Entry No.")
                 {
                     Caption = 'Entry No.';
-                    ToolTip = 'Specifies the entry number.';
                     ApplicationArea = All;
                 }
                 field("Production Order No."; Rec."Production Order No.")

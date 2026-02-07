@@ -17,12 +17,10 @@ page 51004 "Scrying Service Provider List"
                 field("Code"; Rec."Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique code for the scrying service provider.';
                 }
                 field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the scrying service provider.';
                 }
                 field("Accuracy Rating"; Rec."Accuracy Rating")
                 {

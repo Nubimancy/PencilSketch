@@ -23,7 +23,6 @@ page 64022 "Event Supply Delivery List"
                 field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the line number.';
                 }
                 field("Item No."; Rec."Item No.")
                 {

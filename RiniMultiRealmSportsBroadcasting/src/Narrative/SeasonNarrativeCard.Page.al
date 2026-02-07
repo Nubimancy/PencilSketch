@@ -18,7 +18,6 @@ page 55032 "Season Narrative Card"
                 field("Narrative Code"; Rec."Narrative Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique identifier for this season narrative.';
                 }
                 field("Narrative Type"; Rec."Narrative Type")
                 {
@@ -53,17 +52,14 @@ page 55032 "Season Narrative Card"
                 field("Secondary Fighter Code"; Rec."Secondary Fighter Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the secondary fighter (for rivalries).';
                 }
                 field("Season Code"; Rec."Season Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the season this narrative belongs to.';
                 }
                 field("Tournament Code"; Rec."Tournament Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the tournament related to this narrative.';
                 }
             }
             group(StoryDetails)
@@ -95,7 +91,6 @@ page 55032 "Season Narrative Card"
                 field("Match Count"; Rec."Match Count")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the number of matches in this narrative.';
                 }
                 field("Win-Loss Record"; Rec."Win-Loss Record")
                 {
@@ -105,17 +100,14 @@ page 55032 "Season Narrative Card"
                 field("Avg Score Differential"; Rec."Avg Score Differential")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the average score differential in matches.';
                 }
                 field("Fan Engagement Score"; Rec."Fan Engagement Score")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the fan engagement score for this narrative.';
                 }
                 field(Trending; Rec.Trending)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether this narrative is currently trending.';
                 }
                 field("Promotional Priority"; Rec."Promotional Priority")
                 {
@@ -130,12 +122,10 @@ page 55032 "Season Narrative Card"
                 field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies when this narrative began.';
                 }
                 field("Last Update Date"; Rec."Last Update Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies when this narrative was last updated.';
                 }
             }
         }

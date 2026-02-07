@@ -17,18 +17,15 @@ page 51001 "Preservation Requirement Setup"
                 field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the entry number for this preservation requirement.';
                     Visible = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the item that requires preservation.';
                 }
                 field("Climate Zone Code"; Rec."Climate Zone Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the climate zone this preservation requirement applies to.';
                 }
                 field("Preservation Type"; Rec."Preservation Type")
                 {
@@ -63,7 +60,6 @@ page 51001 "Preservation Requirement Setup"
                 field("Material Cost Per Unit"; Rec."Material Cost Per Unit")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the cost of preservation materials per unit per month.';
                 }
             }
         }

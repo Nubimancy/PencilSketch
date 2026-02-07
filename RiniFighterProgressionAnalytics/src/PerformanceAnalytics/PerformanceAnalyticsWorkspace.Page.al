@@ -69,7 +69,6 @@ page 54001 "Perf. Analytics Workspace"
                 field(Win; Rec.Win)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether this match was a win.';
                 }
                 field("Technique Used"; Rec."Technique Used")
                 {

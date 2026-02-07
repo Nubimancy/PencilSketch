@@ -19,57 +19,46 @@ page 83040 "Custom Order List"
                 field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique identifier for the custom order.';
                 }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies a description of the custom order.';
                 }
                 field("Customer No."; Rec."Customer No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the customer number for this custom order.';
                 }
                 field("Customer Name"; Rec."Customer Name")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the customer.';
                 }
                 field("Order Status"; Rec."Order Status")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the current status of the custom order.';
                 }
                 field("Order Date"; Rec."Order Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the date when the order was placed.';
                 }
                 field("Requested Delivery Date"; Rec."Requested Delivery Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the delivery date requested by the customer.';
                 }
                 field("Quoted Price"; Rec."Quoted Price")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the price quoted to the customer for this order.';
                 }
                 field("Approval Status"; Rec."Approval Status")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the approval status of the custom order.';
                 }
                 field("Deposit Received"; Rec."Deposit Received")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether the deposit has been received from the customer.';
                 }
                 field("Production Order No."; Rec."Production Order No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the production order number linked to this custom order.';
                 }
             }
         }

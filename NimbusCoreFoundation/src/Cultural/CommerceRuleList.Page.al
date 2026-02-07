@@ -27,7 +27,6 @@ page 80020 "Commerce Rule List"
                 field("Rule Type"; Rec."Rule Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the type of commerce rule.';
                 }
                 field(Description; Rec.Description)
                 {

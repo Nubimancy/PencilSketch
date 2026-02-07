@@ -34,22 +34,18 @@ page 81010 RouteList
                 field("Origin Location Code"; Rec."Origin Location Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the origin location for the route.';
                 }
                 field("Destination Location Code"; Rec."Destination Location Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the destination location for the route.';
                 }
                 field("Origin City Code"; Rec."Origin City Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the origin city for the route.';
                 }
                 field("Destination City Code"; Rec."Destination City Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the destination city for the route.';
                 }
                 field("Distance (km)"; Rec."Distance (km)")
                 {
@@ -64,27 +60,22 @@ page 81010 RouteList
                 field("Difficulty Level"; Rec."Difficulty Level")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the difficulty level of the route, affecting cost and transit time.';
                 }
                 field("Transport Mode"; Rec."Transport Mode")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the primary transport mode for the route.';
                 }
                 field("Seasonal Availability"; Rec."Seasonal Availability")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether the route is only available seasonally.';
                 }
                 field(Active; Rec.Active)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether the route is active and can be used.';
                 }
                 field("No. of Segments"; Rec."No. of Segments")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the number of segments in the route.';
                 }
             }
         }

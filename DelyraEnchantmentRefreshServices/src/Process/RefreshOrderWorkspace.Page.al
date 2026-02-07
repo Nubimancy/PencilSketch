@@ -20,32 +20,26 @@ page 60010 "Refresh Order Workspace"
                 field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique number for this refresh order.';
                 }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies a description of this refresh order.';
                 }
                 field("Customer No."; Rec."Customer No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the customer who requested this refresh.';
                 }
                 field("Customer Name"; Rec."Customer Name")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the customer.';
                 }
                 field("Service Item No."; Rec."Service Item No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the service item to be refreshed.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the item being refreshed.';
                 }
                 field("Service Contract No."; Rec."Service Contract No.")
                 {

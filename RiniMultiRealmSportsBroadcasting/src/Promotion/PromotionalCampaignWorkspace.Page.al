@@ -19,22 +19,18 @@ page 55010 "Promotional Campaign Workspace"
                 field("Campaign No."; Rec."Campaign No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique identifier for this promotional campaign.';
                 }
                 field("Campaign Name"; Rec."Campaign Name")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of this promotional campaign.';
                 }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies a description of this promotional campaign.';
                 }
                 field("Campaign Type"; Rec."Campaign Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the type of promotional campaign.';
                 }
                 field(Status; Rec.Status)
                 {
@@ -60,12 +56,10 @@ page 55010 "Promotional Campaign Workspace"
                 field("Start Date"; Rec."Start Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the start date for this campaign.';
                 }
                 field("End Date"; Rec."End Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the end date for this campaign.';
                 }
             }
             group(RelatedContent)
@@ -75,12 +69,10 @@ page 55010 "Promotional Campaign Workspace"
                 field("Related Event No."; Rec."Related Event No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the event this campaign promotes.';
                 }
                 field("Related Tournament Code"; Rec."Related Tournament Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the tournament this campaign promotes.';
                 }
             }
             group(PromotionContent)
@@ -107,12 +99,10 @@ page 55010 "Promotional Campaign Workspace"
                 field("Include Tavern Network"; Rec."Include Tavern Network")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether to distribute via tavern network.';
                 }
                 field("Tavern Watch Party"; Rec."Tavern Watch Party")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether this campaign includes tavern watch parties.';
                 }
             }
             group(CulturalValidation)
@@ -122,13 +112,11 @@ page 55010 "Promotional Campaign Workspace"
                 field("Cultural Validation Status"; Rec."Cultural Validation Status")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether this campaign passed cultural validation.';
                     Editable = false;
                 }
                 field("Validation Notes"; Rec."Validation Notes")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies notes from cultural validation.';
                     Editable = false;
                     MultiLine = true;
                 }

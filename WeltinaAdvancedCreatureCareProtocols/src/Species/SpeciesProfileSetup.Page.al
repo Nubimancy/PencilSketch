@@ -19,37 +19,30 @@ page 56000 "Species Profile Setup"
                 field("Species Code"; Rec."Species Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique code identifying the species.';
                 }
                 field("Species Name"; Rec."Species Name")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the common name of the species.';
                 }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies a description of the species.';
                 }
                 field("Conservation Priority"; Rec."Conservation Priority")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the conservation priority level aligned with IUCN Red List categories.';
                 }
                 field("Endangered Status"; Rec."Endangered Status")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether the species is considered endangered.';
                 }
                 field("Critical Population Threshold"; Rec."Critical Population Threshold")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the minimum population count before the species is flagged as critically low.';
                 }
                 field("Origin Region Code"; Rec."Origin Region Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the region code where this species originates.';
                 }
             }
             group(Environment)
@@ -59,7 +52,6 @@ page 56000 "Species Profile Setup"
                 field("Habitat Requirements"; Rec."Habitat Requirements")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the habitat needs for this species.';
                 }
                 field("Min. Temperature (C)"; Rec."Min. Temperature (C)")
                 {
@@ -84,12 +76,10 @@ page 56000 "Species Profile Setup"
                 field("Light Requirements"; Rec."Light Requirements")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the lighting needs for this species.';
                 }
                 field("Terrain Type"; Rec."Terrain Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the preferred terrain type for this species.';
                 }
             }
             group(Biology)
@@ -99,17 +89,14 @@ page 56000 "Species Profile Setup"
                 field("Diet Type"; Rec."Diet Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the dietary classification for this species.';
                 }
                 field("Social Behavior"; Rec."Social Behavior")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the social behavioral traits of this species.';
                 }
                 field("Known Health Risks"; Rec."Known Health Risks")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies known health risks associated with this species.';
                 }
                 field("Avg. Lifespan (Years)"; Rec."Avg. Lifespan (Years)")
                 {
@@ -144,12 +131,10 @@ page 56000 "Species Profile Setup"
                 field("Lunar Sensitivity"; Rec."Lunar Sensitivity")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the lunar cycle sensitivity profile for this species.';
                 }
                 field("Lunar Sensitive Moon"; Rec."Lunar Sensitive Moon")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies which moon phase most affects this species behavior.';
                 }
             }
         }

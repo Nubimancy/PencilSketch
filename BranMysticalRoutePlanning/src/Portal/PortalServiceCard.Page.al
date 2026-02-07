@@ -21,17 +21,14 @@ page 50007 "Portal Service Card"
                 field("Code"; Rec."Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique code for this portal service.';
                 }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies a description of this portal service.';
                 }
                 field("Provider Name"; Rec."Provider Name")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the name of the portal service provider.';
                 }
                 field(Status; Rec.Status)
                 {

@@ -18,7 +18,6 @@ page 59004 "Dimensional Transit Tracker"
                 field("Entry No."; Rec."Entry No.")
                 {
                     Caption = 'Entry No.';
-                    ToolTip = 'Specifies the entry number.';
                     ApplicationArea = All;
                 }
                 field("Dimensional Work Center"; Rec."Dimensional Work Center")

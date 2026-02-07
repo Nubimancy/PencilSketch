@@ -22,12 +22,10 @@ page 63020 "Ale Curation Workspace"
                 field("Customer No."; Rec."Customer No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the tavern customer number.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the recommended ale item number.';
                 }
                 field("Recommendation Type"; Rec."Recommendation Type")
                 {
@@ -37,7 +35,6 @@ page 63020 "Ale Curation Workspace"
                 field("Recommendation Date"; Rec."Recommendation Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the date this recommendation was generated.';
                 }
                 field(Status; Rec.Status)
                 {

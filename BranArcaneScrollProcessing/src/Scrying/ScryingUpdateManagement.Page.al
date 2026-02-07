@@ -34,12 +34,10 @@ page 51002 "Scrying Update Management"
                 field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the location that was scried.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the item that was scried.';
                 }
                 field("System Quantity"; Rec."System Quantity")
                 {
@@ -66,12 +64,10 @@ page 51002 "Scrying Update Management"
                 field("Update Status"; Rec."Update Status")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the processing status of this scrying update.';
                 }
                 field("Adjustment Posted"; Rec."Adjustment Posted")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether the inventory adjustment has been posted.';
                 }
             }
         }

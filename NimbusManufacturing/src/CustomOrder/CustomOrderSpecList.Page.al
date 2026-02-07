@@ -17,38 +17,31 @@ page 83042 "Custom Order Spec List"
                 field("Line No."; Rec."Line No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the line number for this specification.';
                     Visible = false;
                 }
                 field("Specification Type"; Rec."Specification Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the type of specification for this line.';
                 }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies a description of this specification.';
                 }
                 field(Value; Rec.Value)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value or details of this specification.';
                 }
                 field(Mandatory; Rec.Mandatory)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether this specification is mandatory for the order.';
                 }
                 field(Verified; Rec.Verified)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether this specification has been verified.';
                 }
                 field("Verified Date"; Rec."Verified Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the date when this specification was verified.';
                 }
             }
         }

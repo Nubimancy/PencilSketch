@@ -18,7 +18,6 @@ page 60000 "Enchantment Type Setup"
                 field("Code"; Rec."Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique code for this enchantment type.';
                 }
                 field(Description; Rec.Description)
                 {

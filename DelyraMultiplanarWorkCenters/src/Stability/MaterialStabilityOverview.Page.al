@@ -19,7 +19,6 @@ page 59006 "Material Stability Overview"
                 field("Entry No."; Rec."Entry No.")
                 {
                     Caption = 'Entry No.';
-                    ToolTip = 'Specifies the entry number.';
                     ApplicationArea = All;
                 }
                 field("Item No."; Rec."Item No.")

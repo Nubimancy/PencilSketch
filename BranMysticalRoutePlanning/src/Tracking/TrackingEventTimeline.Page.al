@@ -32,7 +32,6 @@ page 50008 "Tracking Event Timeline"
                 field("Event Type"; Rec."Event Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the type of tracking event.';
                     StyleExpr = EventTypeStyle;
                 }
                 field("Location Name"; Rec."Location Name")

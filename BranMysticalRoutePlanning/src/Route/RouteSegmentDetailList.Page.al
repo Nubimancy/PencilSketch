@@ -21,17 +21,14 @@ page 50005 "Route Segment Detail List"
                 field("Segment No."; Rec."Segment No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the segment number within the route.';
                 }
                 field("From Location Code"; Rec."From Location Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the starting location for this segment.';
                 }
                 field("To Location Code"; Rec."To Location Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the ending location for this segment.';
                 }
                 field("Distance (km)"; Rec."Distance (km)")
                 {
@@ -41,29 +38,24 @@ page 50005 "Route Segment Detail List"
                 field("Transport Mode"; Rec."Transport Mode")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the transport mode for this segment.';
                 }
                 field("Challenge Type"; Rec."Challenge Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the geographic challenge type for this segment.';
                 }
                 field("Difficulty Score"; Rec."Difficulty Score")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the calculated difficulty score for this segment.';
                     StyleExpr = DifficultyStyle;
                 }
                 field("Difficulty Level"; Rec."Difficulty Level")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the difficulty level derived from the difficulty score.';
                     StyleExpr = DifficultyStyle;
                 }
                 field("Lunar Adjusted Difficulty"; Rec."Lunar Adjusted Difficulty")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the difficulty level adjusted for lunar cycle dangers.';
                     StyleExpr = LunarDifficultyStyle;
                 }
                 field("Adjusted Transit Time (Hours)"; Rec."Adjusted Transit Time (Hours)")
@@ -74,7 +66,6 @@ page 50005 "Route Segment Detail List"
                 field("Estimated Cost"; Rec."Estimated Cost")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the estimated cost for traversing this segment.';
                 }
                 field("Customs Required"; Rec."Customs Required")
                 {
@@ -84,7 +75,6 @@ page 50005 "Route Segment Detail List"
                 field("Lunar Warning"; Rec."Lunar Warning")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies any lunar cycle warning applicable to this segment.';
                     Style = Attention;
                 }
             }

@@ -47,7 +47,6 @@ page 57050 "Standing Order List"
                 field("Delivery Frequency"; Rec."Delivery Frequency")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the delivery frequency.';
                 }
                 field("Next Delivery Date"; Rec."Next Delivery Date")
                 {

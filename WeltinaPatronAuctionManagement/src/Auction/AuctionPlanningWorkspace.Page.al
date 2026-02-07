@@ -24,7 +24,6 @@ page 57020 "Auction Planning Workspace"
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the description of the auction event.';
                 }
                 field("Auction Date"; Rec."Auction Date")
                 {

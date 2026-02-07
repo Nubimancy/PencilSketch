@@ -22,7 +22,6 @@ page 58003 "Habitat Condition Log"
                 field("Habitat Code"; Rec."Habitat Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the habitat being monitored.';
                 }
                 field("Log Date"; Rec."Log Date")
                 {

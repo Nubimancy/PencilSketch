@@ -98,7 +98,6 @@ page 62041 "Barrel Lifecycle Card"
                 field("Last Measurement Date"; Rec."Last Measurement Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the date of the last preservation measurement.';
                 }
             }
             group(Retirement)
