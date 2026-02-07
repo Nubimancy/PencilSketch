@@ -1,160 +1,225 @@
 # Nubimancy Code Improvement Instructions for Autonomous Agents
 
-## Overview
+---
+## CRITICAL: Context Compaction Protocol
 
-This document provides step-by-step instructions for agents improving the Nubimancy multi-hero ERP system based on architectural reviews. The project consists of 20 Business Central AL extensions with 701 files that have been reviewed, generating 108 detailed review reports with categorized findings.
+**BEFORE proceeding after any context compaction/summarization:**
+1. Re-read this entire instruction file
+2. Re-read `improvement-progress.json`
+3. Check `git status` / `git diff` for uncommitted work from previous sessions
+4. Do NOT rely on summarized context — always refresh from source files
 
-**Project Structure:**
-- **AppSource Extensions (4):** NimbusCoreFoundation, NimbusSupply, NimbusExhibition, NimbusManufacturing
-- **Hero PTEs (16):** Bran (3), Rini (3), Weltina (3), Delyra (3), Thorin (3), + 1 special
-- **Total Files Reviewed:** 701 AL files across 108 modules
-- **Review Location:** `C:\Work\nubi-ado\private\NubimancyPencilSketch\.docs\Reviewing\`
-- **Improvement Tracking:** `improvement-progress.json` in `.docs\Improving\` folder
-- **Progress Script:** `Get-ImprovementProgress.ps1` in `.docs\Improving\` folder
+---
 
-## Core Improvement Workflow
+## Configuration
 
-Follow this workflow for each work session:
+**Target Model:** Sonnet (`model: "sonnet"`, `subagent_type: "general-purpose"`)
+**Escalate to Opus only for:** cross-file architectural reasoning, event publisher design, naming refactoring impact analysis.
 
-### Step 1: Identify Next Actionable Improvement
+**Project:** 20 Business Central AL extensions, 701 files, 108 modules
+- **Reviews:** `.docs\Reviewing\{ExtensionName}-{ModuleName}.md`
+- **Progress:** `.docs\Improving\improvement-progress.json`
+- **Source:** `src/{ModuleName}/*.al`
 
-Run the progress tracking script to identify unblocked work:
+---
 
-```powershell
-cd C:\Work\nubi-ado\private\NubimancyPencilSketch\.docs\Improving
-.\Get-ImprovementProgress.ps1
+## Workflow: How to Process One Category
+
+This is the core loop. Every improvement session follows this pattern:
+
+```
+1. CHECK RESUMABILITY
+   - Read improvement-progress.json → which extensions/modules are already done?
+   - Check git diff → any uncommitted changes from a prior session?
+
+2. FIND WORK (use Detection Patterns below)
+   - Glob for target file types
+   - Grep for the violation pattern
+   - Grep again to exclude files already fixed
+   - Result: list of files needing this fix
+
+3. FIX EACH FILE
+   - Read the file (ALWAYS read before editing)
+   - Apply the fix using Edit tool with exact string matching
+   - If Edit fails (non-unique match): add more surrounding context to old_string
+   - If unsure about a fix: skip it, log as "requires review" in progress.json
+
+4. CHECKPOINT (every 10-15 files)
+   - Update improvement-progress.json with completed files
+   - If context is growing large: finish current file, checkpoint, stop
+
+5. AFTER COMPLETING AN EXTENSION
+   - Update improvement-progress.json: mark extension's category as completed
+   - Continue to next extension
 ```
 
-The script outputs:
-- **Overall Status:** Extension improvement completion percentages
-- **Next Mechanical Fixes:** Automated improvements ready to apply
-- **Pending Decisions:** Items requiring human judgment before proceeding
-- **Strategic Groupings:** Related fixes that should be done together
+---
 
-**Selection Criteria:**
-- Start with "Mechanical Fixes" (low-risk, high-value)
-- Group related fixes (e.g., all SetLoadFields additions in one module)
-- Prioritize CRITICAL and HIGH severity issues first
-- Respect dependencies (some fixes enable others)
+## Detection Patterns & Fix Templates
 
-### Step 2: Read Review Documentation
+Each category below has: **how to find violations**, **how to fix them**, and **automation level**.
 
-Locate and read the review file for your selected module:
+### 1. Security: DataClassification (CRITICAL — Mechanical)
 
-**Review Files Location:**
-`C:\Work\nubi-ado\private\NubimancyPencilSketch\.docs\Reviewing\{ExtensionName}-{ModuleName}.md`
+**Find:** Grep `field\(\d+;` in `src/**/*.Table.al` and `src/**/*.TableExtension.al`
+**Exclude:** Files where Grep finds `DataClassification` already present
+**Fix:** Add `DataClassification = ToBeClassified;` inside each field block, after the field type line
 
-**Key Sections to Read:**
-1. **Summary:** Overall issue counts and severity levels
-2. **Findings by Category:** Specific issues with file:line references
-3. **Notes:** Module-specific observations and critical issues
+```al
+// BEFORE
+field(1; "City Code"; Code[20]) { }
 
-### Step 3: Classify Issues by Automation Potential
+// AFTER
+field(1; "City Code"; Code[20])
+{
+    DataClassification = ToBeClassified;
+}
+```
 
-For each issue in the review, classify it:
+### 2. Performance: SetLoadFields (HIGH — Semi-Automated)
 
-#### ✅ Mechanical Fixes (Can Automate)
-Issues that can be fixed automatically with high confidence:
+**Find:** Grep `\.(FindSet|FindFirst|FindLast|Find\(|Get\(|GetBySystemId)` in `src/**/*.Codeunit.al`, `src/**/*.Page.al`
+**Exclude:** Matches with `SetLoadFields` in the 5 lines before
+**Fix:** Analyze which fields are used after the query call, add SetLoadFields before it
 
-**Performance:**
-- Add `SetLoadFields()` before `.FindSet()`, `.Find()`, `.Get()` calls
-- Add SIFT keys (`SumIndexFields`) for aggregation queries
-- Cache repeated calculations in local variables
+```al
+// BEFORE
+if MyRecord.Get(RecordId) then
+    ProcessRecord(MyRecord);
 
-**Security (Basic):**
-- Add `DataClassification = ToBeClassified` to fields (temporary measure)
-- Mark test/temporary tables with `TableType = Temporary`
+// AFTER
+MyRecord.SetLoadFields(FieldA, FieldB);
+if MyRecord.Get(RecordId) then
+    ProcessRecord(MyRecord);
+```
 
-**Extensibility (Basic):**
-- Add `Extensible = true` to enums
-- Add `Label` keyword to user-facing strings
+**Requires judgment:** You must read subsequent code to determine which fields to include.
 
-**Sustainability:**
-- Remove redundant ToolTips that duplicate table-level definitions
+### 3. Extensibility: Enums (HIGH — Mechanical)
 
-#### ⚠️ Semi-Automated Fixes (Agent Proposes, Human Reviews)
-Issues where agent can propose solutions but human should validate:
+**Find:** Grep `^enum \d+` in `src/**/*.Enum.al`
+**Exclude:** Files where Grep finds `Extensible = true`
+**Fix:** Add `Extensible = true;` as first line inside the enum body
 
-**Naming:**
-- Remove spaces from object/field names (BREAKING: requires refactoring all references)
-- Add NIM/PTE prefixes to extension fields
-- Rename files to match standards (ObjectName.ObjectType.al)
+```al
+// BEFORE
+enum 80001 "Climate Zone"
+{
+    value(0; Temperate) { }
+}
 
-**Error Handling:**
-- Convert `Error('text')` to ErrorInfo pattern
-- Add suggested actions to error messages
+// AFTER
+enum 80001 "Climate Zone"
+{
+    Extensible = true;
+    value(0; Temperate) { }
+}
+```
 
-**Extensibility (Advanced):**
-- Add integration events at key business logic points
-- Create event publishers for extensibility
+### 4. Extensibility: Labels (HIGH — Semi-Automated)
 
-**UX:**
-- Add `AboutTitle` and `AboutText` to pages
-- Promote key fields and actions
-- Add FactBoxes for related data
+**Find:** Grep `(Error|Message|Confirm)\('[^']*'` in `src/**/*.Codeunit.al`, `src/**/*.Page.al`
+**Fix:** Extract string to a Label variable, replace inline string with Label reference
 
-#### 🤔 Requires Human Decision (Cannot Automate)
-Issues requiring business/architectural decisions:
+```al
+// BEFORE
+Error('City %1 not found', CityCode);
 
-**Data Model:**
-- Convert Text fields to Enums (must design enum values)
-- Create Setup tables (must design table structure)
-- Add validation logic (must understand business rules)
+// AFTER
+Error(CityNotFoundErr, CityCode);
+// Add to var section:
+CityNotFoundErr: Label 'City %1 not found', Comment='%1 = City Code';
+```
 
-**Business Logic:**
-- Move magic numbers to Setup tables (requires Setup table design)
-- Design threshold/configuration systems
-- Implement missing business rules
+**Requires judgment:** Naming the Label variable, writing the Comment text.
 
-**Security (Advanced):**
-- Assign proper DataClassification levels (CustomerContent, EndUserIdentifiableInformation, etc.)
-- Design permission set granularity and assignments
-- Implement security filtering
+### 5. Error Handling: Error() to ErrorInfo (MEDIUM — Semi-Automated)
 
-**Extensibility (Design):**
-- Design interface contracts
-- Plan event publisher signatures
-- Define extensibility points
+Same detection as Labels above. For advanced conversion:
 
-### Step 4: Execute Mechanical Fixes
+```al
+// ErrorInfo with suggested action
+if not City.Get(CityCode) then begin
+    ErrorInfo.Title := CityNotFoundErr;
+    ErrorInfo.Message := StrSubstNo(CityNotFoundDetailMsg, CityCode);
+    ErrorInfo.AddAction('Open City List', Codeunit::"City Management", 'OpenCityList');
+    Error(ErrorInfo);
+end;
+```
 
-For mechanical fixes, follow this safe process:
+### 6. UX: AboutTitle/AboutText (LOW — Semi-Automated)
 
-1. **Read the source file(s)** to verify current state
-2. **Apply the fix** using Edit tool with exact string matching
-3. **Validate the change** by re-reading the modified lines
-4. **Update progress tracking** to mark fix as completed
+**Find:** Grep `PageType = (List|Card|Document|Worksheet)` in `src/**/*.Page.al`
+**Exclude:** Files where Grep finds `AboutTitle`
+**Fix:** Add AboutTitle and AboutText properties to the page
 
-**Safety Rules:**
-- ALWAYS read files before editing
-- Use exact string matching (no regex substitutions)
-- Test one fix at a time for first few files
-- If unsure, mark as "requires review" and skip
+```al
+page 80001 "City List"
+{
+    PageType = List;
+    SourceTable = City;
+    AboutTitle = 'About Cities';
+    AboutText = 'Manage realm cities and their geographic data...';
+    // ...
+}
+```
 
-### Step 5: Propose Semi-Automated Fixes
+**Requires judgment:** Writing meaningful AboutText descriptions.
 
-For semi-automated fixes:
+### 7. Sustainability: Redundant ToolTips (LOW — Mechanical)
 
-1. **Analyze the issue** and understand impact
-2. **Generate proposed solution** with specific code changes
-3. **Document risks and dependencies**
-4. **Present to human** with clear approval request
-5. **Wait for explicit approval** before applying
-6. **Apply approved changes** following mechanical fix process
+**Find:** Grep `ToolTip = ` in `src/**/*.Page.al`
+**Fix:** If the page field ToolTip exactly duplicates the table field ToolTip, remove it (inherited from table)
 
-### Step 6: Document Decision Items
+### 8. Naming: Spaces in Names (HIGH — BREAKING, Human-Approved Only)
 
-For items requiring decisions:
+**Find:** Grep `^(table|page|codeunit|enum|report|query|xmlport) \d+ ".*\s.*"` in `src/**/*.al`
+**Find fields:** Grep `field\(\d+;\s*"[^"]*\s[^"]*"` in `src/**/*.Table.al`
+**DO NOT FIX autonomously.** Log violations and wait for human-approved refactoring session.
 
-1. **Extract the question** from the review finding
-2. **Provide context** (current state, options, trade-offs)
-3. **Suggest recommendation** based on best practices
-4. **Log in improvement-progress.json** under pendingDecisions
-5. **Do not attempt to implement** until decision is made
+### 9. Data Model / Business Logic (MEDIUM — Human Decision Required)
 
-### Step 7: Update Progress Tracking
+Text-to-Enum conversions, Setup table design, magic number migration.
+**DO NOT FIX autonomously.** Log in improvement-progress.json under `pendingDecisions`.
 
-After completing any improvements:
+---
+
+## Parallel Processing
+
+### For Mechanical Fixes: One Agent Per Extension
+
+```
+LAUNCH parallel agents (up to 20), one per extension:
+  Agent 1: NimbusCoreFoundation — all Table.al files
+  Agent 2: NimbusSupply — all Table.al files
+  ...
+Each agent: Glob → Grep → Fix → Checkpoint
+```
+
+### For Semi-Automated Fixes: One Agent Per Module
+
+Smaller scope since each fix needs analysis. One module at a time, reading the review markdown first.
+
+---
+
+## Recommended Phase Order
+
+| Phase | Category | Type | Priority |
+|-------|----------|------|----------|
+| 1 | Security: DataClassification | Mechanical | CRITICAL |
+| 2 | Performance: SetLoadFields | Semi-Auto | HIGH |
+| 3 | Extensibility: Enums | Mechanical | HIGH |
+| 4 | Extensibility: Labels + Error Handling | Semi-Auto | HIGH/MEDIUM |
+| 5 | UX: AboutTitle/AboutText | Semi-Auto | LOW |
+| 6 | Sustainability: Redundant ToolTips | Mechanical | LOW |
+| 7 | Naming Refactoring | BREAKING | HIGH (human session) |
+| 8 | Data Model Decisions | Design | MEDIUM (human session) |
+
+---
+
+## Progress Tracking Format
+
+Update `improvement-progress.json` after each extension or every 10-15 files:
 
 ```json
 {
@@ -166,13 +231,11 @@ After completing any improvements:
           "issueCount": 39,
           "fixedCount": 5,
           "mechanicalFixes": {
-            "completed": ["Add SetLoadFields to GeneralSetup.Get()"],
-            "pending": []
+            "completed": ["Add DataClassification to all fields"],
+            "pending": ["Add SetLoadFields to Get() calls"]
           },
-          "pendingDecisions": [
-            "Design Setup table structure for magic number migration"
-          ],
-          "lastUpdated": "2026-02-03"
+          "pendingDecisions": ["Design Setup table for magic numbers"],
+          "lastUpdated": "2026-02-07"
         }
       }
     }
@@ -180,350 +243,30 @@ After completing any improvements:
 }
 ```
 
-## Improvement Categories Reference
-
-### Category 1: Naming (HIGH Priority, BREAKING Changes)
-
-**Common Issues:**
-- Spaces in object/field names
-- Missing NIM/PTE prefixes on extensions
-- File naming doesn't match standards
-
-**Fix Strategy:**
-- Plan comprehensive refactoring session
-- Fix all naming violations at once (avoid multiple breaking changes)
-- Use AL Language extension's rename refactoring when possible
-- Update all references (Grep for usage before renaming)
-
-**Estimated Effort Per Module:** 2-8 hours depending on violation count
-
-### Category 2: Security (CRITICAL Priority, Safe Changes)
-
-**Common Issues:**
-- Missing DataClassification properties
-- No permission sets defined
-- Missing security filtering
-
-**Fix Strategy - Phase 1 (Mechanical):**
-- Add `DataClassification = ToBeClassified` to all fields
-- This unblocks certification but needs Phase 2
-
-**Fix Strategy - Phase 2 (Decision Required):**
-- Review each field and assign proper classification:
-  - `CustomerContent` - Business data (orders, products, etc.)
-  - `EndUserIdentifiableInformation` - User names, contact info
-  - `AccountData` - Authentication data
-  - `CompanyConfidential` - Sensitive business data
-  - `ToBeClassified` - Temporary placeholder
-
-**Fix Strategy - Phase 3 (Design Required):**
-- Design permission set structure (one per role/feature)
-- Assign object permissions
-- Add security filtering to tables
-
-**Estimated Effort:** Phase 1: 30 min/module, Phase 2: 2-4 hours/module, Phase 3: 4-8 hours/extension
-
-### Category 3: Performance (HIGH Priority, Low Risk)
-
-**Common Issues:**
-- Missing SetLoadFields before queries
-- No SIFT keys for aggregations
-- Inefficient loops and repeated queries
-
-**Fix Strategy (Mechanical):**
-```al
-// BEFORE
-if MyRecord.Get(RecordId) then
-    ProcessRecord(MyRecord);
-
-// AFTER
-MyRecord.SetLoadFields(FieldA, FieldB);  // Only load needed fields
-if MyRecord.Get(RecordId) then
-    ProcessRecord(MyRecord);
-```
-
-**Fix Strategy (Requires Analysis):**
-- Analyze which fields are actually used in subsequent code
-- Add those fields to SetLoadFields call
-- Test to ensure no missing field access
-
-**Estimated Effort:** 5-10 min per fix
-
-### Category 4: Error Handling (MEDIUM Priority, Medium Risk)
-
-**Common Issues:**
-- Legacy `Error('message')` instead of ErrorInfo
-- No suggested actions for errors
-- Hard-coded error messages (no Labels)
-
-**Fix Strategy:**
-```al
-// BEFORE
-Error('City %1 not found', CityCode);
-
-// AFTER
-Error(CityNotFoundErr, CityCode);  // With Label defined as:
-CityNotFoundErr: Label 'City %1 not found', Comment='%1 = City Code';
-```
-
-**Advanced Pattern:**
-```al
-// ErrorInfo with suggested action
-local procedure ValidateCity(CityCode: Code[20])
-var
-    ErrorInfo: ErrorInfo;
-begin
-    if not City.Get(CityCode) then begin
-        ErrorInfo.Title := CityNotFoundErr;
-        ErrorInfo.Message := StrSubstNo(CityNotFoundDetailMsg, CityCode);
-        ErrorInfo.AddAction('Open City List', Codeunit::"City Management", 'OpenCityList');
-        Error(ErrorInfo);
-    end;
-end;
-```
-
-**Estimated Effort:** 10-15 min per conversion
-
-### Category 5: Extensibility (HIGH Priority, Requires Design)
-
-**Common Issues:**
-- Missing integration events
-- Non-extensible enums
-- No Labels (prevents translation)
-
-**Fix Strategy - Mechanical:**
-```al
-// Add Extensible to enums
-enum 80001 "Climate Zone"  // BEFORE
-{
-    value(0; Temperate) { }
-}
-
-enum 80001 "Climate Zone"  // AFTER
-{
-    Extensible = true;
-    value(0; Temperate) { }
-}
-```
-
-**Fix Strategy - Requires Design:**
-```al
-// Add integration events at key business points
-procedure ProcessOrder(OrderNo: Code[20])
-begin
-    OnBeforeProcessOrder(OrderNo);
-    // ... business logic ...
-    OnAfterProcessOrder(OrderNo);
-end;
-
-[IntegrationEvent(false, false)]
-local procedure OnBeforeProcessOrder(OrderNo: Code[20])
-begin
-end;
-```
-
-**Estimated Effort:** Mechanical (enum): 2 min/fix, Design (events): 15-30 min per procedure
-
-### Category 6: Data Model (MEDIUM Priority, Requires Design)
-
-**Common Issues:**
-- Text fields instead of Enums
-- Magic numbers instead of Setup tables
-- Missing validation logic
-
-**Fix Strategy (Requires Decision):**
-1. Identify all hardcoded values/options
-2. Design enum or Setup table structure
-3. Create new objects
-4. Refactor code to use new objects
-5. Migrate data if needed
-
-**Estimated Effort:** 4-12 hours per conversion
-
-### Category 7: UX (LOW Priority, Low Risk)
-
-**Common Issues:**
-- Missing AboutTitle/AboutText
-- No promoted fields/actions
-- Missing FactBoxes
-
-**Fix Strategy:**
-```al
-page 80001 "City List"
-{
-    PageType = List;
-    ApplicationArea = All;
-    UsageCategory = Lists;
-    SourceTable = City;
-    AboutTitle = 'About Cities';  // ADD
-    AboutText = 'Manage realm cities and their geographic data...';  // ADD
-
-    layout { ... }
-}
-```
-
-**Estimated Effort:** 10-15 min per page
-
-### Category 8: Business Logic (MEDIUM Priority, Requires Analysis)
-
-**Common Issues:**
-- Magic numbers in calculations
-- Hardcoded thresholds
-- Business rules not in Setup
-
-**Fix Strategy:**
-1. Identify hardcoded values
-2. Design Setup table (requires decision)
-3. Create Setup table and page
-4. Refactor code to read from Setup
-5. Set default values
-
-**Estimated Effort:** 6-12 hours per Setup table
-
-### Category 9: Sustainability (LOW Priority, Low Risk)
-
-**Common Issues:**
-- Missing XML documentation comments
-- Redundant ToolTips on page fields
-- No code comments
-
-**Fix Strategy (Mechanical - Remove Redundant ToolTips):**
-```al
-// BEFORE: Redundant ToolTip duplicates table definition
-field("City Code"; Rec."City Code")
-{
-    ToolTip = 'Specifies the city code';  // REDUNDANT
-}
-
-// AFTER: Remove if table field already has ToolTip
-field("City Code"; Rec."City Code")
-{
-    // ToolTip inherited from table
-}
-```
-
-**Fix Strategy (Requires Thought - Add Documentation):**
-```al
-/// <summary>
-/// Calculates the effective climate zone for a city based on realm and local overrides
-/// </summary>
-/// <param name="CityCode">The city to calculate climate for</param>
-/// <returns>The calculated climate zone enum value</returns>
-procedure GetEffectiveClimateZone(CityCode: Code[20]): Enum "Climate Zone"
-```
-
-**Estimated Effort:** Mechanical: 2 min/fix, Documentation: 5-10 min per procedure
-
-## Strategic Improvement Approaches
-
-### Approach A: Module-by-Module Deep Fix
-Fix ALL issues in one module before moving to next:
-- ✅ Complete closure on each module
-- ✅ Easier to test thoroughly
-- ❌ Slower to see project-wide progress
-- ❌ May encounter blocking decisions
-
-**Best For:** Small teams, thorough quality focus
-
-### Approach B: Category Sweep Across All Modules
-Fix one category (e.g., all Performance issues) across entire project:
-- ✅ Consistent patterns learned once
-- ✅ Can parallelize (different people, different categories)
-- ❌ Modules remain partially improved for longer
-- ❌ More context switching
-
-**Best For:** Large teams, parallel work, learning phase
-
-### Approach C: Priority-First Across Project
-Fix all CRITICAL, then all HIGH, then MEDIUM issues across everything:
-- ✅ Maximum risk reduction first
-- ✅ Could ship with only CRITICAL/HIGH fixed
-- ❌ Harder to track "done" state per module
-- ❌ May leave modules in inconsistent states
-
-**Best For:** Production readiness focus, risk mitigation
-
-### Approach D: Mechanical-First, Then Decisions
-Do all mechanical fixes first, batch all decision items for dedicated sessions:
-- ✅ Fast progress on safe changes
-- ✅ Efficient batching of decision-making
-- ❌ Some fixes blocked until decisions made
-- ❌ May need to revisit code multiple times
-
-**Best For:** Agent-heavy workflows, decision batching
-
-## Recommended Strategy for This Project
-
-**Phase 1: Security Foundation (Week 1)**
-- Add `DataClassification = ToBeClassified` to ALL fields (mechanical)
-- Create skeleton permission sets for each extension
-- Goal: Unblock AppSource certification path
-
-**Phase 2: Performance Quick Wins (Week 2)**
-- Add SetLoadFields to ALL queries (mechanical with analysis)
-- Identify and add SIFT keys for aggregations
-- Goal: Eliminate performance anti-patterns
-
-**Phase 3: Error Handling Modernization (Week 2-3)**
-- Convert all Error() to ErrorInfo with Labels
-- Add suggested actions where appropriate
-- Goal: Better user experience, translation-ready
-
-**Phase 4: Decision Session - Data Model (Week 3)**
-- Review all Text-to-Enum candidates
-- Design all needed Setup table structures
-- Approve magic number migration plans
-- Goal: Complete architectural decisions
-
-**Phase 5: Naming Refactoring (Week 4)**
-- ONE BIG BREAKING CHANGE: Fix all naming violations
-- Remove spaces, add prefixes, fix file names
-- Goal: Standards compliance, single breaking change
-
-**Phase 6: Extensibility & Events (Week 5)**
-- Make all enums Extensible
-- Add integration events to business logic
-- Goal: Enable PTE development
-
-**Phase 7: UX Polish (Week 6)**
-- Add AboutTitle/AboutText to all pages
-- Promote key fields and actions
-- Add helpful FactBoxes
-- Goal: Professional user experience
-
-## Quality Validation
-
-After each improvement session, validate:
-
-1. **Compilation:** `alc /project:.`
-2. **No Regressions:** Test affected functionality
-3. **Progress Update:** Update improvement-progress.json
-4. **Commit:** Git commit with clear message describing improvements
-
-## Common Pitfalls to Avoid
-
-1. **Don't mix mechanical and breaking changes** - Keep them separate
-2. **Don't skip reading files before editing** - Always verify current state
-3. **Don't assume field usage** - Analyze SetLoadFields additions carefully
-4. **Don't batch unrelated fixes in one commit** - Keep commits focused
-5. **Don't implement before decisions are made** - Log decision items and wait
-
-## Tools and Helpers
-
-**VS Code AL Language Extension:**
-- Use "Rename Symbol" for safe refactoring
-- Use "Find All References" before renaming
-- Use AL Formatter for consistent style
-
-**PowerShell Scripts:**
-- `Get-ImprovementProgress.ps1` - Track progress
-- `Find-MechanicalFixes.ps1` - Identify safe automation candidates
-
-**Git Workflow:**
-- Create feature branch per category or module
-- Commit frequently with descriptive messages
-- Tag releases after major improvement phases
+---
+
+## Rules
+
+1. **Always read before editing** — verify current file state
+2. **Always search before fixing** — use Detection Patterns, never guess
+3. **Never re-apply fixes** — grep the file for the fix pattern first
+4. **Checkpoint every 10-15 files** — update improvement-progress.json
+5. **One category per session** — don't mix DataClassification + SetLoadFields
+6. **Never create summary files** — only edit source files and update progress.json
+7. **Log failures, don't skip silently** — if a file can't be fixed, record why
+8. **Don't implement decisions** — log Data Model / Naming items as pendingDecisions
+9. **If Edit fails** — add more surrounding context to old_string for uniqueness
+10. **If context grows large** — finish current file, checkpoint, stop cleanly
 
 ---
 
-*This document guides both human developers and autonomous agents through the systematic improvement of the Nubimancy codebase based on architectural review findings.*
+## Permissions Required
+
+`.claude/settings.local.json` must include:
+```json
+"Edit(src/**/*.al)",
+"Write(.docs/Improving/*)",
+"Edit(.docs/Improving/improvement-progress.json)"
+```
+
+Without `Edit(src/**/*.al)`, agents will pause at every source file edit.
