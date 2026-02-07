@@ -11,6 +11,26 @@
 
 ---
 
+## Tool Constraints
+
+Use ONLY these tools. Do NOT use PowerShell, Python, node, or any other scripting language.
+
+**File operations (use dedicated tools, NOT Bash):**
+- **Find files:** `Glob` (never `find`, `Get-ChildItem`, `dir /s`)
+- **Search content:** `Grep` (never `grep`, `rg`, `findstr`, `Select-String`)
+- **Read files:** `Read` (never `cat`, `head`, `tail`, `type`, `Get-Content`)
+- **Edit files:** `Edit` (never `sed`, `awk`, PowerShell)
+- **Write files:** `Write` (never `echo >`, heredoc, `Set-Content`)
+
+**Bash — git commands only, no pipes or chaining:**
+- `git status` / `git diff` / `git add` / `git commit` / `git checkout -b`
+- Run each git command as a **separate Bash call** — do NOT chain with `&&`, `|`, or `;`
+- Do NOT use `ls`, `cat`, `grep`, `find`, or any non-git command via Bash
+
+**Parallel work:** `Task` tool with `subagent_type: "general-purpose"`
+
+---
+
 ## Configuration
 
 **Target Model:** Sonnet (`model: "sonnet"`, `subagent_type: "general-purpose"`)
