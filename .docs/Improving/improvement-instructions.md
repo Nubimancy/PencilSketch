@@ -69,39 +69,75 @@ Each category below has: **how to find violations**, **how to fix them**, and **
 
 ### 1. Security: DataClassification (CRITICAL — Mechanical)
 
-**Find:** Grep `field\(\d+;` in `src/**/*.Table.al` and `src/**/*.TableExtension.al`
-**Exclude:** Files where Grep finds `DataClassification` already present
-**Fix:** Add `DataClassification = ToBeClassified;` inside each field block, after the field type line
+**⚠️ INHERITANCE RULE:** In AL, fields inherit `DataClassification` from the table-level property.
+If the table declares `DataClassification = CustomerContent;` (or any value), all fields inherit it.
+Only add field-level DataClassification when:
+- The TABLE has NO `DataClassification` property, OR
+- A specific field needs a DIFFERENT classification than the table default
+
+**Find (two-step detection):**
+1. Grep `DataClassification = ` at TABLE level in `src/**/*.Table.al` — note which tables HAVE it
+2. For tables WITHOUT a table-level DataClassification: Grep `field\(\d+;` and check each field
+3. For tables WITH a table-level DataClassification: SKIP — fields inherit, no action needed
+
+**Exclude:** Fields that already have their own `DataClassification` property
+**Fix:** Add `DataClassification = ToBeClassified;` only to fields in tables lacking table-level classification
 
 ```al
-// BEFORE
-field(1; "City Code"; Code[20]) { }
-
-// AFTER
-field(1; "City Code"; Code[20])
+// TABLE WITHOUT table-level DataClassification — fields need it:
+table 80099 SomeTable
 {
-    DataClassification = ToBeClassified;
+    Caption = 'Some Table';
+    // No DataClassification here!
+
+    fields
+    {
+        field(1; MyField; Code[20])
+        {
+            DataClassification = ToBeClassified;  // ← ADD THIS
+        }
+    }
+}
+
+// TABLE WITH table-level DataClassification — fields inherit, DO NOT ADD:
+table 80000 "General Setup"
+{
+    DataClassification = CustomerContent;  // ← Fields inherit this
+
+    fields
+    {
+        field(10; "Default Climate Zone"; Enum "Climate Zone")
+        {
+            // ✓ Correct — inherits CustomerContent from table
+            // ✗ Do NOT add DataClassification = ToBeClassified here
+        }
+        field(1; "Primary Key"; Code[10])
+        {
+            DataClassification = SystemMetadata;  // ✓ Override is fine
+        }
+    }
 }
 ```
 
-### 2. Performance: SetLoadFields (HIGH — Semi-Automated)
+### 2. Performance: SetLoadFields (HIGH — Human-Reviewed, NOT Mechanical)
 
-**Find:** Grep `\.(FindSet|FindFirst|FindLast|Find\(|Get\(|GetBySystemId)` in `src/**/*.Codeunit.al`, `src/**/*.Page.al`
-**Exclude:** Matches with `SetLoadFields` in the 5 lines before
-**Fix:** Analyze which fields are used after the query call, add SetLoadFields before it
+**DO NOT FIX autonomously.** Log violations in improvement-progress.json under `pendingDecisions`.
 
-```al
-// BEFORE
-if MyRecord.Get(RecordId) then
-    ProcessRecord(MyRecord);
+SetLoadFields requires contextual analysis that mechanical agents cannot reliably perform.
+Applying it incorrectly causes data corruption or useless code:
 
-// AFTER
-MyRecord.SetLoadFields(FieldA, FieldB);
-if MyRecord.Get(RecordId) then
-    ProcessRecord(MyRecord);
-```
+**Cases where SetLoadFields is WRONG:**
+- Before `TransferFields()` — needs all fields; SetLoadFields would corrupt the copy
+- Before `Count()` — SQL aggregate, never loads fields; SetLoadFields is meaningless
+- Before `Modify()`/`Insert()` — partial loads can lose field data on write-back
+- Single-record setup pages — all fields displayed; negligible performance gain
 
-**Requires judgment:** You must read subsequent code to determine which fields to include.
+**Cases where SetLoadFields is CORRECT:**
+- `FindSet()` in a loop that reads only specific fields (not TransferFields)
+- `Get()` followed by reading 1-2 fields from a wide table
+
+**Find (for logging only):** Grep `\.(FindSet|FindFirst|FindLast|Find\(|Get\(|GetBySystemId)` in `src/**/*.Codeunit.al`
+**Action:** Log each occurrence. A human reviews the surrounding code context to decide.
 
 ### 3. Extensibility: Enums (HIGH — Mechanical)
 
@@ -124,19 +160,30 @@ enum 80001 "Climate Zone"
 }
 ```
 
-### 4. Extensibility: Labels (HIGH — Semi-Automated)
+### 4. Extensibility: Labels for Runtime Strings (HIGH — Semi-Automated)
+
+**⚠️ SCOPE:** Only target runtime strings in `Error()`, `Message()`, `Confirm()` calls.
+**NEVER** convert `Caption`, `ToolTip`, `AboutTitle`, `AboutText`, or `OptionCaption` properties —
+these are automatically extracted to XLIFF translation files by the AL compiler.
 
 **Find:** Grep `(Error|Message|Confirm)\('[^']*'` in `src/**/*.Codeunit.al`, `src/**/*.Page.al`
-**Fix:** Extract string to a Label variable, replace inline string with Label reference
+**Exclude:** Caption/ToolTip/AboutTitle/AboutText property assignments (these are NOT violations)
+**Fix:** Extract the inline string to a Label variable, replace with Label reference
 
 ```al
-// BEFORE
+// BEFORE — runtime string in Error() call — NEEDS Label
 Error('City %1 not found', CityCode);
 
 // AFTER
 Error(CityNotFoundErr, CityCode);
 // Add to var section:
 CityNotFoundErr: Label 'City %1 not found', Comment='%1 = City Code';
+```
+
+```al
+// NOT a violation — Caption/ToolTip properties are auto-translatable:
+Caption = 'General Setup';           // ✓ Already in XLIFF, do NOT convert
+ToolTip = 'Specifies the city...';   // ✓ Already in XLIFF, do NOT convert
 ```
 
 **Requires judgment:** Naming the Label variable, writing the Comment text.
@@ -185,7 +232,25 @@ page 80001 "City List"
 **Find fields:** Grep `field\(\d+;\s*"[^"]*\s[^"]*"` in `src/**/*.Table.al`
 **DO NOT FIX autonomously.** Log violations and wait for human-approved refactoring session.
 
-### 9. Data Model / Business Logic (MEDIUM — Human Decision Required)
+### 9. Extensibility: Integration Events (MEDIUM — Human Decision Required)
+
+Adding OnBefore/OnAfter event publishers requires architectural judgment.
+Mechanical agents cannot distinguish business logic entry points from internal utilities.
+
+**DO NOT FIX autonomously.** Log in improvement-progress.json under `pendingDecisions`.
+
+**Appropriate for events (flag for human review):**
+- Public procedures that orchestrate business logic (e.g., `ValidateSalesLine`, `GenerateAlerts`)
+- Key data resolution procedures (e.g., `GetEffectiveClimateZone`)
+- Table triggers on core master data entities (e.g., City OnInsert)
+
+**NOT appropriate for events (do not flag):**
+- Internal caching accessors (e.g., `GetRecordOnce`)
+- Pure mathematical/utility functions
+- Singleton setup table Init/Insert
+- Page triggers (use page extensions instead)
+
+### 10. Data Model / Business Logic (MEDIUM — Human Decision Required)
 
 Text-to-Enum conversions, Setup table design, magic number migration.
 **DO NOT FIX autonomously.** Log in improvement-progress.json under `pendingDecisions`.
@@ -212,16 +277,30 @@ Smaller scope since each fix needs analysis. One module at a time, reading the r
 
 ## Recommended Phase Order
 
+### Autonomous Agent Phases (mechanical — no judgment required)
+
 | Phase | Category | Type | Priority |
 |-------|----------|------|----------|
 | 1 | Security: DataClassification | Mechanical | CRITICAL |
-| 2 | Performance: SetLoadFields | Semi-Auto | HIGH |
-| 3 | Extensibility: Enums | Mechanical | HIGH |
-| 4 | Extensibility: Labels + Error Handling | Semi-Auto | HIGH/MEDIUM |
-| 5 | UX: AboutTitle/AboutText | Semi-Auto | LOW |
-| 6 | Sustainability: Redundant ToolTips | Mechanical | LOW |
-| 7 | Naming Refactoring | BREAKING | HIGH (human session) |
-| 8 | Data Model Decisions | Design | MEDIUM (human session) |
+| 2 | Extensibility: Enums | Mechanical | HIGH |
+| 3 | Sustainability: Redundant ToolTips | Mechanical | LOW |
+
+### Semi-Automated Phases (agent does work, but requires some judgment)
+
+| Phase | Category | Type | Priority |
+|-------|----------|------|----------|
+| 4 | Extensibility: Labels (runtime strings only) | Semi-Auto | HIGH |
+| 5 | Error Handling: Error() to ErrorInfo | Semi-Auto | MEDIUM |
+| 6 | UX: AboutTitle/AboutText | Semi-Auto | LOW |
+
+### Human-Reviewed Phases (agent logs violations, human decides)
+
+| Phase | Category | Type | Priority |
+|-------|----------|------|----------|
+| 7 | Performance: SetLoadFields | Human-Reviewed | HIGH |
+| 8 | Extensibility: Integration Events | Human-Reviewed | MEDIUM |
+| 9 | Naming Refactoring | BREAKING | HIGH (human session) |
+| 10 | Data Model Decisions | Design | MEDIUM (human session) |
 
 ---
 
