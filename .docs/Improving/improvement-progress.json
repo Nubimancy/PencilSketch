@@ -62,11 +62,6 @@
       "totalRedundantToolTips": 601,
       "fixesApplied": 601,
       "result": "Removed 601 redundant ToolTips from 117 page files across all 19 extensions",
-      "artifacts": [
-        "REDUNDANT_TOOLTIPS_ANALYSIS.md",
-        "redundant_tooltips.csv",
-        "FILES_TO_FIX.txt"
-      ],
       "executionMethod": "Parallel agents (10 concurrent agents processing extensions)",
       "topExtensions": {
         "RiniMultiRealmSportsBroadcasting": 91,
