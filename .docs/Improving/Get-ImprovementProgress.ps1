@@ -11,10 +11,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-# Paths
-$rootPath = Split-Path -Parent $PSScriptRoot
+# Paths - script is at .docs/Improving/, so go up two levels to repo root
+$rootPath = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $improvingPath = "$rootPath\.docs\Improving"
-$reviewingPath = "$rootPath\.docs\Reviewing"
+$reviewingPath = "$rootPath\.docs\Reviewing\ByModule"
 $progressFile = "$improvingPath\improvement-progress.json"
 $checklistFile = "$improvingPath\improvement-checklist.md"
 
@@ -46,8 +46,8 @@ if (-not (Test-Path $progressFile)) {
             $extName = $Matches[1]
             $moduleName = $Matches[2]
 
-            if (-not $progress.extensions.ContainsKey($extName)) {
-                $progress.extensions[$extName] = @{
+            if (-not $progress['extensions'].ContainsKey($extName)) {
+                $progress['extensions'][$extName] = @{
                     modules = @{}
                     totalIssues = 0
                     fixedIssues = 0
@@ -63,7 +63,7 @@ if (-not (Test-Path $progressFile)) {
                 $issueCount = [int]$Matches[1]
             }
 
-            $progress.extensions[$extName].modules[$moduleName] = @{
+            $progress['extensions'][$extName]['modules'][$moduleName] = @{
                 status = 'not-started'
                 issueCount = $issueCount
                 fixedCount = 0
@@ -79,8 +79,8 @@ if (-not (Test-Path $progressFile)) {
                 lastUpdated = $null
             }
 
-            $progress.extensions[$extName].totalIssues += $issueCount
-            $progress.overallStats.totalIssues += $issueCount
+            $progress['extensions'][$extName]['totalIssues'] += $issueCount
+            $progress['overallStats']['totalIssues'] += $issueCount
         }
     }
 
@@ -92,7 +92,7 @@ if (-not (Test-Path $progressFile)) {
 $progress = Get-Content $progressFile -Raw | ConvertFrom-Json
 
 # Calculate statistics
-$totalExtensions = $progress.extensions.PSObject.Properties.Count
+$totalExtensions = @($progress.extensions.PSObject.Properties).Count
 $completedExtensions = 0
 $totalModules = 0
 $completedModules = 0
@@ -102,7 +102,7 @@ $fixedIssues = $progress.overallStats.fixedIssues
 $percentComplete = if ($totalIssues -gt 0) { [math]::Round(($fixedIssues / $totalIssues) * 100, 1) } else { 0 }
 
 foreach ($ext in $progress.extensions.PSObject.Properties) {
-    $moduleCount = $ext.Value.modules.PSObject.Properties.Count
+    $moduleCount = @($ext.Value.modules.PSObject.Properties).Count
     $totalModules += $moduleCount
 
     $extCompleted = 0
@@ -139,9 +139,9 @@ if (-not $MechanicalOnly -and -not $DecisionsOnly) {
         # Filter if requested
         if ($Extension -and $extName -ne $Extension) { continue }
 
-        $moduleCount = $ext.Value.modules.PSObject.Properties.Count
-        $extCompleted = ($ext.Value.modules.PSObject.Properties | Where-Object { $_.Value.status -eq 'completed' }).Count
-        $extInProgress = ($ext.Value.modules.PSObject.Properties | Where-Object { $_.Value.status -eq 'in-progress' }).Count
+        $moduleCount = @($ext.Value.modules.PSObject.Properties).Count
+        $extCompleted = @($ext.Value.modules.PSObject.Properties | Where-Object { $_.Value.status -eq 'completed' }).Count
+        $extInProgress = @($ext.Value.modules.PSObject.Properties | Where-Object { $_.Value.status -eq 'in-progress' }).Count
         $extIssues = $ext.Value.totalIssues
         $extFixed = $ext.Value.fixedIssues
         $extPercent = if ($extIssues -gt 0) { [math]::Round(($extFixed / $extIssues) * 100, 1) } else { 0 }
@@ -165,8 +165,8 @@ if (-not $MechanicalOnly -and -not $DecisionsOnly) {
                 $modPercent = if ($modIssues -gt 0) { [math]::Round(($modFixed / $modIssues) * 100, 1) } else { 0 }
 
                 $statusSymbol = switch ($modStatus) {
-                    'completed' { '[✓]' }
-                    'in-progress' { '[→]' }
+                    'completed' { '[x]' }
+                    'in-progress' { '[>]' }
                     default { '[ ]' }
                 }
 
@@ -193,7 +193,7 @@ foreach ($ext in $progress.extensions.PSObject.Properties | Sort-Object Name) {
             if (-not $DecisionsOnly) {
                 Write-Host "`n$($ext.Name) / $($module.Name)" -ForegroundColor Yellow
                 foreach ($fix in $pending) {
-                    Write-Host "  • $fix" -ForegroundColor White
+                    Write-Host "  - $fix" -ForegroundColor White
                 }
             }
         }
@@ -201,7 +201,11 @@ foreach ($ext in $progress.extensions.PSObject.Properties | Sort-Object Name) {
 }
 
 if ($mechanicalCount -eq 0) {
-    Write-Host "  No mechanical fixes pending - great job!" -ForegroundColor Gray
+    if ($fixedIssues -lt $totalIssues) {
+        Write-Host "  None logged yet - run improvement agents to populate" -ForegroundColor Gray
+    } else {
+        Write-Host "  All mechanical fixes complete!" -ForegroundColor Gray
+    }
 } else {
     Write-Host "`nTotal Mechanical Fixes Ready: $mechanicalCount" -ForegroundColor Green
 }
@@ -223,14 +227,18 @@ if (-not $MechanicalOnly -and -not $DecisionsOnly) {
 
                 Write-Host "`n$($ext.Name) / $($module.Name)" -ForegroundColor Yellow
                 foreach ($fix in $pending) {
-                    Write-Host "  • $fix" -ForegroundColor White
+                    Write-Host "  - $fix" -ForegroundColor White
                 }
             }
         }
     }
 
     if ($semiAutoCount -eq 0) {
-        Write-Host "  No semi-automated fixes pending" -ForegroundColor Gray
+        if ($fixedIssues -lt $totalIssues) {
+            Write-Host "  None logged yet - run improvement agents to populate" -ForegroundColor Gray
+        } else {
+            Write-Host "  All semi-automated fixes complete!" -ForegroundColor Gray
+        }
     } else {
         Write-Host "`nTotal Semi-Automated Fixes: $semiAutoCount" -ForegroundColor Yellow
     }
@@ -282,7 +290,11 @@ foreach ($ext in $progress.extensions.PSObject.Properties | Sort-Object Name) {
 }
 
 if ($decisionCount -eq 0) {
-    Write-Host "  No pending decisions - ready to implement!" -ForegroundColor Gray
+    if ($fixedIssues -lt $totalIssues) {
+        Write-Host "  None logged yet - run improvement agents to populate" -ForegroundColor Gray
+    } else {
+        Write-Host "  All decisions resolved!" -ForegroundColor Gray
+    }
 } else {
     Write-Host "`nTotal Pending Decisions: $decisionCount" -ForegroundColor Magenta
 
@@ -322,7 +334,13 @@ if ($inProgressModules -gt 0) {
 }
 
 if ($mechanicalCount -eq 0 -and $decisionCount -eq 0 -and $inProgressModules -eq 0) {
-    Write-Host "`nAll improvements complete! Time to celebrate! 🎉" -ForegroundColor Green
+    if ($fixedIssues -lt $totalIssues) {
+        Write-Host "`nNo work items populated yet. Agents need to scan source code" -ForegroundColor Yellow
+        Write-Host "   using Detection Patterns from improvement-instructions.md" -ForegroundColor Gray
+        Write-Host "   and log fixes/decisions into improvement-progress.json." -ForegroundColor Gray
+    } else {
+        Write-Host "`nAll improvements complete!" -ForegroundColor Green
+    }
 }
 
 Write-Host "`n=== End of Report ===`n" -ForegroundColor Cyan

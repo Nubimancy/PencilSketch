@@ -17,7 +17,7 @@
 **Escalate to Opus only for:** cross-file architectural reasoning, event publisher design, naming refactoring impact analysis.
 
 **Project:** 20 Business Central AL extensions, 701 files, 108 modules
-- **Reviews:** `.docs\Reviewing\{ExtensionName}-{ModuleName}.md`
+- **Reviews:** `.docs\Reviewing\ByModule\{ExtensionName}-{ModuleName}.md`
 - **Progress:** `.docs\Improving\improvement-progress.json`
 - **Source:** `src/{ModuleName}/*.al`
 

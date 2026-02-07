@@ -5,7 +5,7 @@
 
 **BEFORE proceeding after any context compaction/summarization:**
 1. **Re-read this entire instruction file** to minimize drift from original guidelines
-2. **Re-read [.docs/review.json](.docs/review.json)** to restore state awareness
+2. **Re-read [review.json](review.json)** to restore state awareness
 3. **Verify your current module/extension status** before continuing work
 4. **Do NOT rely on summarized context alone** - always refresh from source files
 
@@ -15,9 +15,9 @@
 Review 701 AL files across 20 Business Central extensions for architectural compliance and quality issues.
 
 ## Configuration Files
-- **Worklist**: [.docs/review.json](.docs/review.json) - 20 extensions, 9 review categories, finding templates
+- **Worklist**: [review.json](review.json) - 20 extensions, 9 review categories, finding templates
 - **Standards**: [.docs/ArchitecturePlanning.md](.docs/ArchitecturePlanning.md) - Naming, architecture, coding standards
-- **Output**: [.docs/Reviews](.docs/Reviews/) - Per-extension, per-module markdown reports
+- **Output**: [ByModule](ByModule/) - Per-extension, per-module markdown reports
 
 ## Source Code Location
 All AL source files are organized by extension in `src/` directories matching extension names:
@@ -30,7 +30,7 @@ All AL source files are organized by extension in `src/` directories matching ex
 ### Rule 1: One Extension, One Module at a Time
 - Focus on single module context (typically 3-15 files)
 - Complete all review categories for that module before moving to next
-- Update [.docs/review.json](.docs/review.json) status as you go
+- Update [review.json](review.json) status as you go
 
 ### Rule 2: Parallel Review Categories per Module
 For each module, launch **parallel specialized agents** for each review category:
@@ -84,7 +84,7 @@ Use targeted searches rather than reading every line:
 - Review field promotion and FactBox usage
 
 ### Rule 4: Smart Output Format
-Output findings to [.docs/Reviews/{ExtensionName}-{ModuleName}.md](.docs/Reviews/{ExtensionName}-{ModuleName}.md):
+Output findings to [ByModule/{ExtensionName}-{ModuleName}.md](ByModule/{ExtensionName}-{ModuleName}.md):
 
 ```markdown
 # {ExtensionName} - {ModuleName} Review
@@ -116,7 +116,7 @@ Output findings to [.docs/Reviews/{ExtensionName}-{ModuleName}.md](.docs/Reviews
 ```
 
 ### Rule 5: Progress Tracking
-Update [.docs/review.json](.docs/review.json) after each module:
+Update [review.json](review.json) after each module:
 - Set module `"status": "in-progress"` when starting
 - Set module `"status": "completed"` when done
 - Add any critical notes to `"notes"` field
@@ -137,7 +137,7 @@ FOR each extension IN review.json:
     2. READ all files in module (typically 3-15 files)
     3. LAUNCH 9 parallel review category agents
     4. COLLECT findings from all agents
-    5. WRITE .docs/Reviews/{Extension}-{Module}.md
+    5. WRITE .docs/Reviewing/ByModule/{Extension}-{Module}.md
     6. UPDATE review.json: module.status = "completed", findings = [...]
     7. MOVE to next module
 ```
