@@ -28,6 +28,12 @@
 This is the core loop. Every improvement session follows this pattern:
 
 ```
+0. BRANCH CHECK (once per session)
+   - Run: git branch --show-current
+   - If already on an improve/* branch: STAY ON IT, do not create a new one
+   - If on main: git checkout -b improve/{category}-{date}
+   - Example: git checkout -b improve/dataclassification-2026-02-07
+
 1. CHECK RESUMABILITY
    - Read improvement-progress.json → which extensions/modules are already done?
    - Check git diff → any uncommitted changes from a prior session?
@@ -50,6 +56,8 @@ This is the core loop. Every improvement session follows this pattern:
 
 5. AFTER COMPLETING AN EXTENSION
    - Update improvement-progress.json: mark extension's category as completed
+   - git add the modified .al files + improvement-progress.json
+   - git commit with descriptive message
    - Continue to next extension
 ```
 
@@ -245,6 +253,39 @@ Update `improvement-progress.json` after each extension or every 10-15 files:
 
 ---
 
+## Git Commit Protocol
+
+**Branch:** Before starting improvement work, check if already on an improve branch:
+```
+git branch --show-current
+If already on improve/*: stay on it (you are resuming a prior session)
+If on main: git checkout -b improve/{category}-{date}
+Example: git checkout -b improve/dataclassification-2026-02-07
+```
+
+**Commit cadence:** Commit after every extension completed (not every file):
+```
+git add src/{ExtensionName}/**/*.al .docs/Improving/improvement-progress.json
+git commit -m "Add DataClassification to all fields in {ExtensionName}"
+```
+
+**Commit message format:**
+```
+{Action} {Category} in {ExtensionName}
+
+- {count} files modified
+- {count} fields updated
+```
+
+**Why commit often:**
+- If the agent crashes, uncommitted edits across 50+ files are hard to review
+- Committed work can be cherry-picked or reverted per-extension
+- `git diff` stays manageable for the next agent checking resumability
+
+**Never:** force push, amend previous commits, or commit to main directly.
+
+---
+
 ## Rules
 
 1. **Always read before editing** — verify current file state
@@ -266,7 +307,12 @@ Update `improvement-progress.json` after each extension or every 10-15 files:
 ```json
 "Edit(src/**/*.al)",
 "Write(.docs/Improving/*)",
-"Edit(.docs/Improving/improvement-progress.json)"
+"Edit(.docs/Improving/improvement-progress.json)",
+"Bash(git add:*)",
+"Bash(git commit:*)",
+"Bash(git checkout -b:*)",
+"Bash(git status:*)",
+"Bash(git diff:*)"
 ```
 
-Without `Edit(src/**/*.al)`, agents will pause at every source file edit.
+Without these, agents will pause at every source file edit or git operation.
