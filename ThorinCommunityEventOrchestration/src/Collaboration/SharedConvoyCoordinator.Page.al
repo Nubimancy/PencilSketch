@@ -163,8 +163,10 @@ page 64010 "Shared Convoy Coordinator"
                 Image = ResourceGroup;
 
                 trigger OnAction()
+                var
+                    GuildAssignmentMsg: Label 'Guild assignment for convoy: %1', Comment = '%1 = Convoy No.';
                 begin
-                    Message('Guild assignment for convoy: %1', Rec."Convoy No.");
+                    Message(GuildAssignmentMsg, Rec."Convoy No.");
                 end;
             }
             action(ConfirmConvoy)
@@ -175,10 +177,12 @@ page 64010 "Shared Convoy Coordinator"
                 Image = Approve;
 
                 trigger OnAction()
+                var
+                    ConvoyConfirmedMsg: Label 'Convoy %1 confirmed.', Comment = '%1 = Convoy No.';
                 begin
                     Rec.Status := Rec.Status::Confirmed;
                     Rec.Modify(true);
-                    Message('Convoy %1 confirmed.', Rec."Convoy No.");
+                    Message(ConvoyConfirmedMsg, Rec."Convoy No.");
                 end;
             }
         }

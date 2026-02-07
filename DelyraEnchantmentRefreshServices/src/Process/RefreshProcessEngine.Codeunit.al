@@ -4,6 +4,12 @@ using Nubimancy.EnchantRefresh.CoreModel;
 
 codeunit 60010 "Refresh Process Engine"
 {
+    var
+        StepExceededMaxDurationErr: Label 'Step "%1" has exceeded its maximum duration. Please review before proceeding.', Comment = '%1 = Step Name';
+        TemplateDoesNotSupportRushMsg: Label 'Template "%1" does not support rush processing.', Comment = '%1 = Template Description';
+        NoRushDurationsDefinedMsg: Label 'No rush durations defined for template "%1".', Comment = '%1 = Template Description';
+        NotificationOrderMsg: Label 'Notification: Order %1 - %2', Comment = '%1 = Order No., %2 = Notification Message';
+
     /// Initializes a refresh order from the specified template.
     procedure InitializeFromTemplate(var RefreshOrder: Record "Refresh Order"; TemplateCode: Code[20])
     var
@@ -100,7 +106,7 @@ codeunit 60010 "Refresh Process Engine"
             exit(true);
 
         if CurrentDateTime() > RefreshOrder."Step Due DateTime" then
-            Error('Step "%1" has exceeded its maximum duration. Please review before proceeding.', Step."Step Name");
+            Error(StepExceededMaxDurationErr, Step."Step Name");
 
         exit(true);
     end;
@@ -146,7 +152,7 @@ codeunit 60010 "Refresh Process Engine"
             exit(false);
 
         if not Template."Rush Capable" then begin
-            Message('Template "%1" does not support rush processing.', Template.Description);
+            Message(TemplateDoesNotSupportRushMsg, Template.Description);
             exit(false);
         end;
 
@@ -154,7 +160,7 @@ codeunit 60010 "Refresh Process Engine"
         Step.SetRange("Template Code", RefreshOrder."Template Code");
         Step.SetFilter("Rush Duration (Hours)", '>0');
         if Step.IsEmpty() then begin
-            Message('No rush durations defined for template "%1".', Template.Description);
+            Message(NoRushDurationsDefinedMsg, Template.Description);
             exit(false);
         end;
 
@@ -222,6 +228,6 @@ codeunit 60010 "Refresh Process Engine"
     begin
         // Integration point: Uses Nimbus Core Communication Hub
         // Sends milestone notification to client
-        Message('Notification: Order %1 - %2', RefreshOrder."No.", Step."Notification Message");
+        Message(NotificationOrderMsg, RefreshOrder."No.", Step."Notification Message");
     end;
 }

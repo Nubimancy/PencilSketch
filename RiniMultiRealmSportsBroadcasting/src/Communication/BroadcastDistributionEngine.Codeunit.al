@@ -12,9 +12,10 @@ codeunit 55000 "Broadcast Distribution Engine"
     procedure DistributeBroadcast(var BroadcastMessage: Record "Broadcast Message")
     var
         BroadcastRecipient: Record "Broadcast Recipient";
+        InvalidStatusErr: Label 'Broadcast message must be in Ready to Send status. Current status: %1', Comment = '%1 = Status';
     begin
         if BroadcastMessage.Status <> BroadcastMessage.Status::"Ready to Send" then
-            Error('Broadcast message must be in Ready to Send status. Current status: %1', BroadcastMessage.Status);
+            Error(InvalidStatusErr, BroadcastMessage.Status);
 
         BroadcastMessage.Status := BroadcastMessage.Status::Sending;
         BroadcastMessage."Sent Date Time" := CurrentDateTime();

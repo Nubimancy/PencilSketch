@@ -12,6 +12,9 @@ page 60020 "Enchantment Degradation Monitor"
     SourceTableView = sorting("Enchantment Type Code", "Measurement Date") order(descending);
     UsageCategory = Lists;
 
+    var
+        DegradationPredictionCompletedMsg: Label 'Degradation prediction completed.';
+
     layout
     {
         area(Content)
@@ -125,7 +128,7 @@ page 60020 "Enchantment Degradation Monitor"
                                     Effectiveness, DaysSince);
                             end;
                         until ServiceItem.Next() = 0;
-                    Message('Degradation prediction completed.');
+                    Message(DegradationPredictionCompletedMsg);
                 end;
             }
         }

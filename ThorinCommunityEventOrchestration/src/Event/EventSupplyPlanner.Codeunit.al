@@ -13,12 +13,15 @@ codeunit 64010 "Event Supply Planner"
         EventDelivery: Record "Event Supply Delivery";
         StagingDays: Integer;
         DeliveryNo: Code[20];
+        EventContractNoMustBeSpecifiedErr: Label 'Event contract number must be specified.';
+        EventDateMustBeSpecifiedErr: Label 'Event date must be specified for contract %1.', Comment = '%1 = Contract No.';
+        DeliveryPlanGeneratedMsg: Label 'Delivery plan generated for event %1. Staging date: %2 (%3 days before event).', Comment = '%1 = Event Name, %2 = Staging Date, %3 = Staging Days';
     begin
         if EventContract."Contract No." = '' then
-            Error('Event contract number must be specified.');
+            Error(EventContractNoMustBeSpecifiedErr);
 
         if EventContract."Event Date" = 0D then
-            Error('Event date must be specified for contract %1.', EventContract."Contract No.");
+            Error(EventDateMustBeSpecifiedErr, EventContract."Contract No.");
 
         // Determine staging timeline based on event type
         case EventContract."Event Type" of
@@ -55,7 +58,7 @@ codeunit 64010 "Event Supply Planner"
             EventContract.Modify(true);
         end;
 
-        Message('Delivery plan generated for event %1. Staging date: %2 (%3 days before event).',
+        Message(DeliveryPlanGeneratedMsg,
             EventContract."Event Name",
             EventContract."Staging Date",
             StagingDays);
@@ -71,9 +74,11 @@ codeunit 64010 "Event Supply Planner"
         TotalRevenue: Decimal;
         TotalCosts: Decimal;
         Profitability: Decimal;
+        EventContractNoMustBeSpecifiedErr: Label 'Event contract number must be specified.';
+        ProfitabilityCalculatedMsg: Label 'Event %1 profitability calculated:\Revenue: %2\Costs: %3\Profit: %4', Comment = '%1 = Event Name, %2 = Total Revenue, %3 = Total Costs, %4 = Profitability';
     begin
         if EventContract."Contract No." = '' then
-            Error('Event contract number must be specified.');
+            Error(EventContractNoMustBeSpecifiedErr);
 
         // Calculate total revenue from deliveries
         TotalRevenue := 0;
@@ -101,7 +106,7 @@ codeunit 64010 "Event Supply Planner"
         EventContract.Profitability := Profitability;
         EventContract.Modify(true);
 
-        Message('Event %1 profitability calculated:\Revenue: %2\Costs: %3\Profit: %4',
+        Message(ProfitabilityCalculatedMsg,
             EventContract."Event Name",
             TotalRevenue,
             TotalCosts,
@@ -112,6 +117,8 @@ codeunit 64010 "Event Supply Planner"
     /// Reconciles post-event actuals with contracted amounts.
     /// </summary>
     procedure ReconcilePostEvent(var EventContract: Record "Event Supply Contract"; ActualDelivered: Integer; ActualReturned: Integer; BreakageCount: Integer)
+    var
+        EventReconciledMsg: Label 'Event %1 reconciled: Delivered=%2, Returned=%3, Breakage=%4', Comment = '%1 = Event Name, %2 = Delivered Count, %3 = Returned Count, %4 = Breakage Count';
     begin
         EventContract."Total Barrels Delivered" := ActualDelivered;
         EventContract."Total Barrels Returned" := ActualReturned;
@@ -124,7 +131,7 @@ codeunit 64010 "Event Supply Planner"
         // Calculate profitability
         CalculateProfitability(EventContract);
 
-        Message('Event %1 reconciled: Delivered=%2, Returned=%3, Breakage=%4',
+        Message(EventReconciledMsg,
             EventContract."Event Name",
             ActualDelivered,
             ActualReturned,

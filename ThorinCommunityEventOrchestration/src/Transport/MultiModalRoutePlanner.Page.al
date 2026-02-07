@@ -144,9 +144,11 @@ page 64001 "Multi-Modal Route Planner"
                 Image = TransferOrder;
 
                 trigger OnAction()
+                var
+                    NavigateToTransfersMsg: Label 'Navigate to transfers using route: %1', Comment = '%1 = Route No.';
                 begin
                     // Navigation to transfers would be implemented here
-                    Message('Navigate to transfers using route: %1', Rec."Route No.");
+                    Message(NavigateToTransfersMsg, Rec."Route No.");
                 end;
             }
         }

@@ -16,15 +16,17 @@ codeunit 81040 "Transfer Order Manager"
     procedure AssignRoute(var TransferHeader: Record "Transfer Header"; RouteCode: Code[20])
     var
         RouteHeader: Record "Route Header";
+        RouteNotExistErr: Label 'Route %1 does not exist.', Comment = '%1 = Route Code';
+        RouteNotActiveErr: Label 'Route %1 is not active.', Comment = '%1 = Route Code';
     begin
         if RouteCode = '' then
             exit;
 
         if not RouteHeader.Get(RouteCode) then
-            Error('Route %1 does not exist.', RouteCode);
+            Error(RouteNotExistErr, RouteCode);
 
         if not RouteHeader.Active then
-            Error('Route %1 is not active.', RouteCode);
+            Error(RouteNotActiveErr, RouteCode);
 
         TransferHeader.Validate("Route Code", RouteCode);
         TransferHeader.Validate("Difficulty Rating", RouteHeader."Difficulty Level");
@@ -72,12 +74,14 @@ codeunit 81040 "Transfer Order Manager"
         TransferHeader: Record "Transfer Header";
         ShipmentHeader: Record "Shipment Header";
         NoSeriesManagement: Codeunit NoSeriesManagement;
+        TransferNotExistErr: Label 'Transfer Order %1 does not exist.', Comment = '%1 = Transfer No.';
+        ShipmentAlreadyExistsErr: Label 'Transfer Order %1 already has a shipment created: %2', Comment = '%1 = Transfer No., %2 = Shipment No.';
     begin
         if not TransferHeader.Get(TransferNo) then
-            Error('Transfer Order %1 does not exist.', TransferNo);
+            Error(TransferNotExistErr, TransferNo);
 
         if TransferHeader."Shipment No." <> '' then
-            Error('Transfer Order %1 already has a shipment created: %2', TransferNo, TransferHeader."Shipment No.");
+            Error(ShipmentAlreadyExistsErr, TransferNo, TransferHeader."Shipment No.");
 
         // Create new shipment header
         ShipmentHeader.Init();

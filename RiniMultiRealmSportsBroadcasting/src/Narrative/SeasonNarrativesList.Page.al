@@ -74,9 +74,10 @@ page 55031 "Season Narratives List"
                 var
                     Tracker: Codeunit "Narrative Tracker";
                     Content: Text;
+                    PromoContentGeneratedMsg: Label 'Generated Promotional Content:\%1', Comment = '%1 = Content';
                 begin
                     Content := Tracker.GeneratePromotionalContent(Rec."Narrative Code");
-                    Message('Generated Promotional Content:\%1', Content);
+                    Message(PromoContentGeneratedMsg, Content);
                 end;
             }
             action(UpdateEngagement)
@@ -89,10 +90,11 @@ page 55031 "Season Narratives List"
                 trigger OnAction()
                 var
                     Tracker: Codeunit "Narrative Tracker";
+                    EngagementUpdatedMsg: Label 'Fan engagement updated.';
                 begin
                     Tracker.UpdateFanEngagement(Rec."Narrative Code");
                     CurrPage.Update(false);
-                    Message('Fan engagement updated.');
+                    Message(EngagementUpdatedMsg);
                 end;
             }
         }

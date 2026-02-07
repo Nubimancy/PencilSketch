@@ -4,6 +4,10 @@ using Nubimancy.EnchantRefresh.CoreModel;
 
 codeunit 60021 "Service Contract Scheduler"
 {
+    var
+        NotificationSentMsg: Label 'Notification sent: Scheduled refresh approaching for Contract %1 on %2.', Comment = '%1 = Contract No., %2 = Scheduled Date';
+        RenewalReminderMsg: Label 'Renewal reminder: Contract %1 approaching expiry. Recommend renewal with updated terms.', Comment = '%1 = Contract No.';
+
     /// Generates refresh schedule entries from active service contracts.
     /// Checks all contracts with refresh frequency and creates upcoming appointments.
     procedure GenerateScheduleEntries()
@@ -83,7 +87,7 @@ codeunit 60021 "Service Contract Scheduler"
         ScheduleEntry."Notification Date" := Today();
         ScheduleEntry.Modify(true);
         // Integration: Nimbus Core Communication Hub sends client notification
-        Message('Notification sent: Scheduled refresh approaching for Contract %1 on %2.',
+        Message(NotificationSentMsg,
             ContractHeader."Contract No.", ScheduleEntry."Scheduled Date");
     end;
 
@@ -91,7 +95,7 @@ codeunit 60021 "Service Contract Scheduler"
     local procedure SendRenewalReminder(ContractHeader: Record "Service Contract Header")
     begin
         // Integration: Nimbus Core Communication Hub sends renewal reminder
-        Message('Renewal reminder: Contract %1 approaching expiry. Recommend renewal with updated terms.',
+        Message(RenewalReminderMsg,
             ContractHeader."Contract No.");
     end;
 }

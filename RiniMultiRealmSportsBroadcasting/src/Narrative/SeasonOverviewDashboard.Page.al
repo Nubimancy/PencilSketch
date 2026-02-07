@@ -78,10 +78,12 @@ page 55030 "Season Overview Dashboard"
                 PromotedCategory = Process;
 
                 trigger OnAction()
+                var
+                    DashboardRefreshedMsg: Label 'Dashboard refreshed.';
                 begin
                     LoadDashboardData();
                     CurrPage.Update(false);
-                    Message('Dashboard refreshed.');
+                    Message(DashboardRefreshedMsg);
                 end;
             }
             action(ViewAllNarratives)

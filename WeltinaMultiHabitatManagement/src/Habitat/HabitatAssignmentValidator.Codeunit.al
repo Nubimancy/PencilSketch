@@ -7,9 +7,10 @@ codeunit 58000 "Habitat Assignment Validator"
     procedure ValidateAssignment(HabitatCode: Code[20]; CreatureNo: Code[20]; SpeciesCode: Code[20]; SpaceRequired: Decimal): Boolean
     var
         HabitatProfile: Record "Habitat Profile";
+        HabitatNotExistErr: Label 'Habitat %1 does not exist.', Comment = '%1 = Habitat Code';
     begin
         if not HabitatProfile.Get(HabitatCode) then
-            Error('Habitat %1 does not exist.', HabitatCode);
+            Error(HabitatNotExistErr, HabitatCode);
 
         CheckCapacity(HabitatProfile, SpaceRequired);
         CheckSpeciesCompatibility(HabitatProfile, SpeciesCode);
@@ -45,11 +46,13 @@ codeunit 58000 "Habitat Assignment Validator"
 
     /// Checks whether the species is compatible with the habitat type.
     local procedure CheckSpeciesCompatibility(HabitatProfile: Record "Habitat Profile"; SpeciesCode: Code[20])
+    var
+        SpeciesCodeRequiredErr: Label 'Species Code must be specified for habitat assignment validation.';
     begin
         // Species compatibility validation based on habitat type and species requirements.
         // Extensible for future integration with Creature Care species profiles.
         if SpeciesCode = '' then
-            Error('Species Code must be specified for habitat assignment validation.');
+            Error(SpeciesCodeRequiredErr);
     end;
 
     /// Validates and creates a new habitat creature assignment.

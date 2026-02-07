@@ -102,8 +102,10 @@ page 64030 "Cross-Hero Logistics Dashboard"
                 Image = Warehouse;
 
                 trigger OnAction()
+                var
+                    WarehouseUtilizationMsg: Label 'Warehouse utilization reporting.';
                 begin
-                    Message('Warehouse utilization reporting.');
+                    Message(WarehouseUtilizationMsg);
                 end;
             }
         }

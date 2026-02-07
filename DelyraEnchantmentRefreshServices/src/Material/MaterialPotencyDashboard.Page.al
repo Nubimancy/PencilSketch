@@ -12,6 +12,10 @@ page 60030 "Material Potency Dashboard"
     SourceTableView = sorting("Potency Status", "Expiry Date");
     UsageCategory = Lists;
 
+    var
+        DailyPotencyCheckCompletedMsg: Label 'Daily potency check completed.';
+        NoProvenanceRecordMsg: Label 'No provenance record linked to this material.';
+
     layout
     {
         area(Content)
@@ -123,7 +127,7 @@ page 60030 "Material Potency Dashboard"
                 begin
                     Monitor.RunDailyPotencyCheck();
                     CurrPage.Update(false);
-                    Message('Daily potency check completed.');
+                    Message(DailyPotencyCheckCompletedMsg);
                 end;
             }
             action(ViewProvenance)
@@ -143,7 +147,7 @@ page 60030 "Material Potency Dashboard"
                         Provenance.Get(Rec."Provenance Entry No.");
                         Page.Run(0, Provenance);
                     end else
-                        Message('No provenance record linked to this material.');
+                        Message(NoProvenanceRecordMsg);
                 end;
             }
         }

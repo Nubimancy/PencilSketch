@@ -13,6 +13,11 @@ page 60050 "Refresh Scheduling Calendar"
     SourceTableView = sorting("Scheduled Date", Status);
     UsageCategory = Lists;
 
+    var
+        AllScheduleEntriesGeneratedMsg: Label 'All schedule entries generated.';
+        RefreshOrderCreatedMsg: Label 'Refresh Order %1 created from schedule entry.', Comment = '%1 = Order No.';
+        MaterialReadinessCheckedMsg: Label 'Material readiness checked for schedule entry %1.', Comment = '%1 = Entry No.';
+
     layout
     {
         area(Content)
@@ -129,7 +134,7 @@ page 60050 "Refresh Scheduling Calendar"
                 begin
                     Scheduler.GenerateScheduleEntries();
                     CurrPage.Update(false);
-                    Message('All schedule entries generated.');
+                    Message(AllScheduleEntriesGeneratedMsg);
                 end;
             }
             action(CreateRefreshOrder)
@@ -160,7 +165,7 @@ page 60050 "Refresh Scheduling Calendar"
                     Rec."Refresh Order No." := RefreshOrder."No.";
                     Rec.Modify(true);
 
-                    Message('Refresh Order %1 created from schedule entry.', RefreshOrder."No.");
+                    Message(RefreshOrderCreatedMsg, RefreshOrder."No.");
                 end;
             }
             action(CheckMaterialReadiness)
@@ -177,7 +182,7 @@ page 60050 "Refresh Scheduling Calendar"
                     // Integration: Check material availability from potency records
                     Rec."Material Readiness" := Rec."Material Readiness"::Ready;
                     Rec.Modify(true);
-                    Message('Material readiness checked for schedule entry %1.', Rec."Entry No.");
+                    Message(MaterialReadinessCheckedMsg, Rec."Entry No.");
                 end;
             }
         }

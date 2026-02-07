@@ -176,11 +176,13 @@ page 55000 "Broadcast Management Console"
                 trigger OnAction()
                 var
                     DistributionEngine: Codeunit "Broadcast Distribution Engine";
+                    ConfirmDistributeQst: Label 'Distribute this broadcast message to all recipients?';
+                    DistributionInitiatedMsg: Label 'Broadcast distribution initiated. Check delivery tracking for status.';
                 begin
-                    if Confirm('Distribute this broadcast message to all recipients?', false) then begin
+                    if Confirm(ConfirmDistributeQst, false) then begin
                         DistributionEngine.DistributeBroadcast(Rec);
                         CurrPage.Update(false);
-                        Message('Broadcast distribution initiated. Check delivery tracking for status.');
+                        Message(DistributionInitiatedMsg);
                     end;
                 end;
             }

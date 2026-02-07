@@ -6,9 +6,10 @@ codeunit 81021 "Shipment Tracking Manager"
     var
         ShipmentHeader: Record "Shipment Header";
         ShipmentTrackingEntry: Record "Shipment Tracking Entry";
+        ShipmentNotExistErr: Label 'Shipment %1 does not exist.', Comment = '%1 = Shipment No.';
     begin
         if not ShipmentHeader.Get(ShipmentNo) then
-            Error('Shipment %1 does not exist.', ShipmentNo);
+            Error(ShipmentNotExistErr, ShipmentNo);
 
         ShipmentTrackingEntry.Init();
         ShipmentTrackingEntry."Shipment No." := ShipmentNo;

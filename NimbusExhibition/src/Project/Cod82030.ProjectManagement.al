@@ -5,9 +5,10 @@ codeunit 82030 "Project Management"
     procedure UpdateMilestoneStatus(EntryNo: Integer; NewStatus: Integer)
     var
         ProjectMilestone: Record "Project Milestone";
+        MilestoneNotExistErr: Label 'Milestone %1 does not exist.', Comment = '%1 = Entry No.';
     begin
         if not ProjectMilestone.Get(EntryNo) then
-            Error('Milestone %1 does not exist.', EntryNo);
+            Error(MilestoneNotExistErr, EntryNo);
 
         ProjectMilestone.Status := NewStatus;
 

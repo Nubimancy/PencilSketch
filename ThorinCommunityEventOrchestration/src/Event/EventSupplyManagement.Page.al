@@ -208,10 +208,12 @@ page 64020 "Event Supply Management"
                 Image = Approve;
 
                 trigger OnAction()
+                var
+                    EventMarkedAsStagedMsg: Label 'Event %1 marked as Staged.', Comment = '%1 = Contract No.';
                 begin
                     Rec.Status := Rec.Status::Staged;
                     Rec.Modify(true);
-                    Message('Event %1 marked as Staged.', Rec."Contract No.");
+                    Message(EventMarkedAsStagedMsg, Rec."Contract No.");
                 end;
             }
         }
@@ -225,8 +227,10 @@ page 64020 "Event Supply Management"
                 Image = "Order";
 
                 trigger OnAction()
+                var
+                    NavigateToSalesOrdersMsg: Label 'Navigate to sales orders for contract: %1', Comment = '%1 = Contract No.';
                 begin
-                    Message('Navigate to sales orders for contract: %1', Rec."Contract No.");
+                    Message(NavigateToSalesOrdersMsg, Rec."Contract No.");
                 end;
             }
         }

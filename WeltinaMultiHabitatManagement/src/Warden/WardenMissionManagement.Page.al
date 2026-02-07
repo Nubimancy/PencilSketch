@@ -109,12 +109,14 @@ page 58008 "Warden Mission Management"
                 var
                     DeploymentOptimizer: Codeunit "Warden Deployment Optimizer";
                     SuggestedWarden: Code[20];
+                    RecommendedWardenMsg: Label 'Recommended Warden: %1', Comment = '%1 = Warden Code';
+                    NoSuitableWardenMsg: Label 'No suitable Warden found for this mission.';
                 begin
                     SuggestedWarden := DeploymentOptimizer.SuggestAssignment(Rec."Mission No.");
                     if SuggestedWarden <> '' then
-                        Message('Recommended Warden: %1', SuggestedWarden)
+                        Message(RecommendedWardenMsg, SuggestedWarden)
                     else
-                        Message('No suitable Warden found for this mission.');
+                        Message(NoSuitableWardenMsg);
                 end;
             }
             action(ValidateCompliance)
@@ -127,11 +129,13 @@ page 58008 "Warden Mission Management"
                 trigger OnAction()
                 var
                     ComplianceChecker: Codeunit "Mission Compliance Checker";
+                    ComplianceValidatedMsg: Label 'Mission compliance validated successfully.';
+                    ComplianceFailedMsg: Label 'Mission compliance check failed. See compliance notes for details.';
                 begin
                     if ComplianceChecker.ValidateMissionCompliance(Rec."Mission No.") then
-                        Message('Mission compliance validated successfully.')
+                        Message(ComplianceValidatedMsg)
                     else
-                        Message('Mission compliance check failed. See compliance notes for details.');
+                        Message(ComplianceFailedMsg);
                     CurrPage.Update(false);
                 end;
             }
@@ -145,9 +149,10 @@ page 58008 "Warden Mission Management"
                 trigger OnAction()
                 var
                     ComplianceChecker: Codeunit "Mission Compliance Checker";
+                    PerformanceRecordCreatedMsg: Label 'Performance record created.';
                 begin
                     ComplianceChecker.CreatePerformanceRecord(Rec."Mission No.");
-                    Message('Performance record created.');
+                    Message(PerformanceRecordCreatedMsg);
                 end;
             }
         }

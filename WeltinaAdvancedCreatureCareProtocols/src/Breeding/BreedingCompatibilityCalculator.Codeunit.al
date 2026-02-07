@@ -55,31 +55,36 @@ codeunit 56002 "Breeding Compat. Calculator"
         ResourceA: Record Resource;
         ResourceB: Record Resource;
         DiversityScore: Decimal;
+        SpeciesNotFoundErr: Label 'Species %1 not found.', Comment = '%1 = Species Code';
+        CreatureNotFoundErr: Label 'Creature %1 not found.', Comment = '%1 = Creature No.';
+        CreatureNotBreedingAgeErr: Label 'Creature %1 has not reached breeding age for species %2.', Comment = '%1 = Creature No., %2 = Species Code';
+        MedicalClearanceRequiredErr: Label 'Medical clearance required for %1. Schedule veterinary examination before breeding.', Comment = '%1 = Creature No.';
+        GeneticDiversityBelowThresholdErr: Label 'Genetic diversity below minimum threshold (%1). Select different mate to maintain population health.', Comment = '%1 = Genetic Diversity Threshold';
     begin
         if not SpeciesProfile.Get(SpeciesCode) then
-            Error('Species %1 not found.', SpeciesCode);
+            Error(SpeciesNotFoundErr, SpeciesCode);
 
         if not ResourceA.Get(ParentANo) then
-            Error('Creature %1 not found.', ParentANo);
+            Error(CreatureNotFoundErr, ParentANo);
         if not ResourceB.Get(ParentBNo) then
-            Error('Creature %1 not found.', ParentBNo);
+            Error(CreatureNotFoundErr, ParentBNo);
 
         // Check breeding age eligibility
         if not LifecycleEngine.IsBreedingEligibleByAge(ResourceA) then
-            Error('Creature %1 has not reached breeding age for species %2.', ParentANo, SpeciesCode);
+            Error(CreatureNotBreedingAgeErr, ParentANo, SpeciesCode);
         if not LifecycleEngine.IsBreedingEligibleByAge(ResourceB) then
-            Error('Creature %1 has not reached breeding age for species %2.', ParentBNo, SpeciesCode);
+            Error(CreatureNotBreedingAgeErr, ParentBNo, SpeciesCode);
 
         // Check medical clearance (exam within 30 days)
         if not HealthRiskAssessor.CheckMedicalClearanceValid(ParentANo, 'breeding') then
-            Error('Medical clearance required for %1. Schedule veterinary examination before breeding.', ParentANo);
+            Error(MedicalClearanceRequiredErr, ParentANo);
         if not HealthRiskAssessor.CheckMedicalClearanceValid(ParentBNo, 'breeding') then
-            Error('Medical clearance required for %1. Schedule veterinary examination before breeding.', ParentBNo);
+            Error(MedicalClearanceRequiredErr, ParentBNo);
 
         // Check genetic diversity threshold
         DiversityScore := CalculateGeneticDiversity(ParentANo, ParentBNo, SpeciesCode);
         if DiversityScore < SpeciesProfile."Genetic Diversity Threshold" then
-            Error('Genetic diversity below minimum threshold (%1). Select different mate to maintain population health.', SpeciesProfile."Genetic Diversity Threshold");
+            Error(GeneticDiversityBelowThresholdErr, SpeciesProfile."Genetic Diversity Threshold");
 
         exit(true);
     end;

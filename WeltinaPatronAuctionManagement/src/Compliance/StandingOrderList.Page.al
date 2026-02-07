@@ -91,11 +91,13 @@ page 57050 "Standing Order List"
                 trigger OnAction()
                 var
                     ComplianceIntegration: Codeunit "Trade Compliance Integration";
+                    ComplianceVerifiedMsg: Label 'Compliance verified for standing order %1.', Comment = '%1 = Entry No.';
+                    ComplianceCheckFailedMsg: Label 'Compliance check failed for standing order %1. See Ethical Restriction Check field.', Comment = '%1 = Entry No.';
                 begin
                     if ComplianceIntegration.ValidateStandingOrderCompliance(Rec) then
-                        Message('Compliance verified for standing order %1.', Rec."Entry No.")
+                        Message(ComplianceVerifiedMsg, Rec."Entry No.")
                     else
-                        Message('Compliance check failed for standing order %1. See Ethical Restriction Check field.', Rec."Entry No.");
+                        Message(ComplianceCheckFailedMsg, Rec."Entry No.");
                 end;
             }
         }

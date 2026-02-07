@@ -17,23 +17,29 @@ codeunit 64000 "Multi-Modal Route Optimizer"
         OptimalCost: Decimal;
         OptimalDuration: Decimal;
         OptimalPreservation: Decimal;
+        RouteNoMustBeSpecifiedErr: Label 'Route number must be specified.';
+        OriginMustBeSpecifiedErr: Label 'Origin location must be specified.';
+        DestinationMustBeSpecifiedErr: Label 'Destination location must be specified.';
+        OriginLocationNotFoundErr: Label 'Origin location %1 not found.', Comment = '%1 = Origin Location Code';
+        DestinationLocationNotFoundErr: Label 'Destination location %1 not found.', Comment = '%1 = Destination Location Code';
+        RouteOptimizedMsg: Label 'Route %1 optimized: Cost=%2, Duration=%3 days, Preservation=%4%%', Comment = '%1 = Route No., %2 = Cost, %3 = Duration, %4 = Preservation';
     begin
         // Validate route plan
         if RoutePlan."Route No." = '' then
-            Error('Route number must be specified.');
+            Error(RouteNoMustBeSpecifiedErr);
 
         if RoutePlan."Origin Location Code" = '' then
-            Error('Origin location must be specified.');
+            Error(OriginMustBeSpecifiedErr);
 
         if RoutePlan."Destination Location Code" = '' then
-            Error('Destination location must be specified.');
+            Error(DestinationMustBeSpecifiedErr);
 
         // Get location access capabilities
         if not OriginLocation.Get(RoutePlan."Origin Location Code") then
-            Error('Origin location %1 not found.', RoutePlan."Origin Location Code");
+            Error(OriginLocationNotFoundErr, RoutePlan."Origin Location Code");
 
         if not DestLocation.Get(RoutePlan."Destination Location Code") then
-            Error('Destination location %1 not found.', RoutePlan."Destination Location Code");
+            Error(DestinationLocationNotFoundErr, RoutePlan."Destination Location Code");
 
         // Initialize optimization
         OptimalCost := 0;
@@ -50,7 +56,7 @@ codeunit 64000 "Multi-Modal Route Optimizer"
         RoutePlan."Last Updated" := CurrentDateTime;
         RoutePlan.Modify(true);
 
-        Message('Route %1 optimized: Cost=%2, Duration=%3 days, Preservation=%4%%',
+        Message(RouteOptimizedMsg,
             RoutePlan."Route No.", OptimalCost, OptimalDuration, OptimalPreservation);
     end;
 
@@ -62,6 +68,7 @@ codeunit 64000 "Multi-Modal Route Optimizer"
     var
         BackupRoute: Record "Multi-Modal Route Plan";
         RouteNo: Code[20];
+        BackupRouteCreatedMsg: Label 'Backup route %1 created for primary route %2.', Comment = '%1 = Backup Route No., %2 = Primary Route No.';
     begin
         // Generate backup route number
         RouteNo := PrimaryRoute."Route No." + '-BACKUP';
@@ -79,7 +86,7 @@ codeunit 64000 "Multi-Modal Route Optimizer"
         // Optimize the backup route with alternative modes
         OptimizeRoute(BackupRoute);
 
-        Message('Backup route %1 created for primary route %2.', RouteNo, PrimaryRoute."Route No.");
+        Message(BackupRouteCreatedMsg, RouteNo, PrimaryRoute."Route No.");
     end;
 
     /// <summary>
@@ -89,6 +96,8 @@ codeunit 64000 "Multi-Modal Route Optimizer"
     procedure EvaluateWeatherAndAdaptRoute(var RoutePlan: Record "Multi-Modal Route Plan")
     var
         WeatherStatus: Option " ","Clear","Moderate","Severe","Impassable";
+        SevereWeatherWarningMsg: Label 'Warning: Severe weather on route %1. Consider backup route.', Comment = '%1 = Route No.';
+        RouteImpassableMsg: Label 'Route %1 impassable due to weather. Switching to backup route %2.', Comment = '%1 = Route No., %2 = Backup Route No.';
     begin
         // Simulate weather check (in production, integrate with climate/weather system)
         WeatherStatus := WeatherStatus::Clear;
@@ -101,12 +110,12 @@ codeunit 64000 "Multi-Modal Route Optimizer"
             WeatherStatus::Severe:
                 begin
                     RoutePlan."Current Weather Status" := RoutePlan."Current Weather Status"::Severe;
-                    Message('Warning: Severe weather on route %1. Consider backup route.', RoutePlan."Route No.");
+                    Message(SevereWeatherWarningMsg, RoutePlan."Route No.");
                 end;
             WeatherStatus::Impassable:
                 begin
                     RoutePlan."Current Weather Status" := RoutePlan."Current Weather Status"::Impassable;
-                    Message('Route %1 impassable due to weather. Switching to backup route %2.',
+                    Message(RouteImpassableMsg,
                         RoutePlan."Route No.", RoutePlan."Backup for Route No.");
                 end;
         end;

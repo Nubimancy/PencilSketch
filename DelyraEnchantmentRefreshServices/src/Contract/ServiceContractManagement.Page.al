@@ -10,6 +10,12 @@ page 60040 "Service Contract Management"
     PageType = Card;
     SourceTable = "Service Contract Header";
 
+    var
+        EnchantmentContractActivatedMsg: Label 'Enchantment contract activated for %1.', Comment = '%1 = Contract No.';
+        ContractRenewedMsg: Label 'Contract %1 renewed.', Comment = '%1 = Contract No.';
+        ContractSuspendedMsg: Label 'Contract %1 suspended.', Comment = '%1 = Contract No.';
+        ScheduleEntriesGeneratedMsg: Label 'Schedule entries generated for contract %1.', Comment = '%1 = Contract No.';
+
     layout
     {
         area(Content)
@@ -149,7 +155,7 @@ page 60040 "Service Contract Management"
                     if Rec."Refresh Frequency (Days)" > 0 then
                         Rec."Next Scheduled Refresh" := Today() + Rec."Refresh Frequency (Days)";
                     Rec.Modify(true);
-                    Message('Enchantment contract activated for %1.', Rec."Contract No.");
+                    Message(EnchantmentContractActivatedMsg, Rec."Contract No.");
                 end;
             }
             action(RenewContract)
@@ -165,7 +171,7 @@ page 60040 "Service Contract Management"
                 begin
                     Rec."Enchant Contract Status" := "Enchant Contract Status"::Renewed;
                     Rec.Modify(true);
-                    Message('Contract %1 renewed.', Rec."Contract No.");
+                    Message(ContractRenewedMsg, Rec."Contract No.");
                 end;
             }
             action(SuspendContract)
@@ -181,7 +187,7 @@ page 60040 "Service Contract Management"
                 begin
                     Rec."Enchant Contract Status" := "Enchant Contract Status"::Suspended;
                     Rec.Modify(true);
-                    Message('Contract %1 suspended.', Rec."Contract No.");
+                    Message(ContractSuspendedMsg, Rec."Contract No.");
                 end;
             }
             action(GenerateSchedule)
@@ -198,7 +204,7 @@ page 60040 "Service Contract Management"
                     Scheduler: Codeunit "Service Contract Scheduler";
                 begin
                     Scheduler.GenerateEntriesForContract(Rec);
-                    Message('Schedule entries generated for contract %1.', Rec."Contract No.");
+                    Message(ScheduleEntriesGeneratedMsg, Rec."Contract No.");
                 end;
             }
             action(ViewRefreshSchedule)

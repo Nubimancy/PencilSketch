@@ -76,9 +76,11 @@ table 81001 RouteDifficulty
             DecimalPlaces = 2 : 2;
 
             trigger OnValidate()
+            var
+                CostMultiplierNegativeErr: Label 'Cost Multiplier cannot be negative.';
             begin
                 if "Cost Multiplier" < 0 then
-                    Error('Cost Multiplier cannot be negative.');
+                    Error(CostMultiplierNegativeErr);
             end;
         }
         field(12; "Speed Factor"; Decimal)
@@ -90,9 +92,11 @@ table 81001 RouteDifficulty
             DecimalPlaces = 2 : 2;
 
             trigger OnValidate()
+            var
+                SpeedFactorNegativeErr: Label 'Speed Factor cannot be negative.';
             begin
                 if "Speed Factor" < 0 then
-                    Error('Speed Factor cannot be negative.');
+                    Error(SpeedFactorNegativeErr);
             end;
         }
         field(13; "Safety Rating"; Integer)
@@ -104,9 +108,11 @@ table 81001 RouteDifficulty
             MaxValue = 10;
 
             trigger OnValidate()
+            var
+                InvalidSafetyRatingErr: Label 'Safety Rating must be between 1 and 10.';
             begin
                 if ("Safety Rating" < 1) or ("Safety Rating" > 10) then
-                    Error('Safety Rating must be between 1 and 10.');
+                    Error(InvalidSafetyRatingErr);
             end;
         }
     }

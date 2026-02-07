@@ -99,6 +99,7 @@ page 53032 "Peak Invitation Management"
                 trigger OnAction()
                 var
                     QualPointLedger: Record "Qualification Point Ledger";
+                    WildcardIssuedMsg: Label 'Wildcard invitation issued to %1.', Comment = '%1 = Fighter Name';
                 begin
                     QualPointLedger.Init();
                     QualPointLedger."Fighter Contact No." := Rec."Fighter Contact No.";
@@ -108,7 +109,7 @@ page 53032 "Peak Invitation Management"
                     QualPointLedger."Entry Date" := Today;
                     QualPointLedger."Qualification Status" := "Qualification Status"::Qualified;
                     QualPointLedger.Insert(true);
-                    Message('Wildcard invitation issued to %1.', Rec."Fighter Name");
+                    Message(WildcardIssuedMsg, Rec."Fighter Name");
                 end;
             }
             action(RecalculateAll)
@@ -125,6 +126,7 @@ page 53032 "Peak Invitation Management"
                     QualCalc: Codeunit "Qualification Calculator";
                     QualPointLedger: Record "Qualification Point Ledger";
                     LastContactNo: Code[20];
+                    StandingsRecalculatedMsg: Label 'Standings recalculated for season %1.', Comment = '%1 = Season Code';
                 begin
                     QualPointLedger.SetRange("Season Code", SeasonCodeGlobal);
                     if QualPointLedger.FindSet() then
@@ -137,7 +139,7 @@ page 53032 "Peak Invitation Management"
                         until QualPointLedger.Next() = 0;
 
                     CurrPage.Update(false);
-                    Message('Standings recalculated for season %1.', SeasonCodeGlobal);
+                    Message(StandingsRecalculatedMsg, SeasonCodeGlobal);
                 end;
             }
         }

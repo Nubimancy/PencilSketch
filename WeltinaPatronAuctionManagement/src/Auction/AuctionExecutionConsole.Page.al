@@ -94,6 +94,7 @@ page 57030 "Auction Execution Console"
                 var
                     AuctionLot: Record "Auction Lot";
                     SettlementProcessor: Codeunit "Auction Settlement Processor";
+                    AllClosedLotsSettledMsg: Label 'All closed lots have been settled.';
                 begin
                     AuctionLot.SetRange("Auction Event No.", Rec."No.");
                     AuctionLot.SetRange("Lot Status", AuctionLot."Lot Status"::Closed);
@@ -102,7 +103,7 @@ page 57030 "Auction Execution Console"
                             SettlementProcessor.SettleLot(AuctionLot);
                         until AuctionLot.Next() = 0;
 
-                    Message('All closed lots have been settled.');
+                    Message(AllClosedLotsSettledMsg);
                 end;
             }
         }

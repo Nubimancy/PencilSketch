@@ -76,9 +76,11 @@ page 83032 "Quality Incident List"
                 Image = Approve;
 
                 trigger OnAction()
+                var
+                    AlreadyResolvedErr: Label 'This incident is already marked as resolved.';
                 begin
                     if Rec.Resolved then
-                        Error('This incident is already marked as resolved.');
+                        Error(AlreadyResolvedErr);
 
                     Rec.Resolved := true;
                     Rec."Resolved Date" := Today();

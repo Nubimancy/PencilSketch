@@ -207,9 +207,10 @@ page 53020 "Match Execution Console"
                 trigger OnAction()
                 var
                     SafetyValidator: Codeunit "Environmental Safety Validator";
+                    ConditionsSafeMsg: Label 'Environmental conditions are within safe limits.';
                 begin
                     SafetyValidator.ValidateConditionsForMatch(Rec."Arena Profile Code", Rec."Event No.");
-                    Message('Environmental conditions are within safe limits.');
+                    Message(ConditionsSafeMsg);
                 end;
             }
         }

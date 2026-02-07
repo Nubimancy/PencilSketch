@@ -87,12 +87,13 @@ page 57040 "Impact Report Generator"
                 trigger OnAction()
                 var
                     ImpactCalculator: Codeunit "Patron Impact Calculator";
+                    ImpactReportGeneratedMsg: Label 'Impact report generated successfully.';
                 begin
                     ImpactCalculator.GenerateImpactReport(
                         Rec."Patron No.",
                         Rec."Reporting Period Start",
                         Rec."Reporting Period End");
-                    Message('Impact report generated successfully.');
+                    Message(ImpactReportGeneratedMsg);
                 end;
             }
         }

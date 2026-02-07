@@ -86,9 +86,10 @@ page 56005 "Veterinary Workspace"
                 var
                     HealthRiskAssessor: Codeunit "Health Risk Assessor";
                     RiskResult: Text[250];
+                    RiskAssessmentResultMsg: Label '%1';
                 begin
                     RiskResult := HealthRiskAssessor.AssessIndividualRisk(Rec."Resource No.");
-                    Message(RiskResult);
+                    Message(RiskAssessmentResultMsg, RiskResult);
                 end;
             }
         }

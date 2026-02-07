@@ -17,9 +17,10 @@ codeunit 82040 "Program Coordinator"
     procedure EnrollParticipant(ProgramNo: Code[20]; SessionEntryNo: Integer; ContactNo: Code[20]; ParticipantName: Text[100]): Integer
     var
         ProgramEnrollment: Record "Program Enrollment";
+        SessionFullErr: Label 'Session %1 is full and cannot accept more participants.', Comment = '%1 = Session Entry No.';
     begin
         if IsSessionFull(SessionEntryNo) then
-            Error('Session %1 is full and cannot accept more participants.', SessionEntryNo);
+            Error(SessionFullErr, SessionEntryNo);
 
         ProgramEnrollment.Init();
         ProgramEnrollment."Program No." := ProgramNo;
@@ -65,9 +66,10 @@ codeunit 82040 "Program Coordinator"
     var
         ProgramSession: Record "Program Session";
         ProgramEnrollment: Record "Program Enrollment";
+        SessionNotExistErr: Label 'Program session %1 does not exist.', Comment = '%1 = Session Entry No.';
     begin
         if not ProgramSession.Get(SessionEntryNo) then
-            Error('Program session %1 does not exist.', SessionEntryNo);
+            Error(SessionNotExistErr, SessionEntryNo);
 
         ProgramSession.Status := ProgramSession.Status::Completed;
         ProgramSession.Modify(true);

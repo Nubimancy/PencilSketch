@@ -14,19 +14,21 @@ codeunit 57040 "Trade Compliance Integration"
     procedure ValidateAuctionLotCompliance(AuctionLot: Record "Auction Lot"): Boolean
     var
         HarvestingQuota: Record "Harvesting Quota";
+        EthicalStandardsProhibitTradeErr: Label 'Weltina''s ethical standards prohibit trade in %1 components (%2: %3 status).', Comment = '%1 = Species Code, %2 = Species Code, %3 = Conservation Priority';
+        EthicalStandardsProhibitEndangeredErr: Label 'Weltina''s ethical standards prohibit trade in Endangered Creature Parts (%1: Endangered status).', Comment = '%1 = Species Code';
     begin
         // Check ethical restrictions on species
         HarvestingQuota.SetRange("Species Code", AuctionLot."Species Code");
         HarvestingQuota.SetRange("Component Type", AuctionLot."Component Type");
         if HarvestingQuota.FindFirst() then begin
             if HarvestingQuota.Prohibited then
-                Error('Weltina''s ethical standards prohibit trade in %1 components (%2: %3 status).',
+                Error(EthicalStandardsProhibitTradeErr,
                     AuctionLot."Species Code",
                     AuctionLot."Species Code",
                     HarvestingQuota."Conservation Priority");
 
             if HarvestingQuota."Conservation Priority" = HarvestingQuota."Conservation Priority"::Endangered then
-                Error('Weltina''s ethical standards prohibit trade in Endangered Creature Parts (%1: Endangered status).',
+                Error(EthicalStandardsProhibitEndangeredErr,
                     AuctionLot."Species Code");
         end;
 

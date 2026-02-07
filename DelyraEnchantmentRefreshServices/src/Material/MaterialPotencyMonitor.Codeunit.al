@@ -4,6 +4,12 @@ using Nubimancy.EnchantRefresh.CoreModel;
 
 codeunit 60030 "Material Potency Monitor"
 {
+    var
+        InsufficientQuantityAvailableMsg: Label 'Insufficient quantity available. Available: %1, Requested: %2.', Comment = '%1 = Available Quantity, %2 = Requested Quantity';
+        CannotReserveExpiredMaterialMsg: Label 'Cannot reserve expired material %1.', Comment = '%1 = Item No.';
+        NearExpiryAlertMsg: Label 'Alert: %1 (Lot %2) potency = Near Expiry, use within %3 days or waste.', Comment = '%1 = Item No., %2 = Lot No., %3 = Days to Expiry';
+        ExpiredAlertMsg: Label 'Alert: %1 (Lot %2) has expired. Material should be disposed of properly.', Comment = '%1 = Item No., %2 = Lot No.';
+
     /// Runs the daily potency check across all material records.
     /// Updates potency status and generates alerts for near-expiry and expired materials.
     procedure RunDailyPotencyCheck()
@@ -84,12 +90,12 @@ codeunit 60030 "Material Potency Monitor"
     begin
         AvailableQty := PotencyRecord."Quantity on Hand" - PotencyRecord."Quantity Reserved";
         if AvailableQty < Quantity then begin
-            Message('Insufficient quantity available. Available: %1, Requested: %2.', AvailableQty, Quantity);
+            Message(InsufficientQuantityAvailableMsg, AvailableQty, Quantity);
             exit(false);
         end;
 
         if PotencyRecord."Potency Status" = "Potency Status"::Expired then begin
-            Message('Cannot reserve expired material %1.', PotencyRecord."Item No.");
+            Message(CannotReserveExpiredMaterialMsg, PotencyRecord."Item No.");
             exit(false);
         end;
 
@@ -121,14 +127,14 @@ codeunit 60030 "Material Potency Monitor"
 
     local procedure GenerateNearExpiryAlert(PotencyRecord: Record "Material Potency Record")
     begin
-        Message('Alert: %1 (Lot %2) potency = Near Expiry, use within %3 days or waste.',
+        Message(NearExpiryAlertMsg,
             PotencyRecord."Item No.", PotencyRecord."Lot No.",
             PotencyRecord."Expiry Date" - Today());
     end;
 
     local procedure GenerateExpiredAlert(PotencyRecord: Record "Material Potency Record")
     begin
-        Message('Alert: %1 (Lot %2) has expired. Material should be disposed of properly.',
+        Message(ExpiredAlertMsg,
             PotencyRecord."Item No.", PotencyRecord."Lot No.");
     end;
 }

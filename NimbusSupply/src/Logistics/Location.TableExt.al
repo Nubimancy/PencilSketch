@@ -24,9 +24,11 @@ tableextension 81000 Location extends Location
             MinValue = 0;
 
             trigger OnValidate()
+            var
+                CapacityNegativeErr: Label 'Capacity cannot be negative.';
             begin
                 if Capacity < 0 then
-                    Error('Capacity cannot be negative.');
+                    Error(CapacityNegativeErr);
             end;
         }
         field(81002; "Geographic Challenge Ref"; Code[20])

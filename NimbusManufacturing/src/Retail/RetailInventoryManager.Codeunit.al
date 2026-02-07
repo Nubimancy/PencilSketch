@@ -12,9 +12,11 @@ codeunit 83060 "Retail Inventory Manager"
         ItemLedgerEntry: Record "Item Ledger Entry";
         StockLevel: Decimal;
         BelowReorder: Boolean;
+        ProfileNotExistErr: Label 'Retail Location Profile %1 does not exist.', Comment = '%1 = Location Code';
+        ItemBelowReorderMsg: Label 'Item %1 (%2) at location %3 is below reorder point. Stock: %4, Reorder Point: %5.', Comment = '%1 = Item No., %2 = Description, %3 = Location Code, %4 = Stock Level, %5 = Reorder Point';
     begin
         if not RetailProfile.Get(LocationCode) then
-            Error('Retail Location Profile %1 does not exist.', LocationCode);
+            Error(ProfileNotExistErr, LocationCode);
 
         Item.SetFilter("Location Filter", LocationCode);
         if Item.FindSet() then
@@ -23,7 +25,7 @@ codeunit 83060 "Retail Inventory Manager"
                 StockLevel := Item.Inventory;
                 BelowReorder := StockLevel < RetailProfile."Reorder Point";
                 if BelowReorder then
-                    Message('Item %1 (%2) at location %3 is below reorder point. Stock: %4, Reorder Point: %5.',
+                    Message(ItemBelowReorderMsg,
                         Item."No.", Item.Description, LocationCode, StockLevel, RetailProfile."Reorder Point");
             until Item.Next() = 0;
     end;
@@ -39,6 +41,8 @@ codeunit 83060 "Retail Inventory Manager"
         SourceStock: Decimal;
         TargetStock: Decimal;
         SuggestionsFound: Boolean;
+        SuggestTransferMsg: Label 'Suggest transfer of Item %1 from %2 (Stock: %3) to %4 (Stock: %5).', Comment = '%1 = Item No., %2 = Source Location, %3 = Source Stock, %4 = Target Location, %5 = Target Stock';
+        NoSuggestionsMsg: Label 'No transfer suggestions found. All locations are adequately stocked.';
     begin
         SuggestionsFound := false;
 
@@ -59,7 +63,7 @@ codeunit 83060 "Retail Inventory Manager"
                                 repeat
                                     SourceStock := GetStockLevel(SourceProfile."Location Code", Item."No.");
                                     if SourceStock > (SourceProfile."Reorder Point" + SourceProfile."Safety Stock") then begin
-                                        Message('Suggest transfer of Item %1 from %2 (Stock: %3) to %4 (Stock: %5).',
+                                        Message(SuggestTransferMsg,
                                             Item."No.", SourceProfile."Location Code", SourceStock,
                                             TargetProfile."Location Code", TargetStock);
                                         SuggestionsFound := true;
@@ -70,7 +74,7 @@ codeunit 83060 "Retail Inventory Manager"
             until TargetProfile.Next() = 0;
 
         if not SuggestionsFound then
-            Message('No transfer suggestions found. All locations are adequately stocked.');
+            Message(NoSuggestionsMsg);
     end;
 
     /// <summary>

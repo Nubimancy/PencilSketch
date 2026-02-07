@@ -10,9 +10,10 @@ codeunit 83030 "Quality Control Engine"
     var
         QualityCheckpoint: Record "Quality Checkpoint";
         Result: Enum "Quality Result";
+        CheckpointNotExistErr: Label 'Quality Checkpoint %1 does not exist.', Comment = '%1 = Checkpoint Code';
     begin
         if not QualityCheckpoint.Get(CheckpointCode) then
-            Error('Quality Checkpoint %1 does not exist.', CheckpointCode);
+            Error(CheckpointNotExistErr, CheckpointCode);
 
         // Evaluate based on thresholds
         if (QualityCheckpoint."Fail Threshold" <> 0) and (MeasurementValue >= QualityCheckpoint."Fail Threshold") then

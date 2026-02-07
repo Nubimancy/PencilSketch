@@ -122,8 +122,10 @@ page 54007 "Guard Placement Board"
                 ToolTip = 'Find fighter candidates matching this placement opportunity.';
 
                 trigger OnAction()
+                var
+                    RunMatchingEngineMsg: Label 'Run Placement Matching Engine to find candidates for this opportunity.';
                 begin
-                    Message('Run Placement Matching Engine to find candidates for this opportunity.');
+                    Message(RunMatchingEngineMsg);
                 end;
             }
         }

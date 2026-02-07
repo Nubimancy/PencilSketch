@@ -152,15 +152,18 @@ page 55020 "Peak Portal Coordination"
                 trigger OnAction()
                 var
                     Optimizer: Codeunit "Portal Capacity Optimizer";
+                    EventNoRequiredErr: Label 'Please specify an Event No. first.';
+                    OptimizationSuccessMsg: Label 'Capacity optimization completed successfully.\%1', Comment = '%1 = Allocation Summary';
+                    OptimizationFailedErr: Label 'Capacity optimization failed:\%1', Comment = '%1 = Allocation Summary';
                 begin
                     if Rec."Event No." = '' then begin
-                        Error('Please specify an Event No. first.');
+                        Error(EventNoRequiredErr);
                     end;
 
                     if Optimizer.OptimizeCapacity(Rec."Event No.", TotalCapacity, AllocationSummary) then
-                        Message('Capacity optimization completed successfully.\%1', AllocationSummary)
+                        Message(OptimizationSuccessMsg, AllocationSummary)
                     else
-                        Error('Capacity optimization failed:\%1', AllocationSummary);
+                        Error(OptimizationFailedErr, AllocationSummary);
 
                     CurrPage.Update(false);
                 end;
@@ -175,10 +178,11 @@ page 55020 "Peak Portal Coordination"
                 trigger OnAction()
                 var
                     Optimizer: Codeunit "Portal Capacity Optimizer";
+                    CostCalculatedMsg: Label 'Cost calculated: %1', Comment = '%1 = Total Cost';
                 begin
                     Optimizer.CalculateReservationCost(Rec);
                     CurrPage.Update(false);
-                    Message('Cost calculated: %1', Rec."Total Cost");
+                    Message(CostCalculatedMsg, Rec."Total Cost");
                 end;
             }
             action(ConfirmReservation)
@@ -191,12 +195,14 @@ page 55020 "Peak Portal Coordination"
                 PromotedCategory = Process;
 
                 trigger OnAction()
+                var
+                    ReservationConfirmedMsg: Label 'Reservation confirmed.';
                 begin
                     if Rec.Status = Rec.Status::Pending then begin
                         Rec.Status := Rec.Status::Confirmed;
                         Rec.Modify();
                         CurrPage.Update(false);
-                        Message('Reservation confirmed.');
+                        Message(ReservationConfirmedMsg);
                     end;
                 end;
             }
@@ -208,16 +214,20 @@ page 55020 "Peak Portal Coordination"
                 Image = SwitchCompanies;
 
                 trigger OnAction()
+                var
+                    NoBackupServiceErr: Label 'No backup service specified.';
+                    ConfirmActivateBackupQst: Label 'Activate backup portal service %1?', Comment = '%1 = Backup Service Code';
+                    BackupActivatedMsg: Label 'Backup portal service activated.';
                 begin
                     if Rec."Backup Service Code" = '' then begin
-                        Error('No backup service specified.');
+                        Error(NoBackupServiceErr);
                     end;
 
-                    if Confirm('Activate backup portal service %1?', false, Rec."Backup Service Code") then begin
+                    if Confirm(ConfirmActivateBackupQst, false, Rec."Backup Service Code") then begin
                         Rec."Backup Activated" := true;
                         Rec.Modify();
                         CurrPage.Update(false);
-                        Message('Backup portal service activated.');
+                        Message(BackupActivatedMsg);
                     end;
                 end;
             }

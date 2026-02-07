@@ -86,6 +86,7 @@ page 64003 "Multi-Modal Route Plan List"
                 var
                     RoutePlan: Record "Multi-Modal Route Plan";
                     RouteOptimizer: Codeunit "Multi-Modal Route Optimizer";
+                    AllRoutesOptimizedMsg: Label 'All routes optimized.';
                 begin
                     if RoutePlan.FindSet() then
                         repeat
@@ -93,7 +94,7 @@ page 64003 "Multi-Modal Route Plan List"
                         until RoutePlan.Next() = 0;
 
                     CurrPage.Update(false);
-                    Message('All routes optimized.');
+                    Message(AllRoutesOptimizedMsg);
                 end;
             }
         }

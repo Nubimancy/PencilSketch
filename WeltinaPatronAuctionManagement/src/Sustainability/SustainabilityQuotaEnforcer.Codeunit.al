@@ -14,6 +14,9 @@ codeunit 57010 "Sustainability Quota Enforcer"
         HarvestingQuota: Record "Harvesting Quota";
         ConservationSponsorship: Record "Conservation Sponsorship";
         RemainingQty: Decimal;
+        HarvestingProhibitedErr: Label 'Harvesting is prohibited for %1. Conservation priority: %2.', Comment = '%1 = Species Code, %2 = Conservation Priority';
+        HarvestingQuotaExceededErr: Label 'Harvesting quota exceeded for %1 %2: %3/%4 in current period (ending %5). Reduce quantity to %6 or request quota adjustment.', Comment = '%1 = Species Code, %2 = Component Type, %3 = Quantity Harvested + Quantity, %4 = Quota Limit, %5 = Period End Date, %6 = Remaining Qty';
+        NoHarvestingQuotaDefinedErr: Label 'No harvesting quota defined for %1 %2 in the current period. Define a quota before harvesting.', Comment = '%1 = Species Code, %2 = Component Type';
     begin
         // Check for prohibited species
         HarvestingQuota.SetRange("Species Code", SpeciesCode);
@@ -22,12 +25,12 @@ codeunit 57010 "Sustainability Quota Enforcer"
         HarvestingQuota.SetFilter("Period End Date", '>=%1', HarvestDate);
         if HarvestingQuota.FindFirst() then begin
             if HarvestingQuota.Prohibited then
-                Error('Harvesting is prohibited for %1. Conservation priority: %2.',
+                Error(HarvestingProhibitedErr,
                     SpeciesCode, HarvestingQuota."Conservation Priority");
 
             RemainingQty := HarvestingQuota."Quota Limit" - HarvestingQuota."Quantity Harvested";
             if Quantity > RemainingQty then
-                Error('Harvesting quota exceeded for %1 %2: %3/%4 in current period (ending %5). Reduce quantity to %6 or request quota adjustment.',
+                Error(HarvestingQuotaExceededErr,
                     SpeciesCode, ComponentType,
                     HarvestingQuota."Quantity Harvested" + Quantity,
                     HarvestingQuota."Quota Limit",
@@ -37,20 +40,21 @@ codeunit 57010 "Sustainability Quota Enforcer"
             exit(true);
         end;
 
-        Error('No harvesting quota defined for %1 %2 in the current period. Define a quota before harvesting.',
+        Error(NoHarvestingQuotaDefinedErr,
             SpeciesCode, ComponentType);
     end;
 
     procedure ValidateCreatureHarvesting(CreatureCode: Code[20]; SpeciesCode: Code[20]; ComponentType: Text[50]; Quantity: Decimal; HarvestDate: Date): Boolean
     var
         ConservationSponsorship: Record "Conservation Sponsorship";
+        PatronSponsoredErr: Label '%1 is patron-sponsored by %2. Harvesting prohibited per sponsorship agreement.', Comment = '%1 = Creature Code, %2 = Patron Name';
     begin
         // Check for patron-sponsored creature restrictions
         ConservationSponsorship.SetRange("Creature Code", CreatureCode);
         ConservationSponsorship.SetRange("Harvesting Restriction", true);
         ConservationSponsorship.SetRange(Status, ConservationSponsorship.Status::Active);
         if ConservationSponsorship.FindFirst() then
-            Error('%1 is patron-sponsored by %2. Harvesting prohibited per sponsorship agreement.',
+            Error(PatronSponsoredErr,
                 CreatureCode, ConservationSponsorship."Patron Name");
 
         exit(ValidateHarvesting(SpeciesCode, ComponentType, Quantity, HarvestDate));

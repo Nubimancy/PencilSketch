@@ -14,18 +14,22 @@ codeunit 64001 "Shared Logistics Cost Allocator"
         TotalWeight: Decimal;
         ThorinPercentage: Decimal;
         BranPercentage: Decimal;
+        ConvoyNoMustBeSpecifiedErr: Label 'Convoy number must be specified.';
+        ConvoyCostMustBeSpecifiedErr: Label 'Total convoy cost must be specified for convoy %1.', Comment = '%1 = Convoy No.';
+        TotalCargoWeightZeroErr: Label 'Total cargo weight is zero. Cannot allocate costs.';
+        ConvoyCostsAllocatedMsg: Label 'Convoy %1 costs allocated: Thorin=%2%% (%3), Bran=%4%% (%5)', Comment = '%1 = Convoy No., %2 = Thorin Percentage, %3 = Thorin Amount, %4 = Bran Percentage, %5 = Bran Amount';
     begin
         if ConvoySchedule."Convoy No." = '' then
-            Error('Convoy number must be specified.');
+            Error(ConvoyNoMustBeSpecifiedErr);
 
         if ConvoySchedule."Total Convoy Cost" = 0 then
-            Error('Total convoy cost must be specified for convoy %1.', ConvoySchedule."Convoy No.");
+            Error(ConvoyCostMustBeSpecifiedErr, ConvoySchedule."Convoy No.");
 
         // Calculate total weight
         TotalWeight := ConvoySchedule."Thorin Weight (lbs)" + ConvoySchedule."Bran Weight (lbs)";
 
         if TotalWeight = 0 then
-            Error('Total cargo weight is zero. Cannot allocate costs.');
+            Error(TotalCargoWeightZeroErr);
 
         // Calculate weight-based allocation percentages
         ThorinPercentage := (ConvoySchedule."Thorin Weight (lbs)" / TotalWeight) * 100;
@@ -44,7 +48,7 @@ codeunit 64001 "Shared Logistics Cost Allocator"
         ConvoySchedule."Bran Cost Allocation" := ConvoySchedule."Total Convoy Cost" * (BranPercentage / 100);
         ConvoySchedule.Modify(true);
 
-        Message('Convoy %1 costs allocated: Thorin=%2%% (%3), Bran=%4%% (%5)',
+        Message(ConvoyCostsAllocatedMsg,
             ConvoySchedule."Convoy No.",
             Round(ThorinPercentage, 0.01),
             ConvoySchedule."Thorin Cost Allocation",
@@ -62,11 +66,13 @@ codeunit 64001 "Shared Logistics Cost Allocator"
         TotalVolume: Integer;
         ThorinPercentage: Decimal;
         BranPercentage: Decimal;
+        TotalVolumeZeroErr: Label 'Total volume is zero. Cannot allocate warehouse costs.';
+        WarehouseCostsAllocatedMsg: Label 'Warehouse costs allocated: Thorin=%1%%, Bran=%2%%', Comment = '%1 = Thorin Percentage, %2 = Bran Percentage';
     begin
         TotalVolume := ThorinVolume + BranVolume;
 
         if TotalVolume = 0 then
-            Error('Total volume is zero. Cannot allocate warehouse costs.');
+            Error(TotalVolumeZeroErr);
 
         // Calculate volume-based allocation
         ThorinPercentage := (ThorinVolume / TotalVolume) * 100;
@@ -80,7 +86,7 @@ codeunit 64001 "Shared Logistics Cost Allocator"
             ThorinPercentage,
             BranPercentage);
 
-        Message('Warehouse costs allocated: Thorin=%1%%, Bran=%2%%',
+        Message(WarehouseCostsAllocatedMsg,
             Round(ThorinPercentage, 0.01),
             Round(BranPercentage, 0.01));
     end;
@@ -91,6 +97,7 @@ codeunit 64001 "Shared Logistics Cost Allocator"
     procedure AllocateSecurityCosts(ConvoyNo: Code[20]; SecurityCost: Decimal)
     var
         CostAllocation: Record "Shared Logistics Cost Allocation";
+        SecurityCostsAllocatedMsg: Label 'Security costs allocated equally: Thorin=50%%, Bran=50%%';
     begin
         // Security is typically split equally as both parties benefit equally
         CreateCostAllocation(ConvoyNo,
@@ -100,7 +107,7 @@ codeunit 64001 "Shared Logistics Cost Allocator"
             50, // Thorin 50%
             50); // Bran 50%
 
-        Message('Security costs allocated equally: Thorin=50%%, Bran=50%%');
+        Message(SecurityCostsAllocatedMsg);
     end;
 
     local procedure CreateCostAllocation(ConvoyNo: Code[20]; AllocationType: Option; TotalCost: Decimal; AllocationMethod: Option; ThorinPct: Decimal; BranPct: Decimal)

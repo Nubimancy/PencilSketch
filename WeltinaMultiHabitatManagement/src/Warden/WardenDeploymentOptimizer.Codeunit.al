@@ -13,12 +13,14 @@ codeunit 58002 "Warden Deployment Optimizer"
         BestWardenCode: Code[20];
         BestScore: Decimal;
         CurrentScore: Decimal;
+        MissionNotExistErr: Label 'Mission %1 does not exist.', Comment = '%1 = Mission No.';
+        TerritoryNotExistErr: Label 'Territory %1 does not exist.', Comment = '%1 = Territory Code';
     begin
         if not WardenMission.Get(MissionNo) then
-            Error('Mission %1 does not exist.', MissionNo);
+            Error(MissionNotExistErr, MissionNo);
 
         if not WardenTerritory.Get(WardenMission."Territory Code") then
-            Error('Territory %1 does not exist.', WardenMission."Territory Code");
+            Error(TerritoryNotExistErr, WardenMission."Territory Code");
 
         BestScore := 0;
         BestWardenCode := '';

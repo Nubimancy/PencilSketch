@@ -147,11 +147,13 @@ page 55010 "Promotional Campaign Workspace"
                 trigger OnAction()
                 var
                     Validator: Codeunit "Cultural Promotion Validator";
+                    CampaignPassedMsg: Label 'Campaign passed cultural validation.';
+                    CampaignFailedMsg: Label 'Campaign failed cultural validation. Review validation notes for details.';
                 begin
                     if Validator.ValidateCampaign(Rec) then
-                        Message('Campaign passed cultural validation.')
+                        Message(CampaignPassedMsg)
                     else
-                        Message('Campaign failed cultural validation. Review validation notes for details.');
+                        Message(CampaignFailedMsg);
 
                     CurrPage.Update(false);
                 end;
@@ -168,15 +170,17 @@ page 55010 "Promotional Campaign Workspace"
                     City: Record City;
                     Validator: Codeunit "Cultural Promotion Validator";
                     Suggestion: Text;
+                    SelectTargetCityMsg: Label 'Please select a target city first.';
+                    ContentGuidanceMsg: Label 'Content Guidance for %1:\%2', Comment = '%1 = City Name, %2 = Suggestion';
                 begin
                     if Rec."Target City Code" = '' then begin
-                        Message('Please select a target city first.');
+                        Message(SelectTargetCityMsg);
                         exit;
                     end;
 
                     if City.Get(Rec."Target City Code") then begin
                         Suggestion := Validator.SuggestCitySpecificContent(City, Rec."Campaign Type");
-                        Message('Content Guidance for %1:\%2', City."City Name", Suggestion);
+                        Message(ContentGuidanceMsg, City."City Name", Suggestion);
                     end;
                 end;
             }
@@ -188,16 +192,19 @@ page 55010 "Promotional Campaign Workspace"
                 Image = Approve;
 
                 trigger OnAction()
+                var
+                    ConfirmApproveQst: Label 'Campaign has not passed cultural validation. Approve anyway?';
+                    CampaignApprovedMsg: Label 'Campaign marked as approved.';
                 begin
                     if Rec."Cultural Validation Status" <> Rec."Cultural Validation Status"::Passed then begin
-                        if not Confirm('Campaign has not passed cultural validation. Approve anyway?', false) then
+                        if not Confirm(ConfirmApproveQst, false) then
                             exit;
                     end;
 
                     Rec.Status := Rec.Status::Approved;
                     Rec.Modify();
                     CurrPage.Update(false);
-                    Message('Campaign marked as approved.');
+                    Message(CampaignApprovedMsg);
                 end;
             }
             action(Activate)
@@ -211,15 +218,18 @@ page 55010 "Promotional Campaign Workspace"
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    CampaignNotApprovedErr: Label 'Campaign must be approved before activation.';
+                    CampaignActivatedMsg: Label 'Campaign activated.';
                 begin
                     if Rec.Status <> Rec.Status::Approved then begin
-                        Error('Campaign must be approved before activation.');
+                        Error(CampaignNotApprovedErr);
                     end;
 
                     Rec.Status := Rec.Status::Active;
                     Rec.Modify();
                     CurrPage.Update(false);
-                    Message('Campaign activated.');
+                    Message(CampaignActivatedMsg);
                 end;
             }
         }

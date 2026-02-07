@@ -18,9 +18,10 @@ codeunit 57030 "Patron Impact Calculator"
         Customer: Record Customer;
         TotalFunding: Decimal;
         ProgramCount: Integer;
+        PatronNotFoundErr: Label 'Patron %1 not found.', Comment = '%1 = Patron No.';
     begin
         if not Customer.Get(PatronNo) then
-            Error('Patron %1 not found.', PatronNo);
+            Error(PatronNotFoundErr, PatronNo);
 
         // Calculate total funding in period
         PatronagePledge.SetRange("Patron No.", PatronNo);

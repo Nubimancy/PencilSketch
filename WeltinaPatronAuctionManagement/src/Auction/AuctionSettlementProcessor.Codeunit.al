@@ -16,24 +16,28 @@ codeunit 57021 "Auction Settlement Processor"
         SalesHeader: Record "Sales Header";
         Contact: Record Contact;
         BuyerCustomerNo: Code[20];
+        LotMustBeClosedErr: Label 'Lot %1 must be in Closed status before settlement. Current status: %2.', Comment = '%1 = Lot No., %2 = Lot Status';
+        LotHasNoWinningBidderErr: Label 'Lot %1 has no winning bidder. Cannot process settlement.', Comment = '%1 = Lot No.';
+        LotDidNotMeetReservePriceErr: Label 'Lot %1 did not meet reserve price. High bid: %2, Reserve: %3.', Comment = '%1 = Lot No., %2 = Current High Bid, %3 = Reserve Price';
+        NoWinningBidFoundErr: Label 'No winning bid found for Lot %1.', Comment = '%1 = Lot No.';
     begin
         // Validate lot is ready for settlement
         if AuctionLot."Lot Status" <> AuctionLot."Lot Status"::Closed then
-            Error('Lot %1 must be in Closed status before settlement. Current status: %2.',
+            Error(LotMustBeClosedErr,
                 AuctionLot."Lot No.", AuctionLot."Lot Status");
 
         if AuctionLot."Winning Bidder No." = '' then
-            Error('Lot %1 has no winning bidder. Cannot process settlement.', AuctionLot."Lot No.");
+            Error(LotHasNoWinningBidderErr, AuctionLot."Lot No.");
 
         if AuctionLot."Current High Bid" < AuctionLot."Reserve Price" then
-            Error('Lot %1 did not meet reserve price. High bid: %2, Reserve: %3.',
+            Error(LotDidNotMeetReservePriceErr,
                 AuctionLot."Lot No.", AuctionLot."Current High Bid", AuctionLot."Reserve Price");
 
         // Find winning bid
         AuctionBid.SetRange("Lot No.", AuctionLot."Lot No.");
         AuctionBid.SetRange("Bid Status", AuctionBid."Bid Status"::Won);
         if not AuctionBid.FindFirst() then
-            Error('No winning bid found for Lot %1.', AuctionLot."Lot No.");
+            Error(NoWinningBidFoundErr, AuctionLot."Lot No.");
 
         // Determine buyer customer number from contact
         BuyerCustomerNo := GetCustomerFromContact(AuctionLot."Winning Bidder No.");
@@ -60,13 +64,14 @@ codeunit 57021 "Auction Settlement Processor"
     local procedure GetCustomerFromContact(ContactNo: Code[20]): Code[20]
     var
         ContactBusinessRelation: Record "Contact Business Relation";
+        NoCustomerRecordLinkedErr: Label 'No customer record linked to contact %1. Create a customer record before settlement.', Comment = '%1 = Contact No.';
     begin
         ContactBusinessRelation.SetRange("Contact No.", ContactNo);
         ContactBusinessRelation.SetRange("Link to Table", ContactBusinessRelation."Link to Table"::Customer);
         if ContactBusinessRelation.FindFirst() then
             exit(ContactBusinessRelation."No.");
 
-        Error('No customer record linked to contact %1. Create a customer record before settlement.', ContactNo);
+        Error(NoCustomerRecordLinkedErr, ContactNo);
     end;
 
     local procedure CreateSettlementSalesOrder(AuctionLot: Record "Auction Lot"; CustomerNo: Code[20])

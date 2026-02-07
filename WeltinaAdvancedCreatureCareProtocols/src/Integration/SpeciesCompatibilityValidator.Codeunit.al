@@ -18,9 +18,10 @@ codeunit 56003 "Species Compat. Validator"
         SpeciesCode: Code[20];
         ExistingSpecies: Text[250];
         Pos: Integer;
+        CreatureNotFoundErr: Label 'Creature %1 not found.', Comment = '%1 = Resource No.';
     begin
         if not Resource.Get(ResourceNo) then
-            Error('Creature %1 not found.', ResourceNo);
+            Error(CreatureNotFoundErr, ResourceNo);
 
         SpeciesCode := Resource."Species Code";
         ExistingSpecies := EnclosureSpeciesCodes;
@@ -43,6 +44,9 @@ codeunit 56003 "Species Compat. Validator"
     local procedure CheckCompatibility(SpeciesA: Code[20]; SpeciesB: Code[20])
     var
         CompatMatrix: Record "Species Compatibility Matrix";
+        NoCompatibilityDataErr: Label 'No compatibility data found for species %1 and %2. Cannot validate enclosure safety.', Comment = '%1 = Species A Code, %2 = Species B Code';
+        SpeciesIncompatibleErr: Label '%1 incompatible with %2 (rating: Dangerous). Assign to separate enclosure.', Comment = '%1 = Species A Code, %2 = Species B Code';
+        SpeciesMustBeSeparatedErr: Label '%1 must be separated from %2. Assign to separate enclosure.', Comment = '%1 = Species A Code, %2 = Species B Code';
     begin
         if SpeciesA = SpeciesB then
             exit; // Same species is always compatible
@@ -50,13 +54,13 @@ codeunit 56003 "Species Compat. Validator"
         // Check both directions in the matrix
         if not CompatMatrix.Get(SpeciesA, SpeciesB) then
             if not CompatMatrix.Get(SpeciesB, SpeciesA) then
-                Error('No compatibility data found for species %1 and %2. Cannot validate enclosure safety.', SpeciesA, SpeciesB);
+                Error(NoCompatibilityDataErr, SpeciesA, SpeciesB);
 
         if CompatMatrix."Compatibility Rating" = "Compatibility Rating"::Dangerous then
-            Error('%1 incompatible with %2 (rating: Dangerous). Assign to separate enclosure.', SpeciesA, SpeciesB);
+            Error(SpeciesIncompatibleErr, SpeciesA, SpeciesB);
 
         if CompatMatrix."Compatibility Rating" = "Compatibility Rating"::Separated then
-            Error('%1 must be separated from %2. Assign to separate enclosure.', SpeciesA, SpeciesB);
+            Error(SpeciesMustBeSeparatedErr, SpeciesA, SpeciesB);
     end;
 
     procedure GetCompatibilityRating(SpeciesA: Code[20]; SpeciesB: Code[20]): Enum "Compatibility Rating"

@@ -7,9 +7,10 @@ codeunit 58003 "Mission Compliance Checker"
     procedure ValidateMissionCompliance(MissionNo: Code[20]): Boolean
     var
         WardenMission: Record "Warden Mission";
+        MissionNotExistErr: Label 'Mission %1 does not exist.', Comment = '%1 = Mission No.';
     begin
         if not WardenMission.Get(MissionNo) then
-            Error('Mission %1 does not exist.', MissionNo);
+            Error(MissionNotExistErr, MissionNo);
 
         if WardenMission."Mission Type" = WardenMission."Mission Type"::Collection then
             exit(ValidateCollectionCompliance(WardenMission));

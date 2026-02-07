@@ -11,6 +11,8 @@ codeunit 64002 "Convoy Coordination Engine"
     /// </summary>
     procedure ProposeNewConvoy()
     var
+        NewConvoyProposedMsg: Label 'New convoy %1 proposed for departure on %2.', Comment = '%1 = Convoy No., %2 = Departure Date';
+    var
         ConvoySchedule: Record "Shared Convoy Schedule";
         ConvoyNo: Code[20];
     begin
@@ -26,7 +28,7 @@ codeunit 64002 "Convoy Coordination Engine"
         ConvoySchedule."Shared Security Level" := ConvoySchedule."Shared Security Level"::Medium;
         ConvoySchedule.Insert(true);
 
-        Message('New convoy %1 proposed for departure on %2.', ConvoyNo, ConvoySchedule."Departure Date");
+        Message(NewConvoyProposedMsg, ConvoyNo, ConvoySchedule."Departure Date");
         Page.Run(Page::"Shared Convoy Coordinator", ConvoySchedule);
     end;
 
@@ -37,6 +39,7 @@ codeunit 64002 "Convoy Coordination Engine"
     var
         ConvoySchedule: Record "Shared Convoy Schedule";
         OpportunityCount: Integer;
+        ConvoyOpportunitiesFoundMsg: Label 'Found %1 shared convoy opportunities. Review proposals in Convoy Coordinator.', Comment = '%1 = Opportunity Count';
     begin
         OpportunityCount := 0;
 
@@ -47,7 +50,7 @@ codeunit 64002 "Convoy Coordination Engine"
         // - Compatible timing windows (scheduling alignment)
         // - Safety requirements and threat assessments
 
-        Message('Found %1 shared convoy opportunities. Review proposals in Convoy Coordinator.', OpportunityCount);
+        Message(ConvoyOpportunitiesFoundMsg, OpportunityCount);
     end;
 
     /// <summary>
@@ -58,9 +61,11 @@ codeunit 64002 "Convoy Coordination Engine"
     var
         GuildAssignment: Record "Cross-Guild Assignment";
         AssignmentNo: Code[20];
+        ConvoyMustBeConfirmedErr: Label 'Convoy %1 must be confirmed before assigning guild members.', Comment = '%1 = Convoy No.';
+        GuildMembersAssignedMsg: Label 'Guild members assigned to convoy %1: Courier=%2, Captain=%3', Comment = '%1 = Convoy No., %2 = Courier Name, %3 = Captain Name';
     begin
         if ConvoySchedule.Status <> ConvoySchedule.Status::Confirmed then
-            Error('Convoy %1 must be confirmed before assigning guild members.', ConvoySchedule."Convoy No.");
+            Error(ConvoyMustBeConfirmedErr, ConvoySchedule."Convoy No.");
 
         // Generate assignment number
         AssignmentNo := 'ASSIGN-' + ConvoySchedule."Convoy No.";
@@ -82,7 +87,7 @@ codeunit 64002 "Convoy Coordination Engine"
         GuildAssignment."Route Segment" := 'Hub A to Mountain Fortress';
         GuildAssignment.Insert(true);
 
-        Message('Guild members assigned to convoy %1: Courier=%2, Captain=%3',
+        Message(GuildMembersAssignedMsg,
             ConvoySchedule."Convoy No.",
             GuildAssignment."Alebound Courier Name",
             GuildAssignment."Caravan Captain Name");
@@ -93,6 +98,8 @@ codeunit 64002 "Convoy Coordination Engine"
     /// Joint route intelligence: Bran's threat data + Thorin's delivery schedules.
     /// </summary>
     procedure UpdateThreatAssessment(var ConvoySchedule: Record "Shared Convoy Schedule"; ThreatLevel: Text[250])
+    var
+        ThreatAssessmentUpdatedMsg: Label 'Threat assessment updated for convoy %1: %2', Comment = '%1 = Convoy No., %2 = Threat Level';
     begin
         ConvoySchedule."Threat Assessment" := ThreatLevel;
 
@@ -106,6 +113,6 @@ codeunit 64002 "Convoy Coordination Engine"
 
         ConvoySchedule.Modify(true);
 
-        Message('Threat assessment updated for convoy %1: %2', ConvoySchedule."Convoy No.", ThreatLevel);
+        Message(ThreatAssessmentUpdatedMsg, ConvoySchedule."Convoy No.", ThreatLevel);
     end;
 }

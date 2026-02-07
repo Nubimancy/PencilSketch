@@ -91,9 +91,10 @@ page 56007 "Breeding Program Management"
                 trigger OnAction()
                 var
                     BreedingCalc: Codeunit "Breeding Compat. Calculator";
+                    BreedingPairValidatedMsg: Label 'Breeding pair validated successfully. Genetic diversity and medical clearances confirmed.';
                 begin
                     if BreedingCalc.ValidateBreedingPair(Rec."Parent A Resource No.", Rec."Parent B Resource No.", Rec."Species Code") then
-                        Message('Breeding pair validated successfully. Genetic diversity and medical clearances confirmed.');
+                        Message(BreedingPairValidatedMsg);
                 end;
             }
             action(CalculateHatchDate)
@@ -106,13 +107,15 @@ page 56007 "Breeding Program Management"
                 trigger OnAction()
                 var
                     BreedingCalc: Codeunit "Breeding Compat. Calculator";
+                    HatchDateCalculatedMsg: Label 'Expected hatch date calculated: %1', Comment = '%1 = Expected Hatch Date';
+                    MatingDateRequiredErr: Label 'Please enter a mating date first.';
                 begin
                     if Rec."Mating Date" <> 0D then begin
                         Rec."Expected Hatch Date" := BreedingCalc.CalculateExpectedHatchDate(Rec."Species Code", Rec."Mating Date");
                         Rec.Modify(true);
-                        Message('Expected hatch date calculated: %1', Rec."Expected Hatch Date");
+                        Message(HatchDateCalculatedMsg, Rec."Expected Hatch Date");
                     end else
-                        Error('Please enter a mating date first.');
+                        Error(MatingDateRequiredErr);
                 end;
             }
         }

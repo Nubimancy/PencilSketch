@@ -154,12 +154,13 @@ page 54005 "Mentorship Management"
                 var
                     MatchingAlgorithm: Codeunit "Mentorship Matching Algorithm";
                     ConflictMsg: Text[250];
+                    NoConflictMsg: Label 'No cultural style conflict detected.';
                 begin
                     ConflictMsg := MatchingAlgorithm.CheckCulturalStyleConflict(Rec."Mentor Resource No.", Rec."Mentee Resource No.");
                     if ConflictMsg <> '' then
                         Message(ConflictMsg)
                     else
-                        Message('No cultural style conflict detected.');
+                        Message(NoConflictMsg);
                 end;
             }
         }

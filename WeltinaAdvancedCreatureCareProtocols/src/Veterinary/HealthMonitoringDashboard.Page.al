@@ -79,11 +79,12 @@ page 56006 "Health Monitoring Dashboard"
                 trigger OnAction()
                 var
                     HealthRiskAssessor: Codeunit "Health Risk Assessor";
+                    MissingSpeciesCodeErr: Label 'Please select a record with a species code to assess.';
                 begin
                     if Rec."Species Code" <> '' then
                         HealthRiskAssessor.AssessHealthRisks(Rec."Species Code")
                     else
-                        Error('Please select a record with a species code to assess.');
+                        Error(MissingSpeciesCodeErr);
                 end;
             }
         }
