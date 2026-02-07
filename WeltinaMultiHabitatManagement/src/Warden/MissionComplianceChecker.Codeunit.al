@@ -8,9 +8,14 @@ codeunit 58003 "Mission Compliance Checker"
     var
         WardenMission: Record "Warden Mission";
         MissionNotExistErr: Label 'Mission %1 does not exist.', Comment = '%1 = Mission No.';
+        ErrorInfo: ErrorInfo;
     begin
-        if not WardenMission.Get(MissionNo) then
-            Error(MissionNotExistErr, MissionNo);
+        if not WardenMission.Get(MissionNo) then begin
+            ErrorInfo.Title := 'Mission Not Found';
+            ErrorInfo.Message := StrSubstNo(MissionNotExistErr, MissionNo);
+            ErrorInfo.AddAction('Open Mission List', Codeunit::"Mission Compliance Checker", 'OpenMissionList');
+            Error(ErrorInfo);
+        end;
 
         if WardenMission."Mission Type" = WardenMission."Mission Type"::Collection then
             exit(ValidateCollectionCompliance(WardenMission));

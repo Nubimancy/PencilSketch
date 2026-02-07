@@ -13,15 +13,26 @@ codeunit 64010 "Event Supply Planner"
         EventDelivery: Record "Event Supply Delivery";
         StagingDays: Integer;
         DeliveryNo: Code[20];
+        EventErrInfo: ErrorInfo;
         EventContractNoMustBeSpecifiedErr: Label 'Event contract number must be specified.';
         EventDateMustBeSpecifiedErr: Label 'Event date must be specified for contract %1.', Comment = '%1 = Contract No.';
         DeliveryPlanGeneratedMsg: Label 'Delivery plan generated for event %1. Staging date: %2 (%3 days before event).', Comment = '%1 = Event Name, %2 = Staging Date, %3 = Staging Days';
     begin
-        if EventContract."Contract No." = '' then
-            Error(EventContractNoMustBeSpecifiedErr);
+        if EventContract."Contract No." = '' then begin
+            EventErrInfo.Title := 'Event Contract Number Required';
+            EventErrInfo.Message := EventContractNoMustBeSpecifiedErr;
+            EventErrInfo.AddNavigationAction('View Event');
+            EventErrInfo.AddAction('Edit Contract', Codeunit::"Event Supply Planner", 'GenerateDeliveryPlan');
+            Error(EventErrInfo);
+        end;
 
-        if EventContract."Event Date" = 0D then
-            Error(EventDateMustBeSpecifiedErr, EventContract."Contract No.");
+        if EventContract."Event Date" = 0D then begin
+            EventErrInfo.Title := 'Event Date Required';
+            EventErrInfo.Message := StrSubstNo(EventDateMustBeSpecifiedErr, EventContract."Contract No.");
+            EventErrInfo.AddNavigationAction('View Event');
+            EventErrInfo.AddAction('Edit Contract', Codeunit::"Event Supply Planner", 'GenerateDeliveryPlan');
+            Error(EventErrInfo);
+        end;
 
         // Determine staging timeline based on event type
         case EventContract."Event Type" of
@@ -74,11 +85,17 @@ codeunit 64010 "Event Supply Planner"
         TotalRevenue: Decimal;
         TotalCosts: Decimal;
         Profitability: Decimal;
+        ProfitErrInfo: ErrorInfo;
         EventContractNoMustBeSpecifiedErr: Label 'Event contract number must be specified.';
         ProfitabilityCalculatedMsg: Label 'Event %1 profitability calculated:\Revenue: %2\Costs: %3\Profit: %4', Comment = '%1 = Event Name, %2 = Total Revenue, %3 = Total Costs, %4 = Profitability';
     begin
-        if EventContract."Contract No." = '' then
-            Error(EventContractNoMustBeSpecifiedErr);
+        if EventContract."Contract No." = '' then begin
+            ProfitErrInfo.Title := 'Event Contract Number Required';
+            ProfitErrInfo.Message := EventContractNoMustBeSpecifiedErr;
+            ProfitErrInfo.AddNavigationAction('View Event');
+            ProfitErrInfo.AddAction('Edit Contract', Codeunit::"Event Supply Planner", 'CalculateProfitability');
+            Error(ProfitErrInfo);
+        end;
 
         // Calculate total revenue from deliveries
         TotalRevenue := 0;

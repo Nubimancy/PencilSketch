@@ -17,14 +17,20 @@ codeunit 57020 "Provenance Chain Builder"
         ComponentProvenance: Record "Component Provenance";
         TotalQty: Decimal;
         NoCertifiedHarvestingRecordsErr: Label 'No certified harvesting records found for %1 %2.', Comment = '%1 = Species Code, %2 = Component Type';
+        ViewLotDetailsLbl: Label 'View Lot Details';
+        ErrInfo: ErrorInfo;
     begin
         // Find all harvesting logs matching the lot species and component
         HarvestingLog.SetRange("Species Code", AuctionLot."Species Code");
         HarvestingLog.SetRange("Component Type", AuctionLot."Component Type");
         HarvestingLog.SetRange("Sustainability Certified", true);
-        if not HarvestingLog.FindSet() then
-            Error(NoCertifiedHarvestingRecordsErr,
+        if not HarvestingLog.FindSet() then begin
+            ErrInfo.Message := StrSubstNo(NoCertifiedHarvestingRecordsErr,
                 AuctionLot."Species Code", AuctionLot."Component Type");
+            ErrInfo.DetailedMessage := 'Provenance documentation requires certified harvesting records. Ensure harvesting logs are created and certified.';
+            ErrInfo.AddAction(ViewLotDetailsLbl, Codeunit::"Provenance Chain Builder", 'ShowLotCard');
+            Error(ErrInfo);
+        end;
 
         TotalQty := AuctionLot.Quantity;
 

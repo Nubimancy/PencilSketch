@@ -8,9 +8,14 @@ codeunit 58000 "Habitat Assignment Validator"
     var
         HabitatProfile: Record "Habitat Profile";
         HabitatNotExistErr: Label 'Habitat %1 does not exist.', Comment = '%1 = Habitat Code';
+        ErrorInfo: ErrorInfo;
     begin
-        if not HabitatProfile.Get(HabitatCode) then
-            Error(HabitatNotExistErr, HabitatCode);
+        if not HabitatProfile.Get(HabitatCode) then begin
+            ErrorInfo.Title := 'Habitat Not Found';
+            ErrorInfo.Message := StrSubstNo(HabitatNotExistErr, HabitatCode);
+            ErrorInfo.AddAction('Open Habitat List', Codeunit::"Habitat Assignment Validator", 'OpenHabitatList');
+            Error(ErrorInfo);
+        end;
 
         CheckCapacity(HabitatProfile, SpaceRequired);
         CheckSpeciesCompatibility(HabitatProfile, SpeciesCode);
@@ -23,18 +28,24 @@ codeunit 58000 "Habitat Assignment Validator"
     var
         TotalAfterAssignment: Decimal;
         RemainingCapacity: Decimal;
+        ErrorInfo: ErrorInfo;
     begin
         HabitatProfile.CalculateUsedCapacity();
         TotalAfterAssignment := HabitatProfile."Used Capacity (Sq M)" + SpaceRequired;
         RemainingCapacity := HabitatProfile."Total Capacity (Sq M)" - TotalAfterAssignment;
 
-        if TotalAfterAssignment > HabitatProfile."Total Capacity (Sq M)" then
-            Error(
+        if TotalAfterAssignment > HabitatProfile."Total Capacity (Sq M)" then begin
+            ErrorInfo.Title := 'Habitat Capacity Exceeded';
+            ErrorInfo.Message := StrSubstNo(
                 'Habitat %1 exceeds capacity: %2/%3 sq meters (%4 sq meters over). Reduce occupancy or expand habitat capacity.',
                 HabitatProfile.Name,
                 Format(TotalAfterAssignment, 0, '<Integer>'),
                 Format(HabitatProfile."Total Capacity (Sq M)", 0, '<Integer>'),
                 Format(TotalAfterAssignment - HabitatProfile."Total Capacity (Sq M)", 0, '<Integer>'));
+            ErrorInfo.AddAction('Edit Habitat', Codeunit::"Habitat Assignment Validator", 'EditHabitat');
+            ErrorInfo.AddAction('View Assignments', Codeunit::"Habitat Assignment Validator", 'ViewAssignments');
+            Error(ErrorInfo);
+        end;
 
         if RemainingCapacity < (HabitatProfile."Total Capacity (Sq M)" * 0.05) then
             Message(
@@ -48,11 +59,16 @@ codeunit 58000 "Habitat Assignment Validator"
     local procedure CheckSpeciesCompatibility(HabitatProfile: Record "Habitat Profile"; SpeciesCode: Code[20])
     var
         SpeciesCodeRequiredErr: Label 'Species Code must be specified for habitat assignment validation.';
+        ErrorInfo: ErrorInfo;
     begin
         // Species compatibility validation based on habitat type and species requirements.
         // Extensible for future integration with Creature Care species profiles.
-        if SpeciesCode = '' then
-            Error(SpeciesCodeRequiredErr);
+        if SpeciesCode = '' then begin
+            ErrorInfo.Title := 'Species Code Required';
+            ErrorInfo.Message := SpeciesCodeRequiredErr;
+            ErrorInfo.AddAction('Edit Assignment', Codeunit::"Habitat Assignment Validator", 'EditAssignment');
+            Error(ErrorInfo);
+        end;
     end;
 
     /// Validates and creates a new habitat creature assignment.

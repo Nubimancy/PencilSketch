@@ -85,33 +85,59 @@ codeunit 50002 "Portal Service Integration"
     var
         PortalService: Record "Portal Service";
         PortalReservation: Record "Portal Reservation";
+        ErrorInfo: ErrorInfo;
         PortalServiceNotFoundErr: Label 'Portal service %1 not found.', Comment = '%1 = Portal Service Code';
         PortalServiceNotActiveErr: Label 'Portal service %1 is not active (status: %2).', Comment = '%1 = Portal Service Code, %2 = Status';
         PortalFullyBookedErr: Label 'Portal service %1 is fully booked for %2. Next available: %3.', Comment = '%1 = Portal Service Code, %2 = Reservation Date, %3 = Next Available Date';
         WeightExceedsCapacityErr: Label 'Shipment weight %1 kg exceeds portal capacity (%2 kg > %3 kg limit).', Comment = '%1 = Weight, %2 = Weight, %3 = Max Weight';
         VolumeExceedsCapacityErr: Label 'Shipment volume %1 cbm exceeds portal capacity (%2 cbm limit).', Comment = '%1 = Volume, %2 = Max Volume';
     begin
-        if not PortalService.Get(PortalServiceCode) then
-            Error(PortalServiceNotFoundErr, PortalServiceCode);
+        if not PortalService.Get(PortalServiceCode) then begin
+            ErrorInfo.Title := PortalServiceNotFoundErr;
+            ErrorInfo.Message := StrSubstNo('Portal service code %1 does not exist in the system.', PortalServiceCode);
+            ErrorInfo.AddAction('Open Portal Services', Codeunit::"Portal Service Integration", 'OpenPortalServiceList');
+            ErrorInfo.AddAction('Create New Portal Service', Codeunit::"Portal Service Integration", 'CreateNewPortalService');
+            Error(ErrorInfo);
+        end;
 
-        if PortalService.Status <> "Portal Service Status"::Active then
-            Error(PortalServiceNotActiveErr, PortalServiceCode, PortalService.Status);
+        if PortalService.Status <> "Portal Service Status"::Active then begin
+            ErrorInfo.Title := PortalServiceNotActiveErr;
+            ErrorInfo.Message := StrSubstNo('Portal service %1 has status %2 and cannot accept reservations.', PortalServiceCode, PortalService.Status);
+            ErrorInfo.AddAction('View Portal Service', Codeunit::"Portal Service Integration", 'OpenPortalService');
+            ErrorInfo.AddAction('Change Status', Codeunit::"Portal Service Integration", 'ChangePortalServiceStatus');
+            Error(ErrorInfo);
+        end;
 
         // Validate capacity
-        if not CheckAvailability(PortalServiceCode, ReservationDate) then
-            Error(PortalFullyBookedErr,
+        if not CheckAvailability(PortalServiceCode, ReservationDate) then begin
+            ErrorInfo.Title := PortalFullyBookedErr;
+            ErrorInfo.Message := StrSubstNo('Portal service %1 has no available slots for %2. The next available date is %3.',
                 PortalServiceCode, ReservationDate,
                 FindNextAvailableDate(PortalServiceCode, CalcDate('<+1D>', ReservationDate)));
+            ErrorInfo.AddAction('View Capacity', Codeunit::"Portal Service Integration", 'ViewPortalCapacity');
+            ErrorInfo.AddAction('Find Alternative Date', Codeunit::"Portal Service Integration", 'FindAlternativeDate');
+            Error(ErrorInfo);
+        end;
 
         // Validate weight
-        if (PortalService."Max Weight (kg)" > 0) and (Weight > PortalService."Max Weight (kg)") then
-            Error(WeightExceedsCapacityErr,
-                Weight, Weight, PortalService."Max Weight (kg)");
+        if (PortalService."Max Weight (kg)" > 0) and (Weight > PortalService."Max Weight (kg)") then begin
+            ErrorInfo.Title := WeightExceedsCapacityErr;
+            ErrorInfo.Message := StrSubstNo('The shipment weight of %1 kg exceeds the portal''s maximum weight capacity of %2 kg.',
+                Weight, PortalService."Max Weight (kg)");
+            ErrorInfo.AddAction('View Portal Details', Codeunit::"Portal Service Integration", 'ViewPortalDetails');
+            ErrorInfo.AddAction('Adjust Shipment', Codeunit::"Portal Service Integration", 'AdjustShipmentWeight');
+            Error(ErrorInfo);
+        end;
 
         // Validate volume
-        if (PortalService."Max Volume (cbm)" > 0) and (Volume > PortalService."Max Volume (cbm)") then
-            Error(VolumeExceedsCapacityErr,
+        if (PortalService."Max Volume (cbm)" > 0) and (Volume > PortalService."Max Volume (cbm)") then begin
+            ErrorInfo.Title := VolumeExceedsCapacityErr;
+            ErrorInfo.Message := StrSubstNo('The shipment volume of %1 cbm exceeds the portal''s maximum volume capacity of %2 cbm.',
                 Volume, PortalService."Max Volume (cbm)");
+            ErrorInfo.AddAction('View Portal Details', Codeunit::"Portal Service Integration", 'ViewPortalDetails');
+            ErrorInfo.AddAction('Adjust Shipment', Codeunit::"Portal Service Integration", 'AdjustShipmentVolume');
+            Error(ErrorInfo);
+        end;
 
         // Create the reservation
         PortalReservation.Init();
@@ -135,11 +161,18 @@ codeunit 50002 "Portal Service Integration"
     procedure ConfirmReservation(EntryNo: Integer)
     var
         PortalReservation: Record "Portal Reservation";
+        ErrorInfo: ErrorInfo;
         CannotConfirmErr: Label 'Reservation %1 cannot be confirmed (current status: %2).', Comment = '%1 = Entry No., %2 = Status';
     begin
         PortalReservation.Get(EntryNo);
-        if PortalReservation.Status <> "Reservation Status"::Pending then
-            Error(CannotConfirmErr, EntryNo, PortalReservation.Status);
+        if PortalReservation.Status <> "Reservation Status"::Pending then begin
+            ErrorInfo.Title := CannotConfirmErr;
+            ErrorInfo.Message := StrSubstNo('Reservation %1 has status %2 and can only be confirmed when status is Pending.',
+                EntryNo, PortalReservation.Status);
+            ErrorInfo.AddAction('View Reservation', Codeunit::"Portal Service Integration", 'ViewReservation');
+            ErrorInfo.AddAction('Change Status', Codeunit::"Portal Service Integration", 'ChangeReservationStatus');
+            Error(ErrorInfo);
+        end;
 
         PortalReservation.Status := "Reservation Status"::Confirmed;
         PortalReservation."Confirmed DateTime" := CurrentDateTime();
@@ -152,11 +185,17 @@ codeunit 50002 "Portal Service Integration"
     procedure CancelReservation(EntryNo: Integer; Reason: Text)
     var
         PortalReservation: Record "Portal Reservation";
+        ErrorInfo: ErrorInfo;
         CannotCancelErr: Label 'Reservation %1 cannot be cancelled (current status: %2).', Comment = '%1 = Entry No., %2 = Status';
     begin
         PortalReservation.Get(EntryNo);
-        if PortalReservation.Status in ["Reservation Status"::Completed, "Reservation Status"::Cancelled] then
-            Error(CannotCancelErr, EntryNo, PortalReservation.Status);
+        if PortalReservation.Status in ["Reservation Status"::Completed, "Reservation Status"::Cancelled] then begin
+            ErrorInfo.Title := CannotCancelErr;
+            ErrorInfo.Message := StrSubstNo('Reservation %1 has status %2 and cannot be cancelled. Completed and cancelled reservations are final.',
+                EntryNo, PortalReservation.Status);
+            ErrorInfo.AddAction('View Reservation', Codeunit::"Portal Service Integration", 'ViewReservation');
+            Error(ErrorInfo);
+        end;
 
         PortalReservation.Status := "Reservation Status"::Cancelled;
         PortalReservation."Cancelled DateTime" := CurrentDateTime();
@@ -183,11 +222,18 @@ codeunit 50002 "Portal Service Integration"
     procedure SetReservationInTransit(EntryNo: Integer)
     var
         PortalReservation: Record "Portal Reservation";
+        ErrorInfo: ErrorInfo;
         MustBeConfirmedErr: Label 'Reservation %1 must be confirmed before transit.', Comment = '%1 = Entry No.';
     begin
         PortalReservation.Get(EntryNo);
-        if PortalReservation.Status <> "Reservation Status"::Confirmed then
-            Error(MustBeConfirmedErr, EntryNo);
+        if PortalReservation.Status <> "Reservation Status"::Confirmed then begin
+            ErrorInfo.Title := MustBeConfirmedErr;
+            ErrorInfo.Message := StrSubstNo('Reservation %1 has status %2 but must be Confirmed before it can be set to In Transit.',
+                EntryNo, PortalReservation.Status);
+            ErrorInfo.AddAction('View Reservation', Codeunit::"Portal Service Integration", 'ViewReservation');
+            ErrorInfo.AddAction('Confirm Reservation', Codeunit::"Portal Service Integration", 'ConfirmReservation');
+            Error(ErrorInfo);
+        end;
 
         PortalReservation.Status := "Reservation Status"::"In Transit";
         PortalReservation.Modify(true);

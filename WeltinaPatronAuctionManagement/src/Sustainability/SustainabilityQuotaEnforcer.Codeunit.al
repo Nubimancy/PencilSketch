@@ -17,6 +17,9 @@ codeunit 57010 "Sustainability Quota Enforcer"
         HarvestingProhibitedErr: Label 'Harvesting is prohibited for %1. Conservation priority: %2.', Comment = '%1 = Species Code, %2 = Conservation Priority';
         HarvestingQuotaExceededErr: Label 'Harvesting quota exceeded for %1 %2: %3/%4 in current period (ending %5). Reduce quantity to %6 or request quota adjustment.', Comment = '%1 = Species Code, %2 = Component Type, %3 = Quantity Harvested + Quantity, %4 = Quota Limit, %5 = Period End Date, %6 = Remaining Qty';
         NoHarvestingQuotaDefinedErr: Label 'No harvesting quota defined for %1 %2 in the current period. Define a quota before harvesting.', Comment = '%1 = Species Code, %2 = Component Type';
+        ViewQuotaLbl: Label 'View Quota';
+        CheckConservationStatusLbl: Label 'Check Conservation Status';
+        ErrInfo: ErrorInfo;
     begin
         // Check for prohibited species
         HarvestingQuota.SetRange("Species Code", SpeciesCode);
@@ -24,38 +27,57 @@ codeunit 57010 "Sustainability Quota Enforcer"
         HarvestingQuota.SetFilter("Period Start Date", '<=%1', HarvestDate);
         HarvestingQuota.SetFilter("Period End Date", '>=%1', HarvestDate);
         if HarvestingQuota.FindFirst() then begin
-            if HarvestingQuota.Prohibited then
-                Error(HarvestingProhibitedErr,
+            if HarvestingQuota.Prohibited then begin
+                ErrInfo.Message := StrSubstNo(HarvestingProhibitedErr,
                     SpeciesCode, HarvestingQuota."Conservation Priority");
+                ErrInfo.DetailedMessage := 'This species is under conservation protection and harvesting is prohibited.';
+                ErrInfo.AddAction(ViewQuotaLbl, Codeunit::"Sustainability Quota Enforcer", 'ShowQuotaCard');
+                ErrInfo.AddAction(CheckConservationStatusLbl, Codeunit::"Sustainability Quota Enforcer", 'ShowConservationStatus');
+                Error(ErrInfo);
+            end;
 
             RemainingQty := HarvestingQuota."Quota Limit" - HarvestingQuota."Quantity Harvested";
-            if Quantity > RemainingQty then
-                Error(HarvestingQuotaExceededErr,
+            if Quantity > RemainingQty then begin
+                ErrInfo.Message := StrSubstNo(HarvestingQuotaExceededErr,
                     SpeciesCode, ComponentType,
                     HarvestingQuota."Quantity Harvested" + Quantity,
                     HarvestingQuota."Quota Limit",
                     HarvestingQuota."Period End Date",
                     RemainingQty);
+                ErrInfo.DetailedMessage := 'The requested quantity would exceed the harvesting quota for this period.';
+                ErrInfo.AddAction(ViewQuotaLbl, Codeunit::"Sustainability Quota Enforcer", 'ShowQuotaCard');
+                ErrInfo.AddAction(CheckConservationStatusLbl, Codeunit::"Sustainability Quota Enforcer", 'ShowConservationStatus');
+                Error(ErrInfo);
+            end;
 
             exit(true);
         end;
 
-        Error(NoHarvestingQuotaDefinedErr,
+        ErrInfo.Message := StrSubstNo(NoHarvestingQuotaDefinedErr,
             SpeciesCode, ComponentType);
+        ErrInfo.DetailedMessage := 'A harvesting quota must be defined for the period before any harvesting can occur.';
+        ErrInfo.AddAction(ViewQuotaLbl, Codeunit::"Sustainability Quota Enforcer", 'ShowQuotaCard');
+        Error(ErrInfo);
     end;
 
     procedure ValidateCreatureHarvesting(CreatureCode: Code[20]; SpeciesCode: Code[20]; ComponentType: Text[50]; Quantity: Decimal; HarvestDate: Date): Boolean
     var
         ConservationSponsorship: Record "Conservation Sponsorship";
         PatronSponsoredErr: Label '%1 is patron-sponsored by %2. Harvesting prohibited per sponsorship agreement.', Comment = '%1 = Creature Code, %2 = Patron Name';
+        CheckConservationStatusLbl: Label 'Check Conservation Status';
+        ErrInfo: ErrorInfo;
     begin
         // Check for patron-sponsored creature restrictions
         ConservationSponsorship.SetRange("Creature Code", CreatureCode);
         ConservationSponsorship.SetRange("Harvesting Restriction", true);
         ConservationSponsorship.SetRange(Status, ConservationSponsorship.Status::Active);
-        if ConservationSponsorship.FindFirst() then
-            Error(PatronSponsoredErr,
+        if ConservationSponsorship.FindFirst() then begin
+            ErrInfo.Message := StrSubstNo(PatronSponsoredErr,
                 CreatureCode, ConservationSponsorship."Patron Name");
+            ErrInfo.DetailedMessage := 'This creature is protected by a patron sponsorship agreement that prohibits harvesting.';
+            ErrInfo.AddAction(CheckConservationStatusLbl, Codeunit::"Sustainability Quota Enforcer", 'ShowConservationStatus');
+            Error(ErrInfo);
+        end;
 
         exit(ValidateHarvesting(SpeciesCode, ComponentType, Quantity, HarvestDate));
     end;

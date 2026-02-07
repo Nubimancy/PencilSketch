@@ -5,10 +5,18 @@ codeunit 82030 "Project Management"
     procedure UpdateMilestoneStatus(EntryNo: Integer; NewStatus: Integer)
     var
         ProjectMilestone: Record "Project Milestone";
+        ErrInfo: ErrorInfo;
         MilestoneNotExistErr: Label 'Milestone %1 does not exist.', Comment = '%1 = Entry No.';
     begin
-        if not ProjectMilestone.Get(EntryNo) then
-            Error(MilestoneNotExistErr, EntryNo);
+        if not ProjectMilestone.Get(EntryNo) then begin
+            ErrInfo.Title := 'Milestone Not Found';
+            ErrInfo.Message := StrSubstNo(MilestoneNotExistErr, EntryNo);
+            ErrInfo.DetailedMessage := 'The specified project milestone could not be found. It may have been deleted or the entry number is incorrect.';
+            ErrInfo.Collectible := true;
+            ErrInfo.AddAction('View Event Details', Codeunit::"Project Management", 'ViewEventAction');
+            ErrInfo.AddAction('Edit Event', Codeunit::"Project Management", 'EditEventAction');
+            Error(ErrInfo);
+        end;
 
         ProjectMilestone.Status := NewStatus;
 

@@ -7,9 +7,14 @@ codeunit 81021 "Shipment Tracking Manager"
         ShipmentHeader: Record "Shipment Header";
         ShipmentTrackingEntry: Record "Shipment Tracking Entry";
         ShipmentNotExistErr: Label 'Shipment %1 does not exist.', Comment = '%1 = Shipment No.';
+        ErrorInfo: ErrorInfo;
     begin
-        if not ShipmentHeader.Get(ShipmentNo) then
-            Error(ShipmentNotExistErr, ShipmentNo);
+        if not ShipmentHeader.Get(ShipmentNo) then begin
+            ErrorInfo.Title := 'Shipment Not Found';
+            ErrorInfo.Message := StrSubstNo(ShipmentNotExistErr, ShipmentNo);
+            ErrorInfo.AddAction('Open Shipment List', Codeunit::"Shipment Tracking Manager", 'OpenShipmentList');
+            Error(ErrorInfo);
+        end;
 
         ShipmentTrackingEntry.Init();
         ShipmentTrackingEntry."Shipment No." := ShipmentNo;

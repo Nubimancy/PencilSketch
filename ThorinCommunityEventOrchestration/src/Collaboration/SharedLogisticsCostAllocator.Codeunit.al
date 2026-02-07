@@ -14,22 +14,37 @@ codeunit 64001 "Shared Logistics Cost Allocator"
         TotalWeight: Decimal;
         ThorinPercentage: Decimal;
         BranPercentage: Decimal;
+        CostErrInfo: ErrorInfo;
         ConvoyNoMustBeSpecifiedErr: Label 'Convoy number must be specified.';
         ConvoyCostMustBeSpecifiedErr: Label 'Total convoy cost must be specified for convoy %1.', Comment = '%1 = Convoy No.';
         TotalCargoWeightZeroErr: Label 'Total cargo weight is zero. Cannot allocate costs.';
         ConvoyCostsAllocatedMsg: Label 'Convoy %1 costs allocated: Thorin=%2%% (%3), Bran=%4%% (%5)', Comment = '%1 = Convoy No., %2 = Thorin Percentage, %3 = Thorin Amount, %4 = Bran Percentage, %5 = Bran Amount';
     begin
-        if ConvoySchedule."Convoy No." = '' then
-            Error(ConvoyNoMustBeSpecifiedErr);
+        if ConvoySchedule."Convoy No." = '' then begin
+            CostErrInfo.Title := 'Convoy Number Required';
+            CostErrInfo.Message := ConvoyNoMustBeSpecifiedErr;
+            CostErrInfo.AddNavigationAction('View Details');
+            Error(CostErrInfo);
+        end;
 
-        if ConvoySchedule."Total Convoy Cost" = 0 then
-            Error(ConvoyCostMustBeSpecifiedErr, ConvoySchedule."Convoy No.");
+        if ConvoySchedule."Total Convoy Cost" = 0 then begin
+            CostErrInfo.Title := 'Convoy Cost Required';
+            CostErrInfo.Message := StrSubstNo(ConvoyCostMustBeSpecifiedErr, ConvoySchedule."Convoy No.");
+            CostErrInfo.AddNavigationAction('View Details');
+            CostErrInfo.AddAction('Adjust Allocation', Codeunit::"Shared Logistics Cost Allocator", 'AllocateConvoyCosts');
+            Error(CostErrInfo);
+        end;
 
         // Calculate total weight
         TotalWeight := ConvoySchedule."Thorin Weight (lbs)" + ConvoySchedule."Bran Weight (lbs)";
 
-        if TotalWeight = 0 then
-            Error(TotalCargoWeightZeroErr);
+        if TotalWeight = 0 then begin
+            CostErrInfo.Title := 'Cargo Weight Required';
+            CostErrInfo.Message := TotalCargoWeightZeroErr;
+            CostErrInfo.AddNavigationAction('View Details');
+            CostErrInfo.AddAction('Adjust Allocation', Codeunit::"Shared Logistics Cost Allocator", 'AllocateConvoyCosts');
+            Error(CostErrInfo);
+        end;
 
         // Calculate weight-based allocation percentages
         ThorinPercentage := (ConvoySchedule."Thorin Weight (lbs)" / TotalWeight) * 100;
@@ -66,13 +81,19 @@ codeunit 64001 "Shared Logistics Cost Allocator"
         TotalVolume: Integer;
         ThorinPercentage: Decimal;
         BranPercentage: Decimal;
+        WarehouseErrInfo: ErrorInfo;
         TotalVolumeZeroErr: Label 'Total volume is zero. Cannot allocate warehouse costs.';
         WarehouseCostsAllocatedMsg: Label 'Warehouse costs allocated: Thorin=%1%%, Bran=%2%%', Comment = '%1 = Thorin Percentage, %2 = Bran Percentage';
     begin
         TotalVolume := ThorinVolume + BranVolume;
 
-        if TotalVolume = 0 then
-            Error(TotalVolumeZeroErr);
+        if TotalVolume = 0 then begin
+            WarehouseErrInfo.Title := 'Warehouse Volume Required';
+            WarehouseErrInfo.Message := TotalVolumeZeroErr;
+            WarehouseErrInfo.AddNavigationAction('View Details');
+            WarehouseErrInfo.AddAction('Adjust Allocation', Codeunit::"Shared Logistics Cost Allocator", 'AllocateWarehouseCosts');
+            Error(WarehouseErrInfo);
+        end;
 
         // Calculate volume-based allocation
         ThorinPercentage := (ThorinVolume / TotalVolume) * 100;

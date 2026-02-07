@@ -11,9 +11,14 @@ codeunit 83030 "Quality Control Engine"
         QualityCheckpoint: Record "Quality Checkpoint";
         Result: Enum "Quality Result";
         CheckpointNotExistErr: Label 'Quality Checkpoint %1 does not exist.', Comment = '%1 = Checkpoint Code';
+        ErrorInfo: ErrorInfo;
     begin
-        if not QualityCheckpoint.Get(CheckpointCode) then
-            Error(CheckpointNotExistErr, CheckpointCode);
+        if not QualityCheckpoint.Get(CheckpointCode) then begin
+            ErrorInfo.Title := 'Quality Checkpoint Not Found';
+            ErrorInfo.Message := StrSubstNo(CheckpointNotExistErr, CheckpointCode);
+            ErrorInfo.AddAction('Open Quality Checkpoint List', Codeunit::"Quality Control Engine", 'OpenCheckpointList');
+            Error(ErrorInfo);
+        end;
 
         // Evaluate based on thresholds
         if (QualityCheckpoint."Fail Threshold" <> 0) and (MeasurementValue >= QualityCheckpoint."Fail Threshold") then

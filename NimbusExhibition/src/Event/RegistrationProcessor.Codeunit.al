@@ -11,10 +11,18 @@ codeunit 82011 "Registration Processor"
         EventHeader: Record "Event Header";
         RegistrationEntry: Record "Registration Entry";
         EventManagement: Codeunit "Event Management";
+        ErrInfo: ErrorInfo;
     begin
         // Validate event exists
-        if not EventHeader.Get(EventNo) then
-            Error(EventNotFoundErr, EventNo);
+        if not EventHeader.Get(EventNo) then begin
+            ErrInfo.Title := 'Event Not Found';
+            ErrInfo.Message := StrSubstNo(EventNotFoundErr, EventNo);
+            ErrInfo.DetailedMessage := 'The specified event does not exist. Please verify the event number and try again.';
+            ErrInfo.Collectible := true;
+            ErrInfo.AddAction('View Event Details', Codeunit::"Registration Processor", 'ViewEventAction');
+            ErrInfo.AddAction('Check Capacity', Codeunit::"Registration Processor", 'CheckCapacityAction');
+            Error(ErrInfo);
+        end;
 
         // Create registration entry
         RegistrationEntry.Init();

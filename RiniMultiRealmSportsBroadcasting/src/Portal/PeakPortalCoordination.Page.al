@@ -155,15 +155,23 @@ page 55020 "Peak Portal Coordination"
                     EventNoRequiredErr: Label 'Please specify an Event No. first.';
                     OptimizationSuccessMsg: Label 'Capacity optimization completed successfully.\%1', Comment = '%1 = Allocation Summary';
                     OptimizationFailedErr: Label 'Capacity optimization failed:\%1', Comment = '%1 = Allocation Summary';
+                    ErrorInfo: ErrorInfo;
                 begin
                     if Rec."Event No." = '' then begin
-                        Error(EventNoRequiredErr);
+                        ErrorInfo.Title := 'Event Number Required';
+                        ErrorInfo.Message := EventNoRequiredErr;
+                        ErrorInfo.AddAction('Edit Reservation', Codeunit::"Portal Capacity Optimizer", 'EditReservation');
+                        Error(ErrorInfo);
                     end;
 
                     if Optimizer.OptimizeCapacity(Rec."Event No.", TotalCapacity, AllocationSummary) then
                         Message(OptimizationSuccessMsg, AllocationSummary)
-                    else
-                        Error(OptimizationFailedErr, AllocationSummary);
+                    else begin
+                        ErrorInfo.Title := 'Optimization Failed';
+                        ErrorInfo.Message := StrSubstNo(OptimizationFailedErr, AllocationSummary);
+                        ErrorInfo.AddAction('View Event Details', Codeunit::"Portal Capacity Optimizer", 'ViewEventDetails');
+                        Error(ErrorInfo);
+                    end;
 
                     CurrPage.Update(false);
                 end;
@@ -218,9 +226,13 @@ page 55020 "Peak Portal Coordination"
                     NoBackupServiceErr: Label 'No backup service specified.';
                     ConfirmActivateBackupQst: Label 'Activate backup portal service %1?', Comment = '%1 = Backup Service Code';
                     BackupActivatedMsg: Label 'Backup portal service activated.';
+                    ErrorInfo: ErrorInfo;
                 begin
                     if Rec."Backup Service Code" = '' then begin
-                        Error(NoBackupServiceErr);
+                        ErrorInfo.Title := 'Backup Service Not Specified';
+                        ErrorInfo.Message := NoBackupServiceErr;
+                        ErrorInfo.AddAction('Edit Reservation', Codeunit::"Portal Capacity Optimizer", 'EditReservation');
+                        Error(ErrorInfo);
                     end;
 
                     if Confirm(ConfirmActivateBackupQst, false, Rec."Backup Service Code") then begin

@@ -26,9 +26,14 @@ tableextension 81000 Location extends Location
             trigger OnValidate()
             var
                 CapacityNegativeErr: Label 'Capacity cannot be negative.';
+                ErrorInfo: ErrorInfo;
             begin
-                if Capacity < 0 then
-                    Error(CapacityNegativeErr);
+                if Capacity < 0 then begin
+                    ErrorInfo.Title := 'Invalid Capacity';
+                    ErrorInfo.Message := CapacityNegativeErr;
+                    ErrorInfo.AddAction('Edit Location', Codeunit::"Transfer Order Manager", 'EditLocation');
+                    Error(ErrorInfo);
+                end;
             end;
         }
         field(81002; "Geographic Challenge Ref"; Code[20])

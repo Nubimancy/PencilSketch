@@ -79,12 +79,19 @@ page 56006 "Health Monitoring Dashboard"
                 trigger OnAction()
                 var
                     HealthRiskAssessor: Codeunit "Health Risk Assessor";
+                    ErrInfo: ErrorInfo;
                     MissingSpeciesCodeErr: Label 'Please select a record with a species code to assess.';
+                    SelectRecordLbl: Label 'Select Record';
                 begin
                     if Rec."Species Code" <> '' then
                         HealthRiskAssessor.AssessHealthRisks(Rec."Species Code")
-                    else
-                        Error(MissingSpeciesCodeErr);
+                    else begin
+                        ErrInfo.Title := 'Species Code Required';
+                        ErrInfo.Message := MissingSpeciesCodeErr;
+                        ErrInfo.DetailedMessage := 'Population health assessment requires a species code. Select a health log record with a valid species code to run the assessment.';
+                        ErrInfo.PageNo := Page::"Health Monitoring Dashboard";
+                        Error(ErrInfo);
+                    end;
                 end;
             }
         }

@@ -17,6 +17,7 @@ codeunit 64000 "Multi-Modal Route Optimizer"
         OptimalCost: Decimal;
         OptimalDuration: Decimal;
         OptimalPreservation: Decimal;
+        RouteErrInfo: ErrorInfo;
         RouteNoMustBeSpecifiedErr: Label 'Route number must be specified.';
         OriginMustBeSpecifiedErr: Label 'Origin location must be specified.';
         DestinationMustBeSpecifiedErr: Label 'Destination location must be specified.';
@@ -25,21 +26,44 @@ codeunit 64000 "Multi-Modal Route Optimizer"
         RouteOptimizedMsg: Label 'Route %1 optimized: Cost=%2, Duration=%3 days, Preservation=%4%%', Comment = '%1 = Route No., %2 = Cost, %3 = Duration, %4 = Preservation';
     begin
         // Validate route plan
-        if RoutePlan."Route No." = '' then
-            Error(RouteNoMustBeSpecifiedErr);
+        if RoutePlan."Route No." = '' then begin
+            RouteErrInfo.Title := 'Route Number Required';
+            RouteErrInfo.Message := RouteNoMustBeSpecifiedErr;
+            RouteErrInfo.AddNavigationAction('Open Routes');
+            RouteErrInfo.AddAction('Create Route', Codeunit::"Multi-Modal Route Optimizer", 'CreateBackupRoute');
+            Error(RouteErrInfo);
+        end;
 
-        if RoutePlan."Origin Location Code" = '' then
-            Error(OriginMustBeSpecifiedErr);
+        if RoutePlan."Origin Location Code" = '' then begin
+            RouteErrInfo.Title := 'Origin Location Required';
+            RouteErrInfo.Message := OriginMustBeSpecifiedErr;
+            RouteErrInfo.AddNavigationAction('Select Location');
+            Error(RouteErrInfo);
+        end;
 
-        if RoutePlan."Destination Location Code" = '' then
-            Error(DestinationMustBeSpecifiedErr);
+        if RoutePlan."Destination Location Code" = '' then begin
+            RouteErrInfo.Title := 'Destination Location Required';
+            RouteErrInfo.Message := DestinationMustBeSpecifiedErr;
+            RouteErrInfo.AddNavigationAction('Select Location');
+            Error(RouteErrInfo);
+        end;
 
         // Get location access capabilities
-        if not OriginLocation.Get(RoutePlan."Origin Location Code") then
-            Error(OriginLocationNotFoundErr, RoutePlan."Origin Location Code");
+        if not OriginLocation.Get(RoutePlan."Origin Location Code") then begin
+            RouteErrInfo.Title := 'Origin Location Not Found';
+            RouteErrInfo.Message := StrSubstNo(OriginLocationNotFoundErr, RoutePlan."Origin Location Code");
+            RouteErrInfo.AddNavigationAction('Select Location');
+            RouteErrInfo.AddAction('Create Route', Codeunit::"Multi-Modal Route Optimizer", 'CreateBackupRoute');
+            Error(RouteErrInfo);
+        end;
 
-        if not DestLocation.Get(RoutePlan."Destination Location Code") then
-            Error(DestinationLocationNotFoundErr, RoutePlan."Destination Location Code");
+        if not DestLocation.Get(RoutePlan."Destination Location Code") then begin
+            RouteErrInfo.Title := 'Destination Location Not Found';
+            RouteErrInfo.Message := StrSubstNo(DestinationLocationNotFoundErr, RoutePlan."Destination Location Code");
+            RouteErrInfo.AddNavigationAction('Select Location');
+            RouteErrInfo.AddAction('Create Route', Codeunit::"Multi-Modal Route Optimizer", 'CreateBackupRoute');
+            Error(RouteErrInfo);
+        end;
 
         // Initialize optimization
         OptimalCost := 0;

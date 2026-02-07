@@ -47,9 +47,14 @@ codeunit 83010 "Production Order Manager"
     procedure SetPriority(var ProdOrder: Record "Production Order"; Priority: Integer)
     var
         InvalidPriorityErr: Label 'Priority must be between 1 and 5.';
+        ErrorInfo: ErrorInfo;
     begin
-        if (Priority < 1) or (Priority > 5) then
-            Error(InvalidPriorityErr);
+        if (Priority < 1) or (Priority > 5) then begin
+            ErrorInfo.Title := 'Invalid Priority';
+            ErrorInfo.Message := InvalidPriorityErr;
+            ErrorInfo.AddAction('Edit Production Order', Codeunit::"Production Order Manager", 'EditProductionOrder');
+            Error(ErrorInfo);
+        end;
 
         ProdOrder.Validate("Priority Rating", Priority);
         ProdOrder.Modify(true);

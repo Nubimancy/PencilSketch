@@ -107,15 +107,24 @@ page 56007 "Breeding Program Management"
                 trigger OnAction()
                 var
                     BreedingCalc: Codeunit "Breeding Compat. Calculator";
+                    ErrInfo: ErrorInfo;
                     HatchDateCalculatedMsg: Label 'Expected hatch date calculated: %1', Comment = '%1 = Expected Hatch Date';
                     MatingDateRequiredErr: Label 'Please enter a mating date first.';
+                    EnterMatingDateLbl: Label 'Enter Mating Date';
                 begin
                     if Rec."Mating Date" <> 0D then begin
                         Rec."Expected Hatch Date" := BreedingCalc.CalculateExpectedHatchDate(Rec."Species Code", Rec."Mating Date");
                         Rec.Modify(true);
                         Message(HatchDateCalculatedMsg, Rec."Expected Hatch Date");
-                    end else
-                        Error(MatingDateRequiredErr);
+                    end else begin
+                        ErrInfo.Title := 'Mating Date Required';
+                        ErrInfo.Message := MatingDateRequiredErr;
+                        ErrInfo.DetailedMessage := 'The expected hatch date calculation requires a mating date. Enter the date when breeding occurred.';
+                        ErrInfo.PageNo := Page::"Breeding Program Management";
+                        ErrInfo.RecordId := Rec.RecordId;
+                        ErrInfo.FieldNo := Rec.FieldNo("Mating Date");
+                        Error(ErrInfo);
+                    end;
                 end;
             }
         }

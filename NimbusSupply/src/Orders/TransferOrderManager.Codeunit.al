@@ -18,15 +18,25 @@ codeunit 81040 "Transfer Order Manager"
         RouteHeader: Record "Route Header";
         RouteNotExistErr: Label 'Route %1 does not exist.', Comment = '%1 = Route Code';
         RouteNotActiveErr: Label 'Route %1 is not active.', Comment = '%1 = Route Code';
+        ErrorInfo: ErrorInfo;
     begin
         if RouteCode = '' then
             exit;
 
-        if not RouteHeader.Get(RouteCode) then
-            Error(RouteNotExistErr, RouteCode);
+        if not RouteHeader.Get(RouteCode) then begin
+            ErrorInfo.Title := 'Route Not Found';
+            ErrorInfo.Message := StrSubstNo(RouteNotExistErr, RouteCode);
+            ErrorInfo.AddAction('Open Route List', Codeunit::"Transfer Order Manager", 'OpenRouteList');
+            Error(ErrorInfo);
+        end;
 
-        if not RouteHeader.Active then
-            Error(RouteNotActiveErr, RouteCode);
+        if not RouteHeader.Active then begin
+            ErrorInfo.Title := 'Route Not Active';
+            ErrorInfo.Message := StrSubstNo(RouteNotActiveErr, RouteCode);
+            ErrorInfo.AddAction('Edit Route', Codeunit::"Transfer Order Manager", 'EditRoute');
+            ErrorInfo.AddAction('Change Status', Codeunit::"Transfer Order Manager", 'ActivateRoute');
+            Error(ErrorInfo);
+        end;
 
         TransferHeader.Validate("Route Code", RouteCode);
         TransferHeader.Validate("Difficulty Rating", RouteHeader."Difficulty Level");
@@ -76,12 +86,21 @@ codeunit 81040 "Transfer Order Manager"
         NoSeriesManagement: Codeunit NoSeriesManagement;
         TransferNotExistErr: Label 'Transfer Order %1 does not exist.', Comment = '%1 = Transfer No.';
         ShipmentAlreadyExistsErr: Label 'Transfer Order %1 already has a shipment created: %2', Comment = '%1 = Transfer No., %2 = Shipment No.';
+        ErrorInfo: ErrorInfo;
     begin
-        if not TransferHeader.Get(TransferNo) then
-            Error(TransferNotExistErr, TransferNo);
+        if not TransferHeader.Get(TransferNo) then begin
+            ErrorInfo.Title := 'Transfer Order Not Found';
+            ErrorInfo.Message := StrSubstNo(TransferNotExistErr, TransferNo);
+            ErrorInfo.AddAction('Open Transfer Order List', Codeunit::"Transfer Order Manager", 'OpenTransferOrderList');
+            Error(ErrorInfo);
+        end;
 
-        if TransferHeader."Shipment No." <> '' then
-            Error(ShipmentAlreadyExistsErr, TransferNo, TransferHeader."Shipment No.");
+        if TransferHeader."Shipment No." <> '' then begin
+            ErrorInfo.Title := 'Shipment Already Exists';
+            ErrorInfo.Message := StrSubstNo(ShipmentAlreadyExistsErr, TransferNo, TransferHeader."Shipment No.");
+            ErrorInfo.AddAction('View Shipment', Codeunit::"Transfer Order Manager", 'ViewShipment');
+            Error(ErrorInfo);
+        end;
 
         // Create new shipment header
         ShipmentHeader.Init();

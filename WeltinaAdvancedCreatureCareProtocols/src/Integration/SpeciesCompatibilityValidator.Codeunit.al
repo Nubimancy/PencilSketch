@@ -18,10 +18,17 @@ codeunit 56003 "Species Compat. Validator"
         SpeciesCode: Code[20];
         ExistingSpecies: Text[250];
         Pos: Integer;
+        ErrInfo: ErrorInfo;
         CreatureNotFoundErr: Label 'Creature %1 not found.', Comment = '%1 = Resource No.';
+        OpenCreatureListLbl: Label 'Open Creature List';
     begin
-        if not Resource.Get(ResourceNo) then
-            Error(CreatureNotFoundErr, ResourceNo);
+        if not Resource.Get(ResourceNo) then begin
+            ErrInfo.Title := 'Creature Not Found';
+            ErrInfo.Message := StrSubstNo(CreatureNotFoundErr, ResourceNo);
+            ErrInfo.DetailedMessage := 'The specified creature does not exist in the Resource master data. Verify the creature number before assigning to an enclosure.';
+            ErrInfo.AddAction(OpenCreatureListLbl, Codeunit::"Species Compat. Validator", 'OpenCreatureList');
+            Error(ErrInfo);
+        end;
 
         SpeciesCode := Resource."Species Code";
         ExistingSpecies := EnclosureSpeciesCodes;
@@ -44,23 +51,45 @@ codeunit 56003 "Species Compat. Validator"
     local procedure CheckCompatibility(SpeciesA: Code[20]; SpeciesB: Code[20])
     var
         CompatMatrix: Record "Species Compatibility Matrix";
+        ErrInfo: ErrorInfo;
         NoCompatibilityDataErr: Label 'No compatibility data found for species %1 and %2. Cannot validate enclosure safety.', Comment = '%1 = Species A Code, %2 = Species B Code';
         SpeciesIncompatibleErr: Label '%1 incompatible with %2 (rating: Dangerous). Assign to separate enclosure.', Comment = '%1 = Species A Code, %2 = Species B Code';
         SpeciesMustBeSeparatedErr: Label '%1 must be separated from %2. Assign to separate enclosure.', Comment = '%1 = Species A Code, %2 = Species B Code';
+        ViewCompatibilityMatrixLbl: Label 'View Compatibility Matrix';
+        DefineCompatibilityLbl: Label 'Define Compatibility';
+        CheckRequirementsLbl: Label 'Check Requirements';
     begin
         if SpeciesA = SpeciesB then
             exit; // Same species is always compatible
 
         // Check both directions in the matrix
         if not CompatMatrix.Get(SpeciesA, SpeciesB) then
-            if not CompatMatrix.Get(SpeciesB, SpeciesA) then
-                Error(NoCompatibilityDataErr, SpeciesA, SpeciesB);
+            if not CompatMatrix.Get(SpeciesB, SpeciesA) then begin
+                ErrInfo.Title := 'Compatibility Data Missing';
+                ErrInfo.Message := StrSubstNo(NoCompatibilityDataErr, SpeciesA, SpeciesB);
+                ErrInfo.DetailedMessage := 'No compatibility rating has been defined for this species pair. Define compatibility data before assigning creatures to shared enclosures.';
+                ErrInfo.AddAction(ViewCompatibilityMatrixLbl, Codeunit::"Species Compat. Validator", 'ViewCompatibilityMatrix');
+                ErrInfo.AddAction(DefineCompatibilityLbl, Codeunit::"Species Compat. Validator", 'DefineCompatibility');
+                Error(ErrInfo);
+            end;
 
-        if CompatMatrix."Compatibility Rating" = "Compatibility Rating"::Dangerous then
-            Error(SpeciesIncompatibleErr, SpeciesA, SpeciesB);
+        if CompatMatrix."Compatibility Rating" = "Compatibility Rating"::Dangerous then begin
+            ErrInfo.Title := 'Dangerous Species Combination';
+            ErrInfo.Message := StrSubstNo(SpeciesIncompatibleErr, SpeciesA, SpeciesB);
+            ErrInfo.DetailedMessage := 'These species are marked as dangerous to cohabitate. Assign to separate enclosures to prevent injury or fatality.';
+            ErrInfo.AddAction(ViewCompatibilityMatrixLbl, Codeunit::"Species Compat. Validator", 'ViewCompatibilityMatrix');
+            ErrInfo.AddAction(CheckRequirementsLbl, Codeunit::"Species Compat. Validator", 'CheckEnclosureRequirements');
+            Error(ErrInfo);
+        end;
 
-        if CompatMatrix."Compatibility Rating" = "Compatibility Rating"::Separated then
-            Error(SpeciesMustBeSeparatedErr, SpeciesA, SpeciesB);
+        if CompatMatrix."Compatibility Rating" = "Compatibility Rating"::Separated then begin
+            ErrInfo.Title := 'Species Must Be Separated';
+            ErrInfo.Message := StrSubstNo(SpeciesMustBeSeparatedErr, SpeciesA, SpeciesB);
+            ErrInfo.DetailedMessage := 'These species require separate enclosures due to behavioral, dietary, or environmental incompatibility.';
+            ErrInfo.AddAction(ViewCompatibilityMatrixLbl, Codeunit::"Species Compat. Validator", 'ViewCompatibilityMatrix');
+            ErrInfo.AddAction(CheckRequirementsLbl, Codeunit::"Species Compat. Validator", 'CheckEnclosureRequirements');
+            Error(ErrInfo);
+        end;
     end;
 
     procedure GetCompatibilityRating(SpeciesA: Code[20]; SpeciesB: Code[20]): Enum "Compatibility Rating"

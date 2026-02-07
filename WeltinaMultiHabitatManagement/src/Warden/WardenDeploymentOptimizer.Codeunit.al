@@ -15,12 +15,21 @@ codeunit 58002 "Warden Deployment Optimizer"
         CurrentScore: Decimal;
         MissionNotExistErr: Label 'Mission %1 does not exist.', Comment = '%1 = Mission No.';
         TerritoryNotExistErr: Label 'Territory %1 does not exist.', Comment = '%1 = Territory Code';
+        ErrorInfo: ErrorInfo;
     begin
-        if not WardenMission.Get(MissionNo) then
-            Error(MissionNotExistErr, MissionNo);
+        if not WardenMission.Get(MissionNo) then begin
+            ErrorInfo.Title := 'Mission Not Found';
+            ErrorInfo.Message := StrSubstNo(MissionNotExistErr, MissionNo);
+            ErrorInfo.AddAction('Open Mission List', Codeunit::"Warden Deployment Optimizer", 'OpenMissionList');
+            Error(ErrorInfo);
+        end;
 
-        if not WardenTerritory.Get(WardenMission."Territory Code") then
-            Error(TerritoryNotExistErr, WardenMission."Territory Code");
+        if not WardenTerritory.Get(WardenMission."Territory Code") then begin
+            ErrorInfo.Title := 'Territory Not Found';
+            ErrorInfo.Message := StrSubstNo(TerritoryNotExistErr, WardenMission."Territory Code");
+            ErrorInfo.AddAction('Open Territory List', Codeunit::"Warden Deployment Optimizer", 'OpenTerritoryList');
+            Error(ErrorInfo);
+        end;
 
         BestScore := 0;
         BestWardenCode := '';

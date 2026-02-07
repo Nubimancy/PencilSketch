@@ -21,18 +21,27 @@ codeunit 53010 "Bracket Generation Engine"
         TournamentBracket: Record "Tournament Bracket";
         RegistrationEntry: Record "Registration Entry";
         SlotNo: Integer;
+        ErrorInfo: ErrorInfo;
     begin
         EventHeader.Get(EventNo);
 
-        if EventHeader."Bracket Generated" then
-            Error(BracketAlreadyGeneratedErr, EventNo);
+        if EventHeader."Bracket Generated" then begin
+            ErrorInfo.Title := 'Bracket Already Generated';
+            ErrorInfo.Message := StrSubstNo(BracketAlreadyGeneratedErr, EventNo);
+            ErrorInfo.AddAction('View Bracket', Codeunit::"Bracket Generation Engine", 'ViewBracket');
+            Error(ErrorInfo);
+        end;
 
         TournamentTemplate.Get(EventHeader."Tournament Template Code");
 
         RegistrationEntry.SetRange("Event No.", EventNo);
         RegistrationEntry.SetRange("Registration Status", RegistrationEntry."Registration Status"::Confirmed);
-        if RegistrationEntry.Count < 2 then
-            Error(InsufficientParticipantsErr, 2);
+        if RegistrationEntry.Count < 2 then begin
+            ErrorInfo.Title := 'Insufficient Participants';
+            ErrorInfo.Message := StrSubstNo(InsufficientParticipantsErr, 2);
+            ErrorInfo.AddAction('View Registrations', Codeunit::"Bracket Generation Engine", 'ViewRegistrations');
+            Error(ErrorInfo);
+        end;
 
         ValidateArenaRules(EventHeader, TournamentTemplate);
 

@@ -96,10 +96,15 @@ pageextension 50000 "Transfer Order Ext" extends "Transfer Order"
                 var
                     Calculator: Codeunit "Advanced Route Calculator";
                     DifficultyEngine: Codeunit "Geographic Difficulty Engine";
+                    ErrorInfo: ErrorInfo;
                     RouteCodeRequiredErr: Label 'A route code must be assigned before calculating difficulty.';
                 begin
-                    if Rec."Route Code" = '' then
-                        Error(RouteCodeRequiredErr);
+                    if Rec."Route Code" = '' then begin
+                        ErrorInfo.Title := RouteCodeRequiredErr;
+                        ErrorInfo.Message := 'Please assign a route code to this transfer order before calculating difficulty.';
+                        ErrorInfo.AddAction('View Routes', Codeunit::"Advanced Route Calculator", 'OpenRouteList');
+                        Error(ErrorInfo);
+                    end;
 
                     Calculator.PopulateFromRouteSegments(Rec."Route Code");
                     Calculator.CalculateRouteSegments(Rec."Route Code", Today());
@@ -133,11 +138,16 @@ pageextension 50000 "Transfer Order Ext" extends "Transfer Order"
                     LandCost: Decimal;
                     LandTime: Decimal;
                     PortalRecommended: Boolean;
+                    ErrorInfo: ErrorInfo;
                     RouteCodeRequiredErr: Label 'A route code must be assigned before comparing routes.';
                     RouteComparisonMsg: Label 'Route Comparison:\Land Route: %1 hours, %2 cost\Portal Route: %3 hours, %4 cost\Recommendation: %5', Comment = '%1 = Land Time, %2 = Land Cost, %3 = Portal Time, %4 = Portal Cost, %5 = Recommendation';
                 begin
-                    if Rec."Route Code" = '' then
-                        Error(RouteCodeRequiredErr);
+                    if Rec."Route Code" = '' then begin
+                        ErrorInfo.Title := RouteCodeRequiredErr;
+                        ErrorInfo.Message := 'Please assign a route code to this transfer order before comparing routes.';
+                        ErrorInfo.AddAction('View Routes', Codeunit::"Advanced Route Calculator", 'OpenRouteList');
+                        Error(ErrorInfo);
+                    end;
 
                     PortalRecommended := Calculator.ComparePortalVsTraditional(
                         Rec."Route Code", 1000, PortalCost, PortalTime, LandCost, LandTime);

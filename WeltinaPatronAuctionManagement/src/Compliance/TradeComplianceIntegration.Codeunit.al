@@ -16,20 +16,33 @@ codeunit 57040 "Trade Compliance Integration"
         HarvestingQuota: Record "Harvesting Quota";
         EthicalStandardsProhibitTradeErr: Label 'Weltina''s ethical standards prohibit trade in %1 components (%2: %3 status).', Comment = '%1 = Species Code, %2 = Species Code, %3 = Conservation Priority';
         EthicalStandardsProhibitEndangeredErr: Label 'Weltina''s ethical standards prohibit trade in Endangered Creature Parts (%1: Endangered status).', Comment = '%1 = Species Code';
+        ViewLotDetailsLbl: Label 'View Lot Details';
+        CheckConservationStatusLbl: Label 'Check Conservation Status';
+        ErrInfo: ErrorInfo;
     begin
         // Check ethical restrictions on species
         HarvestingQuota.SetRange("Species Code", AuctionLot."Species Code");
         HarvestingQuota.SetRange("Component Type", AuctionLot."Component Type");
         if HarvestingQuota.FindFirst() then begin
-            if HarvestingQuota.Prohibited then
-                Error(EthicalStandardsProhibitTradeErr,
+            if HarvestingQuota.Prohibited then begin
+                ErrInfo.Message := StrSubstNo(EthicalStandardsProhibitTradeErr,
                     AuctionLot."Species Code",
                     AuctionLot."Species Code",
                     HarvestingQuota."Conservation Priority");
+                ErrInfo.DetailedMessage := 'Weltina''s ethical standards prohibit trading components from this species due to conservation concerns.';
+                ErrInfo.AddAction(ViewLotDetailsLbl, Codeunit::"Trade Compliance Integration", 'ShowLotCard');
+                ErrInfo.AddAction(CheckConservationStatusLbl, Codeunit::"Trade Compliance Integration", 'ShowConservationStatus');
+                Error(ErrInfo);
+            end;
 
-            if HarvestingQuota."Conservation Priority" = HarvestingQuota."Conservation Priority"::Endangered then
-                Error(EthicalStandardsProhibitEndangeredErr,
+            if HarvestingQuota."Conservation Priority" = HarvestingQuota."Conservation Priority"::Endangered then begin
+                ErrInfo.Message := StrSubstNo(EthicalStandardsProhibitEndangeredErr,
                     AuctionLot."Species Code");
+                ErrInfo.DetailedMessage := 'Trade in components from endangered species is prohibited under Weltina''s ethical standards.';
+                ErrInfo.AddAction(ViewLotDetailsLbl, Codeunit::"Trade Compliance Integration", 'ShowLotCard');
+                ErrInfo.AddAction(CheckConservationStatusLbl, Codeunit::"Trade Compliance Integration", 'ShowConservationStatus');
+                Error(ErrInfo);
+            end;
         end;
 
         exit(true);

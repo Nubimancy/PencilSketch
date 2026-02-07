@@ -221,9 +221,14 @@ page 55010 "Promotional Campaign Workspace"
                 var
                     CampaignNotApprovedErr: Label 'Campaign must be approved before activation.';
                     CampaignActivatedMsg: Label 'Campaign activated.';
+                    ErrorInfo: ErrorInfo;
                 begin
                     if Rec.Status <> Rec.Status::Approved then begin
-                        Error(CampaignNotApprovedErr);
+                        ErrorInfo.Title := 'Campaign Not Approved';
+                        ErrorInfo.Message := CampaignNotApprovedErr;
+                        ErrorInfo.AddAction('Edit Campaign', Codeunit::"Cultural Promotion Validator", 'EditCampaign');
+                        ErrorInfo.AddAction('Change Status', Codeunit::"Cultural Promotion Validator", 'ChangeCampaignStatus');
+                        Error(ErrorInfo);
                     end;
 
                     Rec.Status := Rec.Status::Active;

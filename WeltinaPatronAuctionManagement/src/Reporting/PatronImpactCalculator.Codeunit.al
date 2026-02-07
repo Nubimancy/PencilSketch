@@ -19,9 +19,15 @@ codeunit 57030 "Patron Impact Calculator"
         TotalFunding: Decimal;
         ProgramCount: Integer;
         PatronNotFoundErr: Label 'Patron %1 not found.', Comment = '%1 = Patron No.';
+        ViewCustomerLbl: Label 'View Customer';
+        ErrInfo: ErrorInfo;
     begin
-        if not Customer.Get(PatronNo) then
-            Error(PatronNotFoundErr, PatronNo);
+        if not Customer.Get(PatronNo) then begin
+            ErrInfo.Message := StrSubstNo(PatronNotFoundErr, PatronNo);
+            ErrInfo.DetailedMessage := 'The specified patron customer record does not exist. Verify the patron number is correct.';
+            ErrInfo.AddAction(ViewCustomerLbl, Codeunit::"Patron Impact Calculator", 'ShowCustomerCard');
+            Error(ErrInfo);
+        end;
 
         // Calculate total funding in period
         PatronagePledge.SetRange("Patron No.", PatronNo);

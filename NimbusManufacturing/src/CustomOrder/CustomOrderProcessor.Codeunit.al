@@ -11,6 +11,8 @@ codeunit 83040 "Custom Order Processor"
     end;
 
     procedure SubmitForApproval(var CustomOrder: Record "Custom Order")
+    var
+        ErrorInfo: ErrorInfo;
     begin
         with CustomOrder do begin
             TestField("No.");
@@ -18,8 +20,12 @@ codeunit 83040 "Custom Order Processor"
             TestField(Description);
             TestField("Quoted Price");
 
-            if "Approval Status" = "Approval Status"::Approved then
-                Error(OrderAlreadyApprovedErr, "No.");
+            if "Approval Status" = "Approval Status"::Approved then begin
+                ErrorInfo.Title := 'Order Already Approved';
+                ErrorInfo.Message := StrSubstNo(OrderAlreadyApprovedErr, "No.");
+                ErrorInfo.AddAction('View Custom Order', Codeunit::"Custom Order Processor", 'ViewCustomOrder');
+                Error(ErrorInfo);
+            end;
 
             "Approval Status" := "Approval Status"::Pending;
             if "Order Status" = "Order Status"::" " then
@@ -31,14 +37,21 @@ codeunit 83040 "Custom Order Processor"
     end;
 
     procedure ApproveOrder(var CustomOrder: Record "Custom Order")
+    var
+        ErrorInfo: ErrorInfo;
     begin
         with CustomOrder do begin
             TestField("No.");
             TestField("Approval Status", "Approval Status"::Pending);
             TestField("Deposit Amount");
 
-            if not "Deposit Received" then
-                Error(DepositNotReceivedErr, "No.");
+            if not "Deposit Received" then begin
+                ErrorInfo.Title := 'Deposit Not Received';
+                ErrorInfo.Message := StrSubstNo(DepositNotReceivedErr, "No.");
+                ErrorInfo.AddAction('Edit Custom Order', Codeunit::"Custom Order Processor", 'EditCustomOrder');
+                ErrorInfo.AddAction('View Payment History', Codeunit::"Custom Order Processor", 'ViewPayments');
+                Error(ErrorInfo);
+            end;
 
             "Approval Status" := "Approval Status"::Approved;
             "Order Status" := "Order Status"::Approved;
@@ -53,13 +66,18 @@ codeunit 83040 "Custom Order Processor"
         CustomOrder: Record "Custom Order";
         ProductionOrder: Record "Production Order";
         ProductionOrderHeader: Record "Production Order";
+        ErrorInfo: ErrorInfo;
     begin
         CustomOrder.Get(OrderNo);
         CustomOrder.TestField("Approval Status", CustomOrder."Approval Status"::Approved);
         CustomOrder.TestField("Customer No.");
 
-        if CustomOrder."Production Order No." <> '' then
-            Error(ProductionOrderExistsErr, OrderNo, CustomOrder."Production Order No.");
+        if CustomOrder."Production Order No." <> '' then begin
+            ErrorInfo.Title := 'Production Order Already Exists';
+            ErrorInfo.Message := StrSubstNo(ProductionOrderExistsErr, OrderNo, CustomOrder."Production Order No.");
+            ErrorInfo.AddAction('View Production Order', Codeunit::"Custom Order Processor", 'ViewProductionOrder');
+            Error(ErrorInfo);
+        end;
 
         // Create a new production order (placeholder - actual implementation would depend on BC setup)
         // This is a simplified version showing the pattern

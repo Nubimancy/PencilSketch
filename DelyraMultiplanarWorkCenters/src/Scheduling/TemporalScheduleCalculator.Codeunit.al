@@ -11,23 +11,41 @@ codeunit 59001 "Temporal Schedule Calculator"
     /// </summary>
 
     procedure CalculateRealWorldDays(DimensionDays: Decimal; AccelerationRatio: Decimal): Decimal
+    var
+        ErrorInfo: ErrorInfo;
     begin
-        if AccelerationRatio <= 0 then
-            Error(InvalidRatioErr);
+        if AccelerationRatio <= 0 then begin
+            ErrorInfo.Title := 'Invalid Acceleration Ratio';
+            ErrorInfo.Message := InvalidRatioErr;
+            ErrorInfo.AddAction('Edit Work Center', Codeunit::"Temporal Schedule Calculator", 'EditWorkCenter');
+            Error(ErrorInfo);
+        end;
         exit(DimensionDays / AccelerationRatio);
     end;
 
     procedure CalculateDimensionDays(RealWorldDays: Decimal; AccelerationRatio: Decimal): Decimal
+    var
+        ErrorInfo: ErrorInfo;
     begin
-        if AccelerationRatio <= 0 then
-            Error(InvalidRatioErr);
+        if AccelerationRatio <= 0 then begin
+            ErrorInfo.Title := 'Invalid Acceleration Ratio';
+            ErrorInfo.Message := InvalidRatioErr;
+            ErrorInfo.AddAction('Edit Work Center', Codeunit::"Temporal Schedule Calculator", 'EditWorkCenter');
+            Error(ErrorInfo);
+        end;
         exit(RealWorldDays * AccelerationRatio);
     end;
 
     procedure CalculateRealWorldHours(DimensionHours: Decimal; AccelerationRatio: Decimal): Decimal
+    var
+        ErrorInfo: ErrorInfo;
     begin
-        if AccelerationRatio <= 0 then
-            Error(InvalidRatioErr);
+        if AccelerationRatio <= 0 then begin
+            ErrorInfo.Title := 'Invalid Acceleration Ratio';
+            ErrorInfo.Message := InvalidRatioErr;
+            ErrorInfo.AddAction('Edit Work Center', Codeunit::"Temporal Schedule Calculator", 'EditWorkCenter');
+            Error(ErrorInfo);
+        end;
         exit(DimensionHours / AccelerationRatio);
     end;
 
@@ -45,11 +63,17 @@ codeunit 59001 "Temporal Schedule Calculator"
         TempSchedule: Record "Temporal Schedule";
         SafetyMonitor: Codeunit "Temporal Anchor Safety Mon.";
         RealDays: Decimal;
+        ErrorInfo: ErrorInfo;
     begin
         DimWorkCenter.Get(WorkCenterCode);
 
-        if not SafetyMonitor.IsWorkCenterOperational(WorkCenterCode) then
-            Error(WorkCenterNotOperationalErr, WorkCenterCode);
+        if not SafetyMonitor.IsWorkCenterOperational(WorkCenterCode) then begin
+            ErrorInfo.Title := 'Work Center Not Operational';
+            ErrorInfo.Message := StrSubstNo(WorkCenterNotOperationalErr, WorkCenterCode);
+            ErrorInfo.AddAction('View Work Center', Codeunit::"Temporal Schedule Calculator", 'ViewWorkCenter');
+            ErrorInfo.AddAction('Change Status', Codeunit::"Temporal Schedule Calculator", 'ChangeWorkCenterStatus');
+            Error(ErrorInfo);
+        end;
 
         RealDays := CalculateRealWorldDays(DimensionDaysRequired, DimWorkCenter."Time Acceleration Ratio");
 

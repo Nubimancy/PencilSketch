@@ -12,6 +12,7 @@ codeunit 61002 "Portal Transfer Processor"
         PortalGateway: Record "Portal Gateway";
         GatewayMonitor: Codeunit "Gateway Status Monitor";
         NewNo: Code[20];
+        ErrorInfo: ErrorInfo;
     begin
         NewNo := GetNextTransferNo();
 
@@ -29,8 +30,13 @@ codeunit 61002 "Portal Transfer Processor"
         PortalGateway.SetRange("Location Code", OriginLocation);
         if PortalGateway.FindFirst() then begin
             PortalTransferOrder."Origin Gateway Code" := PortalGateway.Code;
-            if not GatewayMonitor.IsGatewayOperational(PortalGateway.Code) then
-                Error(GatewayNotOperationalErr, PortalGateway.Code, OriginLocation);
+            if not GatewayMonitor.IsGatewayOperational(PortalGateway.Code) then begin
+                ErrorInfo.Title := 'Gateway Not Operational';
+                ErrorInfo.Message := StrSubstNo(GatewayNotOperationalErr, PortalGateway.Code, OriginLocation);
+                ErrorInfo.AddAction('Open Gateway Status Monitor', Codeunit::"Portal Transfer Processor", 'OpenGatewayMonitor');
+                ErrorInfo.AddAction('View Gateway Details', Codeunit::"Portal Transfer Processor", 'ViewGateway');
+                Error(ErrorInfo);
+            end;
         end;
 
         PortalGateway.SetRange("Location Code", DestinationLocation);
@@ -47,11 +53,16 @@ codeunit 61002 "Portal Transfer Processor"
     var
         PortalTransferOrder: Record "Portal Transfer Order";
         GatewayMonitor: Codeunit "Gateway Status Monitor";
+        ErrorInfo: ErrorInfo;
     begin
         PortalTransferOrder.Get(TransferNo);
 
-        if not GatewayMonitor.HasAvailableCapacity(PortalTransferOrder."Origin Gateway Code") then
-            Error(GatewayAtCapacityErr, PortalTransferOrder."Origin Gateway Code");
+        if not GatewayMonitor.HasAvailableCapacity(PortalTransferOrder."Origin Gateway Code") then begin
+            ErrorInfo.Title := 'Gateway At Capacity';
+            ErrorInfo.Message := StrSubstNo(GatewayAtCapacityErr, PortalTransferOrder."Origin Gateway Code");
+            ErrorInfo.AddAction('View Gateway Schedule', Codeunit::"Portal Transfer Processor", 'ViewGatewaySchedule');
+            Error(ErrorInfo);
+        end;
 
         PortalTransferOrder."Scheduled Date" := ScheduledDate;
         PortalTransferOrder."Scheduled Time" := ScheduledTime;
@@ -65,13 +76,18 @@ codeunit 61002 "Portal Transfer Processor"
     var
         PortalTransferOrder: Record "Portal Transfer Order";
         GatewayMonitor: Codeunit "Gateway Status Monitor";
+        ErrorInfo: ErrorInfo;
     begin
         PortalTransferOrder.Get(TransferNo);
 
         if not GatewayMonitor.IsGatewayOperational(PortalTransferOrder."Origin Gateway Code") then begin
             PortalTransferOrder.Status := Enum::"Portal Transfer Status"::Failed;
             PortalTransferOrder.Modify(true);
-            Error(GatewayOfflineTransferFailedErr, PortalTransferOrder."Origin Gateway Code");
+            ErrorInfo.Title := 'Gateway Offline';
+            ErrorInfo.Message := StrSubstNo(GatewayOfflineTransferFailedErr, PortalTransferOrder."Origin Gateway Code");
+            ErrorInfo.AddAction('View Gateway Details', Codeunit::"Portal Transfer Processor", 'ViewGateway');
+            ErrorInfo.AddAction('Change Status', Codeunit::"Portal Transfer Processor", 'ChangeGatewayStatus');
+            Error(ErrorInfo);
         end;
 
         PortalTransferOrder.Status := Enum::"Portal Transfer Status"::"In Transit";

@@ -78,9 +78,14 @@ page 83032 "Quality Incident List"
                 trigger OnAction()
                 var
                     AlreadyResolvedErr: Label 'This incident is already marked as resolved.';
+                    ErrorInfo: ErrorInfo;
                 begin
-                    if Rec.Resolved then
-                        Error(AlreadyResolvedErr);
+                    if Rec.Resolved then begin
+                        ErrorInfo.Title := 'Incident Already Resolved';
+                        ErrorInfo.Message := AlreadyResolvedErr;
+                        ErrorInfo.AddAction('View Details', Codeunit::"Quality Control Engine", 'ViewIncidentDetails');
+                        Error(ErrorInfo);
+                    end;
 
                     Rec.Resolved := true;
                     Rec."Resolved Date" := Today();

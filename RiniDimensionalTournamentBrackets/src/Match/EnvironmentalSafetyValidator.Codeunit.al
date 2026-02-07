@@ -20,6 +20,7 @@ codeunit 53021 "Environmental Safety Validator"
         ArenaProfile: Record "Arena Profile";
         ConditionLog: Record "Environmental Condition Log";
         CurrentRisk: Decimal;
+        ErrorInfo: ErrorInfo;
     begin
         if not ArenaProfile.Get(ArenaProfileCode) then
             exit(true);
@@ -28,11 +29,15 @@ codeunit 53021 "Environmental Safety Validator"
 
         if CurrentRisk > ArenaProfile."Safety Threshold %" then begin
             LogCondition(ArenaProfileCode, EventNo, CurrentRisk, true);
-            Error(SafetyExceededErr,
+            ErrorInfo.Title := 'Safety Threshold Exceeded';
+            ErrorInfo.Message := StrSubstNo(SafetyExceededErr,
                 ArenaProfile.Name,
                 CurrentRisk,
                 ArenaProfile."Safety Threshold %",
                 GetSeverityName(CurrentRisk));
+            ErrorInfo.AddAction('View Arena Details', Codeunit::"Environmental Safety Validator", 'ViewArenaDetails');
+            ErrorInfo.AddAction('Change Status', Codeunit::"Environmental Safety Validator", 'ChangeArenaStatus');
+            Error(ErrorInfo);
         end;
 
         LogCondition(ArenaProfileCode, EventNo, CurrentRisk, false);

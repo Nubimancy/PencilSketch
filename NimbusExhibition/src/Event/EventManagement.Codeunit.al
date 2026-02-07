@@ -33,27 +33,70 @@ codeunit 82010 "Event Management"
     procedure UpdateEventStatus(var EventHeader: Record "Event Header"; NewStatus: Enum EventStatus)
     var
         OldStatus: Enum EventStatus;
+        ErrInfo: ErrorInfo;
     begin
         OldStatus := EventHeader."Event Status";
 
         // Validate status transitions
         case OldStatus of
             OldStatus::" ":
-                if not (NewStatus in [NewStatus::Planning]) then
-                    Error(InvalidStatusTransitionErr, OldStatus, NewStatus);
+                if not (NewStatus in [NewStatus::Planning]) then begin
+                    ErrInfo.Title := 'Invalid Status Transition';
+                    ErrInfo.Message := StrSubstNo(InvalidStatusTransitionErr, OldStatus, NewStatus);
+                    ErrInfo.DetailedMessage := 'Events with blank status can only transition to Planning status.';
+                    ErrInfo.Collectible := true;
+                    ErrInfo.AddAction('View Event Details', Codeunit::"Event Management", 'ViewEventAction');
+                    ErrInfo.AddAction('Edit Event', Codeunit::"Event Management", 'EditEventAction');
+                    Error(ErrInfo);
+                end;
             OldStatus::Planning:
-                if not (NewStatus in [NewStatus::Open, NewStatus::Cancelled]) then
-                    Error(InvalidStatusTransitionErr, OldStatus, NewStatus);
+                if not (NewStatus in [NewStatus::Open, NewStatus::Cancelled]) then begin
+                    ErrInfo.Title := 'Invalid Status Transition';
+                    ErrInfo.Message := StrSubstNo(InvalidStatusTransitionErr, OldStatus, NewStatus);
+                    ErrInfo.DetailedMessage := 'Events in Planning status can only transition to Open or Cancelled status.';
+                    ErrInfo.Collectible := true;
+                    ErrInfo.AddAction('View Event Details', Codeunit::"Event Management", 'ViewEventAction');
+                    ErrInfo.AddAction('Edit Event', Codeunit::"Event Management", 'EditEventAction');
+                    Error(ErrInfo);
+                end;
             OldStatus::Open:
-                if not (NewStatus in [NewStatus::Active, NewStatus::Cancelled]) then
-                    Error(InvalidStatusTransitionErr, OldStatus, NewStatus);
+                if not (NewStatus in [NewStatus::Active, NewStatus::Cancelled]) then begin
+                    ErrInfo.Title := 'Invalid Status Transition';
+                    ErrInfo.Message := StrSubstNo(InvalidStatusTransitionErr, OldStatus, NewStatus);
+                    ErrInfo.DetailedMessage := 'Events in Open status can only transition to Active or Cancelled status.';
+                    ErrInfo.Collectible := true;
+                    ErrInfo.AddAction('View Event Details', Codeunit::"Event Management", 'ViewEventAction');
+                    ErrInfo.AddAction('Edit Event', Codeunit::"Event Management", 'EditEventAction');
+                    Error(ErrInfo);
+                end;
             OldStatus::Active:
-                if not (NewStatus in [NewStatus::Completed, NewStatus::Cancelled]) then
-                    Error(InvalidStatusTransitionErr, OldStatus, NewStatus);
+                if not (NewStatus in [NewStatus::Completed, NewStatus::Cancelled]) then begin
+                    ErrInfo.Title := 'Invalid Status Transition';
+                    ErrInfo.Message := StrSubstNo(InvalidStatusTransitionErr, OldStatus, NewStatus);
+                    ErrInfo.DetailedMessage := 'Events in Active status can only transition to Completed or Cancelled status.';
+                    ErrInfo.Collectible := true;
+                    ErrInfo.AddAction('View Event Details', Codeunit::"Event Management", 'ViewEventAction');
+                    ErrInfo.AddAction('Edit Event', Codeunit::"Event Management", 'EditEventAction');
+                    Error(ErrInfo);
+                end;
             OldStatus::Completed:
-                Error(InvalidStatusTransitionErr, OldStatus, NewStatus);
+                begin
+                    ErrInfo.Title := 'Invalid Status Transition';
+                    ErrInfo.Message := StrSubstNo(InvalidStatusTransitionErr, OldStatus, NewStatus);
+                    ErrInfo.DetailedMessage := 'Events in Completed status cannot transition to any other status.';
+                    ErrInfo.Collectible := true;
+                    ErrInfo.AddAction('View Event Details', Codeunit::"Event Management", 'ViewEventAction');
+                    Error(ErrInfo);
+                end;
             OldStatus::Cancelled:
-                Error(InvalidStatusTransitionErr, OldStatus, NewStatus);
+                begin
+                    ErrInfo.Title := 'Invalid Status Transition';
+                    ErrInfo.Message := StrSubstNo(InvalidStatusTransitionErr, OldStatus, NewStatus);
+                    ErrInfo.DetailedMessage := 'Events in Cancelled status cannot transition to any other status.';
+                    ErrInfo.Collectible := true;
+                    ErrInfo.AddAction('View Event Details', Codeunit::"Event Management", 'ViewEventAction');
+                    Error(ErrInfo);
+                end;
         end;
 
         EventHeader."Event Status" := NewStatus;

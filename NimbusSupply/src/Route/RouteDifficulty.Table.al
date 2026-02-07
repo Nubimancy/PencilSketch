@@ -78,9 +78,14 @@ table 81001 RouteDifficulty
             trigger OnValidate()
             var
                 CostMultiplierNegativeErr: Label 'Cost Multiplier cannot be negative.';
+                ErrorInfo: ErrorInfo;
             begin
-                if "Cost Multiplier" < 0 then
-                    Error(CostMultiplierNegativeErr);
+                if "Cost Multiplier" < 0 then begin
+                    ErrorInfo.Title := 'Invalid Cost Multiplier';
+                    ErrorInfo.Message := CostMultiplierNegativeErr;
+                    ErrorInfo.AddAction('Edit Route Difficulty', Codeunit::"Shipment Tracking Manager", 'OpenRouteDifficulty');
+                    Error(ErrorInfo);
+                end;
             end;
         }
         field(12; "Speed Factor"; Decimal)
@@ -94,9 +99,14 @@ table 81001 RouteDifficulty
             trigger OnValidate()
             var
                 SpeedFactorNegativeErr: Label 'Speed Factor cannot be negative.';
+                ErrorInfo: ErrorInfo;
             begin
-                if "Speed Factor" < 0 then
-                    Error(SpeedFactorNegativeErr);
+                if "Speed Factor" < 0 then begin
+                    ErrorInfo.Title := 'Invalid Speed Factor';
+                    ErrorInfo.Message := SpeedFactorNegativeErr;
+                    ErrorInfo.AddAction('Edit Route Difficulty', Codeunit::"Shipment Tracking Manager", 'OpenRouteDifficulty');
+                    Error(ErrorInfo);
+                end;
             end;
         }
         field(13; "Safety Rating"; Integer)
@@ -110,9 +120,14 @@ table 81001 RouteDifficulty
             trigger OnValidate()
             var
                 InvalidSafetyRatingErr: Label 'Safety Rating must be between 1 and 10.';
+                ErrorInfo: ErrorInfo;
             begin
-                if ("Safety Rating" < 1) or ("Safety Rating" > 10) then
-                    Error(InvalidSafetyRatingErr);
+                if ("Safety Rating" < 1) or ("Safety Rating" > 10) then begin
+                    ErrorInfo.Title := 'Invalid Safety Rating';
+                    ErrorInfo.Message := InvalidSafetyRatingErr;
+                    ErrorInfo.AddAction('Edit Route Difficulty', Codeunit::"Shipment Tracking Manager", 'OpenRouteDifficulty');
+                    Error(ErrorInfo);
+                end;
             end;
         }
     }

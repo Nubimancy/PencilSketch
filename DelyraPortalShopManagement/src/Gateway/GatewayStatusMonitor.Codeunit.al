@@ -36,9 +36,14 @@ codeunit 61000 "Gateway Status Monitor"
     procedure TriggerEmergencyProtocol(GatewayCode: Code[20])
     var
         PortalGateway: Record "Portal Gateway";
+        ErrorInfo: ErrorInfo;
     begin
-        if not PortalGateway.Get(GatewayCode) then
-            Error(GatewayNotFoundErr, GatewayCode);
+        if not PortalGateway.Get(GatewayCode) then begin
+            ErrorInfo.Title := 'Gateway Not Found';
+            ErrorInfo.Message := StrSubstNo(GatewayNotFoundErr, GatewayCode);
+            ErrorInfo.AddAction('Open Gateway List', Codeunit::"Gateway Status Monitor", 'OpenGatewayList');
+            Error(ErrorInfo);
+        end;
 
         PortalGateway.Validate(Status, PortalGateway.Status::Emergency);
         PortalGateway.Modify(true);

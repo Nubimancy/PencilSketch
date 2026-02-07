@@ -27,6 +27,7 @@ codeunit 51002 "Climate Compatibility Engine"
         Item: Record Item;
         ClimateZone: Record "Climate Zone";
         ClimateZoneCode: Code[20];
+        ErrorInfo: ErrorInfo;
     begin
         Item.Get(ItemNo);
         ClimateZoneCode := GetLocationClimateZone(ToLocationCode);
@@ -36,11 +37,15 @@ codeunit 51002 "Climate Compatibility Engine"
 
         if not ValidateItemClimateCompatibility(ItemNo, ClimateZoneCode) then begin
             ClimateZone.Get(ClimateZoneCode);
-            Error(IncompatibleErr,
+            ErrorInfo.Title := 'Climate Incompatibility';
+            ErrorInfo.Message := StrSubstNo(IncompatibleErr,
                 ItemNo,
                 Item."Preservation Requirement",
                 ClimateZone."Climate Type",
                 ClimateZoneCode);
+            ErrorInfo.AddAction('View Compatible Locations', Codeunit::"Climate Compatibility Engine", 'ViewCompatibleLocations');
+            ErrorInfo.AddAction('Edit Item', Codeunit::"Climate Compatibility Engine", 'EditItem');
+            Error(ErrorInfo);
         end;
     end;
 

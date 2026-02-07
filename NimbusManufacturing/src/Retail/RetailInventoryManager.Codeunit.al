@@ -14,9 +14,15 @@ codeunit 83060 "Retail Inventory Manager"
         BelowReorder: Boolean;
         ProfileNotExistErr: Label 'Retail Location Profile %1 does not exist.', Comment = '%1 = Location Code';
         ItemBelowReorderMsg: Label 'Item %1 (%2) at location %3 is below reorder point. Stock: %4, Reorder Point: %5.', Comment = '%1 = Item No., %2 = Description, %3 = Location Code, %4 = Stock Level, %5 = Reorder Point';
+        ErrorInfo: ErrorInfo;
     begin
-        if not RetailProfile.Get(LocationCode) then
-            Error(ProfileNotExistErr, LocationCode);
+        if not RetailProfile.Get(LocationCode) then begin
+            ErrorInfo.Title := 'Retail Location Profile Not Found';
+            ErrorInfo.Message := StrSubstNo(ProfileNotExistErr, LocationCode);
+            ErrorInfo.AddAction('Open Retail Location Profile List', Codeunit::"Retail Inventory Manager", 'OpenProfileList');
+            ErrorInfo.AddAction('Open Setup', Codeunit::"Retail Inventory Manager", 'OpenRetailSetup');
+            Error(ErrorInfo);
+        end;
 
         Item.SetFilter("Location Filter", LocationCode);
         if Item.FindSet() then

@@ -61,11 +61,17 @@ codeunit 64002 "Convoy Coordination Engine"
     var
         GuildAssignment: Record "Cross-Guild Assignment";
         AssignmentNo: Code[20];
+        ConvoyErrInfo: ErrorInfo;
         ConvoyMustBeConfirmedErr: Label 'Convoy %1 must be confirmed before assigning guild members.', Comment = '%1 = Convoy No.';
         GuildMembersAssignedMsg: Label 'Guild members assigned to convoy %1: Courier=%2, Captain=%3', Comment = '%1 = Convoy No., %2 = Courier Name, %3 = Captain Name';
     begin
-        if ConvoySchedule.Status <> ConvoySchedule.Status::Confirmed then
-            Error(ConvoyMustBeConfirmedErr, ConvoySchedule."Convoy No.");
+        if ConvoySchedule.Status <> ConvoySchedule.Status::Confirmed then begin
+            ConvoyErrInfo.Title := 'Convoy Must Be Confirmed';
+            ConvoyErrInfo.Message := StrSubstNo(ConvoyMustBeConfirmedErr, ConvoySchedule."Convoy No.");
+            ConvoyErrInfo.AddNavigationAction('View Event');
+            ConvoyErrInfo.AddAction('Edit Contract', Codeunit::"Convoy Coordination Engine", 'AssignGuildMembers');
+            Error(ConvoyErrInfo);
+        end;
 
         // Generate assignment number
         AssignmentNo := 'ASSIGN-' + ConvoySchedule."Convoy No.";

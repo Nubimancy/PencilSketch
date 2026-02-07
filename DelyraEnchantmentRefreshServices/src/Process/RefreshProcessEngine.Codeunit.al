@@ -95,6 +95,7 @@ codeunit 60010 "Refresh Process Engine"
     procedure ValidateStepTiming(RefreshOrder: Record "Refresh Order"): Boolean
     var
         Step: Record "Refresh Process Step";
+        ErrorInfo: ErrorInfo;
     begin
         if not Step.Get(RefreshOrder."Template Code", RefreshOrder."Current Step No.") then
             exit(true);
@@ -105,8 +106,13 @@ codeunit 60010 "Refresh Process Engine"
         if RefreshOrder."Step Due DateTime" = 0DT then
             exit(true);
 
-        if CurrentDateTime() > RefreshOrder."Step Due DateTime" then
-            Error(StepExceededMaxDurationErr, Step."Step Name");
+        if CurrentDateTime() > RefreshOrder."Step Due DateTime" then begin
+            ErrorInfo.Title := 'Step Duration Exceeded';
+            ErrorInfo.Message := StrSubstNo(StepExceededMaxDurationErr, Step."Step Name");
+            ErrorInfo.AddAction('Edit Refresh Order', Codeunit::"Refresh Process Engine", 'EditRefreshOrder');
+            ErrorInfo.AddAction('View Details', Codeunit::"Refresh Process Engine", 'ViewStepDetails');
+            Error(ErrorInfo);
+        end;
 
         exit(true);
     end;

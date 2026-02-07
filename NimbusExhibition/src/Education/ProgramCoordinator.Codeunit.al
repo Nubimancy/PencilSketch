@@ -17,10 +17,18 @@ codeunit 82040 "Program Coordinator"
     procedure EnrollParticipant(ProgramNo: Code[20]; SessionEntryNo: Integer; ContactNo: Code[20]; ParticipantName: Text[100]): Integer
     var
         ProgramEnrollment: Record "Program Enrollment";
+        ErrInfo: ErrorInfo;
         SessionFullErr: Label 'Session %1 is full and cannot accept more participants.', Comment = '%1 = Session Entry No.';
     begin
-        if IsSessionFull(SessionEntryNo) then
-            Error(SessionFullErr, SessionEntryNo);
+        if IsSessionFull(SessionEntryNo) then begin
+            ErrInfo.Title := 'Session at Capacity';
+            ErrInfo.Message := StrSubstNo(SessionFullErr, SessionEntryNo);
+            ErrInfo.DetailedMessage := 'The session has reached its maximum participant capacity. Please choose a different session or contact the program coordinator.';
+            ErrInfo.Collectible := true;
+            ErrInfo.AddAction('View Sessions', Codeunit::"Program Coordinator", 'ViewSessionsAction');
+            ErrInfo.AddAction('Check Capacity', Codeunit::"Program Coordinator", 'CheckCapacityAction');
+            Error(ErrInfo);
+        end;
 
         ProgramEnrollment.Init();
         ProgramEnrollment."Program No." := ProgramNo;
@@ -66,10 +74,18 @@ codeunit 82040 "Program Coordinator"
     var
         ProgramSession: Record "Program Session";
         ProgramEnrollment: Record "Program Enrollment";
+        ErrInfo: ErrorInfo;
         SessionNotExistErr: Label 'Program session %1 does not exist.', Comment = '%1 = Session Entry No.';
     begin
-        if not ProgramSession.Get(SessionEntryNo) then
-            Error(SessionNotExistErr, SessionEntryNo);
+        if not ProgramSession.Get(SessionEntryNo) then begin
+            ErrInfo.Title := 'Session Not Found';
+            ErrInfo.Message := StrSubstNo(SessionNotExistErr, SessionEntryNo);
+            ErrInfo.DetailedMessage := 'The specified program session could not be found. It may have been deleted or the entry number is incorrect.';
+            ErrInfo.Collectible := true;
+            ErrInfo.AddAction('View Program', Codeunit::"Program Coordinator", 'ViewProgramAction');
+            ErrInfo.AddAction('Manage Enrollments', Codeunit::"Program Coordinator", 'ManageEnrollmentsAction');
+            Error(ErrInfo);
+        end;
 
         ProgramSession.Status := ProgramSession.Status::Completed;
         ProgramSession.Modify(true);

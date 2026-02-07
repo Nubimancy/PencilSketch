@@ -13,9 +13,15 @@ codeunit 55000 "Broadcast Distribution Engine"
     var
         BroadcastRecipient: Record "Broadcast Recipient";
         InvalidStatusErr: Label 'Broadcast message must be in Ready to Send status. Current status: %1', Comment = '%1 = Status';
+        ErrorInfo: ErrorInfo;
     begin
-        if BroadcastMessage.Status <> BroadcastMessage.Status::"Ready to Send" then
-            Error(InvalidStatusErr, BroadcastMessage.Status);
+        if BroadcastMessage.Status <> BroadcastMessage.Status::"Ready to Send" then begin
+            ErrorInfo.Title := 'Invalid Broadcast Status';
+            ErrorInfo.Message := StrSubstNo(InvalidStatusErr, BroadcastMessage.Status);
+            ErrorInfo.AddAction('Edit Broadcast Message', Codeunit::"Broadcast Distribution Engine", 'EditBroadcast');
+            ErrorInfo.AddAction('Change Status', Codeunit::"Broadcast Distribution Engine", 'ChangeBroadcastStatus');
+            Error(ErrorInfo);
+        end;
 
         BroadcastMessage.Status := BroadcastMessage.Status::Sending;
         BroadcastMessage."Sent Date Time" := CurrentDateTime();
