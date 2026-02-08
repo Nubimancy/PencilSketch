@@ -7,6 +7,7 @@ codeunit 80010 GuildCoordination
     procedure FindCertifiedMembers(CertificationCode: Code[20]; var TempGuildMember: Record "Guild Member" temporary)
     var
         GuildMember: Record "Guild Member";
+        GuildMemberCert: Record GuildMemberCertification;
         IntEvents: Codeunit IntegrationEvents;
         IsHandled: Boolean;
     begin
@@ -17,12 +18,16 @@ codeunit 80010 GuildCoordination
         TempGuildMember.Reset();
         TempGuildMember.DeleteAll();
 
-        GuildMember.SetRange(Status, GuildMemberStatus::Active);
-        if GuildMember.FindSet() then
+        GuildMemberCert.SetRange(CertificationCode, CertificationCode);
+        GuildMemberCert.SetRange(Status, CertificationStatus::Active);
+        if GuildMemberCert.FindSet() then
             repeat
-                TempGuildMember.TransferFields(GuildMember);
-                TempGuildMember.Insert();
-            until GuildMember.Next() = 0;
+                if GuildMember.Get(GuildMemberCert.GuildCode, GuildMemberCert.MemberNo) then
+                    if GuildMember.Status = GuildMemberStatus::Active then begin
+                        TempGuildMember.TransferFields(GuildMember);
+                        if TempGuildMember.Insert() then;
+                    end;
+            until GuildMemberCert.Next() = 0;
 
         IntEvents.OnAfterFindCertifiedMembers(CertificationCode, TempGuildMember);
     end;
