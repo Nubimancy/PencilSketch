@@ -55,7 +55,7 @@ table 52011 ComplianceCheckLog
         }
         field(40; Country/RegionCode; Code[10])
         {
-            Caption = 'Country/Region Code';
+            Caption = 'Realm Code';
             ToolTip = 'Specifies the realm for the compliance check.';
             DataClassification = CustomerContent;
             TableRelation = "Country/Region".Code;

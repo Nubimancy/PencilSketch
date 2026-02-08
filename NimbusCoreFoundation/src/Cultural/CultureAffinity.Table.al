@@ -26,7 +26,7 @@ table 80020 CultureAffinity
         }
         field(20; Country/RegionCode; Code[10])
         {
-            Caption = 'Country/Region Code';
+            Caption = 'Realm Code';
             TableRelation = "Country/Region".Code;
             ToolTip = 'Specifies the realm this cultural affinity applies to.';
         }

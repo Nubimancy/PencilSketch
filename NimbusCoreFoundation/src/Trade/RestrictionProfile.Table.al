@@ -21,7 +21,7 @@ table 80032 RestrictionProfile
         }
         field(10; Country/RegionFilter; Code[10])
         {
-            Caption = 'Country/Region Filter';
+            Caption = 'Realm Filter';
             FieldClass = FlowFilter;
             TableRelation = "Country/Region".Code;
             ToolTip = 'Specifies the realm filter for viewing restrictions under this profile.';

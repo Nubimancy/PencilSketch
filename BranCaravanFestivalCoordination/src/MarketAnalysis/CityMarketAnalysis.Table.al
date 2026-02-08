@@ -119,7 +119,7 @@ table 52000 CityMarketAnalysis
         }
         field(80; Country/RegionCode; Code[10])
         {
-            Caption = 'Country/Region Code';
+            Caption = 'Realm Code';
             ToolTip = 'Specifies the realm this city belongs to.';
             DataClassification = CustomerContent;
             TableRelation = "Country/Region".Code;

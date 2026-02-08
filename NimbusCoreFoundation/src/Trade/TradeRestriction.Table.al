@@ -16,7 +16,7 @@ table 80030 TradeRestriction
         }
         field(10; Country/RegionCode; Code[10])
         {
-            Caption = 'Country/Region Code';
+            Caption = 'Realm Code';
             TableRelation = "Country/Region".Code;
             ToolTip = 'Specifies the realm where this trade restriction applies.';
         }

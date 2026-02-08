@@ -22,9 +22,9 @@ table 80022 CulturalTradition
         }
         field(10; Country/RegionCode; Code[10])
         {
-            Caption = 'Country/Region Code';
+            Caption = 'Realm Code';
             TableRelation = "Country/Region".Code;
-            ToolTip = 'Specifies the realm (country/region) this cultural tradition originates from. If blank, applies to multiple realms.';
+            ToolTip = 'Specifies the realm this cultural tradition originates from. If blank, applies to multiple realms.';
         }
     }
 

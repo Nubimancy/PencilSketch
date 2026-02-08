@@ -34,7 +34,7 @@ table 80010 Guild
         }
         field(11; Country/RegionCode; Code[10])
         {
-            Caption = 'Country/Region Code';
+            Caption = 'Realm Code';
             TableRelation = "Country/Region".Code;
             ToolTip = 'Specifies the realm this guild operates in.';
         }

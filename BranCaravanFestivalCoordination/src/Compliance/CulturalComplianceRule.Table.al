@@ -23,7 +23,7 @@ table 52010 CulturalComplianceRule
         }
         field(20; Country/RegionCode; Code[10])
         {
-            Caption = 'Country/Region Code';
+            Caption = 'Realm Code';
             ToolTip = 'Specifies the realm this rule applies to.';
             DataClassification = CustomerContent;
             TableRelation = "Country/Region".Code;

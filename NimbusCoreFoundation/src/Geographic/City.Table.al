@@ -21,9 +21,9 @@ table 80001 City
         }
         field(3; Country/RegionCode; Code[10])
         {
-            Caption = 'Country/Region Code';
+            Caption = 'Realm Code';
             TableRelation = "Country/Region".Code;
-            ToolTip = 'Specifies the realm (country/region) this city belongs to.';
+            ToolTip = 'Specifies the realm this city belongs to.';
         }
         field(10; Population; Integer)
         {
