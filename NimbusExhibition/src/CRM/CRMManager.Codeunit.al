@@ -67,21 +67,21 @@ codeunit 82060 CRMManager
             'Platinum':
                 begin
                     Contact."Relationship Tier" := Contact."Relationship Tier"::Platinum;
-                    Contact."Patron Classification" := 'Major Patron';
+                    Contact."Patron Classification" := Contact."Patron Classification"::"Major Patron";
                 end;
             'Gold':
                 begin
                     Contact."Relationship Tier" := Contact."Relationship Tier"::Gold;
-                    Contact."Patron Classification" := 'Supporting Patron';
+                    Contact."Patron Classification" := Contact."Patron Classification"::"Supporting Patron";
                 end;
             'Silver':
                 begin
                     Contact."Relationship Tier" := Contact."Relationship Tier"::Silver;
-                    Contact."Patron Classification" := 'Contributing Patron';
+                    Contact."Patron Classification" := Contact."Patron Classification"::"Contributing Patron";
                 end;
             else begin
                 Contact."Relationship Tier" := Contact."Relationship Tier"::Bronze;
-                Contact."Patron Classification" := 'General Patron';
+                Contact."Patron Classification" := Contact."Patron Classification"::"General Patron";
             end;
         end;
 

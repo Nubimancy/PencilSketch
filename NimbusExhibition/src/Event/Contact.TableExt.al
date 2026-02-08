@@ -12,10 +12,10 @@ tableextension 82000 ContactExt extends Contact
             OptionMembers = " ",Bronze,Silver,Gold,Platinum;
             OptionCaption = ' ,Bronze,Silver,Gold,Platinum';
         }
-        field(82001; NIMPatronClassification; Text[50])
+        field(82001; NIMPatronClassification; Enum PatronClassification)
         {
             Caption = 'Patron Classification';
-            ToolTip = 'Specifies the patron classification for this contact.';
+            ToolTip = 'Specifies the patron classification level for this contact.';
             DataClassification = CustomerContent;
         }
         field(82002; NIMInstitutionalAffiliation; Text[100])
