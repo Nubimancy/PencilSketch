@@ -120,13 +120,11 @@ table 51006 ScrollOrder
             ToolTip = 'Specifies the realm the scroll was sent from.';
             DataClassification = CustomerContent;
         }
-        field(19; "Priority"; Option)
+        field(19; "Priority"; Enum "Scroll Order Priority")
         {
             Caption = 'Priority';
             ToolTip = 'Specifies the priority of this scroll order.';
             DataClassification = CustomerContent;
-            OptionMembers = " ",Low,Normal,High,Urgent;
-            OptionCaption = ' ,Low,Normal,High,Urgent';
         }
     }
 

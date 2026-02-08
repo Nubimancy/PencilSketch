@@ -35,11 +35,9 @@ table 80012 GuildCertification
             MinValue = 0;
             ToolTip = 'Specifies how many months this certification remains valid before renewal is required.';
         }
-        field(40; SkillLevel; Option)
+        field(40; SkillLevel; Enum "Skill Level")
         {
             Caption = 'Skill Level';
-            OptionMembers = " ",Apprentice,Journeyman,Master,Grandmaster;
-            OptionCaption = ' ,Apprentice,Journeyman,Master,Grandmaster';
             ToolTip = 'Specifies the minimum skill level required for this certification.';
         }
     }

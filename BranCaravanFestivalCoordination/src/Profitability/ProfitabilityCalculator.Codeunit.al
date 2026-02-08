@@ -122,12 +122,12 @@ codeunit 52020 ProfitabilityCalculator
         if PrevEntry.FindLast() then begin
             RouteProfitability."Previous Period Pct" := PrevEntry."Profitability Pct";
             if RouteProfitability."Profitability Pct" > PrevEntry."Profitability Pct" + 2 then
-                RouteProfitability."Trend Direction" := RouteProfitability."Trend Direction"::Improving
+                RouteProfitability."Trend Direction" := "Trend Direction"::Improving
             else
                 if RouteProfitability."Profitability Pct" < PrevEntry."Profitability Pct" - 2 then
-                    RouteProfitability."Trend Direction" := RouteProfitability."Trend Direction"::Declining
+                    RouteProfitability."Trend Direction" := "Trend Direction"::Declining
                 else
-                    RouteProfitability."Trend Direction" := RouteProfitability."Trend Direction"::Stable;
+                    RouteProfitability."Trend Direction" := "Trend Direction"::Stable;
         end;
     end;
 

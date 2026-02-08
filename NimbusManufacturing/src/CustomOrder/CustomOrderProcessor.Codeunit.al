@@ -126,16 +126,16 @@ codeunit 83040 CustomOrderProcessor
     procedure CalculateDeposit(OrderNo: Code[20]): Decimal
     var
         IntEvents: Codeunit IntegrationEvents;
+        ManufacturingSetup: Record ManufacturingSetup;
         CustomOrder: Record "Custom Order";
-        DepositPercentage: Decimal;
         DepositAmount: Decimal;
         IsHandled: Boolean;
     begin
         CustomOrder.Get(OrderNo);
         CustomOrder.TestField("Quoted Price");
 
-        DepositPercentage := 0.30; // 30% deposit
-        DepositAmount := Round(CustomOrder."Quoted Price" * DepositPercentage, 0.01);
+        ManufacturingSetup.Get();
+        DepositAmount := Round(CustomOrder."Quoted Price" * ManufacturingSetup.DefaultDepositPercentage, 0.01);
 
         IntEvents.OnBeforeCalculateDeposit(OrderNo, CustomOrder."Quoted Price", DepositAmount, IsHandled);
         if IsHandled then

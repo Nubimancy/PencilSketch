@@ -17,11 +17,9 @@ table 80052 CommunicationProtocol
             Caption = 'Description';
             ToolTip = 'Specifies a description of this communication protocol.';
         }
-        field(10; ProtocolType; Option)
+        field(10; ProtocolType; Enum "Protocol Type")
         {
             Caption = 'Protocol Type';
-            OptionMembers = " ",Magical,Physical,Scrying,Portal;
-            OptionCaption = ' ,Magical,Physical,Scrying,Portal';
             ToolTip = 'Specifies the type of communication channel.';
         }
         field(20; MaxDistance(km); Decimal)

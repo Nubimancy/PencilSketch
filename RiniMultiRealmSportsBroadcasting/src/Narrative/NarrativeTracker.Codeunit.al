@@ -33,27 +33,30 @@ codeunit 55030 NarrativeTracker
 
     local procedure CheckRivalryPattern(Fighter1Code: Code[20]; Fighter2Code: Code[20]): Boolean
     var
+        BroadcastingSetup: Record BroadcastingSetup;
         MatchCount: Integer;
         AvgScoreDiff: Decimal;
         FanEngagement: Decimal;
     begin
+        BroadcastingSetup.GetRecordOnce();
+
         // Integration point: Query match history from Tournament Brackets PTE
         // Get match count between these fighters
         MatchCount := GetMatchupCount(Fighter1Code, Fighter2Code);
 
-        if MatchCount < 3 then
+        if MatchCount < BroadcastingSetup.MinRivalryMatchups then
             exit(false);
 
         // Get average score differential
         AvgScoreDiff := GetAverageScoreDifferential(Fighter1Code, Fighter2Code);
 
-        if AvgScoreDiff > 10 then
+        if AvgScoreDiff > BroadcastingSetup.MaxRivalryScoreDiff then
             exit(false);
 
         // Get fan engagement metric
         FanEngagement := GetMatchupFanEngagement(Fighter1Code, Fighter2Code);
 
-        if FanEngagement < 150 then
+        if FanEngagement < BroadcastingSetup.MinRivalryEngagementPct then
             exit(false);
 
         exit(true);
@@ -127,9 +130,11 @@ codeunit 55030 NarrativeTracker
 
     local procedure CreateRivalryNarrative(Fighter1Code: Code[20]; Fighter2Code: Code[20]; MatchNo: Code[20])
     var
+        BroadcastingSetup: Record BroadcastingSetup;
         SeasonNarrative: Record "Season Narrative";
         NarrativeCode: Code[20];
     begin
+        BroadcastingSetup.GetRecordOnce();
         NarrativeCode := GetNextNarrativeCode();
 
         SeasonNarrative.Init();
@@ -141,7 +146,7 @@ codeunit 55030 NarrativeTracker
         SeasonNarrative."Match Count" := 1;
         SeasonNarrative.Status := SeasonNarrative.Status::Active;
         SeasonNarrative."Start Date" := Today();
-        SeasonNarrative."Promotional Priority" := 7;
+        SeasonNarrative."Promotional Priority" := BroadcastingSetup.DefaultRivalryPriority;
         SeasonNarrative.Insert();
     end;
 
@@ -159,10 +164,13 @@ codeunit 55030 NarrativeTracker
 
     procedure ProcessCareerMilestone(FighterCode: Code[20]; MilestoneType: Text; Context: Text)
     var
+        BroadcastingSetup: Record BroadcastingSetup;
         SeasonNarrative: Record "Season Narrative";
         NarrativeCode: Code[20];
         NarrativeTypeValue: Enum "Narrative Type";
     begin
+        BroadcastingSetup.GetRecordOnce();
+
         // Create narrative based on milestone type
         case MilestoneType of
             'FIRST_PEAK_QUALIFICATION':
@@ -186,12 +194,13 @@ codeunit 55030 NarrativeTracker
         SeasonNarrative.Description := CopyStr(Context, 1, MaxStrLen(SeasonNarrative.Description));
         SeasonNarrative.Status := SeasonNarrative.Status::Active;
         SeasonNarrative."Start Date" := Today();
-        SeasonNarrative."Promotional Priority" := 8;
+        SeasonNarrative."Promotional Priority" := BroadcastingSetup.DefaultMilestonePriority;
         SeasonNarrative.Insert();
     end;
 
     procedure UpdateFanEngagement(NarrativeCode: Code[20])
     var
+        BroadcastingSetup: Record BroadcastingSetup;
         SeasonNarrative: Record "Season Narrative";
         FanEngagementMetric: Record "Fan Engagement Metric";
         TotalEngagement: Decimal;
@@ -199,6 +208,8 @@ codeunit 55030 NarrativeTracker
     begin
         if not SeasonNarrative.Get(NarrativeCode) then
             exit;
+
+        BroadcastingSetup.GetRecordOnce();
 
         FanEngagementMetric.SetRange("Narrative Code", NarrativeCode);
         FanEngagementMetric.SetLoadFields("Trending Score");
@@ -211,7 +222,7 @@ codeunit 55030 NarrativeTracker
 
         if RecordCount > 0 then begin
             SeasonNarrative."Fan Engagement Score" := TotalEngagement / RecordCount;
-            SeasonNarrative.Trending := SeasonNarrative."Fan Engagement Score" > 150;
+            SeasonNarrative.Trending := SeasonNarrative."Fan Engagement Score" > BroadcastingSetup.PeakTrendingThreshold;
             SeasonNarrative.Modify();
         end;
     end;

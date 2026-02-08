@@ -17,7 +17,7 @@ codeunit 80010 GuildCoordination
         TempGuildMember.Reset();
         TempGuildMember.DeleteAll();
 
-        GuildMember.SetRange(Status, GuildMember.Status::Active);
+        GuildMember.SetRange(Status, "Guild Member Status"::Active);
         if GuildMember.FindSet() then
             repeat
                 TempGuildMember.TransferFields(GuildMember);
@@ -65,7 +65,7 @@ codeunit 80010 GuildCoordination
             exit(IsCrossGuild);
 
         GuildMember.SetRange("Member No.", MemberNo);
-        GuildMember.SetRange(Status, GuildMember.Status::Active);
+        GuildMember.SetRange(Status, "Guild Member Status"::Active);
         IsCrossGuild := GuildMember.Count() > 1;
 
         IntEvents.OnAfterIsCrossGuildMember(MemberNo, IsCrossGuild);

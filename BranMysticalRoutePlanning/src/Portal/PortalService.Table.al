@@ -139,13 +139,11 @@ table 50002 PortalService
             ToolTip = 'Specifies the end of operating hours for this portal service.';
             DataClassification = CustomerContent;
         }
-        field(90; MaintenanceDay; Option)
+        field(90; MaintenanceDay; Enum "Day of Week")
         {
             Caption = 'Maintenance Day';
             ToolTip = 'Specifies the regular maintenance day when this portal is offline.';
             DataClassification = CustomerContent;
-            OptionMembers = " ",Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday;
-            OptionCaption = ' ,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday';
         }
     }
 

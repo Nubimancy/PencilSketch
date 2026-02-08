@@ -37,6 +37,7 @@ codeunit 80050 CommunicationManager
     /// Returns the best available protocol for communication between two realms.
     procedure GetBestProtocol(Distance: Decimal): Code[20]
     var
+        CommunicationSetup: Record CommunicationSetup;
         CommunicationProtocol: Record "Communication Protocol";
         IntEvents: Codeunit IntegrationEvents;
         ProtocolCode: Code[20];
@@ -53,8 +54,11 @@ codeunit 80050 CommunicationManager
         if CommunicationProtocol.FindLast() then
             ProtocolCode := CommunicationProtocol.Code
         else begin
-            ProtocolCode := '';
             IntEvents.OnGetBestProtocolNotFound(Distance, ProtocolCode, IsHandled);
+            if not IsHandled then begin
+                CommunicationSetup.GetRecordOnce();
+                ProtocolCode := CommunicationSetup.GetDefaultProtocol();
+            end;
         end;
 
         IntEvents.OnAfterGetBestProtocol(Distance, ProtocolCode);

@@ -15,6 +15,7 @@ codeunit 82060 CRMManager
     procedure CalculateRelationshipTier(ContactNo: Code[20]): Text[50]
     var
         IntEvents: Codeunit IntegrationEvents;
+        ExhibitionSetup: Record ExhibitionSetup;
         EventCount: Integer;
         TotalDonations: Decimal;
         TierResult: Text[50];
@@ -27,16 +28,18 @@ codeunit 82060 CRMManager
         if IsHandled then
             exit(TierResult);
 
-        // Platinum: 10+ events and 10000+ in donations
-        if (EventCount >= 10) and (TotalDonations >= 10000) then
+        ExhibitionSetup.Get();
+
+        // Platinum: Check thresholds from setup
+        if (EventCount >= ExhibitionSetup.PlatinumEventThreshold) and (TotalDonations >= ExhibitionSetup.PlatinumDonationThreshold) then
             TierResult := 'Platinum'
         else
-            // Gold: 5+ events and 5000+ in donations
-            if (EventCount >= 5) and (TotalDonations >= 5000) then
+            // Gold: Check thresholds from setup
+            if (EventCount >= ExhibitionSetup.GoldEventThreshold) and (TotalDonations >= ExhibitionSetup.GoldDonationThreshold) then
                 TierResult := 'Gold'
             else
-                // Silver: 3+ events or 1000+ in donations
-                if (EventCount >= 3) or (TotalDonations >= 1000) then
+                // Silver: Check thresholds from setup
+                if (EventCount >= ExhibitionSetup.SilverEventThreshold) or (TotalDonations >= ExhibitionSetup.SilverDonationThreshold) then
                     TierResult := 'Silver'
                 else
                     TierResult := 'Standard';

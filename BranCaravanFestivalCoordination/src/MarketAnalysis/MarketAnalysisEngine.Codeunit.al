@@ -6,13 +6,11 @@ codeunit 52000 MarketAnalysisEngine
 {
     /// <summary>
     /// Demand level thresholds:
-    /// High >= 80%, Medium >= 50%, Low >= 20%, VeryLow &lt; 20%
+    /// Configured via Market Analysis Setup table.
+    /// Default: High >= 80%, Medium >= 50%, Low >= 20%, VeryLow &lt; 20%
     /// </summary>
 
     var
-        HighDemandThreshold: Label '80', Locked = true;
-        MediumDemandThreshold: Label '50', Locked = true;
-        LowDemandThreshold: Label '20', Locked = true;
         MarketSaturatedMsg: Label 'Market for %1 in %2 is highly saturated (%3 competitors, low market share potential).', Comment = '%1 = Category, %2 = City, %3 = Competitor Count';
         MarketUndservedMsg: Label '%1 underserved in %2 (no competitors, %3 demand).', Comment = '%1 = Category, %2 = City, %3 = Demand Level';
 
@@ -42,16 +40,20 @@ codeunit 52000 MarketAnalysisEngine
 
     /// <summary>
     /// Calculates demand level from a demand score (0-100).
-    /// High >= 80, Medium >= 50, Low >= 20, VeryLow &lt; 20.
+    /// Thresholds are read from Market Analysis Setup.
     /// </summary>
     procedure CalculateDemandLevel(DemandScore: Decimal): Enum "Market Demand Level"
+    var
+        MarketAnalysisSetup: Record MarketAnalysisSetup;
     begin
+        MarketAnalysisSetup.GetRecordOnce();
+
         case true of
-            DemandScore >= 80:
+            DemandScore >= MarketAnalysisSetup.HighDemandThreshold:
                 exit("Market Demand Level"::High);
-            DemandScore >= 50:
+            DemandScore >= MarketAnalysisSetup.MediumDemandThreshold:
                 exit("Market Demand Level"::Medium);
-            DemandScore >= 20:
+            DemandScore >= MarketAnalysisSetup.LowDemandThreshold:
                 exit("Market Demand Level"::Low);
             else
                 exit("Market Demand Level"::"Very Low");
@@ -64,14 +66,17 @@ codeunit 52000 MarketAnalysisEngine
     /// </summary>
     procedure EvaluateMarketEntry(CityCode: Code[20]; ItemCategoryCode: Code[20]): Boolean
     var
+        MarketAnalysisSetup: Record MarketAnalysisSetup;
         CityMarketAnalysis: Record "City Market Analysis";
     begin
+        MarketAnalysisSetup.GetRecordOnce();
+
         CityMarketAnalysis.SetRange("City Code", CityCode);
         CityMarketAnalysis.SetRange("Item Category Code", ItemCategoryCode);
         if not CityMarketAnalysis.FindLast() then
             exit(true); // No data means untapped market
 
-        if CityMarketAnalysis."Market Saturation Pct" >= 80 then
+        if CityMarketAnalysis."Market Saturation Pct" >= MarketAnalysisSetup.MarketSaturationThreshold then
             exit(false);
 
         exit(CityMarketAnalysis."Demand Level" in

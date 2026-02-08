@@ -34,11 +34,9 @@ table 80011 GuildMember
             Caption = 'Join Date';
             ToolTip = 'Specifies the date this member joined the guild.';
         }
-        field(30; Status; Option)
+        field(30; Status; Enum "Guild Member Status")
         {
             Caption = 'Status';
-            OptionMembers = " ",Active,Inactive,Suspended;
-            OptionCaption = ' ,Active,Inactive,Suspended';
             ToolTip = 'Specifies the current membership status.';
         }
         field(40; ResourceNo.; Code[20])

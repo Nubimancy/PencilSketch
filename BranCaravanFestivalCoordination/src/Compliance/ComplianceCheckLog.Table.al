@@ -16,13 +16,11 @@ table 52011 ComplianceCheckLog
             AutoIncrement = true;
             DataClassification = CustomerContent;
         }
-        field(10; DocumentType; Option)
+        field(10; DocumentType; Enum "Compliance Document Type")
         {
             Caption = 'Document Type';
             ToolTip = 'Specifies the type of document that was checked.';
             DataClassification = CustomerContent;
-            OptionMembers = " ","Sales Order","Transfer Order","Purchase Order";
-            OptionCaption = ' ,Sales Order,Transfer Order,Purchase Order';
         }
         field(11; DocumentNo.; Code[20])
         {
