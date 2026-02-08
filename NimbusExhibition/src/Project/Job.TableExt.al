@@ -19,6 +19,15 @@ tableextension 82020 "Job" extends Job
             Caption = 'Conservation Context';
             ToolTip = 'Specifies the conservation context or special handling requirements for this project.';
             DataClassification = CustomerContent;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by ConservationContextCode field with structured table relation.';
+        }
+        field(82013; ConservationContextCode; Code[20])
+        {
+            Caption = 'Conservation Context Code';
+            ToolTip = 'Specifies the conservation context code that this project is associated with.';
+            DataClassification = CustomerContent;
+            TableRelation = ConservationContext.Code;
         }
         field(82012; MilestoneCount; Integer)
         {

@@ -57,6 +57,7 @@ tableextension 53030 RegEntryQualificationExt extends "Registration Entry"
             ToolTip = 'Specifies the qualification season.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
+            TableRelation = Season;
         }
     }
 }

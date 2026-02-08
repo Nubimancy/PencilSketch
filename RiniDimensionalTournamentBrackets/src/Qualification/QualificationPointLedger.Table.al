@@ -38,6 +38,7 @@ table 53030 QualificationPointLedger
             ToolTip = 'Specifies the season this entry belongs to.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
+            TableRelation = Season;
         }
         field(10; EventNo; Code[20])
         {

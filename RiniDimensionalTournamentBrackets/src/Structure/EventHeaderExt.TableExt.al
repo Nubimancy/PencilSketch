@@ -50,6 +50,7 @@ tableextension 53010 EventHeaderTournamentExt extends "Event Header"
             ToolTip = 'Specifies the season this tournament event belongs to.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
+            TableRelation = Season;
         }
     }
 }

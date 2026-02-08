@@ -101,6 +101,7 @@ table 53010 TournamentTemplate
             ToolTip = 'Specifies the season this template belongs to.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
+            TableRelation = Season;
         }
         field(31; Active; Boolean)
         {

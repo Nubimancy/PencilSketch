@@ -66,6 +66,8 @@ table 54004 MedicalClearance
         {
             Caption = 'Restricted Arena Codes';
             ToolTip = 'Specifies arena codes the fighter is restricted from (comma-separated).';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Use Clearance Arena Restriction table instead.';
         }
         field(22; RestrictionEndDate; Date)
         {

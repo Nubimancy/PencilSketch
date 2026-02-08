@@ -14,6 +14,8 @@ tableextension 55040 EventHeaderExt extends "Event Header"
             ToolTip = 'Specifies the distribution list for broadcast messages related to this event.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Use Event Broadcast Recipient table instead.';
         }
         field(55041; PTEPromotionalCampaignNo.; Code[20])
         {

@@ -11,6 +11,7 @@ tableextension 82021 JobTask extends "Job Task"
             Caption = 'Task Template Code';
             ToolTip = 'Specifies the template code used to create this task.';
             DataClassification = CustomerContent;
+            TableRelation = TaskTemplate;
         }
         field(82011; DependencyTaskNo.; Code[20])
         {
