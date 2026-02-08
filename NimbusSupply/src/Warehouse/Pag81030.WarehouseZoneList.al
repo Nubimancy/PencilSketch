@@ -4,6 +4,8 @@ page 81030 "Warehouse Zone List"
 {
     Caption = 'Warehouse Zones';
     PageType = List;
+    AboutTitle = 'About Warehouse Zones';
+    AboutText = 'View and manage warehouse zones across locations. Use filters to find zones by location, zone type, temperature control, or shared facility status and drill down for details.';
     SourceTable = "Warehouse Zone";
     UsageCategory = Lists;
     ApplicationArea = All;

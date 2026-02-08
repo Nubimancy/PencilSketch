@@ -4,6 +4,8 @@ page 81031 "Warehouse Zone Card"
 {
     Caption = 'Warehouse Zone Card';
     PageType = Card;
+    AboutTitle = 'About Warehouse Zone';
+    AboutText = 'View and edit detailed information for a warehouse zone. Configure zone type, capacity, temperature control, and shared facility settings. Navigate related records using the navigation pane.';
     SourceTable = "Warehouse Zone";
     ApplicationArea = All;
 

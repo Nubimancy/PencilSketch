@@ -4,6 +4,8 @@ page 83030 "Quality Dashboard"
 {
     Caption = 'Quality Dashboard';
     PageType = List;
+    AboutTitle = 'About Quality Dashboard';
+    AboutText = 'View and manage quality measurements for production orders. Use filters to find measurements by production order, checkpoint, result, or date. Monitor quality results and view checkpoint details.';
     SourceTable = "Quality Measurement";
     UsageCategory = Lists;
     ApplicationArea = All;

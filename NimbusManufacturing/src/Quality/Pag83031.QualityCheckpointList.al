@@ -4,6 +4,8 @@ page 83031 "Quality Checkpoint List"
 {
     Caption = 'Quality Checkpoint List';
     PageType = List;
+    AboutTitle = 'About Quality Checkpoints';
+    AboutText = 'View and manage quality checkpoints. Use filters to find checkpoints by type, mandatory status, or sequence order. Configure thresholds, measurement units, and view related measurements.';
     SourceTable = "Quality Checkpoint";
     UsageCategory = Lists;
     ApplicationArea = All;

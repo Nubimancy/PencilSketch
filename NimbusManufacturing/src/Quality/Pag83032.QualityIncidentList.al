@@ -4,6 +4,8 @@ page 83032 "Quality Incident List"
 {
     Caption = 'Quality Incident List';
     PageType = List;
+    AboutTitle = 'About Quality Incidents';
+    AboutText = 'View and manage quality incidents. Use filters to find incidents by production order, checkpoint, severity, or resolution status. Mark incidents as resolved and track resolution details.';
     SourceTable = "Quality Incident";
     UsageCategory = Lists;
     ApplicationArea = All;
