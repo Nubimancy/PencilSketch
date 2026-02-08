@@ -136,7 +136,7 @@ page 83040 CustomOrderList
             {
                 ApplicationArea = All;
                 Caption = 'Calculate Deposit';
-                ToolTip = 'Calculate the deposit amount (30% of quoted price).';
+                ToolTip = 'Calculate the deposit amount based on setup configuration.';
                 Image = CalculateLines;
                 Promoted = true;
                 PromotedCategory = Process;

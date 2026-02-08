@@ -12,39 +12,54 @@ codeunit 82060 CRMManager
         TierUpdatedMsg: Label 'Relationship tier for contact %1 has been updated to %2.';
         ClassificationUpdatedMsg: Label 'Patron classification for contact %1 has been updated.';
 
-    procedure CalculateRelationshipTier(ContactNo: Code[20]): Text[50]
+    procedure CalculateRelationshipTier(ContactNo: Code[20]): Enum RelationshipTier
     var
         IntEvents: Codeunit IntegrationEvents;
         ExhibitionSetup: Record ExhibitionSetup;
         EventCount: Integer;
         TotalDonations: Decimal;
-        TierResult: Text[50];
+        TierResult: Enum RelationshipTier;
+        TierResultText: Text[50];
         IsHandled: Boolean;
     begin
         EventCount := GetContactEventCount(ContactNo);
         TotalDonations := GetTotalDonations(ContactNo);
 
-        IntEvents.OnBeforeCalculateRelationshipTier(ContactNo, EventCount, TotalDonations, TierResult, IsHandled);
-        if IsHandled then
-            exit(TierResult);
+        // Integration event for backward compatibility (uses Text parameter)
+        IntEvents.OnBeforeCalculateRelationshipTier(ContactNo, EventCount, TotalDonations, TierResultText, IsHandled);
+        if IsHandled then begin
+            // Convert text result to enum for backward compatibility
+            case TierResultText of
+                'Platinum':
+                    exit(TierResult::Platinum);
+                'Gold':
+                    exit(TierResult::Gold);
+                'Silver':
+                    exit(TierResult::Silver);
+                else
+                    exit(TierResult::Bronze);
+            end;
+        end;
 
         ExhibitionSetup.Get();
 
         // Platinum: Check thresholds from setup
         if (EventCount >= ExhibitionSetup.PlatinumEventThreshold) and (TotalDonations >= ExhibitionSetup.PlatinumDonationThreshold) then
-            TierResult := 'Platinum'
+            TierResult := TierResult::Platinum
         else
             // Gold: Check thresholds from setup
             if (EventCount >= ExhibitionSetup.GoldEventThreshold) and (TotalDonations >= ExhibitionSetup.GoldDonationThreshold) then
-                TierResult := 'Gold'
+                TierResult := TierResult::Gold
             else
                 // Silver: Check thresholds from setup
                 if (EventCount >= ExhibitionSetup.SilverEventThreshold) or (TotalDonations >= ExhibitionSetup.SilverDonationThreshold) then
-                    TierResult := 'Silver'
+                    TierResult := TierResult::Silver
                 else
-                    TierResult := 'Standard';
+                    TierResult := TierResult::Bronze;
 
-        IntEvents.OnAfterCalculateRelationshipTier(ContactNo, EventCount, TotalDonations, TierResult);
+        // Convert back to text for integration event
+        TierResultText := Format(TierResult);
+        IntEvents.OnAfterCalculateRelationshipTier(ContactNo, EventCount, TotalDonations, TierResultText);
         exit(TierResult);
     end;
 
@@ -52,46 +67,44 @@ codeunit 82060 CRMManager
     var
         IntEvents: Codeunit IntegrationEvents;
         Contact: Record Contact;
-        Tier: Text[50];
-        OldClassification: Text[50];
+        NewTier: Enum RelationshipTier;
+        OldTier: Enum RelationshipTier;
+        TierText: Text[50];
         IsHandled: Boolean;
     begin
         if not Contact.Get(ContactNo) then
             exit;
 
-        OldClassification := Contact."Patron Classification";
-        Tier := CalculateRelationshipTier(ContactNo);
+        OldTier := Contact."Relationship Tier";
+        NewTier := CalculateRelationshipTier(ContactNo);
 
-        IntEvents.OnBeforeUpdatePatronClassification(ContactNo, Tier, IsHandled);
+        // Integration event for backward compatibility
+        TierText := Format(NewTier);
+        IntEvents.OnBeforeUpdatePatronClassification(ContactNo, TierText, IsHandled);
         if IsHandled then
             exit;
 
-        case Tier of
-            'Platinum':
-                begin
-                    Contact."Relationship Tier" := Contact."Relationship Tier"::Platinum;
-                    Contact."Patron Classification" := Contact."Patron Classification"::"Major Patron";
-                end;
-            'Gold':
-                begin
-                    Contact."Relationship Tier" := Contact."Relationship Tier"::Gold;
-                    Contact."Patron Classification" := Contact."Patron Classification"::"Supporting Patron";
-                end;
-            'Silver':
-                begin
-                    Contact."Relationship Tier" := Contact."Relationship Tier"::Silver;
-                    Contact."Patron Classification" := Contact."Patron Classification"::"Contributing Patron";
-                end;
-            else begin
-                Contact."Relationship Tier" := Contact."Relationship Tier"::Bronze;
+        // Update the single relationship tier field
+        Contact."Relationship Tier" := NewTier;
+
+        // Update obsolete PatronClassification field for backward compatibility
+        case NewTier of
+            NewTier::Platinum:
+                Contact."Patron Classification" := Contact."Patron Classification"::"Major Patron";
+            NewTier::Gold:
+                Contact."Patron Classification" := Contact."Patron Classification"::"Supporting Patron";
+            NewTier::Silver:
+                Contact."Patron Classification" := Contact."Patron Classification"::"Contributing Patron";
+            NewTier::Bronze:
                 Contact."Patron Classification" := Contact."Patron Classification"::"General Patron";
-            end;
         end;
 
         Contact.Modify(true);
-        Message(TierUpdatedMsg, ContactNo, Tier);
+        Message(TierUpdatedMsg, ContactNo, Format(NewTier));
 
-        IntEvents.OnAfterUpdatePatronClassification(Contact, OldClassification);
+        // Integration event for backward compatibility
+        TierText := Format(OldTier);
+        IntEvents.OnAfterUpdatePatronClassification(Contact, TierText);
     end;
 
     procedure GetContactEventCount(ContactNo: Code[20]): Integer

@@ -53,12 +53,14 @@ table 83000 ManufacturingSetup
             Caption = 'Default Work Center';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the default work center for production operations.';
+            TableRelation = "Work Center";
         }
         field(21; DefaultQualityProfile; Code[20])
         {
             Caption = 'Default Quality Profile';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the default quality control profile to apply to production.';
+            TableRelation = "Quality Checkpoint";
         }
         field(30; EnableRetailIntegration; Boolean)
         {
@@ -99,6 +101,62 @@ table 83000 ManufacturingSetup
             DecimalPlaces = 2 : 5;
             MinValue = 0;
             MaxValue = 1;
+        }
+        field(41; MinCustomOrderAmount; Decimal)
+        {
+            Caption = 'Min. Custom Order Amount';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the minimum amount required for custom orders.';
+            InitValue = 1000;
+            MinValue = 0;
+        }
+        field(50; MinPriorityRating; Integer)
+        {
+            Caption = 'Min. Priority Rating';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the minimum priority rating value for production orders.';
+            InitValue = 1;
+            MinValue = 1;
+        }
+        field(51; MaxPriorityRating; Integer)
+        {
+            Caption = 'Max. Priority Rating';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the maximum priority rating value for production orders.';
+            InitValue = 5;
+            MinValue = 1;
+        }
+        field(60; MinEnchantmentLevel; Integer)
+        {
+            Caption = 'Min. Enchantment Level';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the minimum enchantment level for production orders.';
+            InitValue = 1;
+            MinValue = 0;
+        }
+        field(61; MaxEnchantmentLevel; Integer)
+        {
+            Caption = 'Max. Enchantment Level';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the maximum enchantment level for production orders.';
+            InitValue = 10;
+            MinValue = 1;
+        }
+        field(70; QualityPassThresholdPct; Decimal)
+        {
+            Caption = 'Quality Pass Threshold %';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the quality pass threshold percentage.';
+            InitValue = 85;
+            MinValue = 0;
+            MaxValue = 100;
+        }
+        field(71; CriticalDefectThreshold; Integer)
+        {
+            Caption = 'Critical Defect Threshold';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the threshold for critical defects in quality checks.';
+            InitValue = 0;
         }
     }
 

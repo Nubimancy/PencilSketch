@@ -45,7 +45,55 @@ page 83000 ManufacturingSetup
                 {
                     ApplicationArea = All;
                 }
+            }
+            group(CustomOrders)
+            {
+                Caption = 'Custom Orders';
+
                 field("Default Deposit Percentage"; Rec."Default Deposit Percentage")
+                {
+                    ApplicationArea = All;
+                }
+                field("Min. Custom Order Amount"; Rec."Min. Custom Order Amount")
+                {
+                    ApplicationArea = All;
+                }
+            }
+            group(Production)
+            {
+                Caption = 'Production';
+
+                field("Min. Priority Rating"; Rec."Min. Priority Rating")
+                {
+                    ApplicationArea = All;
+                }
+                field("Max. Priority Rating"; Rec."Max. Priority Rating")
+                {
+                    ApplicationArea = All;
+                }
+            }
+            group(Enchantment)
+            {
+                Caption = 'Enchantment';
+
+                field("Min. Enchantment Level"; Rec."Min. Enchantment Level")
+                {
+                    ApplicationArea = All;
+                }
+                field("Max. Enchantment Level"; Rec."Max. Enchantment Level")
+                {
+                    ApplicationArea = All;
+                }
+            }
+            group(Quality)
+            {
+                Caption = 'Quality';
+
+                field("Quality Pass Threshold %"; Rec."Quality Pass Threshold %")
+                {
+                    ApplicationArea = All;
+                }
+                field("Critical Defect Threshold"; Rec."Critical Defect Threshold")
                 {
                     ApplicationArea = All;
                 }

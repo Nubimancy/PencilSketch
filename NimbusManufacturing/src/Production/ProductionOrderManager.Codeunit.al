@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.Manufacturing.Production;
 
 using Nubimancy.Manufacturing;
+using Nubimancy.Manufacturing.Setup;
 
 codeunit 83010 ProductionOrderManager
 {
@@ -61,15 +62,18 @@ codeunit 83010 ProductionOrderManager
     /// Sets the priority rating for a production order.
     /// </summary>
     /// <param name="ProdOrder">The production order record to update.</param>
-    /// <param name="Priority">The priority level (1-5).</param>
+    /// <param name="Priority">The priority level (configured in setup).</param>
     procedure SetPriority(var ProdOrder: Record "Production Order"; Priority: Integer)
     var
-        InvalidPriorityErr: Label 'Priority must be between 1 and 5.';
+        ManufacturingSetup: Record ManufacturingSetup;
+        InvalidPriorityErr: Label 'Priority must be between %1 and %2.';
         ErrorInfo: ErrorInfo;
     begin
-        if (Priority < 1) or (Priority > 5) then begin
+        ManufacturingSetup.Get();
+
+        if (Priority < ManufacturingSetup.MinPriorityRating) or (Priority > ManufacturingSetup.MaxPriorityRating) then begin
             ErrorInfo.Title := 'Invalid Priority';
-            ErrorInfo.Message := InvalidPriorityErr;
+            ErrorInfo.Message := StrSubstNo(InvalidPriorityErr, ManufacturingSetup.MinPriorityRating, ManufacturingSetup.MaxPriorityRating);
             ErrorInfo.AddAction('Edit Production Order', Codeunit::"Production Order Manager", 'EditProductionOrder');
             Error(ErrorInfo);
         end;
