@@ -29,40 +29,47 @@ table 81001 RouteDifficulty
         field(10; DifficultyLevel; Enum RouteDifficultyLevel)
         {
             Caption = 'Difficulty Level';
-            ToolTip = 'Specifies the difficulty level category (Green, Yellow, Orange, Red).';
+            ToolTip = 'Specifies the difficulty level category (Easy, Moderate, Difficult, Hazardous, Extreme).';
             DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
                 // Set default multipliers based on difficulty level
                 case "Difficulty Level" of
-                    "Difficulty Level"::Green:
+                    "Difficulty Level"::Easy:
                         begin
                             if "Cost Multiplier" = 0 then
                                 "Cost Multiplier" := 1.0;
                             if "Speed Factor" = 0 then
                                 "Speed Factor" := 1.0;
                         end;
-                    "Difficulty Level"::Yellow:
+                    "Difficulty Level"::Moderate:
                         begin
                             if "Cost Multiplier" = 0 then
-                                "Cost Multiplier" := 1.3;
+                                "Cost Multiplier" := 1.25;
                             if "Speed Factor" = 0 then
                                 "Speed Factor" := 0.9;
                         end;
-                    "Difficulty Level"::Orange:
+                    "Difficulty Level"::Difficult:
                         begin
                             if "Cost Multiplier" = 0 then
-                                "Cost Multiplier" := 1.6;
+                                "Cost Multiplier" := 1.5;
                             if "Speed Factor" = 0 then
                                 "Speed Factor" := 0.75;
                         end;
-                    "Difficulty Level"::Red:
+                    "Difficulty Level"::Hazardous:
                         begin
                             if "Cost Multiplier" = 0 then
                                 "Cost Multiplier" := 2.0;
                             if "Speed Factor" = 0 then
                                 "Speed Factor" := 0.6;
+                        end;
+                    "Difficulty Level"::Extreme:
+                        begin
+                            if "Cost Multiplier" = 0 then
+                                "Cost Multiplier" := 2.5;
+                            if "Speed Factor" = 0 then
+                                "Speed Factor" := 0.5;
                         end;
                 end;
             end;
@@ -70,7 +77,7 @@ table 81001 RouteDifficulty
         field(11; CostMultiplier; Decimal)
         {
             Caption = 'Cost Multiplier';
-            ToolTip = 'Specifies the cost multiplier for routes with this difficulty (Green=1.0, Yellow=1.3, Orange=1.6, Red=2.0).';
+            ToolTip = 'Specifies the cost multiplier for routes with this difficulty (Easy=1.0, Moderate=1.25, Difficult=1.5, Hazardous=2.0, Extreme=2.5).';
             DataClassification = CustomerContent;
             MinValue = 0;
             DecimalPlaces = 2 : 2;

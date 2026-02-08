@@ -53,7 +53,8 @@ page 81000 SupplySetup
             }
             group(RouteCostMultipliers)
             {
-                Caption = 'Route Cost Multipliers';
+                Caption = 'Route Cost Multipliers (Legacy - Deprecated)';
+                Visible = false;
 
                 field("Green Difficulty Cost Multiplier"; Rec."Green Difficulty Cost Multiplier")
                 {
@@ -74,7 +75,7 @@ page 81000 SupplySetup
             }
             group(ShipmentCostMultipliers)
             {
-                Caption = 'Shipment Cost Multipliers';
+                Caption = 'Route Cost Multipliers';
 
                 field("Easy Difficulty Cost Multiplier"; Rec."Easy Difficulty Cost Multiplier")
                 {

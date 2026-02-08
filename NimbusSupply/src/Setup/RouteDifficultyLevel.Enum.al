@@ -11,20 +11,24 @@ enum 81000 RouteDifficultyLevel
     {
         Caption = ' ';
     }
-    value(1; Green)
+    value(1; Easy)
     {
-        Caption = 'Green';
+        Caption = 'Easy';
     }
-    value(2; Yellow)
+    value(2; Moderate)
     {
-        Caption = 'Yellow';
+        Caption = 'Moderate';
     }
-    value(3; Orange)
+    value(3; Difficult)
     {
-        Caption = 'Orange';
+        Caption = 'Difficult';
     }
-    value(4; Red)
+    value(4; Hazardous)
     {
-        Caption = 'Red';
+        Caption = 'Hazardous';
+    }
+    value(5; Extreme)
+    {
+        Caption = 'Extreme';
     }
 }

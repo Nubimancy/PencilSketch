@@ -59,18 +59,20 @@ codeunit 81010 RouteCalculationEngine
     /// Returns the cost multiplier for a given difficulty level.
     /// </summary>
     /// <param name="DifficultyLevel">The difficulty level to get the multiplier for.</param>
-    /// <returns>The cost multiplier: Green=1.0, Yellow=1.3, Orange=1.6, Red=2.0</returns>
+    /// <returns>The cost multiplier: Easy=1.0, Moderate=1.25, Difficult=1.5, Hazardous=2.0, Extreme=2.5</returns>
     procedure GetCostMultiplier(DifficultyLevel: Enum RouteDifficultyLevel): Decimal
     begin
         case DifficultyLevel of
-            DifficultyLevel::Green:
+            DifficultyLevel::Easy:
                 exit(1.0);
-            DifficultyLevel::Yellow:
-                exit(1.3);
-            DifficultyLevel::Orange:
-                exit(1.6);
-            DifficultyLevel::Red:
+            DifficultyLevel::Moderate:
+                exit(1.25);
+            DifficultyLevel::Difficult:
+                exit(1.5);
+            DifficultyLevel::Hazardous:
                 exit(2.0);
+            DifficultyLevel::Extreme:
+                exit(2.5);
             else
                 exit(1.0);
         end;

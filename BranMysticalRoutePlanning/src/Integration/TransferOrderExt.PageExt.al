@@ -192,22 +192,22 @@ pageextension 50000 TransferOrderExt extends "Transfer Order"
         HasLunarWarning := Rec."Lunar Warning" <> '';
 
         case Rec."Lunar Adjusted Difficulty" of
-            "Route Difficulty Level"::Green:
+            "Route Difficulty Level"::Easy:
                 begin
                     DifficultyStyle := 'Favorable';
                     LunarDifficultyStyle := 'Favorable';
                 end;
-            "Route Difficulty Level"::Yellow:
+            "Route Difficulty Level"::Moderate:
                 begin
                     DifficultyStyle := 'Ambiguous';
                     LunarDifficultyStyle := 'Ambiguous';
                 end;
-            "Route Difficulty Level"::Orange:
+            "Route Difficulty Level"::Difficult:
                 begin
                     DifficultyStyle := 'Attention';
                     LunarDifficultyStyle := 'Attention';
                 end;
-            "Route Difficulty Level"::Red:
+            "Route Difficulty Level"::Hazardous:
                 begin
                     DifficultyStyle := 'Unfavorable';
                     LunarDifficultyStyle := 'Unfavorable';

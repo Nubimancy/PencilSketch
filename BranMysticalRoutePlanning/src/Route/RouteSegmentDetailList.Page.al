@@ -93,26 +93,26 @@ page 50005 RouteSegmentDetailList
     local procedure SetDifficultyStyles()
     begin
         case Rec."Difficulty Level" of
-            "Route Difficulty Level"::Green:
+            "Route Difficulty Level"::Easy:
                 DifficultyStyle := 'Favorable';
-            "Route Difficulty Level"::Yellow:
+            "Route Difficulty Level"::Moderate:
                 DifficultyStyle := 'Ambiguous';
-            "Route Difficulty Level"::Orange:
+            "Route Difficulty Level"::Difficult:
                 DifficultyStyle := 'Attention';
-            "Route Difficulty Level"::Red:
+            "Route Difficulty Level"::Hazardous:
                 DifficultyStyle := 'Unfavorable';
             else
                 DifficultyStyle := 'Standard';
         end;
 
         case Rec."Lunar Adjusted Difficulty" of
-            "Route Difficulty Level"::Green:
+            "Route Difficulty Level"::Easy:
                 LunarDifficultyStyle := 'Favorable';
-            "Route Difficulty Level"::Yellow:
+            "Route Difficulty Level"::Moderate:
                 LunarDifficultyStyle := 'Ambiguous';
-            "Route Difficulty Level"::Orange:
+            "Route Difficulty Level"::Difficult:
                 LunarDifficultyStyle := 'Attention';
-            "Route Difficulty Level"::Red:
+            "Route Difficulty Level"::Hazardous:
                 LunarDifficultyStyle := 'Unfavorable';
             else
                 LunarDifficultyStyle := 'Standard';

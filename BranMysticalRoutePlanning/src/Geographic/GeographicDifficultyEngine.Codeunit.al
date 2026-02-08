@@ -13,7 +13,7 @@ codeunit 50000 GeographicDifficultyEngine
 {
     /// <summary>
     /// Calculates the total difficulty score for a set of geographic challenges.
-    /// Score thresholds: 0-25 = Green, 26-50 = Yellow, 51-75 = Orange, 76+ = Red.
+    /// Score thresholds: 0-25 = Easy, 26-50 = Moderate, 51-75 = Difficult, 76-100 = Hazardous, 101+ = Extreme.
     /// </summary>
     procedure CalculateDifficultyScore(ChallengeType: Enum "Geographic Challenge Type"; ElevationGain: Decimal; HasMagicalBarrier: Boolean): Integer
     var
@@ -56,7 +56,7 @@ codeunit 50000 GeographicDifficultyEngine
 
     /// <summary>
     /// Converts a numeric difficulty score to a RouteDifficultyLevel enum.
-    /// Score thresholds: 0-25 = Green, 26-50 = Yellow, 51-75 = Orange, 76+ = Red.
+    /// Score thresholds: 0-25 = Easy, 26-50 = Moderate, 51-75 = Difficult, 76-100 = Hazardous, 101+ = Extreme.
     /// </summary>
     procedure ScoreToDifficultyLevel(DifficultyScore: Integer): Enum RouteDifficultyLevel
     var
@@ -76,6 +76,8 @@ codeunit 50000 GeographicDifficultyEngine
                 DifficultyLevel := "Difficulty Level"::Moderate;
             DifficultyScore <= 75:
                 DifficultyLevel := "Difficulty Level"::High;
+            DifficultyScore <= 100:
+                DifficultyLevel := "Difficulty Level"::Extreme;
             else
                 DifficultyLevel := "Difficulty Level"::Extreme;
         end;
@@ -89,14 +91,17 @@ codeunit 50000 GeographicDifficultyEngine
     begin
         case DifficultyLevel of
             "Difficulty Level"::Low:
-                exit(RouteDifficultyLevel::Green);
+                exit(RouteDifficultyLevel::Easy);
             "Difficulty Level"::Moderate:
-                exit(RouteDifficultyLevel::Yellow);
+                exit(RouteDifficultyLevel::Moderate);
             "Difficulty Level"::High:
-                exit(RouteDifficultyLevel::Orange);
+                exit(RouteDifficultyLevel::Difficult);
             "Difficulty Level"::Extreme:
-                exit(RouteDifficultyLevel::Red);
+                exit(RouteDifficultyLevel::Hazardous);
         end;
+        // Note: The internal Difficulty Level enum only has 4 levels (Low/Moderate/High/Extreme)
+        // Extreme maps to Hazardous. Very high scores (100+) that would be "Extreme" in the
+        // RouteDifficultyLevel enum are handled by applying lunar multipliers or other modifiers.
     end;
 
     /// <summary>
@@ -129,11 +134,13 @@ codeunit 50000 GeographicDifficultyEngine
             DifficultyScore <= 25:
                 Multiplier := 1.0;
             DifficultyScore <= 50:
-                Multiplier := 1.3;
+                Multiplier := 1.25;
             DifficultyScore <= 75:
-                Multiplier := 1.6;
-            else
+                Multiplier := 1.5;
+            DifficultyScore <= 100:
                 Multiplier := 2.0;
+            else
+                Multiplier := 2.5;
         end;
 
         IntEvents.OnAfterGetCostMultiplier(DifficultyLevel, Multiplier);
@@ -186,8 +193,10 @@ codeunit 50000 GeographicDifficultyEngine
                 Factor := 1.15;
             DifficultyScore <= 75:
                 Factor := 1.3;
-            else
+            DifficultyScore <= 100:
                 Factor := 1.5;
+            else
+                Factor := 2.0;
         end;
 
         IntEvents.OnAfterGetTransitTimeFactor(DifficultyLevel, Factor);

@@ -214,13 +214,13 @@ page 50001 RoutePlanningWorkspace
         HasLunarWarning := LunarWarningText <> '';
 
         case OverallDiff of
-            "Route Difficulty Level"::Green:
+            "Route Difficulty Level"::Easy:
                 OverallDifficultyStyle := 'Favorable';
-            "Route Difficulty Level"::Yellow:
+            "Route Difficulty Level"::Moderate:
                 OverallDifficultyStyle := 'Ambiguous';
-            "Route Difficulty Level"::Orange:
+            "Route Difficulty Level"::Difficult:
                 OverallDifficultyStyle := 'Attention';
-            "Route Difficulty Level"::Red:
+            "Route Difficulty Level"::Hazardous:
                 OverallDifficultyStyle := 'Unfavorable';
             else
                 OverallDifficultyStyle := 'Standard';
