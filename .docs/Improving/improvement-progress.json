@@ -1,7 +1,7 @@
 {
   "lastUpdated": "2026-02-08",
-  "currentPhase": "Phase 10a: Data Model / Business Logic - COMPLETE (Mechanical)",
-  "notes": "Phases 1-10a complete: 3,101 total improvements across 10 phases. Phase 10a (Mechanical): 25 enums created, 8 setup tables, 32 setup fields, 15 SIFT keys, 71 magic numbers eliminated, 9 codeunits refactored across 91 files. Phase 10b (Human Review): 31 items pending review.",
+  "currentPhase": "Phase 10b: Data Model / Business Logic - DECISIONS MADE, READY FOR IMPLEMENTATION",
+  "notes": "Phases 1-10a complete: 3,101 improvements. Phase 10b: All 31 human decisions made (2 already done by 10a, 9 duplicates/included, 20 unique items). Implementation plan in Phase10b-Implementation-Instructions.md. 6 batches, ~20 agent invocations.",
   "auditFindings": {
     "DataClassification": "FIXED - Detection now checks table-level inheritance before flagging fields",
     "SetLoadFields": "RECLASSIFIED - Moved from semi-auto to human-reviewed (75% false positive rate in reviews)",
@@ -412,6 +412,34 @@
       },
       "notes": "Phase 10a (Mechanical) complete: 142 of 142 mechanical improvements implemented via 3 parallel batches. All changes committed and validated. Significant improvements to type safety, performance (SIFT keys), maintainability (eliminated magic numbers), and configurability (setup tables). Phase 10b (Human Review): 31 items requiring architectural decisions or business logic judgment remain for human review."
     }
+  },
+  "phase10b_DataModelBusinessLogic_HumanDecisions": {
+    "status": "decisions-complete",
+    "decisionsDate": "2026-02-08",
+    "totalItems": 31,
+    "alreadyDone": 2,
+    "duplicatesIncluded": 9,
+    "uniqueImplementationItems": 20,
+    "implementationPlan": ".docs/Improving/Phase10b-Implementation-Instructions.md",
+    "batches": {
+      "batch1_NewTables": {"agents": 7, "items": "10b-001,002,004,005,006,008,019", "type": "parallel"},
+      "batch2_RouteDifficulty": {"agents": 1, "items": "10b-010,015", "type": "cross-module"},
+      "batch3_SetupConsolidation": {"agents": 3, "items": "10b-009,013,016,020", "type": "parallel"},
+      "batch4_OptionToEnum": {"agents": 5, "items": "10b-011,017", "type": "parallel", "optionFields": 46},
+      "batch5_TextToEnum": {"agents": 3, "items": "10b-012", "type": "parallel"},
+      "batch6_Terminology": {"agents": 1, "items": "10b-018", "type": "single"}
+    },
+    "keyDecisions": {
+      "preProductionAdvantage": "Zero migration cost - all breaking changes are free",
+      "routeDifficulty": "5-level system (Easy/Moderate/Difficult/Hazardous/Extreme), no interface pattern",
+      "patronTier": "Consolidate RelationshipTier + PatronClassification into one enum",
+      "culturalTradition": "Lookup table (user content), not enum",
+      "conservationContext": "Structured table (core domain)",
+      "seasonTable": "Create (foundational for sports/tournament system)",
+      "allOptionFields": "Convert all 46 at once (cheapest time)",
+      "terminology": "Code=Country/Region, Captions=Realm"
+    }
+  }
   },
   "extensions": {}
 }

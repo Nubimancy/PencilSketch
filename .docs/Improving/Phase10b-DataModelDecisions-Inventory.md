@@ -1,10 +1,35 @@
-# Phase 10b: Data Model Decisions - Human Review Required
+# Phase 10b: Data Model Decisions - DECISIONS COMPLETE
 
-**Status**: Pending Human Review
-**Items**: 31 architectural decisions
-**Estimated Effort**: 40-60 hours
+**Status**: ALL DECISIONS MADE — Ready for implementation
+**Items**: 31 architectural decisions (20 unique, 11 duplicates/included)
+**Implementation Plan**: See `Phase10b-Implementation-Instructions.md`
 **Prerequisite**: Phase 10a complete ✓
 **Created**: 2026-02-08
+**Decisions Made**: 2026-02-08
+
+### Decision Summary
+| Item | Decision | Notes |
+|------|----------|-------|
+| 10b-001 | Option A: Simple junction | Fix FindCertifiedMembers bug |
+| 10b-002 | Option A: Implement templates | Complete the feature |
+| 10b-003 | **ALREADY DONE** (Phase 10a) | BroadcastingSetup exists |
+| 10b-004 | Option A: Junction table | Replace comma-separated field |
+| 10b-005 | Option A: Junction table | Consistency with 10b-004 |
+| 10b-006 | Option A: Season table | Foundational for sports system |
+| 10b-007 | **ALREADY DONE** (Phase 10a) | PatronClassification enum exists |
+| 10b-008 | Implement pages | Quick win, table exists |
+| 10b-009 | Option A: Setup fields | Add 6 threshold fields to ExhibitionSetup |
+| 10b-010 | Option A: 5-level (no interface) | Standardize, skip interface pattern |
+| 10b-011 | Implement all at once | 46 Option fields, zero migration cost |
+| 10b-012 | Implement all groups | Define sensible defaults, all Extensible |
+| 10b-013 | Implement | Wire existing skeleton to business logic |
+| 10b-014 | Per 10b-009 | Included in Agent 3A |
+| 10b-015 | Per 10b-010 | Duplicate |
+| 10b-016 | Option A: Consolidate | Same concept, merge to RelationshipTier |
+| 10b-017 | Per 10b-011 | Included in Batch 4 |
+| 10b-018 | Option C: Contextual | Code=BC standard, Captions="Realm" |
+| 10b-019 | Option A: Create table | Conservation is core domain |
+| 10b-020 | Validation only | Defer multi-level dependencies |
 
 ---
 
