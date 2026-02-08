@@ -54,10 +54,10 @@ table 56007 BreedingRecord
             Caption = 'Genetic Diversity Score';
             ToolTip = 'Specifies the calculated genetic diversity score for this pairing.';
         }
-        field(31; BreedingStatus; Text[50])
+        field(31; BreedingStatus; Enum BreedingStatus)
         {
             Caption = 'Breeding Status';
-            ToolTip = 'Specifies the current status (planned, mated, gestating, hatched, failed).';
+            ToolTip = 'Specifies the current status of the breeding record.';
         }
         field(32; OffspringCount; Integer)
         {
