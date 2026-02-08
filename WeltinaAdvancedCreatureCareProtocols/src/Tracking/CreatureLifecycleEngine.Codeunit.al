@@ -35,6 +35,7 @@ codeunit 56000 "Creature Lifecycle Engine"
         StageChanged: Boolean;
     begin
         LifecycleStageDef.SetRange("Species Code", Resource."Species Code");
+        LifecycleStageDef.SetLoadFields("Min. Age (Years)", "Max. Age (Years)", "Lifecycle Stage");
         if LifecycleStageDef.FindSet() then
             repeat
                 if (CreatureAgeYears >= LifecycleStageDef."Min. Age (Years)") and

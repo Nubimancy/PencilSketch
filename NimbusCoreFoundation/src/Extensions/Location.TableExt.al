@@ -40,8 +40,10 @@ tableextension 80004 "Location Ext" extends Location
         if "Climate Zone" <> "Climate Zone"::" " then
             exit("Climate Zone");
 
-        if ("City Code" <> '') and City.Get("City Code") then
+        if ("City Code" <> '') and City.Get("City Code") then begin
+            City.SetLoadFields("Climate Zone", "Country/Region Code");
             exit(City.GetEffectiveClimateZone());
+        end;
 
         exit("Climate Zone"::" ");
     end;

@@ -21,9 +21,11 @@ codeunit 83011 "BOM Management"
         TotalCost := 0;
         ProductionBOMLine.SetRange("Production BOM No.", BOMNo);
         ProductionBOMLine.SetRange("Version Code", ProductionBOMHeader."Version Nos.");
+        ProductionBOMLine.SetLoadFields(Type, "No.", "Quantity per");
         if ProductionBOMLine.FindSet() then
             repeat
                 if ProductionBOMLine.Type = ProductionBOMLine.Type::Item then begin
+                    Item.SetLoadFields("Unit Cost");
                     if Item.Get(ProductionBOMLine."No.") then begin
                         ComponentCost := Item."Unit Cost" * ProductionBOMLine."Quantity per";
                         TotalCost += ComponentCost;
@@ -58,6 +60,7 @@ codeunit 83011 "BOM Management"
     var
         ProductionBOMLine: Record "Production BOM Line";
     begin
+        ProductionBOMLine.SetLoadFields("Substitute Item No.");
         if ProductionBOMLine.Get(BOMNo, '', LineNo) then
             exit(ProductionBOMLine."Substitute Item No.");
 

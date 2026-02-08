@@ -125,6 +125,7 @@ codeunit 53030 "Qualification Calculator"
     begin
         InitializeConstants();
         QualPointLedger.SetRange("Season Code", SeasonCode);
+        QualPointLedger.SetLoadFields("Fighter Contact No.");
         if QualPointLedger.FindSet() then
             repeat
                 if QualPointLedger."Fighter Contact No." <> FighterContactNo then begin

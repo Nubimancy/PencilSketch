@@ -68,6 +68,7 @@ codeunit 59005 "Production Shop Integration"
 
         BestRatio := 0;
         DimWorkCenter.SetRange("Dimensional Status", DimWorkCenter."Dimensional Status"::Operational);
+        DimWorkCenter.SetLoadFields("Code", "Dimensional Status", "Time Acceleration Ratio");
         if DimWorkCenter.FindSet() then
             repeat
                 if (DimWorkCenter."Time Acceleration Ratio" >= RequiredRatio) and

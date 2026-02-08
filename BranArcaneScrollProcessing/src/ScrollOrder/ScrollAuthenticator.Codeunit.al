@@ -21,6 +21,7 @@ codeunit 51004 "Scroll Authenticator"
 
         IsAuthenticated := false;
         ScrollSender.SetRange(Enabled, true);
+        ScrollSender.SetLoadFields("Authentication Key", Code, Realm);
         if ScrollSender.FindSet() then
             repeat
                 if ValidateSignature(ScrollOrder."Sender Signature", ScrollSender."Authentication Key") then begin

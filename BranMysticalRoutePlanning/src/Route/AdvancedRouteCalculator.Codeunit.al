@@ -59,6 +59,7 @@ codeunit 50001 "Advanced Route Calculator"
     begin
         HighestDifficulty := RouteDifficultyLevel::" ";
         SegmentDetail.SetRange("Route Code", RouteCode);
+        SegmentDetail.SetLoadFields("Lunar Adjusted Difficulty");
         if SegmentDetail.FindSet() then
             repeat
                 if SegmentDetail."Lunar Adjusted Difficulty".AsInteger() > HighestDifficulty.AsInteger() then
@@ -78,6 +79,7 @@ codeunit 50001 "Advanced Route Calculator"
     begin
         TotalDist := 0;
         SegmentDetail.SetRange("Route Code", RouteCode);
+        SegmentDetail.SetLoadFields("Distance (km)");
         if SegmentDetail.FindSet() then
             repeat
                 TotalDist += SegmentDetail."Distance (km)";
@@ -96,6 +98,7 @@ codeunit 50001 "Advanced Route Calculator"
     begin
         TotalTime := 0;
         SegmentDetail.SetRange("Route Code", RouteCode);
+        SegmentDetail.SetLoadFields("Adjusted Transit Time (Hours)", "Customs Required", "Customs Delay (Days)");
         if SegmentDetail.FindSet() then
             repeat
                 TotalTime += SegmentDetail."Adjusted Transit Time (Hours)";
@@ -117,6 +120,7 @@ codeunit 50001 "Advanced Route Calculator"
     begin
         TotalCost := 0;
         SegmentDetail.SetRange("Route Code", RouteCode);
+        SegmentDetail.SetLoadFields("Estimated Cost");
         if SegmentDetail.FindSet() then
             repeat
                 TotalCost += SegmentDetail."Estimated Cost";
@@ -135,6 +139,7 @@ codeunit 50001 "Advanced Route Calculator"
         SegmentDetail: Record "Route Segment Detail";
     begin
         RouteSegment.SetRange("Route Code", RouteCode);
+        RouteSegment.SetLoadFields("Segment No.", "From Location Code", "To Location Code", "Distance (km)", "Transit Time (Hours)", "Transport Mode", "Sequence Order", "Difficulty Level");
         if RouteSegment.FindSet() then
             repeat
                 if not SegmentDetail.Get(RouteCode, RouteSegment."Segment No.") then begin
@@ -193,6 +198,7 @@ codeunit 50001 "Advanced Route Calculator"
         Warnings := '';
         SegmentDetail.SetRange("Route Code", RouteCode);
         SegmentDetail.SetRange("Customs Required", true);
+        SegmentDetail.SetLoadFields("Customs Required", "Segment No.", "From Location Code", "To Location Code", "Customs Notes");
         if SegmentDetail.FindSet() then
             repeat
                 if Warnings <> '' then

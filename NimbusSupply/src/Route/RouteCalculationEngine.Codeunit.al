@@ -29,6 +29,7 @@ codeunit 81010 RouteCalculationEngine
         MaxDifficultyValue := 0;
 
         RouteSegment.SetRange("Route Code", RouteCode);
+        RouteSegment.SetLoadFields("Distance (km)", "Transit Time (Hours)", "Difficulty Level");
         if RouteSegment.FindSet() then
             repeat
                 TotalDistance += RouteSegment."Distance (km)";
@@ -81,6 +82,7 @@ codeunit 81010 RouteCalculationEngine
         if not RouteHeader.Get(RouteCode) then
             exit(BaseCost);
 
+        RouteHeader.SetLoadFields("Difficulty Level");
         CostMultiplier := GetCostMultiplier(RouteHeader."Difficulty Level");
         exit(BaseCost * CostMultiplier);
     end;

@@ -41,6 +41,7 @@ codeunit 82030 "Project Management"
         ProjectMilestone.SetRange("Job No.", JobNo);
         ProjectMilestone.SetFilter(Status, '%1|%2', ProjectMilestone.Status::" ", ProjectMilestone.Status::Pending);
         ProjectMilestone.SetCurrentKey("Job No.", "Sequence Order");
+        ProjectMilestone.SetLoadFields("Entry No.");
         if ProjectMilestone.FindFirst() then
             exit(ProjectMilestone."Entry No.");
 

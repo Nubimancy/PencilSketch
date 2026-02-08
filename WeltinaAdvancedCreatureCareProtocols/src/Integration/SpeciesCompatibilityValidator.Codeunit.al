@@ -131,6 +131,7 @@ codeunit 56003 "Species Compat. Validator"
         UnhealthyCount := 0;
 
         Resource.SetRange("Species Code", SpeciesCode);
+        Resource.SetLoadFields("Health Status");
         if Resource.FindSet() then
             repeat
                 if Resource."Health Status" = "Health Status"::Healthy then

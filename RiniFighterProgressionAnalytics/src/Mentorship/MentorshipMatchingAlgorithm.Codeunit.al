@@ -107,6 +107,7 @@ codeunit 54002 "Mentorship Matching Algorithm"
         MentorshipAssignment.SetRange("Mentor Resource No.", MentorResourceNo);
         MentorshipAssignment.SetRange("Is Active", false);
         MentorshipAssignment.SetFilter("Effectiveness Score %", '>0');
+        MentorshipAssignment.SetLoadFields("Effectiveness Score %");
         if MentorshipAssignment.FindSet() then
             repeat
                 TotalEffectiveness += MentorshipAssignment."Effectiveness Score %";

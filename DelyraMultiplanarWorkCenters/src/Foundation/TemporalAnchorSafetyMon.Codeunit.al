@@ -71,6 +71,7 @@ codeunit 59000 "Temporal Anchor Safety Mon."
     begin
         DimWorkCenter.SetFilter("Next Safety Check Date", '<%1', Today());
         DimWorkCenter.SetFilter("Dimensional Status", '%1', DimWorkCenter."Dimensional Status"::Operational);
+        DimWorkCenter.SetLoadFields("Dimensional Status", "Next Safety Check Date");
         if DimWorkCenter.FindSet() then
             repeat
                 DimWorkCenter."Dimensional Status" := DimWorkCenter."Dimensional Status"::"Anchor Check";

@@ -71,6 +71,7 @@ codeunit 51002 "Climate Compatibility Engine"
         LocationBuffer.Reset();
         LocationBuffer.DeleteAll();
 
+        Location.SetLoadFields(Code);
         if Location.FindSet() then
             repeat
                 if ValidateItemClimateCompatibility(ItemNo, GetLocationClimateZone(Location.Code)) then begin

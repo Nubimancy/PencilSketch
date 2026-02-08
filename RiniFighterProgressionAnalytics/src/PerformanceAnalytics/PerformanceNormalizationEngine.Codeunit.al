@@ -74,6 +74,7 @@ codeunit 54000 "Perf. Normalization Engine"
         EntryCount: Integer;
     begin
         PerformanceMetric.SetRange("Fighter Resource No.", FighterResourceNo);
+        PerformanceMetric.SetLoadFields("Normalized Score");
         if PerformanceMetric.FindSet() then
             repeat
                 TotalScore += PerformanceMetric."Normalized Score";
@@ -98,6 +99,7 @@ codeunit 54000 "Perf. Normalization Engine"
     begin
         PerformanceMetric.SetRange("Peer Rank Tier", PeerRankTier);
         PerformanceMetric.SetRange("Season Code", SeasonCode);
+        PerformanceMetric.SetLoadFields("Normalized Score");
         if PerformanceMetric.FindSet() then
             repeat
                 TotalScore += PerformanceMetric."Normalized Score";
@@ -121,11 +123,13 @@ codeunit 54000 "Perf. Normalization Engine"
         AvgScoreDiff := 0;
 
         Metric1.SetRange("Fighter Resource No.", Fighter1No);
+        Metric1.SetLoadFields("Match Date", "Arena Code", "Normalized Score");
         if Metric1.FindSet() then
             repeat
                 Metric2.SetRange("Fighter Resource No.", Fighter2No);
                 Metric2.SetRange("Match Date", Metric1."Match Date");
                 Metric2.SetRange("Arena Code", Metric1."Arena Code");
+                Metric2.SetLoadFields("Normalized Score");
                 if Metric2.FindFirst() then begin
                     MatchCount += 1;
                     TotalDiff += Abs(Metric1."Normalized Score" - Metric2."Normalized Score");

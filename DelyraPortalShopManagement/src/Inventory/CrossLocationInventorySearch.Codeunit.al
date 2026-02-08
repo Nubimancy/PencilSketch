@@ -61,6 +61,7 @@ codeunit 61001 "Cross-Location Inv. Search"
         BestLocation := '';
 
         Location.SetFilter(Code, '<>%1', DestinationLocationCode);
+        Location.SetLoadFields("Code");
         if Location.FindSet() then
             repeat
                 CurrentQty := GetAvailableQuantityAtLocation(ItemNo, Location.Code);

@@ -61,6 +61,7 @@ codeunit 83020 "Work Center Scheduler"
         ProdOrderRoutingLine.SetRange(Type, ProdOrderRoutingLine.Type::"Work Center");
         ProdOrderRoutingLine.SetRange("No.", WorkCenterNo);
         ProdOrderRoutingLine.SetFilter("Starting Date", '%1..%2', StartDate, EndDate);
+        ProdOrderRoutingLine.SetLoadFields("Run Time");
         if ProdOrderRoutingLine.FindSet() then
             repeat
                 ScheduledLoad += ProdOrderRoutingLine."Run Time";

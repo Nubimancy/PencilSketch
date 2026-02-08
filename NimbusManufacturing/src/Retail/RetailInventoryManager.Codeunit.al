@@ -25,6 +25,7 @@ codeunit 83060 "Retail Inventory Manager"
         end;
 
         Item.SetFilter("Location Filter", LocationCode);
+        Item.SetLoadFields(Inventory);
         if Item.FindSet() then
             repeat
                 Item.CalcFields(Inventory);
@@ -106,6 +107,7 @@ codeunit 83060 "Retail Inventory Manager"
         RetailProfile: Record "Retail Location Profile";
         StockLevel: Decimal;
     begin
+        RetailProfile.SetLoadFields("Reorder Point");
         if not RetailProfile.Get(LocationCode) then
             exit(false);
 

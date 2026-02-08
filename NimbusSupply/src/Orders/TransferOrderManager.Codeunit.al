@@ -23,6 +23,7 @@ codeunit 81040 "Transfer Order Manager"
         if RouteCode = '' then
             exit;
 
+        RouteHeader.SetLoadFields(Active);
         if not RouteHeader.Get(RouteCode) then begin
             ErrorInfo.Title := 'Route Not Found';
             ErrorInfo.Message := StrSubstNo(RouteNotExistErr, RouteCode);
@@ -61,6 +62,7 @@ codeunit 81040 "Transfer Order Manager"
         if not RouteHeader.Get(TransferHeader."Route Code") then
             exit;
 
+        RouteHeader.SetLoadFields("Estimated Transit Time (Hours)");
         // Convert transit hours to days (rounded up)
         if RouteHeader."Estimated Transit Time (Hours)" > 0 then
             TransitDays := Round(RouteHeader."Estimated Transit Time (Hours)" / 24, 1, '>')
@@ -128,6 +130,7 @@ codeunit 81040 "Transfer Order Manager"
         ShipmentNo: Integer;
     begin
         // Simple number generation - in production, this would use Number Series
+        ShipmentHeader.SetLoadFields("No.");
         if ShipmentHeader.FindLast() then begin
             if Evaluate(ShipmentNo, CopyStr(ShipmentHeader."No.", 5)) then
                 ShipmentNo += 1

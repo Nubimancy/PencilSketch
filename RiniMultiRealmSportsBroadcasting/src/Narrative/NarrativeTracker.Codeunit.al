@@ -79,6 +79,7 @@ codeunit 55030 "Narrative Tracker"
     begin
         // Calculate average fan engagement for matches between these fighters
         FanEngagementMetric.SetRange("Fighter Code", Fighter1Code);
+        FanEngagementMetric.SetLoadFields("Engagement Percentage");
         if FanEngagementMetric.FindSet() then begin
             repeat
                 TotalEngagement += FanEngagementMetric."Engagement Percentage";
@@ -200,6 +201,7 @@ codeunit 55030 "Narrative Tracker"
             exit;
 
         FanEngagementMetric.SetRange("Narrative Code", NarrativeCode);
+        FanEngagementMetric.SetLoadFields("Trending Score");
         if FanEngagementMetric.FindSet() then begin
             repeat
                 TotalEngagement += FanEngagementMetric."Trending Score";

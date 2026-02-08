@@ -89,6 +89,7 @@ codeunit 54003 "Career Transition Evaluator"
         // Recent performance (last 12 months)
         PerformanceMetric.SetRange("Fighter Resource No.", FighterResourceNo);
         PerformanceMetric.SetFilter("Match Date", '%1..%2', CalcDate('<-12M>', Today()), Today());
+        PerformanceMetric.SetLoadFields("Normalized Score");
         if PerformanceMetric.FindSet() then
             repeat
                 RecentAvg += PerformanceMetric."Normalized Score";
@@ -97,6 +98,7 @@ codeunit 54003 "Career Transition Evaluator"
 
         // Older performance (12-24 months ago)
         PerformanceMetric.SetFilter("Match Date", '%1..%2', CalcDate('<-24M>', Today()), CalcDate('<-12M>', Today()));
+        PerformanceMetric.SetLoadFields("Normalized Score");
         if PerformanceMetric.FindSet() then
             repeat
                 OlderAvg += PerformanceMetric."Normalized Score";

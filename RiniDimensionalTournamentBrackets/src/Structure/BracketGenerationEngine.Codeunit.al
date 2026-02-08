@@ -46,6 +46,7 @@ codeunit 53010 "Bracket Generation Engine"
         ValidateArenaRules(EventHeader, TournamentTemplate);
 
         SlotNo := 0;
+        RegistrationEntry.SetLoadFields("Participant Contact No.", "Participant Name");
         if RegistrationEntry.FindSet() then
             repeat
                 SlotNo += 1;

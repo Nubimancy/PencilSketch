@@ -10,6 +10,7 @@ codeunit 63001 "Clientele Analysis Engine"
         Customer: Record Customer;
     begin
         Customer.SetRange("Is Tavern", true);
+        Customer.SetLoadFields("No.", "Is Tavern", "Clientele Demographic", "Cultural Context");
         if Customer.FindSet() then
             repeat
                 AnalyzeTavern(Customer);
@@ -23,6 +24,7 @@ codeunit 63001 "Clientele Analysis Engine"
         Item: Record Item;
     begin
         Item.SetRange(Blocked, false);
+        Item.SetLoadFields("No.", "Blocked", Description);
         if Item.FindSet() then
             repeat
                 if ShouldRecommendAle(Customer, Item) then

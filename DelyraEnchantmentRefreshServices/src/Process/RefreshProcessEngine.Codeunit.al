@@ -22,6 +22,7 @@ codeunit 60010 "Refresh Process Engine"
 
         Step.SetRange("Template Code", TemplateCode);
         Step.SetCurrentKey("Template Code", "Step No.");
+        Step.SetLoadFields("Step No.", "Step Name");
         if Step.FindFirst() then begin
             RefreshOrder."Current Step No." := Step."Step No.";
             RefreshOrder."Current Step Name" := Step."Step Name";
@@ -55,6 +56,7 @@ codeunit 60010 "Refresh Process Engine"
         NextStep.SetRange("Template Code", RefreshOrder."Template Code");
         NextStep.SetFilter("Step No.", '>%1', RefreshOrder."Current Step No.");
         NextStep.SetCurrentKey("Template Code", "Step No.");
+        NextStep.SetLoadFields("Step No.", "Step Name");
         if not NextStep.FindFirst() then begin
             // No more steps - complete the order
             CompleteOrder(RefreshOrder);

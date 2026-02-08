@@ -100,6 +100,7 @@ codeunit 64010 "Event Supply Planner"
         // Calculate total revenue from deliveries
         TotalRevenue := 0;
         EventDelivery.SetRange("Contract No.", EventContract."Contract No.");
+        EventDelivery.SetLoadFields("Line Amount");
         if EventDelivery.FindSet() then
             repeat
                 TotalRevenue += EventDelivery."Line Amount";

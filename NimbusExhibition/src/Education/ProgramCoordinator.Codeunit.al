@@ -56,6 +56,7 @@ codeunit 82040 "Program Coordinator"
         if not ProgramSession.Get(SessionEntryNo) then
             exit(false);
 
+        ProgramSession.SetLoadFields("Max Participants");
         if ProgramSession."Max Participants" = 0 then
             exit(false);
 

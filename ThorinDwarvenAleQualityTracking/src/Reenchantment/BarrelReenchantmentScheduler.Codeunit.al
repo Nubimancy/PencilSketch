@@ -20,6 +20,7 @@ codeunit 62063 "Barrel Reenchant. Scheduler"
             BarrelAsset."Barrel Status"::InService,
             BarrelAsset."Barrel Status"::InTransit,
             BarrelAsset."Barrel Status"::AtTavern);
+        BarrelAsset.SetLoadFields("No.");
         if BarrelAsset.FindSet() then
             repeat
                 DaysUntilCritical := DegradationPredictor.DaysUntilThreshold(BarrelAsset."No.", CriticalThresholdPct());

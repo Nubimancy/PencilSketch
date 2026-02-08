@@ -39,6 +39,7 @@ codeunit 83030 "Quality Control Engine"
     begin
         // Check all mandatory checkpoints have passing measurements
         QualityCheckpoint.SetRange(Mandatory, true);
+        QualityCheckpoint.SetLoadFields(Code);
         if QualityCheckpoint.FindSet() then
             repeat
                 QualityMeasurement.SetRange("Production Order No.", ProductionOrderNo);

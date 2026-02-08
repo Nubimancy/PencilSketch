@@ -10,6 +10,7 @@ codeunit 63002 "Caskwarden Perf. Calculator"
         Resource: Record Resource;
     begin
         Resource.SetRange("Is Caskwarden", true);
+        Resource.SetLoadFields("No.", "Hub Location Code");
         if Resource.FindSet() then
             repeat
                 CalculateCaskwardenPerformance(Resource, PeriodStartDate, PeriodEndDate);

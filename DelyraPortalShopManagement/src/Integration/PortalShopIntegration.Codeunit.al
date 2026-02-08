@@ -40,6 +40,7 @@ codeunit 61004 "Portal Shop Integration"
         LocationDemandProfile.SetRange("Location Code", LocationCode);
         LocationDemandProfile.SetRange("Item Category Code", ItemCategoryCode);
         LocationDemandProfile.SetCurrentKey("Location Code", "Item Category Code", "Period Start Date");
+        LocationDemandProfile.SetLoadFields("Demand Trend Pct");
         if LocationDemandProfile.FindLast() then
             exit(LocationDemandProfile."Demand Trend Pct");
 

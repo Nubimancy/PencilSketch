@@ -91,6 +91,7 @@ codeunit 51001 "Preservation Manager"
         PreservationEffectiveness: Record "Preservation Effectiveness";
     begin
         PreservationEffectiveness.SetFilter("Current Effectiveness Pct", '<%1', 95);
+        PreservationEffectiveness.SetLoadFields("Current Effectiveness Pct", "Item No.", "Location Code", "Is Climate Compatible");
         if PreservationEffectiveness.FindSet() then
             repeat
                 if not PreservationEffectiveness."Is Climate Compatible" then
@@ -114,6 +115,7 @@ codeunit 51001 "Preservation Manager"
         TotalCost: Decimal;
     begin
         PreservationEffectiveness.SetRange("Item No.", ItemNo);
+        PreservationEffectiveness.SetLoadFields("Item No.", "Climate Zone Code", Quantity);
         if PreservationEffectiveness.FindSet() then
             repeat
                 PreservationReq.SetRange("Item No.", ItemNo);

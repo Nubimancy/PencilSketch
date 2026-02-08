@@ -76,6 +76,7 @@ codeunit 56001 "Health Risk Assessor"
     begin
         HealthLog.SetRange("Species Code", SpeciesCode);
         HealthLog.SetFilter("Condition Observed", '<>%1', '');
+        HealthLog.SetLoadFields("Condition Observed");
         if HealthLog.FindSet() then
             repeat
                 // Pattern detection: flag conditions appearing in >30% of population
@@ -90,6 +91,7 @@ codeunit 56001 "Health Risk Assessor"
         HealthLog.SetRange("Species Code", SpeciesCode);
         HealthLog.SetFilter("Lunar Phase", '<>%1', '');
         HealthLog.SetFilter("Health Status", '<>%1', "Health Status"::Healthy);
+        HealthLog.SetLoadFields("Moon Name", "Lunar Phase");
         if HealthLog.FindSet() then
             repeat
                 OnLunarHealthCorrelationDetected(SpeciesCode, HealthLog."Moon Name", HealthLog."Lunar Phase");

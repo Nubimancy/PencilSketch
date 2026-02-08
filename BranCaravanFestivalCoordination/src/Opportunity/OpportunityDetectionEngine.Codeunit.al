@@ -27,6 +27,7 @@ codeunit 52030 "Opportunity Detection Engine"
         PriceDiffPct: Decimal;
     begin
         Market1.SetRange("City Code", CityCode1);
+        Market1.SetLoadFields("Item Category Code");
         if Market1.FindSet() then
             repeat
                 PriceDiffPct := MarketEngine.CalculatePriceDifferential(
@@ -50,6 +51,7 @@ codeunit 52030 "Opportunity Detection Engine"
         CityMarket.SetFilter("Demand Level", '%1|%2', "Market Demand Level"::High, "Market Demand Level"::Medium);
         CityMarket.SetFilter("Supply Level", '%1|%2', "Market Demand Level"::"Very Low", "Market Demand Level"::Low);
 
+        CityMarket.SetLoadFields("Item Category Code", "Demand Level");
         if CityMarket.FindSet() then
             repeat
                 CompIntel.SetRange("City Code", CityCode);
@@ -106,11 +108,13 @@ codeunit 52030 "Opportunity Detection Engine"
     begin
         Market1.SetRange("City Code", SourceCity);
         Market1.SetRange("Item Category Code", ItemCategoryCode);
+        Market1.SetLoadFields("City Code", "Item Category Code");
         if Market1.FindLast() then
             SourcePrice := Market1."Average Price";
 
         Market2.SetRange("City Code", TargetCity);
         Market2.SetRange("Item Category Code", ItemCategoryCode);
+        Market2.SetLoadFields("City Code", "Item Category Code");
         if Market2.FindLast() then
             TargetPrice := Market2."Average Price";
 

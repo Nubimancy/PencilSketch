@@ -106,6 +106,7 @@ codeunit 55041 "Tavern Network Coordinator"
     begin
         FanEngagementMetric.SetRange("Event No.", EventNo);
         FanEngagementMetric.SetRange("Metric Type", FanEngagementMetric."Metric Type"::"Tavern Watch Party");
+        FanEngagementMetric.SetLoadFields("Attendance Count");
         if FanEngagementMetric.FindSet() then begin
             repeat
                 TotalAttendance += FanEngagementMetric."Attendance Count";

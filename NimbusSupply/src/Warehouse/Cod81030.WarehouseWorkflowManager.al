@@ -40,6 +40,7 @@ codeunit 81030 "Warehouse Workflow Manager"
 
         WarehouseZone.SetRange("Location Code", LocationCode);
         WarehouseZone.SetRange("Shared Facility", true);
+        WarehouseZone.SetLoadFields("Cost Allocation Pct");
         if WarehouseZone.FindSet() then
             repeat
                 TotalAllocationPct += WarehouseZone."Cost Allocation Pct";
@@ -63,6 +64,7 @@ codeunit 81030 "Warehouse Workflow Manager"
     begin
         WarehouseZone.SetRange("Location Code", LocationCode);
         WarehouseZone.SetRange("Zone Type", ZoneType);
+        WarehouseZone.SetLoadFields(Capacity, "Current Utilization", Code);
         if WarehouseZone.FindSet() then
             repeat
                 if (WarehouseZone.Capacity > 0) and

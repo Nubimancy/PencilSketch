@@ -81,6 +81,7 @@ codeunit 58003 "Mission Compliance Checker"
         WardenMission.SetRange("Collection Target", CollectionTarget);
         WardenMission.SetRange("Mission Status", WardenMission."Mission Status"::Completed);
         WardenMission.SetFilter("Actual End Date", '%1..%2', CalcDate('<-CM>', Today()), Today());
+        WardenMission.SetLoadFields("Actual Quantity");
         if WardenMission.FindSet() then
             repeat
                 TotalUsage += WardenMission."Actual Quantity";

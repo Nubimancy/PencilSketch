@@ -11,6 +11,7 @@ codeunit 63003 "Courier Route Optimizer"
         TotalTaverns: Integer;
     begin
         Resource.SetRange("Is Alebound Courier", true);
+        Resource.SetLoadFields("Taverns in Territory");
         if Resource.FindSet() then begin
             repeat
                 TotalCouriers += 1;
@@ -20,6 +21,7 @@ codeunit 63003 "Courier Route Optimizer"
             if TotalCouriers > 0 then
                 AvgTaverns := TotalTaverns / TotalCouriers;
 
+            Resource.SetLoadFields("Taverns in Territory", "Name", "Courier Territory");
             Resource.FindSet();
             repeat
                 if IsOverloaded(Resource, AvgTaverns) then
@@ -63,6 +65,7 @@ codeunit 63003 "Courier Route Optimizer"
     begin
         Resource.SetRange("Is Alebound Courier", true);
         Resource.SetRange("Cross-Trained Caravan", false);
+        Resource.SetLoadFields("Name", "Courier Territory");
         if Resource.FindSet() then
             repeat
                 Message(SharedRouteMsg, Resource.Name, Resource."Courier Territory");

@@ -86,6 +86,7 @@ codeunit 82060 "CRM Manager"
     begin
         InteractionLogEntry.SetRange("Contact No.", ContactNo);
         InteractionLogEntry.SetRange("Interaction Type", InteractionLogEntry."Interaction Type"::Donation);
+        InteractionLogEntry.SetLoadFields("Cost (LCY)");
         if InteractionLogEntry.FindSet() then
             repeat
                 TotalAmount += InteractionLogEntry."Cost (LCY)";

@@ -110,6 +110,7 @@ codeunit 82010 "Event Management"
         if not EventHeader.Get(EventNo) then
             exit(false);
 
+        EventHeader.SetLoadFields(Capacity, "Current Registrations");
         if EventHeader.Capacity = 0 then
             exit(false);
 

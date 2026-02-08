@@ -63,6 +63,7 @@ codeunit 53041 "Environmental Monitor Integration"
     begin
         // When a city's climate data changes, update linked arena profiles
         ArenaProfile.SetRange("City Code", Rec.Code);
+        ArenaProfile.SetLoadFields(Code);
         if ArenaProfile.FindSet() then
             repeat
                 SyncArenaEnvironmentFromClimate(ArenaProfile.Code);

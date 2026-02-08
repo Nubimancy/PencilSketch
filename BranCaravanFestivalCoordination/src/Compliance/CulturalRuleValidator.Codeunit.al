@@ -26,6 +26,7 @@ codeunit 52010 "Cultural Rule Validator"
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange(Type, SalesLine.Type::Item);
+        SalesLine.SetLoadFields("No.", "Item Category Code");
         if SalesLine.FindSet() then
             repeat
                 if not ValidateItemCompliance(
@@ -133,6 +134,7 @@ codeunit 52010 "Cultural Rule Validator"
         ComplianceRule.SetFilter("Effective Date", '%1|..%2', 0D, Today());
         ComplianceRule.SetFilter("Expiry Date", '%1|%2..', 0D, Today());
 
+        ComplianceRule.SetLoadFields("Customs Fee", "Customs Delay Days");
         if ComplianceRule.FindSet() then begin
             repeat
                 CustomsFee += ComplianceRule."Customs Fee";

@@ -36,6 +36,7 @@ codeunit 62062 "Batch Traceability Engine"
 
         BatchQualityRecord.SetRange("Batch No.", BatchNo);
         BatchQualityRecord.SetCurrentKey("Batch No.", "Checkpoint Code");
+        BatchQualityRecord.SetLoadFields("Purity Score", "Checkpoint Code");
         if BatchQualityRecord.FindSet() then
             repeat
                 if (PreviousPurity - BatchQualityRecord."Purity Score") > MaxDrop then begin

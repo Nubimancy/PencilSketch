@@ -208,6 +208,7 @@ codeunit 55000 "Broadcast Distribution Engine"
         City: Record City;
         DistributionEngine: Codeunit "Broadcast Distribution Engine";
     begin
+        City.SetLoadFields("City Code", "City Name");
         if City.FindSet() then
             repeat
                 DistributionEngine.AddRecipient(MessageNo, "Broadcast Recipient Type"::City, City."City Code", City."City Name");

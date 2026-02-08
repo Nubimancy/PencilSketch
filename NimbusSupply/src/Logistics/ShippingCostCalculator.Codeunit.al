@@ -17,6 +17,7 @@ codeunit 81020 "Shipping Cost Calculator"
 
         TotalCost := 0;
         ShipmentLine.SetRange("Shipment No.", ShipmentNo);
+        ShipmentLine.SetLoadFields("Line Cost");
         if ShipmentLine.FindSet() then
             repeat
                 TotalCost += ShipmentLine."Line Cost";
@@ -25,6 +26,7 @@ codeunit 81020 "Shipping Cost Calculator"
         // Apply difficulty multiplier if route is specified
         if ShipmentHeader."Route Code" <> '' then
             if RouteHeader.Get(ShipmentHeader."Route Code") then begin
+                RouteHeader.SetLoadFields("Difficulty Level");
                 Multiplier := GetDifficultyMultiplier(RouteHeader."Difficulty Level");
                 TotalCost := TotalCost * Multiplier;
             end;

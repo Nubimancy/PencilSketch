@@ -27,6 +27,7 @@ codeunit 83010 "Production Order Manager"
                 ProdOrderComponent.SetRange("Prod. Order Line No.", ProdOrderLine."Line No.");
                 if ProdOrderComponent.FindSet() then
                     repeat
+                        Item.SetLoadFields(Inventory);
                         if Item.Get(ProdOrderComponent."Item No.") then begin
                             Item.CalcFields(Inventory);
                             AvailableQuantity := Item.Inventory;

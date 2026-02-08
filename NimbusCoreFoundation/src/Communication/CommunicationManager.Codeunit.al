@@ -34,6 +34,7 @@ codeunit 80050 "Communication Manager"
         CommunicationProtocol.SetRange(Active, true);
         CommunicationProtocol.SetFilter("Max Distance (km)", '>=%1', Distance);
         CommunicationProtocol.SetCurrentKey("Reliability Pct");
+        CommunicationProtocol.SetLoadFields(Code);
         if CommunicationProtocol.FindLast() then
             exit(CommunicationProtocol.Code);
         exit('');

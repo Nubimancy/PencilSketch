@@ -40,10 +40,12 @@ codeunit 80020 "Cultural Rule Engine"
         CommerceRule.SetFilter("Expiry Date", '%1|%2..', 0D, Today());
 
         CommerceRule.SetRange("City Code", CityCode);
+        CommerceRule.SetLoadFields(Description);
         if CommerceRule.FindFirst() then
             exit(CommerceRule.Description);
 
         CommerceRule.SetRange("City Code", '');
+        CommerceRule.SetLoadFields(Description);
         if CommerceRule.FindFirst() then
             exit(CommerceRule.Description);
 
@@ -59,12 +61,14 @@ codeunit 80020 "Cultural Rule Engine"
         if CityCode <> '' then begin
             CultureAffinity.SetRange("Country/Region Code", CountryRegionCode);
             CultureAffinity.SetRange("City Code", CityCode);
+            CultureAffinity.SetLoadFields("Cultural Affinity");
             if CultureAffinity.FindFirst() then
                 exit(CultureAffinity."Cultural Affinity");
         end;
 
         CultureAffinity.SetRange("Country/Region Code", CountryRegionCode);
         CultureAffinity.SetRange("City Code", '');
+        CultureAffinity.SetLoadFields("Cultural Affinity");
         if CultureAffinity.FindFirst() then
             exit(CultureAffinity."Cultural Affinity");
 

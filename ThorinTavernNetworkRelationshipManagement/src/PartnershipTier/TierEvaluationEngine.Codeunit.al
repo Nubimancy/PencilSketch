@@ -41,6 +41,7 @@ codeunit 63000 "Tier Evaluation Engine"
     begin
         BestMatch := "Partnership Level"::" ";
         PartnershipTier.SetCurrentKey("Partnership Level");
+        PartnershipTier.SetLoadFields("Partnership Level", "Min. Annual Barrels", "Max. Annual Barrels", "Min. Satisfaction Rating");
         if PartnershipTier.FindSet() then
             repeat
                 if MeetsTierCriteria(Customer, PartnershipTier) then

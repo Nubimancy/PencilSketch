@@ -126,6 +126,7 @@ codeunit 59003 "Dimensional Quality Validator"
         AllPassed := true;
         QualityTest.SetRange("Production Order No.", ProductionOrderNo);
         QualityTest.SetRange("Item No.", ItemNo);
+        QualityTest.SetLoadFields("Passed");
         if QualityTest.FindSet() then
             repeat
                 if not QualityTest.Passed then

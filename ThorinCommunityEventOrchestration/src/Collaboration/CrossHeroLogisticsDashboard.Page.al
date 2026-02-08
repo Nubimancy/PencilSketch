@@ -133,6 +133,7 @@ page 64030 "Cross-Hero Logistics Dashboard"
         ActiveConvoysCount := Convoy.Count();
 
         // Calculate savings (simplified)
+        Convoy.SetLoadFields("Total Convoy Cost");
         if Convoy.FindSet() then
             repeat
                 TotalSavings += (Convoy."Total Convoy Cost" * 0.15); // Assume 15% savings

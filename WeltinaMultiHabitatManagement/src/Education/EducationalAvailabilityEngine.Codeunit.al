@@ -61,6 +61,7 @@ codeunit 58001 "Educ. Availability Engine"
         UnavailableCreatures := '';
         HabitatCreatureAssignment.SetRange("Habitat Code", HabitatCode);
         HabitatCreatureAssignment.SetRange(Active, true);
+        HabitatCreatureAssignment.SetLoadFields("Creature No.", "Creature Name");
         if HabitatCreatureAssignment.FindSet() then
             repeat
                 if not CheckCreatureAvailability(HabitatCreatureAssignment."Creature No.", SessionDate, ReasonText) then

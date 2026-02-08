@@ -100,6 +100,7 @@ codeunit 52031 "Seasonal Pattern Analyzer"
         SeasonalPattern.SetRange("Is Peak Season", true);
         SeasonalPattern.SetFilter("Pattern Confidence Pct", '>=%1', 60);
 
+        SeasonalPattern.SetLoadFields("Item Category Code", "Demand Level", "Pattern Confidence Pct");
         if SeasonalPattern.FindSet() then
             repeat
                 TradeOpp.Init();
@@ -131,6 +132,7 @@ codeunit 52031 "Seasonal Pattern Analyzer"
     begin
         SeasonalPattern.SetRange("City Code", CityCode);
         SeasonalPattern.SetRange("Item Category Code", ItemCategoryCode);
+        SeasonalPattern.SetLoadFields("Sales Quantity");
         if SeasonalPattern.FindSet() then
             repeat
                 TotalQty += SeasonalPattern."Sales Quantity";
@@ -170,6 +172,7 @@ codeunit 52031 "Seasonal Pattern Analyzer"
         AllPatterns.SetRange("City Code", SeasonalPattern."City Code");
         AllPatterns.SetRange("Item Category Code", SeasonalPattern."Item Category Code");
         AllPatterns.SetRange(Quarter, SeasonalPattern.Quarter);
+        AllPatterns.SetLoadFields("Is Peak Season");
         if AllPatterns.FindSet() then
             repeat
                 SameQtrCount += 1;

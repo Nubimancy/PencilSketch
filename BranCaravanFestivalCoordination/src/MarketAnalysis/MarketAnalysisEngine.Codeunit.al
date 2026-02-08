@@ -121,6 +121,7 @@ codeunit 52000 "Market Analysis Engine"
             exit;
 
         CityMarketAnalysis.SetRange("City Code", CityCode);
+        CityMarketAnalysis.SetLoadFields("Demand Score", "Item Category Code");
         if CityMarketAnalysis.FindSet() then
             repeat
                 if CityMarketAnalysis."Demand Score" > TopDemandScore then begin

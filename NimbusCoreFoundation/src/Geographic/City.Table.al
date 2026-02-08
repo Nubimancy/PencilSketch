@@ -109,8 +109,10 @@ table 80001 City
         if "Climate Zone" <> "Climate Zone"::" " then
             exit("Climate Zone");
 
-        if CountryRegion.Get("Country/Region Code") then
+        if CountryRegion.Get("Country/Region Code") then begin
+            CountryRegion.SetLoadFields("Climate Zone");
             exit(CountryRegion."Climate Zone");
+        end;
 
         exit("Climate Zone"::" ");
     end;

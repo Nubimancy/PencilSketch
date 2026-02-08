@@ -24,6 +24,7 @@ codeunit 55020 "Portal Capacity Optimizer"
         TotalCapacity := 0;
         PortalMageService.SetRange(Status, PortalMageService.Status::Active);
         PortalMageService.SetRange("Peak Championship Approved", true);
+        PortalMageService.SetLoadFields("Available Capacity");
         if PortalMageService.FindSet() then
             repeat
                 TotalCapacity += PortalMageService."Available Capacity";
@@ -141,6 +142,7 @@ codeunit 55020 "Portal Capacity Optimizer"
         Summary += '\Allocation by Attendee Type:\';
 
         PortalReservation.SetRange("Event No.", EventNo);
+        PortalReservation.SetLoadFields("Attendee Type", "Reserved Capacity");
         if PortalReservation.FindSet() then
             repeat
                 Summary += StrSubstNo('- %1: %2 slots\', PortalReservation."Attendee Type", PortalReservation."Reserved Capacity");

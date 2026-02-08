@@ -15,10 +15,12 @@ codeunit 54001 "Skill Translation Engine"
         ResultText: Text[250];
     begin
         SkillAssessment.SetRange("Fighter Resource No.", FighterResourceNo);
+        SkillAssessment.SetLoadFields("Skill Code");
         if SkillAssessment.FindSet() then
             repeat
                 TranslationRule.SetRange("Source Skill Code", SkillAssessment."Skill Code");
                 TranslationRule.SetRange("Target Arena Type", TargetArenaType);
+                TranslationRule.SetLoadFields("Arena Compatibility");
                 if TranslationRule.FindFirst() then
                     case TranslationRule."Arena Compatibility" of
                         'Strong':
@@ -52,10 +54,12 @@ codeunit 54001 "Skill Translation Engine"
         EntryNo := 0;
 
         SkillAssessment.SetRange("Fighter Resource No.", FighterResourceNo);
+        SkillAssessment.SetLoadFields("Skill Code", "Skill Name", "Skill Level");
         if SkillAssessment.FindSet() then
             repeat
                 TranslationRule.SetRange("Source Skill Code", SkillAssessment."Skill Code");
                 TranslationRule.SetRange("Target Arena Type", TargetArenaType);
+                TranslationRule.SetLoadFields("Arena Compatibility", "Gap Description", "Training Recommendation");
                 if TranslationRule.FindFirst() then
                     if TranslationRule."Arena Compatibility" = 'Weak' then begin
                         EntryNo += 1;

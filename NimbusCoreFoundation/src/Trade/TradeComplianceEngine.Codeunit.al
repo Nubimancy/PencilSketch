@@ -31,6 +31,7 @@ codeunit 80030 "Trade Compliance Engine"
         TradeRestriction.SetRange(Active, true);
         TradeRestriction.SetFilter("Effective Date", '%1|..%2', 0D, Today());
         TradeRestriction.SetFilter("Expiry Date", '%1|%2..', 0D, Today());
+        TradeRestriction.SetLoadFields("Restriction Type", "Quantity Limit");
 
         if not TradeRestriction.FindSet() then
             exit(0); // No restrictions, passed
@@ -62,6 +63,7 @@ codeunit 80030 "Trade Compliance Engine"
         HeroEthicalRestriction.SetRange("Hero Code", HeroCode);
         HeroEthicalRestriction.SetRange("Item Category Code", ItemCategoryCode);
         HeroEthicalRestriction.SetRange(Active, true);
+        HeroEthicalRestriction.SetLoadFields("Restriction Type");
 
         if HeroEthicalRestriction.FindFirst() then
             case HeroEthicalRestriction."Restriction Type" of
@@ -82,6 +84,7 @@ codeunit 80030 "Trade Compliance Engine"
         TradeRestriction.SetRange("Country/Region Code", CountryRegionCode);
         TradeRestriction.SetRange("Item Category Code", ItemCategoryCode);
         TradeRestriction.SetRange(Active, true);
+        TradeRestriction.SetLoadFields("Restriction Type");
         if TradeRestriction.FindFirst() then
             exit(TradeRestriction."Restriction Type");
         exit(TradeRestriction."Restriction Type"::" ");
@@ -128,6 +131,7 @@ codeunit 80030 "Trade Compliance Engine"
         TradeRestriction.SetRange("Country/Region Code", CountryRegionCode);
         TradeRestriction.SetRange("Item Category Code", ItemCategoryCode);
         TradeRestriction.SetRange(Active, true);
+        TradeRestriction.SetLoadFields("Restriction Type");
         if TradeRestriction.FindFirst() then
             exit(StrSubstNo('%1 are %2 in %3', ItemCategoryCode, Format(TradeRestriction."Restriction Type"), RealmName));
 

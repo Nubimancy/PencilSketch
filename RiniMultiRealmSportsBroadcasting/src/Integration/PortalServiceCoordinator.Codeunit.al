@@ -133,6 +133,7 @@ codeunit 55042 "Portal Service Coordinator"
     begin
         PortalMageService.SetRange(Status, PortalMageService.Status::Active);
         PortalMageService.SetRange("Peak Championship Approved", true);
+        PortalMageService.SetLoadFields("Available Capacity");
         if PortalMageService.FindSet() then begin
             repeat
                 TotalCapacity += PortalMageService."Available Capacity";

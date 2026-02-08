@@ -17,6 +17,7 @@ codeunit 62061 "Quality Threshold Monitor"
             BarrelAsset."Barrel Status"::InService,
             BarrelAsset."Barrel Status"::InTransit,
             BarrelAsset."Barrel Status"::AtTavern);
+        BarrelAsset.SetLoadFields("Current Preservation %");
         if BarrelAsset.FindSet() then
             repeat
                 if IsPreservationBelowAlertThreshold(BarrelAsset) then

@@ -27,6 +27,7 @@ codeunit 80010 "Guild Coordination"
     begin
         Guild.SetRange("Guild Type", GuildType);
         Guild.SetRange(Status, Guild.Status::Active);
+        Guild.SetLoadFields("Active Members");
         if Guild.FindSet() then
             repeat
                 Guild.CalcFields("Active Members");

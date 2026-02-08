@@ -88,6 +88,7 @@ codeunit 59004 "Material Stability Analyzer"
         AllSafe := true;
         ProdBOMLine.SetRange("Production BOM No.", ProductionBOMNo);
         ProdBOMLine.SetRange(Type, ProdBOMLine.Type::Item);
+        ProdBOMLine.SetLoadFields("No.");
         if ProdBOMLine.FindSet() then
             repeat
                 if not IsSafeForDimension(ProdBOMLine."No.") then begin

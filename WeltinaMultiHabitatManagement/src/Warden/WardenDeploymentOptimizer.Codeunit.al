@@ -36,6 +36,7 @@ codeunit 58002 "Warden Deployment Optimizer"
 
         GuildMember.SetRange(Status, GuildMember.Status::Active);
         GuildMember.SetRange("Is Warden", true);
+        GuildMember.SetLoadFields("Member No.", "Warden Territory Code", "Species Expertise", "Warden Certifications", "Warden Success Rate (%)", "Warden Compliance Score (%)");
         if GuildMember.FindSet() then
             repeat
                 CurrentScore := CalculateMatchScore(GuildMember, WardenTerritory, WardenMission);
