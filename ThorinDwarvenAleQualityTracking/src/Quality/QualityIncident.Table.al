@@ -73,12 +73,10 @@ table 62017 QualityIncident
             Caption = 'Resolution';
             ToolTip = 'Specifies how this quality incident was resolved.';
         }
-        field(33; Status; Option)
+        field(33; Status; Enum "Quality Incident Status")
         {
             Caption = 'Status';
             ToolTip = 'Specifies the current status of the incident investigation.';
-            OptionMembers = Open,Investigating,"Root Cause Identified",Resolved,Closed;
-            OptionCaption = 'Open,Investigating,Root Cause Identified,Resolved,Closed';
         }
         field(40; ResolutionDate; Date)
         {

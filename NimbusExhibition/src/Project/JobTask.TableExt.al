@@ -49,12 +49,10 @@ tableextension 82021 JobTask extends "Job Task"
             ToolTip = 'Specifies whether this task requires approval before it can be marked as complete.';
             DataClassification = CustomerContent;
         }
-        field(82013; ApprovalStatus; Option)
+        field(82013; ApprovalStatus; Enum ApprovalStatus)
         {
             Caption = 'Approval Status';
             ToolTip = 'Specifies the approval status of this task.';
-            OptionMembers = " ",Pending,Approved,Rejected;
-            OptionCaption = ' ,Pending,Approved,Rejected';
             DataClassification = CustomerContent;
         }
     }

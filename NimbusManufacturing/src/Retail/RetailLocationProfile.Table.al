@@ -23,13 +23,11 @@ table 83060 RetailLocationProfile
             ToolTip = 'Specifies the name of this retail location profile.';
             DataClassification = CustomerContent;
         }
-        field(10; DemandPattern; Option)
+        field(10; DemandPattern; Enum DemandPattern)
         {
             Caption = 'Demand Pattern';
             ToolTip = 'Specifies the typical demand pattern for this retail location.';
             DataClassification = CustomerContent;
-            OptionMembers = Low,Medium,High,Seasonal;
-            OptionCaption = 'Low,Medium,High,Seasonal';
         }
         field(11; ReorderPoint; Integer)
         {

@@ -46,11 +46,9 @@ table 58009 ResearchProject
             Caption = 'End Date';
             ToolTip = 'Specifies the expected project end date.';
         }
-        field(22; Status; Option)
+        field(22; Status; Enum ResearchProjectStatus)
         {
             Caption = 'Status';
-            OptionMembers = " ",Proposed,Active,OnHold,Completed,Cancelled;
-            OptionCaption = ' ,Proposed,Active,On Hold,Completed,Cancelled';
             ToolTip = 'Specifies the current status of this research project.';
         }
         field(30; ResearchFocus; Text[100])

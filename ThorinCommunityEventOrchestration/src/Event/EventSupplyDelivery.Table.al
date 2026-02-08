@@ -88,14 +88,12 @@ table 64021 EventSupplyDelivery
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(32; DeliveryStatus; Option)
+        field(32; DeliveryStatus; Enum "Delivery Status")
         {
             Caption = 'Delivery Status';
             ToolTip = 'Specifies the status of the delivery.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ","Planned","In Transit","Delivered","Returned";
-            OptionCaption = ' ,Planned,In Transit,Delivered,Returned';
         }
         field(40; UnitPrice; Decimal)
         {

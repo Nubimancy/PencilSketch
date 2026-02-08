@@ -35,18 +35,14 @@ table 58008 WardenPerformanceRecord
             Caption = 'Mission Date';
             ToolTip = 'Specifies the date of the mission.';
         }
-        field(20; Outcome; Option)
+        field(20; Outcome; Enum PerformanceOutcome)
         {
             Caption = 'Outcome';
-            OptionMembers = " ",Successful,"Partial Success",Failed,Aborted;
-            OptionCaption = ' ,Successful,Partial Success,Failed,Aborted';
             ToolTip = 'Specifies the mission outcome.';
         }
-        field(30; SafetyRecord; Option)
+        field(30; SafetyRecord; Enum SafetyRecord)
         {
             Caption = 'Safety Record';
-            OptionMembers = " ","No Incidents","Minor Incident","Major Incident";
-            OptionCaption = ' ,No Incidents,Minor Incident,Major Incident';
             ToolTip = 'Specifies the safety record for this mission.';
         }
         field(31; EthicalComplianceScore; Decimal)

@@ -20,13 +20,11 @@ table 83041 CustomOrderSpecification
             ToolTip = 'Specifies the line number for this specification.';
             DataClassification = CustomerContent;
         }
-        field(10; SpecificationType; Option)
+        field(10; SpecificationType; Enum CustomOrderSpecificationType)
         {
             Caption = 'Specification Type';
             ToolTip = 'Specifies the type of specification for this line.';
             DataClassification = CustomerContent;
-            OptionMembers = " ",Material,Dimension,Finish,Enchantment,Other;
-            OptionCaption = ' ,Material,Dimension,Finish,Enchantment,Other';
         }
         field(20; Description; Text[100])
         {

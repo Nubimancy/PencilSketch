@@ -10,13 +10,11 @@ tableextension 82030 EducationalProgramHeader extends "Service Header"
 {
     fields
     {
-        field(82020; NIMProgramType; Option)
+        field(82020; NIMProgramType; Enum ProgramType)
         {
             Caption = 'Program Type';
             ToolTip = 'Specifies the type of educational program (Workshop, Course, Seminar, or Field Study).';
             DataClassification = CustomerContent;
-            OptionMembers = " ",Workshop,Course,Seminar,FieldStudy;
-            OptionCaption = ' ,Workshop,Course,Seminar,Field Study';
         }
         field(82021; NIMCurriculumCode; Code[20])
         {

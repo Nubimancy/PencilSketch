@@ -32,7 +32,7 @@ codeunit 82030 ProjectManagement
         ProjectMilestone.Status := NewStatus;
 
         // If marking as completed, set the completed date
-        if NewStatus = ProjectMilestone.Status::Completed then begin
+        if NewStatus = ProjectMilestoneStatus::Completed.AsInteger() then begin
             if ProjectMilestone."Completed Date" = 0D then
                 ProjectMilestone."Completed Date" := Today();
         end else begin
@@ -59,7 +59,7 @@ codeunit 82030 ProjectManagement
 
         // Find the next pending milestone by sequence order
         ProjectMilestone.SetRange("Job No.", JobNo);
-        ProjectMilestone.SetFilter(Status, '%1|%2', ProjectMilestone.Status::" ", ProjectMilestone.Status::Pending);
+        ProjectMilestone.SetFilter(Status, '%1|%2', ProjectMilestoneStatus::" ", ProjectMilestoneStatus::Pending);
         ProjectMilestone.SetCurrentKey("Job No.", "Sequence Order");
         ProjectMilestone.SetLoadFields("Entry No.");
         if ProjectMilestone.FindFirst() then
@@ -85,13 +85,13 @@ codeunit 82030 ProjectManagement
 
         // Check if there are any overdue milestones
         ProjectMilestone.SetRange("Job No.", JobNo);
-        ProjectMilestone.SetRange(Status, ProjectMilestone.Status::Overdue);
+        ProjectMilestone.SetRange(Status, ProjectMilestoneStatus::Overdue);
         OverdueMilestones := ProjectMilestone.Count();
 
         // Also check for milestones that are past their date but not completed
         ProjectMilestone.Reset();
         ProjectMilestone.SetRange("Job No.", JobNo);
-        ProjectMilestone.SetFilter(Status, '<>%1', ProjectMilestone.Status::Completed);
+        ProjectMilestone.SetFilter(Status, '<>%1', ProjectMilestoneStatus::Completed);
         ProjectMilestone.SetFilter("Milestone Date", '<%1', Today());
         if ProjectMilestone.FindSet() then
             repeat

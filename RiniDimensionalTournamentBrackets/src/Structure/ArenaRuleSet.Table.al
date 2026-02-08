@@ -48,14 +48,12 @@ table 53011 ArenaRuleSet
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; RuleCategory; Option)
+        field(10; RuleCategory; Enum RuleCategory)
         {
             Caption = 'Rule Category';
             ToolTip = 'Specifies the category of the rule.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ","Technique Restriction","Weight Class Modifier","Scoring Modifier","Environmental","Cultural","Timing";
-            OptionCaption = ' ,Technique Restriction,Weight Class Modifier,Scoring Modifier,Environmental,Cultural,Timing';
         }
         field(11; ModifierValue; Decimal)
         {
@@ -72,14 +70,12 @@ table 53011 ArenaRuleSet
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(13; EnforcementLevel; Option)
+        field(13; EnforcementLevel; Enum EnforcementLevel)
         {
             Caption = 'Enforcement Level';
             ToolTip = 'Specifies how strictly this rule is enforced.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ",Advisory,Mandatory,Disqualifying;
-            OptionCaption = ' ,Advisory,Mandatory,Disqualifying';
         }
         field(20; Active; Boolean)
         {

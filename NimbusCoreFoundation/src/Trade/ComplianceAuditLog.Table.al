@@ -12,11 +12,9 @@ table 80031 ComplianceAuditLog
             Caption = 'Entry No.';
             AutoIncrement = true;
         }
-        field(10; DocumentType; Option)
+        field(10; DocumentType; Enum ComplianceDocumentType)
         {
             Caption = 'Document Type';
-            OptionMembers = " ","Sales Order","Sales Invoice","Transfer Order";
-            OptionCaption = ' ,Sales Order,Sales Invoice,Transfer Order';
             ToolTip = 'Specifies the type of document that was validated.';
         }
         field(11; DocumentNo.; Code[20])
@@ -40,11 +38,9 @@ table 80031 ComplianceAuditLog
             Caption = 'Restriction Type';
             ToolTip = 'Specifies the type of restriction that was matched.';
         }
-        field(40; ValidationResult; Option)
+        field(40; ValidationResult; Enum ComplianceValidationResult)
         {
             Caption = 'Validation Result';
-            OptionMembers = Passed,Blocked,Warning,PendingApproval,Overridden;
-            OptionCaption = 'Passed,Blocked,Warning,Pending Approval,Overridden';
             ToolTip = 'Specifies the result of the compliance check.';
         }
         field(50; ValidationDate; DateTime)

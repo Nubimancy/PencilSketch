@@ -56,14 +56,12 @@ table 53010 TournamentTemplate
             DataClassification = CustomerContent;
             MinValue = 2;
         }
-        field(11; BracketFormat; Option)
+        field(11; BracketFormat; Enum BracketFormat)
         {
             Caption = 'Bracket Format';
             ToolTip = 'Specifies the bracket format (Single Elimination, Double Elimination, Round Robin).';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ","Single Elimination","Double Elimination","Round Robin";
-            OptionCaption = ' ,Single Elimination,Double Elimination,Round Robin';
         }
         field(12; RoundsPerMatch; Integer)
         {

@@ -68,11 +68,9 @@ table 58006 WardenTerritory
             Caption = 'Seasonal Availability';
             ToolTip = 'Specifies seasonal creature availability patterns for this territory.';
         }
-        field(50; RiskLevel; Option)
+        field(50; RiskLevel; Enum RiskLevel)
         {
             Caption = 'Risk Level';
-            OptionMembers = " ",Low,Medium,High,Extreme;
-            OptionCaption = ' ,Low,Medium,High,Extreme';
             ToolTip = 'Specifies the operational risk level for this territory.';
         }
     }

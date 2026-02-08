@@ -14,13 +14,11 @@ tableextension 81021 SalesHeader extends "Sales Header"
             DataClassification = CustomerContent;
             TableRelation = Location.Code;
         }
-        field(81011; NIMShippingPriority; Option)
+        field(81011; NIMShippingPriority; Enum ShippingPriority)
         {
             Caption = 'Shipping Priority';
             ToolTip = 'Specifies the shipping priority level for this sales order.';
             DataClassification = CustomerContent;
-            OptionMembers = " ",Standard,Express,Urgent,Emergency;
-            OptionCaption = ' ,Standard,Express,Urgent,Emergency';
         }
     }
 }

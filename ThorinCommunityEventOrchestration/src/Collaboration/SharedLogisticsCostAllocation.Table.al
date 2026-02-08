@@ -25,14 +25,12 @@ table 64011 SharedLogisticsCostAllocation
             DataClassification = CustomerContent;
             TableRelation = "Shared Convoy Schedule"."Convoy No.";
         }
-        field(3; AllocationType; Option)
+        field(3; AllocationType; Enum "Cost Allocation Type")
         {
             Caption = 'Allocation Type';
             ToolTip = 'Specifies the type of cost allocation.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ","Transport","Warehouse","Security","Insurance","Administrative";
-            OptionCaption = ' ,Transport,Warehouse,Security,Insurance,Administrative';
         }
         field(10; TotalCost; Decimal)
         {
@@ -42,14 +40,12 @@ table 64011 SharedLogisticsCostAllocation
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
-        field(11; AllocationMethod; Option)
+        field(11; AllocationMethod; Enum CostAllocationMethod)
         {
             Caption = 'Allocation Method';
             ToolTip = 'Specifies the method used for cost allocation.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ","Weight-Based","Volume-Based","Distance-Based","Equal Split","Custom";
-            OptionCaption = ' ,Weight-Based,Volume-Based,Distance-Based,Equal Split,Custom';
         }
         field(20; ThorinAllocation%; Decimal)
         {

@@ -98,13 +98,11 @@ table 83040 CustomOrder
             DataClassification = CustomerContent;
             TableRelation = "Production Order"."No." where(Status = const(Released));
         }
-        field(70; ApprovalStatus; Option)
+        field(70; ApprovalStatus; Enum CustomOrderApprovalStatus)
         {
             Caption = 'Approval Status';
             ToolTip = 'Specifies the approval status of the custom order.';
             DataClassification = CustomerContent;
-            OptionMembers = " ",Pending,Approved,Rejected;
-            OptionCaption = ' ,Pending,Approved,Rejected';
         }
         field(100; Notes; Text[250])
         {

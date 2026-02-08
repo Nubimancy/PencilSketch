@@ -42,7 +42,7 @@ codeunit 57040 TradeComplianceIntegration
                 Error(ErrInfo);
             end;
 
-            if HarvestingQuota."Conservation Priority" = HarvestingQuota."Conservation Priority"::Endangered then begin
+            if HarvestingQuota."Conservation Priority" = ConservationPriority::Endangered then begin
                 ErrInfo.Message := StrSubstNo(EthicalStandardsProhibitEndangeredErr,
                     AuctionLot."Species Code");
                 ErrInfo.DetailedMessage := 'Trade in components from endangered species is prohibited under Weltina''s ethical standards.';
@@ -84,7 +84,7 @@ codeunit 57040 TradeComplianceIntegration
         RemainingNeed: Decimal;
         AllocatedQty: Decimal;
     begin
-        if StandingOrder.Status <> StandingOrder.Status::Active then
+        if StandingOrder.Status <> StandingOrderStatus::Active then
             exit(0);
 
         if not StandingOrder."Compliance Verified" then

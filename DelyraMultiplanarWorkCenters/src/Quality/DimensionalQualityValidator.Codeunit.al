@@ -87,7 +87,7 @@ codeunit 59003 DimensionalQualityValidator
         exit(true);
     end;
 
-    procedure RecordTestWithDrift(ProductionOrderNo: Code[20]; ItemNo: Code[20]; WorkCenterCode: Code[20]; TestType: Option; DriftPct: Decimal; SimDays: Integer)
+    procedure RecordTestWithDrift(ProductionOrderNo: Code[20]; ItemNo: Code[20]; WorkCenterCode: Code[20]; TestType: Enum QualityTestType; DriftPct: Decimal; SimDays: Integer)
     var
         QualityTest: Record "Dimensional Quality Test";
         TestResultEnum: Enum "Temporal Test Result";

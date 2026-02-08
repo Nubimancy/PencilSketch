@@ -36,11 +36,9 @@ table 80044 IngredientAvailability
             Caption = 'Required Phase';
             ToolTip = 'Specifies the moon phase during which this ingredient is available or optimal.';
         }
-        field(30; AvailabilityStatus; Option)
+        field(30; AvailabilityStatus; Enum IngredientAvailabilityStatus)
         {
             Caption = 'Availability Status';
-            OptionMembers = Unknown,Available,Limited,Unavailable,Optimal;
-            OptionCaption = 'Unknown,Available,Limited,Unavailable,Optimal';
             ToolTip = 'Specifies the current availability status based on lunar conditions.';
         }
         field(40; NextAvailableDate; Date)

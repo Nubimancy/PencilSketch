@@ -25,11 +25,9 @@ table 63000 TavernAlePreference
             TableRelation = Item."No.";
             ToolTip = 'Specifies the ale item number.';
         }
-        field(10; PreferenceType; Option)
+        field(10; PreferenceType; Enum "Preference Type")
         {
             Caption = 'Preference Type';
-            OptionMembers = " ",Historical,Recommended,Excluded;
-            OptionCaption = ' ,Historical,Recommended,Excluded';
             ToolTip = 'Specifies whether this is a historical preference, a system recommendation, or an excluded ale.';
         }
         field(11; SalesVelocity; Decimal)

@@ -21,13 +21,11 @@ table 83030 QualityCheckpoint
             ToolTip = 'Specifies a description of the quality checkpoint.';
             DataClassification = CustomerContent;
         }
-        field(3; CheckType; Option)
+        field(3; CheckType; Enum QualityCheckType)
         {
             Caption = 'Check Type';
             ToolTip = 'Specifies the type of quality check to be performed.';
             DataClassification = CustomerContent;
-            OptionMembers = " ",Visual,Measurement,Functional,Magical;
-            OptionCaption = ' ,Visual,Measurement,Functional,Magical';
         }
         field(4; PassThreshold; Decimal)
         {

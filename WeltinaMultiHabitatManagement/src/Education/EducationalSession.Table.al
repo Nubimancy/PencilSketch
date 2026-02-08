@@ -59,11 +59,9 @@ table 58005 EducationalSession
             Caption = 'Instructor Name';
             ToolTip = 'Specifies the name of the session instructor.';
         }
-        field(40; Status; Option)
+        field(40; Status; Enum SessionStatus)
         {
             Caption = 'Status';
-            OptionMembers = Scheduled,InProgress,Completed,Cancelled;
-            OptionCaption = 'Scheduled,In Progress,Completed,Cancelled';
             ToolTip = 'Specifies the status of this session.';
         }
         field(50; Pre-AssessmentScore; Decimal)

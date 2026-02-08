@@ -36,12 +36,10 @@ table 80099 CommunicationSetup
             ToolTip = 'Specifies whether the system automatically selects the best protocol based on distance, reliability, and cost.';
             InitValue = true;
         }
-        field(21; RoutingPriority; Option)
+        field(21; RoutingPriority; Enum RoutingPriority)
         {
             Caption = 'Routing Priority';
             ToolTip = 'Specifies the primary factor for automatic protocol selection: Reliability (most reliable), Speed (fastest), Cost (cheapest).';
-            OptionMembers = Reliability,Speed,Cost;
-            OptionCaption = 'Reliability,Speed,Cost';
         }
         field(22; MaxMessageRetries; Integer)
         {

@@ -61,14 +61,12 @@ tableextension 57000 CustomerPatron extends Customer
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(57008; PTERetentionRisk; Option)
+        field(57008; PTERetentionRisk; Enum "Retention Risk")
         {
             Caption = 'Retention Risk';
             ToolTip = 'Specifies the patron retention risk indicator.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = Low,Medium,High;
-            OptionCaption = 'Low,Medium,High';
         }
     }
 }

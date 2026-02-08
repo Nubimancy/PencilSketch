@@ -29,13 +29,11 @@ table 81030 WarehouseZone
             ToolTip = 'Specifies a description of the warehouse zone.';
             DataClassification = CustomerContent;
         }
-        field(20; ZoneType; Option)
+        field(20; ZoneType; Enum WarehouseZoneType)
         {
             Caption = 'Zone Type';
             ToolTip = 'Specifies the type of warehouse zone (e.g., Receiving, Storage, Picking, Shipping, Climate Controlled).';
             DataClassification = CustomerContent;
-            OptionMembers = " ",Receiving,Storage,Picking,Shipping,ClimateControlled;
-            OptionCaption = ' ,Receiving,Storage,Picking,Shipping,Climate Controlled';
         }
         field(30; Capacity; Integer)
         {

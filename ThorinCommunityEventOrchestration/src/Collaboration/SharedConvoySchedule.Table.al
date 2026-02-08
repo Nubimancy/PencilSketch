@@ -130,14 +130,12 @@ table 64010 SharedConvoySchedule
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
-        field(50; SharedSecurityLevel; Option)
+        field(50; SharedSecurityLevel; Enum SecurityLevel)
         {
             Caption = 'Shared Security Level';
             ToolTip = 'Specifies the security level for this convoy.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ","Low","Medium","High","Very High";
-            OptionCaption = ' ,Low,Medium,High,Very High';
         }
         field(51; ThreatAssessment; Text[250])
         {

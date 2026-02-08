@@ -100,14 +100,12 @@ table 53030 QualificationPointLedger
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(31; EntryType; Option)
+        field(31; EntryType; Enum EntryType)
         {
             Caption = 'Entry Type';
             ToolTip = 'Specifies the type of point entry.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ","Match Result","Tournament Placement","Bonus","Wildcard Invitation";
-            OptionCaption = ' ,Match Result,Tournament Placement,Bonus,Wildcard Invitation';
         }
         field(40; QualificationStatus; Enum QualificationStatus)
         {

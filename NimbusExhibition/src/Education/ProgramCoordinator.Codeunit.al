@@ -44,7 +44,7 @@ codeunit 82040 ProgramCoordinator
         ProgramEnrollment."Participant Contact No." := ContactNo;
         ProgramEnrollment."Participant Name" := ParticipantName;
         ProgramEnrollment."Enrollment Date" := Today;
-        ProgramEnrollment.Status := ProgramEnrollment.Status::Enrolled;
+        ProgramEnrollment.Status := ProgramEnrollmentStatus::Enrolled;
         ProgramEnrollment.Insert(true);
 
         IntEvents.OnAfterEnrollParticipant(ProgramEnrollment);
@@ -70,7 +70,7 @@ codeunit 82040 ProgramCoordinator
             exit(false);
 
         ProgramEnrollment.SetRange("Session Entry No.", SessionEntryNo);
-        ProgramEnrollment.SetFilter(Status, '<>%1', ProgramEnrollment.Status::Withdrawn);
+        ProgramEnrollment.SetFilter(Status, '<>%1', ProgramEnrollmentStatus::Withdrawn);
         EnrollmentCount := ProgramEnrollment.Count();
 
         exit(EnrollmentCount >= ProgramSession."Max Participants");
@@ -103,14 +103,14 @@ codeunit 82040 ProgramCoordinator
             Error(ErrInfo);
         end;
 
-        ProgramSession.Status := ProgramSession.Status::Completed;
+        ProgramSession.Status := ProgramSessionStatus::Completed;
         ProgramSession.Modify(true);
 
         ProgramEnrollment.SetRange("Session Entry No.", SessionEntryNo);
-        ProgramEnrollment.SetRange(Status, ProgramEnrollment.Status::Enrolled);
+        ProgramEnrollment.SetRange(Status, ProgramEnrollmentStatus::Enrolled);
         if ProgramEnrollment.FindSet(true) then
             repeat
-                ProgramEnrollment.Status := ProgramEnrollment.Status::Attended;
+                ProgramEnrollment.Status := ProgramEnrollmentStatus::Attended;
                 ProgramEnrollment.Modify(true);
             until ProgramEnrollment.Next() = 0;
 

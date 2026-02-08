@@ -24,14 +24,12 @@ table 64020 EventSupplyContract
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(3; EventType; Option)
+        field(3; EventType; Enum EventType)
         {
             Caption = 'Event Type';
             ToolTip = 'Specifies the type of event.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ","Tournament","Festival","Celebration","Corporate","Diplomatic","Other";
-            OptionCaption = ' ,Tournament,Festival,Celebration,Corporate,Diplomatic,Other';
         }
         field(4; Status; Enum EventSupplyStatus)
         {

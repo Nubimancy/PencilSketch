@@ -70,7 +70,7 @@ codeunit 57010 SustainabilityQuotaEnforcer
         // Check for patron-sponsored creature restrictions
         ConservationSponsorship.SetRange("Creature Code", CreatureCode);
         ConservationSponsorship.SetRange("Harvesting Restriction", true);
-        ConservationSponsorship.SetRange(Status, ConservationSponsorship.Status::Active);
+        ConservationSponsorship.SetRange(Status, SponsorshipStatus::Active);
         if ConservationSponsorship.FindFirst() then begin
             ErrInfo.Message := StrSubstNo(PatronSponsoredErr,
                 CreatureCode, ConservationSponsorship."Patron Name");

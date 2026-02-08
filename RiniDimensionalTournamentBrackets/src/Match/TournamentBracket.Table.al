@@ -54,14 +54,12 @@ table 53020 TournamentBracket
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; BracketType; Option)
+        field(10; BracketType; Enum BracketType)
         {
             Caption = 'Bracket Type';
             ToolTip = 'Specifies whether this is a winners or losers bracket slot.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ","Winners","Losers";
-            OptionCaption = ' ,Winners,Losers';
         }
         field(11; SeedPosition; Integer)
         {
@@ -70,14 +68,12 @@ table 53020 TournamentBracket
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(12; SlotStatus; Option)
+        field(12; SlotStatus; Enum SlotStatus)
         {
             Caption = 'Slot Status';
             ToolTip = 'Specifies the current status of this bracket slot.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ",Pending,"In Progress",Completed,Eliminated,Bye;
-            OptionCaption = ' ,Pending,In Progress,Completed,Eliminated,Bye';
         }
         field(13; AdvancedFromSlot; Integer)
         {

@@ -13,14 +13,12 @@ tableextension 57001 ContactBidder extends Contact
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(57001; PTEQualificationStatus; Option)
+        field(57001; PTEQualificationStatus; Enum "Qualification Status")
         {
             Caption = 'Qualification Status';
             ToolTip = 'Specifies the bidder qualification status.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = ' ',Pending,Approved,Blocked;
-            OptionCaption = ' ,Pending,Approved,Blocked';
         }
         field(57002; PTEQualificationDate; Date)
         {

@@ -74,13 +74,11 @@ table 82040 ProgramSession
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(70; Status; Option)
+        field(70; Status; Enum ProgramSessionStatus)
         {
             Caption = 'Status';
             ToolTip = 'Specifies the current status of this session (Scheduled, In Progress, Completed, or Cancelled).';
             DataClassification = CustomerContent;
-            OptionMembers = " ",Scheduled,InProgress,Completed,Cancelled;
-            OptionCaption = ' ,Scheduled,In Progress,Completed,Cancelled';
         }
     }
 

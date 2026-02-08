@@ -230,7 +230,7 @@ codeunit 59799 IntegrationEvents
     /// Use this event to implement actual test measurement logic or integrate with lab systems.
     /// </summary>
     [IntegrationEvent(false, false)]
-    procedure OnBeforeExecuteQualityTest(ProductionOrderNo: Code[20]; TestType: Option "Dimension Function","Real World Function","Temporal Aging"; var TestPassed: Boolean; var IsHandled: Boolean)
+    procedure OnBeforeExecuteQualityTest(ProductionOrderNo: Code[20]; TestType: Enum QualityTestType; var TestPassed: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -239,7 +239,7 @@ codeunit 59799 IntegrationEvents
     /// Use this event to log test results or trigger failure workflows.
     /// </summary>
     [IntegrationEvent(false, false)]
-    procedure OnAfterExecuteQualityTest(ProductionOrderNo: Code[20]; TestType: Option "Dimension Function","Real World Function","Temporal Aging"; TestPassed: Boolean; DriftPct: Decimal)
+    procedure OnAfterExecuteQualityTest(ProductionOrderNo: Code[20]; TestType: Enum QualityTestType; TestPassed: Boolean; DriftPct: Decimal)
     begin
     end;
 
@@ -266,7 +266,7 @@ codeunit 59799 IntegrationEvents
     /// Use this event to validate drift percentage or customize quality grading logic.
     /// </summary>
     [IntegrationEvent(false, false)]
-    procedure OnBeforeRecordTestWithDrift(ProductionOrderNo: Code[20]; TestType: Option; DriftPct: Decimal; var QualityGrade: Option; var IsHandled: Boolean)
+    procedure OnBeforeRecordTestWithDrift(ProductionOrderNo: Code[20]; TestType: Enum QualityTestType; DriftPct: Decimal; var QualityGrade: Enum QualityGrade; var IsHandled: Boolean)
     begin
     end;
 
@@ -275,7 +275,7 @@ codeunit 59799 IntegrationEvents
     /// Use this event to trigger exception handling or schedule retesting.
     /// </summary>
     [IntegrationEvent(false, false)]
-    procedure OnQualityTestFailed(ProductionOrderNo: Code[20]; TestType: Option; DriftPct: Decimal; QualityGrade: Option)
+    procedure OnQualityTestFailed(ProductionOrderNo: Code[20]; TestType: Enum QualityTestType; DriftPct: Decimal; QualityGrade: Enum QualityGrade)
     begin
     end;
 

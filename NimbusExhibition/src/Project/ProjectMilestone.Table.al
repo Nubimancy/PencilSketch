@@ -41,12 +41,10 @@ table 82030 ProjectMilestone
             ToolTip = 'Specifies the date when this milestone was completed.';
             DataClassification = CustomerContent;
         }
-        field(40; Status; Option)
+        field(40; Status; Enum ProjectMilestoneStatus)
         {
             Caption = 'Status';
             ToolTip = 'Specifies the current status of the milestone.';
-            OptionMembers = " ",Pending,"In Progress",Completed,Overdue;
-            OptionCaption = ' ,Pending,In Progress,Completed,Overdue';
             DataClassification = CustomerContent;
         }
         field(50; SequenceOrder; Integer)

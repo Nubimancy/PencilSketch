@@ -41,13 +41,11 @@ table 83032 QualityIncident
             ToolTip = 'Specifies a description of the quality incident.';
             DataClassification = CustomerContent;
         }
-        field(6; Severity; Option)
+        field(6; Severity; Enum QualityIncidentSeverity)
         {
             Caption = 'Severity';
             ToolTip = 'Specifies the severity level of the quality incident.';
             DataClassification = CustomerContent;
-            OptionMembers = " ",Minor,Major,Critical;
-            OptionCaption = ' ,Minor,Major,Critical';
         }
         field(7; Resolution; Text[250])
         {

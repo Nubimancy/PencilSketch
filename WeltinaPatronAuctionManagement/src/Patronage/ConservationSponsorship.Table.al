@@ -82,14 +82,12 @@ table 57002 ConservationSponsorship
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(11; "Status"; Option)
+        field(11; "Status"; Enum SponsorshipStatus)
         {
             Caption = 'Status';
             ToolTip = 'Specifies the current status of the sponsorship.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = Active,Completed,Cancelled;
-            OptionCaption = 'Active,Completed,Cancelled';
         }
         field(12; ConservationOutcome; Text[250])
         {

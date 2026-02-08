@@ -40,13 +40,11 @@ table 53020 Season
             ToolTip = 'Specifies the current status of the season.';
             ApplicationArea = All;
         }
-        field(30; DefaultTournamentFormat; Option)
+        field(30; DefaultTournamentFormat; Enum BracketFormat)
         {
             Caption = 'Default Tournament Format';
             ToolTip = 'Specifies the default tournament format for this season.';
             ApplicationArea = All;
-            OptionMembers = " ","Single Elimination","Double Elimination","Round Robin";
-            OptionCaption = ' ,Single Elimination,Double Elimination,Round Robin';
         }
     }
 

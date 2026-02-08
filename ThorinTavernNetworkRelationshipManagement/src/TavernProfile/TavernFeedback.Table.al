@@ -53,11 +53,9 @@ table 63001 TavernFeedback
             Caption = 'Batch No.';
             ToolTip = 'Specifies the batch number this feedback relates to, if applicable.';
         }
-        field(15; ResolutionStatus; Option)
+        field(15; ResolutionStatus; Enum "Resolution Status")
         {
             Caption = 'Resolution Status';
-            OptionMembers = Open,"In Progress",Resolved,Closed;
-            OptionCaption = 'Open,In Progress,Resolved,Closed';
             ToolTip = 'Specifies the current resolution status of this feedback item.';
         }
         field(16; ResolutionNotes; Text[250])

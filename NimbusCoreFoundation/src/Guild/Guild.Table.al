@@ -56,11 +56,9 @@ table 80010 Guild
             CalcFormula = count("Guild Member" where("Guild Code" = field(Code), Status = const(Active)));
             ToolTip = 'Specifies the number of active members in this guild.';
         }
-        field(50; Status; Option)
+        field(50; Status; Enum GuildStatus)
         {
             Caption = 'Status';
-            OptionMembers = " ",Active,Inactive,Suspended;
-            OptionCaption = ' ,Active,Inactive,Suspended';
             ToolTip = 'Specifies the current operational status of the guild.';
         }
     }

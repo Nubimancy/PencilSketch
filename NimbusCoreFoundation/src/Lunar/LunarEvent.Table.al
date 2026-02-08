@@ -17,11 +17,9 @@ table 80042 LunarEvent
             Caption = 'Event Date';
             ToolTip = 'Specifies the date of the astronomical event.';
         }
-        field(20; EventType; Option)
+        field(20; EventType; Enum LunarEventType)
         {
             Caption = 'Event Type';
-            OptionMembers = " ",Conjunction,Eclipse,DualFullMoon,DualNewMoon;
-            OptionCaption = ' ,Conjunction,Eclipse,Dual Full Moon,Dual New Moon';
             ToolTip = 'Specifies the type of astronomical event.';
         }
         field(30; Description; Text[250])

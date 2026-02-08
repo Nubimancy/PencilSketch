@@ -54,14 +54,12 @@ table 57040 StandingOrder
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(7; DeliveryFrequency; Option)
+        field(7; DeliveryFrequency; Enum DeliveryFrequency)
         {
             Caption = 'Delivery Frequency';
             ToolTip = 'Specifies the delivery frequency.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = Monthly,Quarterly,Annually;
-            OptionCaption = 'Monthly,Quarterly,Annually';
         }
         field(8; NextDeliveryDate; Date)
         {
@@ -77,14 +75,12 @@ table 57040 StandingOrder
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; "Status"; Option)
+        field(10; "Status"; Enum StandingOrderStatus)
         {
             Caption = 'Status';
             ToolTip = 'Specifies the standing order status.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = Active,Suspended,Cancelled,Completed;
-            OptionCaption = 'Active,Suspended,Cancelled,Completed';
         }
         field(11; ComplianceVerified; Boolean)
         {

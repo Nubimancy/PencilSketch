@@ -1,27 +1,27 @@
 ﻿namespace Nubimancy.SportsBroadcasting.Enums;
 
-enum 55051 BroadcastChannel
+enum 55051 "Preferred Broadcast Channel"
 {
     Extensible = true;
-    Caption = 'Broadcast Channel';
+    Caption = 'Preferred Broadcast Channel';
 
-    value(0; " ")
+    value(0; Blank)
     {
         Caption = ' ';
     }
-    value(1; "Scroll Network")
+    value(1; ScrollNetwork)
     {
         Caption = 'Scroll Network';
     }
-    value(2; "Magical Communication")
+    value(2; MagicalCommunication)
     {
         Caption = 'Magical Communication';
     }
-    value(3; "Tavern Announcement")
+    value(3; TavernAnnouncement)
     {
         Caption = 'Tavern Announcement';
     }
-    value(4; "Portal Broadcast")
+    value(4; PortalBroadcast)
     {
         Caption = 'Portal Broadcast';
     }

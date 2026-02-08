@@ -24,11 +24,9 @@ table 80043 BusinessImpactAlert
             Caption = 'Impact Type';
             ToolTip = 'Specifies the type of business impact (Route Danger, Ingredient Availability, etc.).';
         }
-        field(30; "Severity"; Option)
+        field(30; "Severity"; Enum BusinessImpactSeverity)
         {
             Caption = 'Severity';
-            OptionMembers = " ",Low,Medium,High,Critical;
-            OptionCaption = ' ,Low,Medium,High,Critical';
             ToolTip = 'Specifies the severity of this business impact.';
         }
         field(40; Description; Text[250])

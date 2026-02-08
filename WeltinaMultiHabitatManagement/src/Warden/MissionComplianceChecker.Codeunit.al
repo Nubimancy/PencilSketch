@@ -110,20 +110,20 @@ codeunit 58003 MissionComplianceChecker
         case WardenMission."Mission Status" of
             WardenMission."Mission Status"::Completed:
                 if WardenMission."Actual Quantity" >= WardenMission."Planned Quantity" then
-                    PerformanceRecord.Outcome := PerformanceRecord.Outcome::Successful
+                    PerformanceRecord.Outcome := PerformanceOutcome::Successful
                 else
-                    PerformanceRecord.Outcome := PerformanceRecord.Outcome::"Partial Success";
+                    PerformanceRecord.Outcome := PerformanceOutcome::PartialSuccess;
             WardenMission."Mission Status"::Aborted:
-                PerformanceRecord.Outcome := PerformanceRecord.Outcome::Aborted;
+                PerformanceRecord.Outcome := PerformanceOutcome::Aborted;
         end;
 
         if WardenMission."Safety Incidents" = 0 then
-            PerformanceRecord."Safety Record" := PerformanceRecord."Safety Record"::"No Incidents"
+            PerformanceRecord."Safety Record" := SafetyRecord::NoIncidents
         else
             if WardenMission."Safety Incidents" <= 1 then
-                PerformanceRecord."Safety Record" := PerformanceRecord."Safety Record"::"Minor Incident"
+                PerformanceRecord."Safety Record" := SafetyRecord::MinorIncident
             else
-                PerformanceRecord."Safety Record" := PerformanceRecord."Safety Record"::"Major Incident";
+                PerformanceRecord."Safety Record" := SafetyRecord::MajorIncident;
 
         PerformanceRecord.Insert(true);
     end;

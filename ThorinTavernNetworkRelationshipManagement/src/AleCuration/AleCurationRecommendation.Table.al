@@ -67,11 +67,9 @@ table 63003 AleCurationRecommendation
             Caption = 'Season Code';
             ToolTip = 'Specifies the season this recommendation applies to, if seasonal.';
         }
-        field(17; RecommendationType; Option)
+        field(17; RecommendationType; Enum "Recommendation Type")
         {
             Caption = 'Recommendation Type';
-            OptionMembers = " ",Add,Remove,Replace,Seasonal;
-            OptionCaption = ' ,Add,Remove,Replace,Seasonal';
             ToolTip = 'Specifies the type of recommendation (Add, Remove, Replace, or Seasonal rotation).';
         }
         field(18; ReplaceItemNo.; Code[20])

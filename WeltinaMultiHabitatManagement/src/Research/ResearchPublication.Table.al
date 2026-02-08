@@ -44,11 +44,9 @@ table 58010 ResearchPublication
             Caption = 'Expected Publication Date';
             ToolTip = 'Specifies the expected publication date if not yet published.';
         }
-        field(30; Status; Option)
+        field(30; Status; Enum PublicationStatus)
         {
             Caption = 'Status';
-            OptionMembers = " ",Draft,Submitted,"Under Review",Accepted,Published,Rejected;
-            OptionCaption = ' ,Draft,Submitted,Under Review,Accepted,Published,Rejected';
             ToolTip = 'Specifies the publication status.';
         }
         field(40; Abstract; Text[250])

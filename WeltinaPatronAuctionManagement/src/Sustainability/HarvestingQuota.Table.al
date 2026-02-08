@@ -87,14 +87,12 @@ table 57010 HarvestingQuota
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(12; ConservationPriority; Option)
+        field(12; ConservationPriority; Enum ConservationPriority)
         {
             Caption = 'Conservation Priority';
             ToolTip = 'Specifies the conservation priority level of this species.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = ' ',Low,Moderate,High,Critical,Endangered;
-            OptionCaption = ' ,Low,Moderate,High,Critical,Endangered';
         }
         field(13; "Prohibited"; Boolean)
         {

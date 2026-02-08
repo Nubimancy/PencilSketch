@@ -39,7 +39,7 @@ codeunit 57030 PatronImpactCalculator
 
         // Count conservation programs
         ConservationSponsorship.SetRange("Patron No.", PatronNo);
-        ConservationSponsorship.SetRange(Status, ConservationSponsorship.Status::Active);
+        ConservationSponsorship.SetRange(Status, SponsorshipStatus::Active);
         ProgramCount := ConservationSponsorship.Count();
 
         // Create impact report
@@ -72,12 +72,12 @@ codeunit 57030 PatronImpactCalculator
     begin
         // Base score from active pledges
         PatronagePledge.SetRange("Patron No.", PatronNo);
-        PatronagePledge.SetRange(Status, PatronagePledge.Status::Active);
+        PatronagePledge.SetRange(Status, PledgeStatus::Active);
         Score += PatronagePledge.Count() * 10;
 
         // Bonus for sponsorships
         ConservationSponsorship.SetRange("Patron No.", PatronNo);
-        ConservationSponsorship.SetRange(Status, ConservationSponsorship.Status::Active);
+        ConservationSponsorship.SetRange(Status, SponsorshipStatus::Active);
         Score += ConservationSponsorship.Count() * 20;
 
         // Cap at 100

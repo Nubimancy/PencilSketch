@@ -34,14 +34,12 @@ tableextension 64002 LocationExt extends Location
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(64004; PTEHubType; Option)
+        field(64004; PTEHubType; Enum HubType)
         {
             Caption = 'Hub Type';
             ToolTip = 'Specifies the type of hub for distribution.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ","Maritime","Diplomatic","Commercial","Industrial","Magical";
-            OptionCaption = ' ,Maritime,Diplomatic,Commercial,Industrial,Magical';
         }
     }
 }

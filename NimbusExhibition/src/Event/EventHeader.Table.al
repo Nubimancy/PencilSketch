@@ -30,13 +30,11 @@ table 82010 EventHeader
             ToolTip = 'Specifies the current status of the event.';
             DataClassification = CustomerContent;
         }
-        field(4; EventType; Option)
+        field(4; EventType; Enum ExhibitionEventType)
         {
             Caption = 'Event Type';
             ToolTip = 'Specifies the type of event.';
             DataClassification = CustomerContent;
-            OptionMembers = " ",Tournament,Exhibition,Educational,Conservation,Auction;
-            OptionCaption = ' ,Tournament,Exhibition,Educational,Conservation,Auction';
         }
         field(5; CityCode; Code[20])
         {

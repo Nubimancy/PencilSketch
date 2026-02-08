@@ -53,13 +53,11 @@ table 82041 ProgramEnrollment
             ToolTip = 'Specifies the date when the participant enrolled in the session.';
             DataClassification = CustomerContent;
         }
-        field(40; Status; Option)
+        field(40; Status; Enum ProgramEnrollmentStatus)
         {
             Caption = 'Status';
             ToolTip = 'Specifies the enrollment status (Enrolled, Attended, Completed, or Withdrawn).';
             DataClassification = CustomerContent;
-            OptionMembers = " ",Enrolled,Attended,Completed,Withdrawn;
-            OptionCaption = ' ,Enrolled,Attended,Completed,Withdrawn';
         }
         field(50; CompletionScore; Decimal)
         {

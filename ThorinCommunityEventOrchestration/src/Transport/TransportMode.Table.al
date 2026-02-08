@@ -83,14 +83,12 @@ table 64000 TransportMode
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(31; SecurityLevel; Option)
+        field(31; SecurityLevel; Enum "Transport Security Level")
         {
             Caption = 'Security Level';
             ToolTip = 'Specifies the security level of this transport mode.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ","Low","Medium","High","Very High";
-            OptionCaption = ' ,Low,Medium,High,Very High';
         }
     }
 

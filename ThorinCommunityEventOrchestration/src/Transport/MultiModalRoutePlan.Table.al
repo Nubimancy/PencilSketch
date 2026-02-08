@@ -102,14 +102,12 @@ table 64001 MultiModalRoutePlan
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(31; CurrentWeatherStatus; Option)
+        field(31; CurrentWeatherStatus; Enum WeatherStatus)
         {
             Caption = 'Current Weather Status';
             ToolTip = 'Specifies the current weather status for this route.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ","Clear","Moderate","Severe","Impassable";
-            OptionCaption = ' ,Clear,Moderate,Severe,Impassable';
         }
         field(40; LastUpdated; DateTime)
         {

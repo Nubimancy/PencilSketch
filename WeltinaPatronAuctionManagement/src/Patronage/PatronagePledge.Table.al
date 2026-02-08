@@ -62,14 +62,12 @@ table 57001 PatronagePledge
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(8; InstallmentFrequency; Option)
+        field(8; InstallmentFrequency; Enum InstallmentFrequency)
         {
             Caption = 'Installment Frequency';
             ToolTip = 'Specifies how often installment payments are expected.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = ' ',Monthly,Quarterly,Annually,'One-Time';
-            OptionCaption = ' ,Monthly,Quarterly,Annually,One-Time';
         }
         field(9; NextPaymentDueDate; Date)
         {
@@ -86,14 +84,12 @@ table 57001 PatronagePledge
             DataClassification = CustomerContent;
             TableRelation = "Patronage Tier".Code;
         }
-        field(11; "Status"; Option)
+        field(11; "Status"; Enum PledgeStatus)
         {
             Caption = 'Status';
             ToolTip = 'Specifies the current status of the pledge.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = Active,Fulfilled,Cancelled,Overdue;
-            OptionCaption = 'Active,Fulfilled,Cancelled,Overdue';
         }
         field(12; RenewalDate; Date)
         {

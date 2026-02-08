@@ -48,14 +48,12 @@ tableextension 55101 CitySportsBroadcastExt extends City
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(55006; PTEPreferredBroadcastChannel; Option)
+        field(55006; PTEPreferredBroadcastChannel; Enum "Preferred Broadcast Channel")
         {
             Caption = 'Preferred Broadcast Channel';
             ToolTip = 'Specifies the preferred broadcast channel for this city.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = " ","Scroll Network","Magical Communication","Tavern Announcement","Portal Broadcast";
-            OptionCaption = ' ,Scroll Network,Magical Communication,Tavern Announcement,Portal Broadcast';
         }
     }
 }
