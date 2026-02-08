@@ -173,7 +173,7 @@ For more details on the development approach and hero contexts, see:
 - [.nubimancy/README.md](.nubimancy/README.md) - Detailed development guidelines
 
 For the complete architecture specification with technical details:
-- [ArchitecturePlanning.md](../Nubi-Knowledge/ArchitecturePlanning.md) - Master architecture document
+- [ArchitecturePlanning.md](https://github.com/Nubimancy/Knowledge/blob/main/ArchitecturePlanning.md) - Master architecture document
 
 ---
 

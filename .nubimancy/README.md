@@ -85,7 +85,7 @@ This directory contains development guidelines, coding standards, and architectu
 ---
 
 ## 🚀 **Getting Started**
-1. Review the [ArchitecturePlanning.md](../Nubi-Knowledge/ArchitecturePlanning.md) for context
+1. Review the [ArchitecturePlanning.md](https://github.com/Nubimancy/Knowledge/blob/main/ArchitecturePlanning.md) for context
 2. Check object ID ranges for your target application
 3. Follow naming conventions and business context guidelines
 4. Implement with proper testing and documentation

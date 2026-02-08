@@ -4,14 +4,14 @@
 ---
 
 ## 🎯 **Primary Mission**
-Build the complete 38-application Nubimancy magical business ecosystem following the architecture defined in [ArchitecturePlanning.md](../Nubi-Knowledge/ArchitecturePlanning.md).
+Build the complete 38-application Nubimancy magical business ecosystem following the architecture defined in [ArchitecturePlanning.md](https://github.com/Nubimancy/Knowledge/blob/main/ArchitecturePlanning.md).
 
 ---
 
 ## 📚 **Core References**
 
 ### **🏗️ Architecture Foundation**
-- **Master Plan**: [ArchitecturePlanning.md](../Nubi-Knowledge/ArchitecturePlanning.md)
+- **Master Plan**: [ArchitecturePlanning.md](https://github.com/Nubimancy/Knowledge/blob/main/ArchitecturePlanning.md)
 - **Object ID Allocation**: Strictly follow the defined ranges (50k-99k for PTEs)
 - **Hero Business Contexts**: Bran, Rini, Weltina, Delyra, Thorin
 
