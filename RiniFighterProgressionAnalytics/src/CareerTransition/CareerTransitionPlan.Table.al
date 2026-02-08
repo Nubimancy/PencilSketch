@@ -74,10 +74,10 @@ table 54006 CareerTransitionPlan
             DecimalPlaces = 2;
             ToolTip = 'Specifies the transferable skills component of the readiness score.';
         }
-        field(30; TargetRole; Text[100])
+        field(30; TargetRole; Enum PostCareerRole)
         {
             Caption = 'Target Role';
-            ToolTip = 'Specifies the target career role (e.g., Trainer, Guard, Arena Staff).';
+            ToolTip = 'Specifies the target post-career role (Instructor, Coach, Scout, etc.).';
         }
         field(31; TargetRoleSkillsGap; Text[250])
         {

@@ -54,10 +54,10 @@ table 54005 MentorshipAssignment
             Caption = 'Is Active';
             ToolTip = 'Specifies whether this mentorship is currently active.';
         }
-        field(20; CombatStyleFocus; Text[100])
+        field(20; CombatStyleFocus; Enum CombatStyleFocus)
         {
             Caption = 'Combat Style Focus';
-            ToolTip = 'Specifies the combat style focus of this mentorship.';
+            ToolTip = 'Specifies the combat style focus of this mentorship (Close Combat, Grappling, etc.).';
         }
         field(21; Specialization; Text[100])
         {
