@@ -13,15 +13,15 @@ enum 52007 ComplianceDocumentType
     {
         Caption = ' ';
     }
-    value(1; "Sales Order")
+    value(1; SalesOrder)
     {
         Caption = 'Sales Order';
     }
-    value(2; "Transfer Order")
+    value(2; TransferOrder)
     {
         Caption = 'Transfer Order';
     }
-    value(3; "Purchase Order")
+    value(3; PurchaseOrder)
     {
         Caption = 'Purchase Order';
     }

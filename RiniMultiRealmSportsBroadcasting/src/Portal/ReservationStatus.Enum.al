@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Portal;
+namespace Nubimancy.SportsBroadcasting.Portal;
 
 enum 55023 ReservationStatus
 {
@@ -17,7 +17,7 @@ enum 55023 ReservationStatus
     {
         Caption = 'Confirmed';
     }
-    value(3; "In Progress")
+    value(3; InProgress)
     {
         Caption = 'In Progress';
     }

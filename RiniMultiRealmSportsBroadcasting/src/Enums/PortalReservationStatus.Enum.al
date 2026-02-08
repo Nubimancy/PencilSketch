@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Enums;
+namespace Nubimancy.SportsBroadcasting.Enums;
 
 enum 55054 PortalReservationStatus
 {
@@ -29,7 +29,7 @@ enum 55054 PortalReservationStatus
     {
         Caption = 'Cancelled';
     }
-    value(6; "No Show")
+    value(6; NoShow)
     {
         Caption = 'No Show';
     }

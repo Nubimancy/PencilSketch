@@ -17,7 +17,7 @@ enum 52001 OpportunityStatus
     {
         Caption = 'Evaluating';
     }
-    value(3; "In Progress")
+    value(3; InProgress)
     {
         Caption = 'In Progress';
     }

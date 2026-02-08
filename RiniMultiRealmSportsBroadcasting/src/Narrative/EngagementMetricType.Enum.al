@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Narrative;
+namespace Nubimancy.SportsBroadcasting.Narrative;
 
 enum 55032 EngagementMetricType
 {
@@ -9,27 +9,27 @@ enum 55032 EngagementMetricType
     {
         Caption = ' ';
     }
-    value(1; "Event Attendance")
+    value(1; EventAttendance)
     {
         Caption = 'Event Attendance';
     }
-    value(2; "Broadcast Viewership")
+    value(2; BroadcastViewership)
     {
         Caption = 'Broadcast Viewership';
     }
-    value(3; "Tavern Watch Party")
+    value(3; TavernWatchParty)
     {
         Caption = 'Tavern Watch Party';
     }
-    value(4; "Social Engagement")
+    value(4; SocialEngagement)
     {
         Caption = 'Social Engagement';
     }
-    value(5; "Merchandise Sales")
+    value(5; MerchandiseSales)
     {
         Caption = 'Merchandise Sales';
     }
-    value(6; "Season Ticket Renewals")
+    value(6; SeasonTicketRenewals)
     {
         Caption = 'Season Ticket Renewals';
     }

@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Portal;
+namespace Nubimancy.SportsBroadcasting.Portal;
 
 enum 55020 PortalSpecialization
 {
@@ -9,23 +9,23 @@ enum 55020 PortalSpecialization
     {
         Caption = ' ';
     }
-    value(1; "Short Distance")
+    value(1; ShortDistance)
     {
         Caption = 'Short Distance';
     }
-    value(2; "Long Distance")
+    value(2; LongDistance)
     {
         Caption = 'Long Distance';
     }
-    value(3; "Mountain Terrain")
+    value(3; MountainTerrain)
     {
         Caption = 'Mountain Terrain';
     }
-    value(4; "Mass Transport")
+    value(4; MassTransport)
     {
         Caption = 'Mass Transport';
     }
-    value(5; "Precision Targeting")
+    value(5; PrecisionTargeting)
     {
         Caption = 'Precision Targeting';
     }

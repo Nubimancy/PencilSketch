@@ -25,7 +25,7 @@ enum 60005 RefreshScheduleStatus
     /// <summary>
     /// Entry is in progress.
     /// </summary>
-    value(2; "In Progress")
+    value(2; InProgress)
     {
         Caption = 'In Progress';
     }

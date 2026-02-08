@@ -9,11 +9,11 @@ enum 52004 CostComponentType
     {
         Caption = ' ';
     }
-    value(1; "Base Shipping")
+    value(1; BaseShipping)
     {
         Caption = 'Base Shipping';
     }
-    value(2; "Captain Pay")
+    value(2; CaptainPay)
     {
         Caption = 'Captain Pay';
     }
@@ -21,15 +21,15 @@ enum 52004 CostComponentType
     {
         Caption = 'Preservation';
     }
-    value(4; "Portal Fee")
+    value(4; PortalFee)
     {
         Caption = 'Portal Fee';
     }
-    value(5; "Hazard Premium")
+    value(5; HazardPremium)
     {
         Caption = 'Hazard Premium';
     }
-    value(6; "Customs Fee")
+    value(6; CustomsFee)
     {
         Caption = 'Customs Fee';
     }

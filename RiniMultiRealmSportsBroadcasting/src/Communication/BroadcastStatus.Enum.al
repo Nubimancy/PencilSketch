@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Communication;
+namespace Nubimancy.SportsBroadcasting.Communication;
 
 enum 55003 BroadcastStatus
 {
@@ -9,7 +9,7 @@ enum 55003 BroadcastStatus
     {
         Caption = 'Draft';
     }
-    value(1; "Ready to Send")
+    value(1; ReadyToSend)
     {
         Caption = 'Ready to Send';
     }
@@ -21,7 +21,7 @@ enum 55003 BroadcastStatus
     {
         Caption = 'Sent';
     }
-    value(4; "Partially Delivered")
+    value(4; PartiallyDelivered)
     {
         Caption = 'Partially Delivered';
     }

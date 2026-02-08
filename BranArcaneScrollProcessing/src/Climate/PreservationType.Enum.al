@@ -25,11 +25,11 @@ enum 51001 PreservationType
     {
         Caption = 'Volcanic';
     }
-    value(5; "Arcane Seal")
+    value(5; ArcaneSeal)
     {
         Caption = 'Arcane Seal';
     }
-    value(6; "Dark Storage")
+    value(6; DarkStorage)
     {
         Caption = 'Dark Storage';
     }

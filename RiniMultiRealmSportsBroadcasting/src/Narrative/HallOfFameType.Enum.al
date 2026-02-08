@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Narrative;
+namespace Nubimancy.SportsBroadcasting.Narrative;
 
 enum 55033 HallofFameType
 {
@@ -9,23 +9,23 @@ enum 55033 HallofFameType
     {
         Caption = ' ';
     }
-    value(1; "Fighter Legend")
+    value(1; FighterLegend)
     {
         Caption = 'Fighter Legend';
     }
-    value(2; "Legendary Match")
+    value(2; LegendaryMatch)
     {
         Caption = 'Legendary Match';
     }
-    value(3; "Championship Record")
+    value(3; ChampionshipRecord)
     {
         Caption = 'Championship Record';
     }
-    value(4; "Historic Moment")
+    value(4; HistoricMoment)
     {
         Caption = 'Historic Moment';
     }
-    value(5; "Arena Achievement")
+    value(5; ArenaAchievement)
     {
         Caption = 'Arena Achievement';
     }

@@ -18,28 +18,28 @@ enum 59004 QualityTestType
     /// <summary>
     /// Test of dimension-specific functionality.
     /// </summary>
-    value(1; "Dimension Function")
+    value(1; DimensionFunction)
     {
         Caption = 'Dimension Function';
     }
     /// <summary>
     /// Test of real-world functionality.
     /// </summary>
-    value(2; "Real World Function")
+    value(2; RealWorldFunction)
     {
         Caption = 'Real World Function';
     }
     /// <summary>
     /// Test of temporal aging characteristics.
     /// </summary>
-    value(3; "Temporal Aging")
+    value(3; TemporalAging)
     {
         Caption = 'Temporal Aging';
     }
     /// <summary>
     /// Test of cross-dimensional stability and function.
     /// </summary>
-    value(4; "Cross-Dimensional")
+    value(4; CrossDimensional)
     {
         Caption = 'Cross-Dimensional';
     }

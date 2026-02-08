@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Enums;
+namespace Nubimancy.SportsBroadcasting.Enums;
 
 enum 55056 NarrativeType
 {
@@ -13,27 +13,27 @@ enum 55056 NarrativeType
     {
         Caption = 'Rivalry';
     }
-    value(2; "Championship Race")
+    value(2; ChampionshipRace)
     {
         Caption = 'Championship Race';
     }
-    value(3; "Underdog Story")
+    value(3; UnderdogStory)
     {
         Caption = 'Underdog Story';
     }
-    value(4; "Career Milestone")
+    value(4; CareerMilestone)
     {
         Caption = 'Career Milestone';
     }
-    value(5; "Comeback Story")
+    value(5; ComebackStory)
     {
         Caption = 'Comeback Story';
     }
-    value(6; "Hall of Fame")
+    value(6; HallOfFame)
     {
         Caption = 'Hall of Fame';
     }
-    value(7; "Elemental Clash")
+    value(7; ElementalClash)
     {
         Caption = 'Elemental Clash';
     }

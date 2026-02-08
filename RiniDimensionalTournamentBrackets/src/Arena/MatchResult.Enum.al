@@ -21,7 +21,7 @@ enum 53001 MatchResult
     {
         Caption = 'Draw';
     }
-    value(4; "No Contest")
+    value(4; NoContest)
     {
         Caption = 'No Contest';
     }

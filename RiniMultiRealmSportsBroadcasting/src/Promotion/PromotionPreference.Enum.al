@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Promotion;
+namespace Nubimancy.SportsBroadcasting.Promotion;
 
 enum 55015 PromotionPreference
 {
@@ -9,23 +9,23 @@ enum 55015 PromotionPreference
     {
         Caption = ' ';
     }
-    value(1; "Bold & Competitive")
+    value(1; Bold&Competitive)
     {
         Caption = 'Bold & Competitive';
     }
-    value(2; "Honor & Tradition")
+    value(2; Honor&Tradition)
     {
         Caption = 'Honor & Tradition';
     }
-    value(3; "Scholarly & Analytical")
+    value(3; Scholarly&Analytical)
     {
         Caption = 'Scholarly & Analytical';
     }
-    value(4; "Festive & Community")
+    value(4; Festive&Community)
     {
         Caption = 'Festive & Community';
     }
-    value(5; "Reserved & Respectful")
+    value(5; Reserved&Respectful)
     {
         Caption = 'Reserved & Respectful';
     }

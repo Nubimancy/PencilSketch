@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Communication;
+namespace Nubimancy.SportsBroadcasting.Communication;
 
 enum 55002 BroadcastChannel
 {
@@ -9,23 +9,23 @@ enum 55002 BroadcastChannel
     {
         Caption = ' ';
     }
-    value(1; "Scroll Network")
+    value(1; ScrollNetwork)
     {
         Caption = 'Scroll Network';
     }
-    value(2; "Magical Communication")
+    value(2; MagicalCommunication)
     {
         Caption = 'Magical Communication';
     }
-    value(3; "Tavern Announcements")
+    value(3; TavernAnnouncements)
     {
         Caption = 'Tavern Announcements';
     }
-    value(4; "Public Crier")
+    value(4; PublicCrier)
     {
         Caption = 'Public Crier';
     }
-    value(5; "Crystal Broadcasting")
+    value(5; CrystalBroadcasting)
     {
         Caption = 'Crystal Broadcasting';
     }

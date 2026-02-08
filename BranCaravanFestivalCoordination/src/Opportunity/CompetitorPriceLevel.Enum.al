@@ -13,7 +13,7 @@ enum 52006 CompetitorPriceLevel
     {
         Caption = ' ';
     }
-    value(1; "Below Average")
+    value(1; BelowAverage)
     {
         Caption = 'Below Average';
     }
@@ -21,7 +21,7 @@ enum 52006 CompetitorPriceLevel
     {
         Caption = 'Average';
     }
-    value(3; "Above Average")
+    value(3; AboveAverage)
     {
         Caption = 'Above Average';
     }

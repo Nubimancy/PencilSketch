@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Portal;
+namespace Nubimancy.SportsBroadcasting.Portal;
 
 enum 55022 AttendeeType
 {
@@ -21,15 +21,15 @@ enum 55022 AttendeeType
     {
         Caption = 'VIP';
     }
-    value(4; "Tier 1 Spectators")
+    value(4; Tier1Spectators)
     {
         Caption = 'Tier 1 Spectators';
     }
-    value(5; "Tier 2 Spectators")
+    value(5; Tier2Spectators)
     {
         Caption = 'Tier 2 Spectators';
     }
-    value(6; "Tier 3 Spectators")
+    value(6; Tier3Spectators)
     {
         Caption = 'Tier 3 Spectators';
     }

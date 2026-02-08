@@ -18,21 +18,21 @@ enum 60004 RefreshOrderStatus
     /// <summary>
     /// Order is in progress.
     /// </summary>
-    value(1; "In Progress")
+    value(1; InProgress)
     {
         Caption = 'In Progress';
     }
     /// <summary>
     /// Order is pending approval.
     /// </summary>
-    value(2; "Pending Approval")
+    value(2; PendingApproval)
     {
         Caption = 'Pending Approval';
     }
     /// <summary>
     /// Order is on hold.
     /// </summary>
-    value(3; "On Hold")
+    value(3; OnHold)
     {
         Caption = 'On Hold';
     }

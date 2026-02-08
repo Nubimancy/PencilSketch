@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Communication;
+namespace Nubimancy.SportsBroadcasting.Communication;
 
 enum 55005 DeliveryStatus
 {
@@ -9,7 +9,7 @@ enum 55005 DeliveryStatus
     {
         Caption = 'Pending';
     }
-    value(1; "In Transit")
+    value(1; InTransit)
     {
         Caption = 'In Transit';
     }

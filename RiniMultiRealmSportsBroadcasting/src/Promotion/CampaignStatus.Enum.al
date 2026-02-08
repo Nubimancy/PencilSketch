@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Promotion;
+namespace Nubimancy.SportsBroadcasting.Promotion;
 
 enum 55011 CampaignStatus
 {
@@ -9,7 +9,7 @@ enum 55011 CampaignStatus
     {
         Caption = 'Draft';
     }
-    value(1; "Pending Validation")
+    value(1; PendingValidation)
     {
         Caption = 'Pending Validation';
     }

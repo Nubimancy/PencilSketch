@@ -17,7 +17,7 @@ enum 51006 ScrollOrderStatus
     {
         Caption = 'Authenticated';
     }
-    value(3; "Pending Manual Review")
+    value(3; PendingManualReview)
     {
         Caption = 'Pending Manual Review';
     }

@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Portal;
+namespace Nubimancy.SportsBroadcasting.Portal;
 
 enum 55021 ServiceStatus
 {
@@ -13,7 +13,7 @@ enum 55021 ServiceStatus
     {
         Caption = 'Active';
     }
-    value(2; "Fully Booked")
+    value(2; FullyBooked)
     {
         Caption = 'Fully Booked';
     }

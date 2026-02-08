@@ -9,7 +9,7 @@ enum 52000 MarketDemandLevel
     {
         Caption = ' ';
     }
-    value(1; "Very Low")
+    value(1; VeryLow)
     {
         Caption = 'Very Low';
     }

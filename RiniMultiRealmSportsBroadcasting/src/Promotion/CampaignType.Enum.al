@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Promotion;
+namespace Nubimancy.SportsBroadcasting.Promotion;
 
 enum 55010 CampaignType
 {
@@ -9,31 +9,31 @@ enum 55010 CampaignType
     {
         Caption = ' ';
     }
-    value(1; "Season Ticket")
+    value(1; SeasonTicket)
     {
         Caption = 'Season Ticket';
     }
-    value(2; "Event Promotion")
+    value(2; EventPromotion)
     {
         Caption = 'Event Promotion';
     }
-    value(3; "Peak Championship")
+    value(3; PeakChampionship)
     {
         Caption = 'Peak Championship';
     }
-    value(4; "Rivalry Spotlight")
+    value(4; RivalrySpotlight)
     {
         Caption = 'Rivalry Spotlight';
     }
-    value(5; "Fighter Feature")
+    value(5; FighterFeature)
     {
         Caption = 'Fighter Feature';
     }
-    value(6; "Loyalty Program")
+    value(6; LoyaltyProgram)
     {
         Caption = 'Loyalty Program';
     }
-    value(7; "Tavern Watch Party")
+    value(7; TavernWatchParty)
     {
         Caption = 'Tavern Watch Party';
     }

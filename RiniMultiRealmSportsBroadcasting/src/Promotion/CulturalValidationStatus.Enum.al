@@ -1,11 +1,11 @@
-﻿namespace Nubimancy.SportsBroadcasting.Promotion;
+namespace Nubimancy.SportsBroadcasting.Promotion;
 
 enum 55012 CulturalValidationStatus
 {
     Extensible = true;
     Caption = 'Cultural Validation Status';
 
-    value(0; "Not Validated")
+    value(0; NotValidated)
     {
         Caption = 'Not Validated';
     }
@@ -13,7 +13,7 @@ enum 55012 CulturalValidationStatus
     {
         Caption = 'Passed';
     }
-    value(2; "Passed with Warnings")
+    value(2; PassedWithWarnings)
     {
         Caption = 'Passed with Warnings';
     }
@@ -21,7 +21,7 @@ enum 55012 CulturalValidationStatus
     {
         Caption = 'Failed';
     }
-    value(4; "Requires City-Specific Content")
+    value(4; RequiresCitySpecificContent)
     {
         Caption = 'Requires City-Specific Content';
     }

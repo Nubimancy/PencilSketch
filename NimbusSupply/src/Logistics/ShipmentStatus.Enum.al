@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.Supply.Logistics;
+namespace Nubimancy.Supply.Logistics;
 
 enum 81003 ShipmentStatus
 {
@@ -9,7 +9,7 @@ enum 81003 ShipmentStatus
     {
         Caption = 'Planned';
     }
-    value(1; "In Transit")
+    value(1; InTransit)
     {
         Caption = 'In Transit';
     }

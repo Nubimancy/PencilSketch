@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Enums;
+namespace Nubimancy.SportsBroadcasting.Enums;
 
 enum 55055 AttendeeTier
 {
@@ -21,15 +21,15 @@ enum 55055 AttendeeTier
     {
         Caption = 'VIP';
     }
-    value(4; "Season Ticket Holder")
+    value(4; SeasonTicketHolder)
     {
         Caption = 'Season Ticket Holder';
     }
-    value(5; "Loyalty Member")
+    value(5; LoyaltyMember)
     {
         Caption = 'Loyalty Member';
     }
-    value(6; "General Public")
+    value(6; GeneralPublic)
     {
         Caption = 'General Public';
     }

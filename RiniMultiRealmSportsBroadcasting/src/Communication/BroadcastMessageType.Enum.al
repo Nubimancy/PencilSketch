@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Communication;
+namespace Nubimancy.SportsBroadcasting.Communication;
 
 enum 55000 BroadcastMessageType
 {
@@ -9,39 +9,39 @@ enum 55000 BroadcastMessageType
     {
         Caption = ' ';
     }
-    value(1; "Match Result")
+    value(1; MatchResult)
     {
         Caption = 'Match Result';
     }
-    value(2; "Ranking Update")
+    value(2; RankingUpdate)
     {
         Caption = 'Ranking Update';
     }
-    value(3; "Season Standings")
+    value(3; SeasonStandings)
     {
         Caption = 'Season Standings';
     }
-    value(4; "Schedule Change")
+    value(4; ScheduleChange)
     {
         Caption = 'Schedule Change';
     }
-    value(5; "Emergency Communication")
+    value(5; EmergencyCommunication)
     {
         Caption = 'Emergency Communication';
     }
-    value(6; "Fighter News")
+    value(6; FighterNews)
     {
         Caption = 'Fighter News';
     }
-    value(7; "Qualification Announcement")
+    value(7; QualificationAnnouncement)
     {
         Caption = 'Qualification Announcement';
     }
-    value(8; "Career Milestone")
+    value(8; CareerMilestone)
     {
         Caption = 'Career Milestone';
     }
-    value(9; "General Announcement")
+    value(9; GeneralAnnouncement)
     {
         Caption = 'General Announcement';
     }

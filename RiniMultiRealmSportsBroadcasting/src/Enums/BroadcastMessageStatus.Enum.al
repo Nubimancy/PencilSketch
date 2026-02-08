@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Enums;
+namespace Nubimancy.SportsBroadcasting.Enums;
 
 enum 55050 BroadcastMessageStatus
 {
@@ -17,7 +17,7 @@ enum 55050 BroadcastMessageStatus
     {
         Caption = 'Queued';
     }
-    value(3; "In Transit")
+    value(3; InTransit)
     {
         Caption = 'In Transit';
     }

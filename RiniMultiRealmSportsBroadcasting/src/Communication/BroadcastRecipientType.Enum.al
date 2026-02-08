@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Communication;
+namespace Nubimancy.SportsBroadcasting.Communication;
 
 enum 55004 BroadcastRecipientType
 {
@@ -13,19 +13,19 @@ enum 55004 BroadcastRecipientType
     {
         Caption = 'City';
     }
-    value(2; "Tavern Hub")
+    value(2; TavernHub)
     {
         Caption = 'Tavern Hub';
     }
-    value(3; "Specific Contact")
+    value(3; SpecificContact)
     {
         Caption = 'Specific Contact';
     }
-    value(4; "All Cities")
+    value(4; AllCities)
     {
         Caption = 'All Cities';
     }
-    value(5; "All Taverns")
+    value(5; AllTaverns)
     {
         Caption = 'All Taverns';
     }

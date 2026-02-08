@@ -9,15 +9,15 @@ enum 52003 OpportunityType
     {
         Caption = ' ';
     }
-    value(1; "Price Arbitrage")
+    value(1; PriceArbitrage)
     {
         Caption = 'Price Arbitrage';
     }
-    value(2; "Unmet Demand")
+    value(2; UnmetDemand)
     {
         Caption = 'Unmet Demand';
     }
-    value(3; "Market Entry")
+    value(3; MarketEntry)
     {
         Caption = 'Market Entry';
     }

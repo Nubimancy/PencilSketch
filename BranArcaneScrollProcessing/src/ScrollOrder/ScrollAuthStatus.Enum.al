@@ -17,7 +17,7 @@ enum 51005 ScrollAuth.Status
     {
         Caption = 'Unauthenticated';
     }
-    value(3; "Pending Manual Review")
+    value(3; PendingManualReview)
     {
         Caption = 'Pending Manual Review';
     }

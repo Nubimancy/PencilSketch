@@ -13,11 +13,11 @@ enum 51007 ScryingUpdateStatus
     {
         Caption = 'Pending';
     }
-    value(2; "Auto-Approved")
+    value(2; AutoApproved)
     {
         Caption = 'Auto-Approved';
     }
-    value(3; "Manual Review")
+    value(3; ManualReview)
     {
         Caption = 'Manual Review';
     }

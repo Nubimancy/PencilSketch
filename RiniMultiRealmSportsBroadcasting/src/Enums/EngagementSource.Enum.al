@@ -1,4 +1,4 @@
-﻿namespace Nubimancy.SportsBroadcasting.Enums;
+namespace Nubimancy.SportsBroadcasting.Enums;
 
 enum 55057 EngagementSource
 {
@@ -9,23 +9,23 @@ enum 55057 EngagementSource
     {
         Caption = ' ';
     }
-    value(1; "Arena Attendance")
+    value(1; ArenaAttendance)
     {
         Caption = 'Arena Attendance';
     }
-    value(2; "Tavern Watch Party")
+    value(2; TavernWatchParty)
     {
         Caption = 'Tavern Watch Party';
     }
-    value(3; "Scroll Network")
+    value(3; ScrollNetwork)
     {
         Caption = 'Scroll Network';
     }
-    value(4; "Broadcast Reach")
+    value(4; BroadcastReach)
     {
         Caption = 'Broadcast Reach';
     }
-    value(5; "Loyalty Redemption")
+    value(5; LoyaltyRedemption)
     {
         Caption = 'Loyalty Redemption';
     }

@@ -32,7 +32,7 @@ enum 60006 MaterialReadiness
     /// <summary>
     /// Materials are not available.
     /// </summary>
-    value(3; "Not Available")
+    value(3; NotAvailable)
     {
         Caption = 'Not Available';
     }
