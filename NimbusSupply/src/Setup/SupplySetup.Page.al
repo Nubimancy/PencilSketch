@@ -12,6 +12,8 @@ page 81000 SupplySetup
     UsageCategory = Administration;
     SourceTable = SupplySetup;
     Caption = 'Supply Setup';
+    AboutTitle = 'About Supply Setup';
+    AboutText = 'Configure system-wide settings for Nimbus Supply module. Enable or disable features like route planning and logistics tracking, and set default values for routes and transport modes.';
     InsertAllowed = false;
     DeleteAllowed = false;
 

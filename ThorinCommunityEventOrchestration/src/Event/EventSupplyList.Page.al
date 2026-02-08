@@ -6,6 +6,8 @@ page 64021 "Event Supply List"
 {
     Caption = 'Event Supply Contracts';
     PageType = List;
+    AboutTitle = 'About Event Supply Contracts';
+    AboutText = 'View and manage ale supply contracts for community events. Track contract status, event details, barrel volumes, and profitability across Thorin''s event supply operations.';
     SourceTable = "Event Supply Contract";
     ApplicationArea = All;
     UsageCategory = Lists;

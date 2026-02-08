@@ -6,6 +6,8 @@ page 80040 "Business Impact Alerts"
     Caption = 'Business Impact Alerts';
     Editable = false;
     PageType = List;
+    AboutTitle = 'About Business Impact Alerts';
+    AboutText = 'View and manage business impact alerts based on lunar cycles. Use filters to find alerts by date, impact type, or severity. Acknowledge alerts and generate new alerts for current lunar conditions.';
     SourceTable = "Business Impact Alert";
     SourceTableView = sorting("Alert Date") order(descending);
     UsageCategory = Lists;

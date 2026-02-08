@@ -9,6 +9,8 @@ page 60041 "Service Contract Enchant List"
     CardPageId = "Service Contract Management";
     Editable = false;
     PageType = List;
+    AboutTitle = 'Manage enchantment refresh contracts';
+    AboutText = 'Track service contracts for enchantment refresh services, including refresh frequency, material inclusion, and scheduled maintenance cycles for enchanted items.';
     SourceTable = "Service Contract Header";
     UsageCategory = Lists;
 

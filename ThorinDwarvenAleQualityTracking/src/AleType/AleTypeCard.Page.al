@@ -5,6 +5,8 @@ page 62045 "Ale Type Card"
     ApplicationArea = All;
     Caption = 'Ale Type Card';
     PageType = Card;
+    AboutTitle = 'About Ale Type';
+    AboutText = 'Manage ale type details including brewing style, preservation requirements, optimal serving temperature, shelf life, seasonal availability, and lunar cycle dependencies for quality management.';
     SourceTable = "Ale Type Profile";
 
     layout

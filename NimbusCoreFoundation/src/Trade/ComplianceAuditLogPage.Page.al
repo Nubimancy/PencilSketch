@@ -6,6 +6,8 @@ page 80033 "Compliance Audit Log Page"
     Caption = 'Compliance Audit Log';
     Editable = false;
     PageType = List;
+    AboutTitle = 'About Compliance Audit Log';
+    AboutText = 'View compliance audit history for trade restrictions. Use filters to find validation results by date, document type, realm, item category, or restriction type. Track compliance validation outcomes.';
     SourceTable = "Compliance Audit Log";
     UsageCategory = History;
 

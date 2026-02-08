@@ -5,6 +5,8 @@ page 63010 "Partnership Tier Setup"
     ApplicationArea = All;
     Caption = 'Partnership Tier Setup';
     PageType = List;
+    AboutTitle = 'About Partnership Tiers';
+    AboutText = 'Configure partnership tier criteria including barrel volume thresholds, payment requirements, satisfaction ratings, delivery priority, discounts, and exclusive benefits for tavern network management.';
     SourceTable = "Partnership Tier";
     UsageCategory = Administration;
 

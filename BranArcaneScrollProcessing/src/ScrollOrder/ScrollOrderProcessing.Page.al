@@ -4,6 +4,8 @@ page 51006 "Scroll Order Processing"
 {
     Caption = 'Scroll Order Processing';
     PageType = List;
+    AboutTitle = 'About Scroll Order Processing';
+    AboutText = 'Process incoming scroll orders with authentication status verification. Manually authenticate, process orders into sales orders, or reject unauthenticated scroll transmissions.';
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "Scroll Order";

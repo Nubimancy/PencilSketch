@@ -5,6 +5,8 @@ page 54003 "Injury Medical Management"
     ApplicationArea = All;
     Caption = 'Injury & Medical Management';
     PageType = List;
+    AboutTitle = 'Monitor Fighter Injuries and Recovery';
+    AboutText = 'Track injury records, severity levels, recovery timelines, pattern alerts, and healer treatment for fighter health management across tournament competitions.';
     SourceTable = "Injury Record";
     UsageCategory = Lists;
 

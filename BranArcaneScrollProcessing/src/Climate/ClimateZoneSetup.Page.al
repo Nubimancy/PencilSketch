@@ -4,6 +4,8 @@ page 51000 "Climate Zone Setup"
 {
     Caption = 'Climate Zone Setup';
     PageType = List;
+    AboutTitle = 'About Climate Zones';
+    AboutText = 'Configure climate zones with temperature ranges, humidity levels, magical interference, default preservation types, and degradation rate modifiers for scroll preservation management.';
     ApplicationArea = All;
     UsageCategory = Administration;
     SourceTable = "Climate Zone";

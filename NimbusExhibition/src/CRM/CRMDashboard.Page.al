@@ -9,6 +9,8 @@ page 82060 "CRM Dashboard"
     ApplicationArea = All;
     Caption = 'CRM Dashboard';
     PageType = Card;
+    AboutTitle = 'About CRM Dashboard';
+    AboutText = 'View customer relationship metrics and patron classifications. Monitor contact counts by tier, event metrics, and active registrations. Use actions to recalculate tiers and generate patron reports.';
 
     layout
     {

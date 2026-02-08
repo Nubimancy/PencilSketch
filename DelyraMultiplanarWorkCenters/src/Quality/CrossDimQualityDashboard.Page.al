@@ -8,6 +8,8 @@ page 59005 "Cross-Dim. Quality Dashboard"
     ApplicationArea = All;
     UsageCategory = Lists;
     Editable = false;
+    AboutTitle = 'Monitor dimensional quality testing';
+    AboutText = 'Track quality tests for items produced in dimensional work centers. Monitor temporal test results, quality drift percentages, certification stamps, and ensure dimensional stability compliance.';
 
     layout
     {

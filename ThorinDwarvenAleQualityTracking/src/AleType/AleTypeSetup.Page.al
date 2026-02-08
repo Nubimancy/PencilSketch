@@ -5,6 +5,8 @@ page 62044 "Ale Type Setup"
     ApplicationArea = All;
     Caption = 'Ale Type Setup';
     PageType = List;
+    AboutTitle = 'About Ale Type Setup';
+    AboutText = 'Configure ale type profiles with brewing styles, preservation requirements, optimal delivery windows, degradation factors, and seasonal availability for quality tracking across Thorin ale operations.';
     SourceTable = "Ale Type Profile";
     UsageCategory = Administration;
     CardPageId = "Ale Type Card";

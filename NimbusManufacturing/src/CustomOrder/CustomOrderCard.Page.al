@@ -4,6 +4,8 @@ page 83041 "Custom Order Card"
 {
     Caption = 'Custom Order Card';
     PageType = Card;
+    AboutTitle = 'About Custom Order';
+    AboutText = 'View and edit detailed information for a custom order. Manage order details, specifications, pricing, deposits, approvals, and production orders. Navigate related records using the navigation pane.';
     SourceTable = "Custom Order";
     ApplicationArea = All;
 

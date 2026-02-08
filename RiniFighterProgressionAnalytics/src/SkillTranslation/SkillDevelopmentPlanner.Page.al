@@ -5,6 +5,8 @@ page 54002 "Skill Development Planner"
     ApplicationArea = All;
     Caption = 'Skill Development Planner';
     PageType = List;
+    AboutTitle = 'Assess and Develop Fighter Skills';
+    AboutText = 'Analyze fighter skill portfolios, cultural style classifications, arena compatibility, technique effectiveness, and identify training gaps for skill translation across combat environments.';
     SourceTable = "Skill Assessment";
     UsageCategory = Lists;
 

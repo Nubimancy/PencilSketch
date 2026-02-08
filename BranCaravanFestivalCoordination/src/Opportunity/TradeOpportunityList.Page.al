@@ -7,6 +7,8 @@ page 52030 "Trade Opportunity List"
     ApplicationArea = All;
     Caption = 'Trade Opportunities';
     PageType = List;
+    AboutTitle = 'About Trade Opportunities';
+    AboutText = 'Identify and track trade opportunities between cities with price differentials, estimated profits, source and target markets, and opportunity status for festival caravan optimization.';
     SourceTable = "Trade Opportunity";
     UsageCategory = Lists;
     CardPageId = "Trade Opportunity Card";

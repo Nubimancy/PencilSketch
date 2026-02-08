@@ -4,6 +4,8 @@ page 51002 "Scrying Update Management"
 {
     Caption = 'Scrying Update Management';
     PageType = List;
+    AboutTitle = 'About Scrying Update Management';
+    AboutText = 'Manage scrying inventory updates with discrepancy analysis and visual indicators. Approve and apply updates, reject inaccuracies, or check for overdue scrying schedules.';
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "Scrying Update Log";

@@ -4,6 +4,8 @@ page 57040 "Impact Report Generator"
 {
     Caption = 'Impact Report Generator';
     PageType = List;
+    AboutTitle = 'About Impact Reports';
+    AboutText = 'Generate impact reports for patrons showing their funding contributions, conservation programs supported, species populations impacted, and named program references. Demonstrates tangible conservation outcomes from patron support.';
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "Impact Report";

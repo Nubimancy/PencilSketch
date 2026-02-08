@@ -7,6 +7,8 @@ page 52010 "Cultural Compliance Monitor"
     ApplicationArea = All;
     Caption = 'Cultural Compliance Monitor';
     PageType = List;
+    AboutTitle = 'About Cultural Compliance';
+    AboutText = 'Monitor cultural compliance checks for trade documents. Track compliance status, evaluated rules, realms, cities, items, and reasons to ensure cultural trade restrictions are honored.';
     SourceTable = "Compliance Check Log";
     UsageCategory = Lists;
     Editable = false;

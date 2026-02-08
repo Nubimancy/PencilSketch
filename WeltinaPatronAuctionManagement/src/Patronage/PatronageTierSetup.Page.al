@@ -4,6 +4,8 @@ page 57000 "Patronage Tier Setup"
 {
     Caption = 'Patronage Tier Setup';
     PageType = List;
+    AboutTitle = 'About Patronage Tiers';
+    AboutText = 'Configure patronage levels with funding thresholds, benefits descriptions, and recognition levels. Define tier privileges including exclusive tour access, research briefings, and named program eligibility to incentivize conservation support.';
     ApplicationArea = All;
     UsageCategory = Administration;
     SourceTable = "Patronage Tier";

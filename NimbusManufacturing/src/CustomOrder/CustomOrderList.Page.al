@@ -4,6 +4,8 @@ page 83040 "Custom Order List"
 {
     Caption = 'Custom Orders';
     PageType = List;
+    AboutTitle = 'About Custom Orders';
+    AboutText = 'View and manage custom orders. Use filters to find orders by customer, status, approval status, or delivery date. Submit orders for approval and create production orders. Drill down for details.';
     SourceTable = "Custom Order";
     ApplicationArea = All;
     UsageCategory = Lists;

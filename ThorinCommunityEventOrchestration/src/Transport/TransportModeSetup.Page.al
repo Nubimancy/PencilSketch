@@ -6,6 +6,8 @@ page 64000 "Transport Mode Setup"
 {
     Caption = 'Transport Mode Setup';
     PageType = List;
+    AboutTitle = 'About Transport Modes';
+    AboutText = 'Configure transport modes for ale delivery including cost per mile, capacity, preservation capability, and weather dependencies. Supports multi-modal route planning for optimal event supply logistics.';
     SourceTable = TransportMode;
     ApplicationArea = All;
     UsageCategory = Lists;

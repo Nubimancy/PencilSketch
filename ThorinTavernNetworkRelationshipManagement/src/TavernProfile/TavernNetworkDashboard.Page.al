@@ -5,6 +5,8 @@ page 63004 "Tavern Network Dashboard"
     ApplicationArea = All;
     Caption = 'Tavern Network Dashboard';
     PageType = List;
+    AboutTitle = 'About Tavern Network Dashboard';
+    AboutText = 'Monitor tavern network performance with visual indicators for partnership levels. Track satisfaction ratings, barrel volumes, delivery dates, and clientele demographics across all taverns.';
     SourceTable = Customer;
     SourceTableView = where("Is Tavern" = const(true));
     UsageCategory = ReportsAndAnalysis;

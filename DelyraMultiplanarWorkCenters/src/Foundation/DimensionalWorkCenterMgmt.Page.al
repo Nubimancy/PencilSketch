@@ -8,6 +8,8 @@ page 59000 "Dimensional Work Center Mgmt."
     ApplicationArea = All;
     UsageCategory = Lists;
     CardPageId = "Dimensional Work Center Card";
+    AboutTitle = 'Oversee dimensional work centers';
+    AboutText = 'View and manage all dimensional work centers, monitor time acceleration ratios, track operational status, and schedule temporal anchor safety checks for pocket dimension production facilities.';
 
     layout
     {

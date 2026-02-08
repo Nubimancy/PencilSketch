@@ -13,6 +13,8 @@ page 50001 "Route Planning Workspace"
     ApplicationArea = All;
     Caption = 'Route Planning Workspace';
     PageType = Document;
+    AboutTitle = 'About Mystical Route Planning';
+    AboutText = 'Design mystical routes with difficulty visualization, geographic challenge analysis, and lunar cycle warnings. Calculate routes, compare portal vs land options, and optimize for scroll delivery.';
     SourceTable = "Route Header";
     UsageCategory = Tasks;
 

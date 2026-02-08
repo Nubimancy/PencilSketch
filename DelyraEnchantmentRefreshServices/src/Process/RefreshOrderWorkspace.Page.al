@@ -7,6 +7,8 @@ page 60010 "Refresh Order Workspace"
     ApplicationArea = All;
     Caption = 'Refresh Order Workspace';
     PageType = Card;
+    AboutTitle = 'Execute enchantment refresh processes';
+    AboutText = 'Workspace for executing enchantment refresh orders. Manage process steps, track degradation levels, calculate pricing, and monitor effectiveness restoration from initial assessment through completion.';
     SourceTable = "Refresh Order";
 
     layout

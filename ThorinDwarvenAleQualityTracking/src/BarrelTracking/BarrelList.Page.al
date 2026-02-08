@@ -5,6 +5,8 @@ page 62040 "Barrel List"
     ApplicationArea = All;
     Caption = 'Barrel List';
     PageType = List;
+    AboutTitle = 'About Barrel Assets';
+    AboutText = 'View barrel fleet inventory with current status, location, preservation effectiveness, enchantment type, and re-enchantment schedules for ale quality management.';
     SourceTable = "Barrel Asset";
     CardPageId = "Barrel Lifecycle Card";
     UsageCategory = Lists;

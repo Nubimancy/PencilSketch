@@ -6,6 +6,8 @@ page 53010 "Tournament Planning Workspace"
 {
     Caption = 'Tournament Planning Workspace';
     PageType = List;
+    AboutTitle = 'Browse Tournament Templates';
+    AboutText = 'View and manage tournament templates including bracket formats, arena assignments, and seasonal configurations for cross-realm competitions.';
     SourceTable = "Tournament Template";
     ApplicationArea = All;
     UsageCategory = Lists;

@@ -8,6 +8,8 @@ page 60030 "Material Potency Dashboard"
     Caption = 'Material Potency Dashboard';
     Editable = false;
     PageType = List;
+    AboutTitle = 'Track material potency status';
+    AboutText = 'Monitor material potency levels, harvest dates, expiry dates, and dimensional stability for enchantment refresh materials. Track inventory availability and identify materials nearing expiry for timely use.';
     SourceTable = "Material Potency Record";
     SourceTableView = sorting("Potency Status", "Expiry Date");
     UsageCategory = Lists;

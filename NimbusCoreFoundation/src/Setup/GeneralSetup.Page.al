@@ -7,6 +7,8 @@ page 80000 "General Setup"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;
+    AboutTitle = 'About Nubimancy General Setup';
+    AboutText = 'Configure system-wide settings for Nubimancy Core Foundation. Manage default values, enable or disable features like trade compliance and lunar cycle alerts, and configure general behavior.';
     SourceTable = "General Setup";
     UsageCategory = Administration;
 

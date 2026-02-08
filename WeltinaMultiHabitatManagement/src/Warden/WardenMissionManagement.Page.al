@@ -5,6 +5,8 @@ page 58008 "Warden Mission Management"
     ApplicationArea = All;
     Caption = 'Warden Mission Management';
     PageType = List;
+    AboutTitle = 'About Warden Missions';
+    AboutText = 'Coordinate warden missions for resource collection and territory management. Track mission status, assigned wardens, collection targets, compliance validation, and ethical compliance scores to ensure sustainable practices.';
     SourceTable = "Warden Mission";
     UsageCategory = Lists;
 

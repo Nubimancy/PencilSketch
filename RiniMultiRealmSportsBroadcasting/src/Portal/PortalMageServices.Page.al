@@ -4,6 +4,8 @@ page 55021 "Portal Mage Services"
 {
     Caption = 'Portal Mage Services';
     PageType = List;
+    AboutTitle = 'Browse Available Portal Transportation Providers';
+    AboutText = 'View portal mage service providers with capacity, costs, reliability ratings, Peak championship approval status, and specialization for coordinating event transportation.';
     SourceTable = "Portal Mage Service";
     ApplicationArea = All;
     UsageCategory = Lists;

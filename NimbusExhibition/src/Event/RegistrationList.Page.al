@@ -5,6 +5,8 @@ page 82012 "Registration List"
     ApplicationArea = All;
     Caption = 'Registration List';
     PageType = List;
+    AboutTitle = 'About Event Registrations';
+    AboutText = 'View and manage event registrations. Use filters to find registrations by event, participant, status, or date. Confirm registrations or add participants to waitlists as needed.';
     SourceTable = "Registration Entry";
     UsageCategory = Lists;
 

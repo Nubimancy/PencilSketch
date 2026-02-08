@@ -5,6 +5,8 @@ page 52001 "Market Analysis Card"
     ApplicationArea = All;
     Caption = 'Market Analysis Card';
     PageType = Card;
+    AboutTitle = 'About Market Analysis Details';
+    AboutText = 'View detailed market analysis for city and category combinations. Analyze demand scores, supply levels, pricing ranges, competitor counts, and market saturation for trade planning.';
     SourceTable = "City Market Analysis";
 
     layout

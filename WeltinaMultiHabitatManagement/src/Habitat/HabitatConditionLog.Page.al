@@ -5,6 +5,8 @@ page 58003 "Habitat Condition Log"
     ApplicationArea = All;
     Caption = 'Habitat Condition Log';
     PageType = List;
+    AboutTitle = 'About Habitat Conditions';
+    AboutText = 'Monitor environmental condition readings for habitats including temperature and humidity measurements, deviation alerts, and alert descriptions. Ensures habitats maintain appropriate environmental parameters for resident creatures.';
     SourceTable = "Habitat Condition Log";
     Editable = false;
 

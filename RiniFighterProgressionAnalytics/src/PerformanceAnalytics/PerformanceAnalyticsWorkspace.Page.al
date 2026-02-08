@@ -5,6 +5,8 @@ page 54001 "Perf. Analytics Workspace"
     ApplicationArea = All;
     Caption = 'Performance Analytics Workspace';
     PageType = List;
+    AboutTitle = 'Analyze Cross-Arena Fighter Performance';
+    AboutText = 'View normalized performance scores adjusted for arena difficulty, opponent strength, technique effectiveness, and peer comparison analytics across multiple combat environments.';
     SourceTable = "Performance Metric";
     UsageCategory = Lists;
     Editable = false;

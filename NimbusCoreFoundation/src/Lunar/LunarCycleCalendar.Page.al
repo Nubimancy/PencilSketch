@@ -6,6 +6,8 @@ page 80041 "Lunar Cycle Calendar"
     Caption = 'Lunar Cycle Calendar';
     Editable = false;
     PageType = List;
+    AboutTitle = 'About Lunar Cycle Calendar';
+    AboutText = 'View lunar cycle information across dates and moon types. Use filters to find specific phases, dates, or illumination levels to plan business activities around lunar cycles.';
     SourceTable = "Moon Phase";
     SourceTableView = sorting("Date", "Moon Type");
     UsageCategory = Lists;

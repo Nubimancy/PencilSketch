@@ -5,6 +5,8 @@ page 56000 "Species Profile Setup"
     ApplicationArea = All;
     Caption = 'Species Profile Setup';
     PageType = Card;
+    AboutTitle = 'About Species Profiles';
+    AboutText = 'Configure comprehensive species information including conservation status, environmental requirements, biological characteristics, breeding parameters, and lunar sensitivity. Essential foundation for proper creature care and habitat management.';
     SourceTable = "Species Profile";
     UsageCategory = Administration;
 

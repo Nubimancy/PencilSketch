@@ -4,6 +4,8 @@ page 57031 "Component Provenance Viewer"
 {
     Caption = 'Component Provenance Viewer';
     PageType = List;
+    AboutTitle = 'About Component Provenance';
+    AboutText = 'View complete provenance history for auctioned components including source creature, collection details, origin region, conservation status, sustainability certification, transfer information, and authentication references for transparency and compliance.';
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "Component Provenance";

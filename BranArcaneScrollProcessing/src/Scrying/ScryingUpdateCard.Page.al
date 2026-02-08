@@ -4,6 +4,8 @@ page 51003 "Scrying Update Card"
 {
     Caption = 'Scrying Update Card';
     PageType = Card;
+    AboutTitle = 'About Scrying Update';
+    AboutText = 'Review scrying inventory updates with system quantity comparisons, scried quantities, discrepancies, accuracy ratings, and adjustment posting status for inventory verification.';
     ApplicationArea = All;
     SourceTable = "Scrying Update Log";
 

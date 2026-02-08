@@ -5,6 +5,8 @@ page 80034 "Hero Ethical Restrictions"
     ApplicationArea = All;
     Caption = 'Hero Ethical Restrictions';
     PageType = List;
+    AboutTitle = 'About Hero Ethical Restrictions';
+    AboutText = 'View and manage ethical restrictions by hero. Use filters to find restrictions for specific heroes or item categories and understand the ethical rationale behind each restriction.';
     SourceTable = "Hero Ethical Restriction";
     UsageCategory = Lists;
 

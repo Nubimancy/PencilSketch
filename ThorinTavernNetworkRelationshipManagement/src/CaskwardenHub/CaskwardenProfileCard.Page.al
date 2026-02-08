@@ -5,6 +5,8 @@ page 63031 "Caskwarden Profile Card"
     ApplicationArea = All;
     Caption = 'Caskwarden Profile Card';
     PageType = Card;
+    AboutTitle = 'About Caskwarden Profile';
+    AboutText = 'Manage Caskwarden details including hub location, territory description, taverns managed, performance ratings, overall scores, and review history for territory management.';
     SourceTable = Resource;
     SourceTableView = where("Is Caskwarden" = const(true));
 

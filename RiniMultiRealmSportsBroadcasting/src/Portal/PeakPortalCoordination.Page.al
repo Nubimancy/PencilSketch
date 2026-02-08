@@ -4,6 +4,8 @@ page 55020 "Peak Portal Coordination"
 {
     Caption = 'Peak Portal Coordination';
     PageType = Document;
+    AboutTitle = 'Coordinate Portal Transportation Services';
+    AboutText = 'Manage portal mage reservations, optimize capacity allocation, track costs, and coordinate backup services for spectator and attendee transportation to arena events.';
     SourceTable = "Portal Reservation";
     ApplicationArea = All;
     UsageCategory = Tasks;

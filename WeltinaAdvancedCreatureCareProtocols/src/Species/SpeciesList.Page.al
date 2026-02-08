@@ -5,6 +5,8 @@ page 56001 "Species List"
     ApplicationArea = All;
     Caption = 'Species List';
     PageType = List;
+    AboutTitle = 'About Species';
+    AboutText = 'Browse all species profiles with key information including conservation priority, endangered status, diet type, and average lifespan. Select a species to view detailed profile settings.';
     SourceTable = "Species Profile";
     UsageCategory = Lists;
     CardPageId = "Species Profile Setup";

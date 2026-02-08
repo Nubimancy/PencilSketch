@@ -4,6 +4,8 @@ page 55032 "Season Narrative Card"
 {
     Caption = 'Season Narrative';
     PageType = Card;
+    AboutTitle = 'Define Season Storyline Details';
+    AboutText = 'Create detailed narrative profiles with fighter participants, storyline tags, full story content, match statistics, fan engagement tracking, and promotional priority for broadcasting.';
     SourceTable = "Season Narrative";
     ApplicationArea = All;
 

@@ -7,6 +7,8 @@ page 56004 "Creature List"
     ApplicationArea = All;
     Caption = 'Creature List';
     PageType = List;
+    AboutTitle = 'About Creatures';
+    AboutText = 'View all creatures with current health status, lifecycle stage, behavioral state, and breeding eligibility. Each creature is tracked as a resource with species-specific care requirements and conservation priorities.';
     SourceTable = Resource;
     UsageCategory = Lists;
     CardPageId = "Creature Profile Card";

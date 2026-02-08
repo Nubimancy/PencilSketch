@@ -10,6 +10,8 @@ page 81010 RouteList
 {
     Caption = 'Routes';
     PageType = List;
+    AboutTitle = 'About Routes';
+    AboutText = 'View and manage supply routes between locations. Use filters to find routes by origin, destination, difficulty, transport mode, or seasonal availability and drill down for details.';
     SourceTable = RouteHeader;
     CardPageId = RouteCard;
     ApplicationArea = All;

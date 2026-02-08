@@ -8,6 +8,8 @@ page 60040 "Service Contract Management"
     ApplicationArea = All;
     Caption = 'Service Contract Management';
     PageType = Card;
+    AboutTitle = 'Manage enchantment service agreements';
+    AboutText = 'Manage service contract details for enchantment refresh services, including refresh frequency, material inclusion, priority levels, and quality guarantees. Activate, renew, or suspend contracts and generate refresh schedules.';
     SourceTable = "Service Contract Header";
 
     var

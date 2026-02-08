@@ -11,6 +11,8 @@ page 50004 "Shipment Tracking Portal"
     ApplicationArea = All;
     Caption = 'Shipment Tracking Portal';
     PageType = Card;
+    AboutTitle = 'About Shipment Tracking';
+    AboutText = 'Customer-facing tracking portal showing shipment progress with tracking events, current location, estimated arrival times, and visual status indicators for scroll deliveries.';
     SourceTable = "Transfer Header";
     UsageCategory = Tasks;
     Editable = false;

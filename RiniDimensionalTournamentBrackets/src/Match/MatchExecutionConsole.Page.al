@@ -6,6 +6,8 @@ page 53020 "Match Execution Console"
 {
     Caption = 'Match Execution Console';
     PageType = Document;
+    AboutTitle = 'Record Match Results and Environmental Conditions';
+    AboutText = 'Use this console to document match outcomes, fighter performance, environmental severity levels, and arena-specific conditions for tournament brackets.';
     SourceTable = "Match Record";
     ApplicationArea = All;
     UsageCategory = Tasks;

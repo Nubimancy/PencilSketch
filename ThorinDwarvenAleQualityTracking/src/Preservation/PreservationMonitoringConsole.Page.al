@@ -7,6 +7,8 @@ page 62043 "Preservation Monitor Console"
     ApplicationArea = All;
     Caption = 'Preservation Monitoring Console';
     PageType = List;
+    AboutTitle = 'About Preservation Monitoring';
+    AboutText = 'Monitor barrel preservation effectiveness with visual status indicators. Track enchantment types, preservation levels, measurement dates, and re-enchantment schedules for ale quality maintenance.';
     SourceTable = "Barrel Asset";
     UsageCategory = Lists;
     Editable = false;

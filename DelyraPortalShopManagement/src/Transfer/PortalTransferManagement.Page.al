@@ -8,6 +8,8 @@ page 61004 "Portal Transfer Management"
     PageType = Card;
     ApplicationArea = All;
     SourceTable = "Portal Transfer Order";
+    AboutTitle = 'Execute portal gateway transfers';
+    AboutText = 'Manage individual portal transfer orders through the gateway network. Schedule transfers, configure routing through connected gateways, calculate costs, and execute multi-leg transfers between shop locations.';
 
     layout
     {

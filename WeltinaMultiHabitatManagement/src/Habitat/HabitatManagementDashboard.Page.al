@@ -5,6 +5,8 @@ page 58000 "Habitat Management Dashboard"
     ApplicationArea = All;
     Caption = 'Habitat Management Dashboard';
     PageType = List;
+    AboutTitle = 'About Habitat Management';
+    AboutText = 'Centralized dashboard for managing habitats including capacity tracking, creature assignments, climate zones, and maintenance schedules. Monitor environmental conditions and optimize space utilization across all habitat facilities.';
     SourceTable = "Habitat Profile";
     UsageCategory = Lists;
     CardPageId = "Habitat Configuration Setup";

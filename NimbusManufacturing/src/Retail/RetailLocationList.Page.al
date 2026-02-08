@@ -4,6 +4,8 @@ page 83060 "Retail Location List"
 {
     Caption = 'Retail Location Profiles';
     PageType = List;
+    AboutTitle = 'About Retail Location Profiles';
+    AboutText = 'View and manage retail location profiles. Use filters to find locations by demand pattern, city, or active status. Analyze demand and suggest inventory transfers. Drill down for details.';
     SourceTable = "Retail Location Profile";
     ApplicationArea = All;
     UsageCategory = Lists;

@@ -7,6 +7,8 @@ page 59003 "Temporal Production Scheduler"
     SourceTable = "Temporal Schedule";
     ApplicationArea = All;
     UsageCategory = Lists;
+    AboutTitle = 'Schedule temporal production';
+    AboutText = 'Schedule production orders across dimensional work centers with time acceleration. Calculate dimension days required, real-world time equivalents, manage staff rotations, and track completion status.';
 
     layout
     {

@@ -7,6 +7,8 @@ page 56007 "Breeding Program Management"
     ApplicationArea = All;
     Caption = 'Breeding Program Management';
     PageType = List;
+    AboutTitle = 'About Breeding Programs';
+    AboutText = 'Manage breeding records for conservation efforts, including pairing validation, genetic diversity tracking, medical clearances, and hatch date calculations. Ensures responsible breeding practices aligned with species conservation priorities.';
     SourceTable = "Breeding Record";
     UsageCategory = Tasks;
 

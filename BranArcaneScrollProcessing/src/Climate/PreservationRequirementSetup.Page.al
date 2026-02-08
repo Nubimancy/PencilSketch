@@ -4,6 +4,8 @@ page 51001 "Preservation Requirement Setup"
 {
     Caption = 'Preservation Requirement Setup';
     PageType = List;
+    AboutTitle = 'About Preservation Requirements';
+    AboutText = 'Configure preservation requirements for scroll items by climate zone. Define preservation types, compatibility, degradation rates, renewal thresholds, and material costs.';
     ApplicationArea = All;
     UsageCategory = Administration;
     SourceTable = "Preservation Requirement";

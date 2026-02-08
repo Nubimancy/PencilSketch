@@ -4,6 +4,8 @@ page 53012 "Arena Rule Set Setup"
 {
     Caption = 'Arena Rule Set Setup';
     PageType = List;
+    AboutTitle = 'Define Arena-Specific Rules';
+    AboutText = 'Configure combat rules, restricted techniques, modifier values, and enforcement levels for different arena types and environmental conditions.';
     SourceTable = "Arena Rule Set";
     ApplicationArea = All;
     UsageCategory = Administration;

@@ -5,6 +5,8 @@ page 58004 "Habitat Creature Assignments"
     ApplicationArea = All;
     Caption = 'Habitat Creature Assignments';
     PageType = List;
+    AboutTitle = 'About Creature Assignments';
+    AboutText = 'Track which creatures are assigned to which habitats, including assignment dates, space requirements, and compatibility validations. Ensures appropriate habitat matching based on species needs and multi-species compatibility.';
     SourceTable = "Habitat Creature Assignment";
 
     layout

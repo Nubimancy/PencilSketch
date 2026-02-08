@@ -9,6 +9,8 @@ page 60050 "Refresh Scheduling Calendar"
     Caption = 'Refresh Scheduling Calendar';
     Editable = true;
     PageType = List;
+    AboutTitle = 'Schedule enchantment refreshes';
+    AboutText = 'Plan and schedule enchantment refresh services from service contracts. Monitor material readiness, predicted degradation levels, and create refresh orders from scheduled entries.';
     SourceTable = "Refresh Schedule Entry";
     SourceTableView = sorting("Scheduled Date", Status);
     UsageCategory = Lists;

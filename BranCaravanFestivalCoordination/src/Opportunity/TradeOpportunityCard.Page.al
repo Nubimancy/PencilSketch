@@ -7,6 +7,8 @@ page 52031 "Trade Opportunity Card"
     ApplicationArea = All;
     Caption = 'Trade Opportunity Card';
     PageType = Card;
+    AboutTitle = 'About Trade Opportunity Details';
+    AboutText = 'Evaluate trade opportunities with source and target cities, pricing differentials, estimated revenue and profit, demand levels, recommended routes, and actionable recommendations.';
     SourceTable = "Trade Opportunity";
 
     layout

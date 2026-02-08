@@ -4,6 +4,8 @@ page 63005 "Tavern Feedback Card"
 {
     Caption = 'Tavern Feedback';
     PageType = Card;
+    AboutTitle = 'About Tavern Feedback Details';
+    AboutText = 'Manage tavern feedback details including quality, delivery, and selection ratings, detailed comments, related orders and batches, and issue resolution tracking.';
     SourceTable = "Tavern Feedback";
     ApplicationArea = All;
 

@@ -4,6 +4,8 @@ page 51008 "Scroll Sender Registry"
 {
     Caption = 'Scroll Sender Registry';
     PageType = List;
+    AboutTitle = 'About Scroll Sender Registry';
+    AboutText = 'Manage registered scroll senders with authentication keys, linked customers, realm information, and scroll reception statistics for secure order processing.';
     ApplicationArea = All;
     UsageCategory = Administration;
     SourceTable = "Scroll Sender";

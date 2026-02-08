@@ -5,6 +5,8 @@ page 80032 "Restriction Profile List"
     ApplicationArea = All;
     Caption = 'Restriction Profiles';
     PageType = List;
+    AboutTitle = 'About Restriction Profiles';
+    AboutText = 'View and manage restriction profiles. Use filters to find profiles and view the number of active restrictions associated with each profile.';
     SourceTable = "Restriction Profile";
     UsageCategory = Lists;
 

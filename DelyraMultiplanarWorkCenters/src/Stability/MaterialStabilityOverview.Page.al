@@ -9,6 +9,8 @@ page 59006 "Material Stability Overview"
     SourceTable = "Material Stability Record";
     ApplicationArea = All;
     UsageCategory = Lists;
+    AboutTitle = 'Monitor material dimensional stability';
+    AboutText = 'Track material stability ratings in dimensional work centers. Monitor aging rate factors, dimension days exposure, degradation detection, and quality impact from temporal acceleration on materials.';
 
     layout
     {

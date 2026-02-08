@@ -5,6 +5,8 @@ page 63041 "Courier List"
     ApplicationArea = All;
     Caption = 'Courier List';
     PageType = List;
+    AboutTitle = 'About Alebound Couriers';
+    AboutText = 'View Alebound Courier fleet with territories, certification levels, on-time delivery rates, and tavern coverage for ale delivery operations.';
     SourceTable = Resource;
     SourceTableView = where("Is Alebound Courier" = const(true));
     UsageCategory = Lists;

@@ -9,6 +9,8 @@ page 81002 RouteDifficultyCard
     ApplicationArea = All;
     SourceTable = RouteDifficulty;
     Caption = 'Route Difficulty Card';
+    AboutTitle = 'About Route Difficulty';
+    AboutText = 'View and edit detailed information for a route difficulty level. Configure difficulty settings and impact factors including cost multipliers, speed factors, and safety ratings.';
 
     layout
     {

@@ -5,6 +5,8 @@ page 62047 "Batch Quality Tracker"
     ApplicationArea = All;
     Caption = 'Batch Quality Tracker';
     PageType = List;
+    AboutTitle = 'About Batch Quality Tracking';
+    AboutText = 'Track quality measurements for ale batches at checkpoints. Monitor taste profile, purity scores, potency ratings, preservation status, and overall quality grades across brewery vendors.';
     SourceTable = "Batch Quality Record";
     UsageCategory = Lists;
     Editable = false;

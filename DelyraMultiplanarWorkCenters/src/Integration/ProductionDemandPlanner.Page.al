@@ -10,6 +10,8 @@ page 59007 "Production Demand Planner"
     SourceTable = "Temporal Schedule";
     ApplicationArea = All;
     UsageCategory = Lists;
+    AboutTitle = 'Plan dimensional production schedules';
+    AboutText = 'Plan production orders across dimensional work centers, optimize time acceleration for rush orders, and schedule finished goods transfers from pocket dimensions to shop locations.';
 
     layout
     {

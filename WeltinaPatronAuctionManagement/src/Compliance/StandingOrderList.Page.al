@@ -4,6 +4,8 @@ page 57050 "Standing Order List"
 {
     Caption = 'Standing Order List';
     PageType = List;
+    AboutTitle = 'About Standing Orders';
+    AboutText = 'Manage recurring component orders from institutional buyers, including quantity tracking, delivery schedules, compliance verification, and ethical restriction checks. Ensures sustainable and compliant ongoing trade relationships.';
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "Standing Order";

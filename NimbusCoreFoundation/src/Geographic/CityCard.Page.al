@@ -5,6 +5,8 @@ page 80002 "City Card"
     ApplicationArea = All;
     Caption = 'City Card';
     PageType = Card;
+    AboutTitle = 'About City';
+    AboutText = 'View and edit detailed information for a city. Configure general settings, climate and geography, trade hub status, and specializations. Navigate related records using the navigation pane.';
     SourceTable = City;
 
     layout

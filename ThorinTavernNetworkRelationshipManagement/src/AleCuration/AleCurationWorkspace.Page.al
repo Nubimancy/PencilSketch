@@ -5,6 +5,8 @@ page 63020 "Ale Curation Workspace"
     ApplicationArea = All;
     Caption = 'Ale Curation Workspace';
     PageType = List;
+    AboutTitle = 'About Ale Curation';
+    AboutText = 'Review and approve ale curation recommendations for taverns. Evaluate cultural alignment scores, projected sales velocity, confidence scores, and seasonal considerations for tavern network optimization.';
     SourceTable = "Ale Curation Recommendation";
     UsageCategory = Tasks;
 

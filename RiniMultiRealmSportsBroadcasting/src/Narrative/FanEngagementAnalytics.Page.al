@@ -4,6 +4,8 @@ page 55033 "Fan Engagement Analytics"
 {
     Caption = 'Fan Engagement Analytics';
     PageType = List;
+    AboutTitle = 'Analyze Fan Attendance and Engagement';
+    AboutText = 'Track attendance counts, engagement percentages, trending scores, and Peak championship metrics to measure fan interest and optimize promotional strategies across arenas.';
     SourceTable = "Fan Engagement Metric";
     ApplicationArea = All;
     UsageCategory = Tasks;

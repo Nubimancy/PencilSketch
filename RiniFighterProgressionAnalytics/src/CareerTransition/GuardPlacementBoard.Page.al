@@ -5,6 +5,8 @@ page 54007 "Guard Placement Board"
     ApplicationArea = All;
     Caption = 'Guard Placement Board';
     PageType = List;
+    AboutTitle = 'Match Fighters to Post-Career Opportunities';
+    AboutText = 'Browse available guard, trainer, and escort positions for career-transitioning fighters. Match fighter skills to opportunity requirements including route difficulty and climate adaptation.';
     SourceTable = "Placement Opportunity";
     UsageCategory = Lists;
 

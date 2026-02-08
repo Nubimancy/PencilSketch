@@ -7,6 +7,8 @@ page 80001 "City List"
     CardPageId = "City Card";
     Editable = false;
     PageType = List;
+    AboutTitle = 'About Cities';
+    AboutText = 'View and manage cities across realms. Use filters to find cities by realm, climate zone, trade hub status, or portal gateway infrastructure and drill down for details.';
     SourceTable = City;
     UsageCategory = Lists;
 

@@ -7,6 +7,8 @@ page 80010 "Guild List"
     CardPageId = "Guild Card";
     Editable = false;
     PageType = List;
+    AboutTitle = 'About Guilds';
+    AboutText = 'View and manage guilds across realms. Use filters to find guilds by type, city, status, or member count and drill down for detailed information.';
     SourceTable = Guild;
     UsageCategory = Lists;
 

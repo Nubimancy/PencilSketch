@@ -4,6 +4,8 @@ page 55010 "Promotional Campaign Workspace"
 {
     Caption = 'Promotional Campaign Workspace';
     PageType = Document;
+    AboutTitle = 'Create and Manage Promotional Campaigns';
+    AboutText = 'Design multi-city promotional campaigns with cultural validation, tavern network distribution, and content targeting for tournament events and fighter narratives.';
     SourceTable = "Promotional Campaign";
     ApplicationArea = All;
     UsageCategory = Tasks;

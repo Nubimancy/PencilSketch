@@ -4,6 +4,8 @@ page 51007 "Scroll Order Card"
 {
     Caption = 'Scroll Order Card';
     PageType = Card;
+    AboutTitle = 'About Scroll Order';
+    AboutText = 'Process arcane scroll orders received via magical transmission. Authenticate sender signatures, verify item availability, link to sales orders, and manage scroll content and responses.';
     ApplicationArea = All;
     SourceTable = "Scroll Order";
 

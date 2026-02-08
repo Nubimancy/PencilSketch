@@ -4,6 +4,8 @@ page 63004 "Tavern Feedback List"
 {
     Caption = 'Tavern Feedback';
     PageType = List;
+    AboutTitle = 'About Tavern Feedback';
+    AboutText = 'View tavern feedback with quality ratings, delivery ratings, selection ratings, comments, and issue resolution status for tavern network relationship management.';
     SourceTable = "Tavern Feedback";
     ApplicationArea = All;
     UsageCategory = Lists;

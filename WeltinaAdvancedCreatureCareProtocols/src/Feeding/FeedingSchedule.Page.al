@@ -7,6 +7,8 @@ page 56008 "Feeding Schedule"
     ApplicationArea = All;
     Caption = 'Feeding Schedule';
     PageType = List;
+    AboutTitle = 'About Feeding Records';
+    AboutText = 'Track daily feeding schedules including meal times, food items, quantities, consumption status, and supplements. Monitor health-adjusted feeding plans across different lifecycle stages to ensure optimal nutrition.';
     SourceTable = "Feeding Record";
     UsageCategory = Tasks;
 

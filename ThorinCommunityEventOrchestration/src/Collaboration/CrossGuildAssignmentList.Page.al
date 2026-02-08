@@ -6,6 +6,8 @@ page 64013 "Cross-Guild Assignment List"
 {
     Caption = 'Cross-Guild Assignments';
     PageType = List;
+    AboutTitle = 'About Cross-Guild Assignments';
+    AboutText = 'Track guild member assignments for shared convoys between Thorin Alebound Couriers and Bran Caravan Captains. View convoy assignments, route segments, and performance ratings.';
     SourceTable = "Cross-Guild Assignment";
     ApplicationArea = All;
     UsageCategory = Lists;

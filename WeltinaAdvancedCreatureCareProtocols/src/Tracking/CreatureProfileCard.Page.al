@@ -7,6 +7,8 @@ page 56003 "Creature Profile Card"
     ApplicationArea = All;
     Caption = 'Creature Profile Card';
     PageType = Card;
+    AboutTitle = 'About Creature Profiles';
+    AboutText = 'Detailed individual creature information including lifecycle status, health metrics, behavioral state, origin provenance, reproductive status, and medical history. Essential for comprehensive creature care and conservation tracking.';
     SourceTable = Resource;
     UsageCategory = Documents;
 

@@ -6,6 +6,8 @@ page 83020 "Work Center Schedule"
     ApplicationArea = All;
     UsageCategory = Tasks;
     Caption = 'Work Center Schedule';
+    AboutTitle = 'About Work Center Schedule';
+    AboutText = 'View and manage work center scheduling and capacity. Monitor current and next week load, schedule maintenance, and calculate capacity utilization for production planning.';
     SourceTable = "Work Center";
 
     layout

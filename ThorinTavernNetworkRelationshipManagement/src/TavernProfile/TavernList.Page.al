@@ -5,6 +5,8 @@ page 63000 "Tavern List"
     ApplicationArea = All;
     Caption = 'Tavern List';
     PageType = List;
+    AboutTitle = 'About Tavern Network';
+    AboutText = 'View taverns in Thorin''s distribution network with partnership levels, clientele demographics, storage capacity, tap counts, satisfaction ratings, and annual barrel volumes.';
     SourceTable = Customer;
     SourceTableView = where("Is Tavern" = const(true));
     UsageCategory = Lists;

@@ -4,6 +4,8 @@ page 57011 "Harvesting Log List"
 {
     Caption = 'Harvesting Log List';
     PageType = List;
+    AboutTitle = 'About Harvesting Logs';
+    AboutText = 'Record all component harvesting activities including species, creature, collection methods, quantities, and sustainability certifications. Maintains complete provenance tracking from collection to market for ethical trade compliance.';
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "Harvesting Log";

@@ -5,6 +5,8 @@ page 63042 "Courier Detail Card"
     ApplicationArea = All;
     Caption = 'Courier Detail Card';
     PageType = Card;
+    AboutTitle = 'About Courier Details';
+    AboutText = 'Manage courier details including territory assignments, certification level, tavern coverage, average route length, on-time delivery rates, cross-training status, and performance history.';
     SourceTable = Resource;
     SourceTableView = where("Is Alebound Courier" = const(true));
 

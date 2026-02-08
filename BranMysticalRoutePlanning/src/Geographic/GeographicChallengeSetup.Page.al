@@ -8,6 +8,8 @@ page 50000 "Geographic Challenge Setup"
     ApplicationArea = All;
     Caption = 'Geographic Challenge Setup';
     PageType = List;
+    AboutTitle = 'About Geographic Challenges';
+    AboutText = 'Configure geographic challenge types with difficulty ratings, elevation modifiers, climate modifiers, magical barrier modifiers, cost multipliers, transit time factors, and required capabilities.';
     SourceTable = "Geographic Challenge Setup";
     UsageCategory = Administration;
 

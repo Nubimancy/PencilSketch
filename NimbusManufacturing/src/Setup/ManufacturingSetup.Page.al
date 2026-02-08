@@ -4,6 +4,8 @@ page 83000 "Manufacturing Setup"
 {
     Caption = 'Manufacturing Setup';
     PageType = Card;
+    AboutTitle = 'About Manufacturing Setup';
+    AboutText = 'Configure system-wide settings for Nimbus Manufacturing module. Manage number series, default values for work centers and quality profiles, and enable features like retail integration and quality approvals.';
     ApplicationArea = All;
     UsageCategory = Administration;
     SourceTable = "Manufacturing Setup";

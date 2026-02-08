@@ -6,6 +6,8 @@ page 64030 "Cross-Hero Logistics Dashboard"
 {
     Caption = 'Cross-Hero Logistics Dashboard';
     PageType = Card;
+    AboutTitle = 'About Cross-Hero Logistics';
+    AboutText = 'Monitor shared convoy operations between Thorin and Bran businesses. View active convoys, cost savings, shared routes, cost allocations, and guild collaboration for efficient cross-hero logistics.';
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;
     SourceTable = "Shared Convoy Schedule";

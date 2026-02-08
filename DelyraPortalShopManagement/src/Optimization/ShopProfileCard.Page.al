@@ -6,6 +6,8 @@ page 61008 "Shop Profile Card"
     PageType = Card;
     ApplicationArea = All;
     SourceTable = "Shop Profile";
+    AboutTitle = 'Manage shop profiles';
+    AboutText = 'Configure shop location profiles with cultural focus, primary item categories, customer demographics, and portal gateway connections. Track performance metrics and seasonal patterns for each shop.';
 
     layout
     {

@@ -5,6 +5,8 @@ page 62049 "Quality Incident Management"
     ApplicationArea = All;
     Caption = 'Quality Incident Management';
     PageType = Card;
+    AboutTitle = 'About Quality Incident Management';
+    AboutText = 'Investigate and resolve ale quality incidents. Document root cause, resolution details, affected batches, detection checkpoints, and assign investigators for quality assurance.';
     SourceTable = "Quality Incident";
 
     layout

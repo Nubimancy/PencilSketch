@@ -4,6 +4,8 @@ page 82000 "Exhibition Setup"
 {
     Caption = 'Exhibition Setup';
     PageType = Card;
+    AboutTitle = 'About Exhibition Setup';
+    AboutText = 'Configure system-wide settings for Nimbus Exhibition module. Manage default values, number series for events and facilities, registration settings, facility booking parameters, and patron classifications.';
     SourceTable = ExhibitionSetup;
     ApplicationArea = All;
     UsageCategory = Administration;

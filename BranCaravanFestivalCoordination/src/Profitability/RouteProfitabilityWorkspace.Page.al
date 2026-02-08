@@ -5,6 +5,8 @@ page 52020 "Route Profitability Workspace"
     ApplicationArea = All;
     Caption = 'Route Profitability Workspace';
     PageType = List;
+    AboutTitle = 'About Route Profitability';
+    AboutText = 'Analyze route profitability with revenue, costs, profit margins, trend directions, and cost breakdowns. Compare portal routes vs traditional routes for optimal caravan planning.';
     SourceTable = "Route Profitability";
     UsageCategory = Lists;
     Editable = false;

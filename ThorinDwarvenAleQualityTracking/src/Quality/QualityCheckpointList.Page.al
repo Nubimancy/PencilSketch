@@ -5,6 +5,8 @@ page 62046 "Quality Checkpoint List"
     ApplicationArea = All;
     Caption = 'Quality Checkpoint List';
     PageType = List;
+    AboutTitle = 'About Quality Checkpoints';
+    AboutText = 'Configure quality checkpoints for ale testing at various locations. Define required measurements including taste profile, purity score, potency rating, and preservation checks.';
     SourceTable = "Quality Checkpoint";
     UsageCategory = Administration;
 

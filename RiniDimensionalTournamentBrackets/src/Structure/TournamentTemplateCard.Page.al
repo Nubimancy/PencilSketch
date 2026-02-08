@@ -6,6 +6,8 @@ page 53011 "Tournament Template Card"
 {
     Caption = 'Tournament Template Card';
     PageType = Card;
+    AboutTitle = 'Configure Tournament Structure and Rules';
+    AboutText = 'Define tournament templates with bracket formats, arena types, match configurations, and participation restrictions for multi-arena competitions.';
     SourceTable = "Tournament Template";
     ApplicationArea = All;
     UsageCategory = None;

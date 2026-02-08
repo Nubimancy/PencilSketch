@@ -5,6 +5,8 @@ page 80031 "Trade Restriction Card"
     ApplicationArea = All;
     Caption = 'Trade Restriction Card';
     PageType = Card;
+    AboutTitle = 'About Trade Restriction';
+    AboutText = 'View and edit detailed information for a trade restriction. Configure restriction types, severity levels, quantity limits, and effective dates. Navigate related records using the navigation pane.';
     SourceTable = "Trade Restriction";
 
     layout

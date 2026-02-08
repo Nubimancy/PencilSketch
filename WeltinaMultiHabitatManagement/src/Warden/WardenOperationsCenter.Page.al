@@ -5,6 +5,8 @@ page 58007 "Warden Operations Center"
     ApplicationArea = All;
     Caption = 'Warden Operations Center';
     PageType = List;
+    AboutTitle = 'About Warden Operations';
+    AboutText = 'Manage warden territories including geographic regions, required expertise, terrain types, climate zones, and operational risk levels. Coordinate active wardens and missions across territories with seasonal availability considerations.';
     SourceTable = "Warden Territory";
     UsageCategory = Lists;
     Editable = false;

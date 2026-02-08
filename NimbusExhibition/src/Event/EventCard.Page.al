@@ -5,6 +5,8 @@ page 82011 "Event Card"
     ApplicationArea = All;
     Caption = 'Event Card';
     PageType = Card;
+    AboutTitle = 'About Event';
+    AboutText = 'View and edit detailed information for an event. Manage event details, dates, location, capacity, registrations, and organizer information. Navigate related records using the navigation pane.';
     SourceTable = "Event Header";
 
     layout

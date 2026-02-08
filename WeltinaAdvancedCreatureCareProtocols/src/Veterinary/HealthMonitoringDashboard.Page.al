@@ -8,6 +8,8 @@ page 56006 "Health Monitoring Dashboard"
     ApplicationArea = All;
     Caption = 'Health Monitoring Dashboard';
     PageType = List;
+    AboutTitle = 'About Health Monitoring';
+    AboutText = 'Track creature health observations including status, conditions, injuries, and lunar phase correlations. Use this dashboard to identify health trends, run population assessments, and monitor chronic conditions across species.';
     SourceTable = "Creature Health Log";
     UsageCategory = ReportsAndAnalysis;
     Editable = false;

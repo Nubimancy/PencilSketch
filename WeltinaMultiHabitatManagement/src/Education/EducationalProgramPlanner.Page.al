@@ -5,6 +5,8 @@ page 58005 "Educational Program Planner"
     ApplicationArea = All;
     Caption = 'Educational Program Planner';
     PageType = List;
+    AboutTitle = 'About Educational Programs';
+    AboutText = 'Plan and schedule educational sessions with institutional partners, managing participant numbers, habitat assignments, instructor scheduling, and creature availability. Validates creature wellness before educational interactions.';
     SourceTable = "Educational Session";
     UsageCategory = Lists;
 

@@ -4,6 +4,8 @@ page 82020 "Facility List"
 {
     Caption = 'Facility List';
     PageType = List;
+    AboutTitle = 'About Facilities';
+    AboutText = 'View and manage facilities. Use filters to find facilities by type, city, location, capacity, or active status and drill down for details.';
     SourceTable = "Facility Profile";
     CardPageId = "Facility Card";
     UsageCategory = Lists;

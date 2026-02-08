@@ -5,6 +5,8 @@ page 80050 "Trade Relationship Matrix"
     ApplicationArea = All;
     Caption = 'Trade Relationship Matrix';
     PageType = List;
+    AboutTitle = 'About Trade Relationship Matrix';
+    AboutText = 'View and manage trade relationships between cities. Use filters to find relationships by origin, destination, status, or risk level. Monitor trade volumes and distances to optimize supply routes.';
     SourceTable = "Trade Relationship";
     UsageCategory = Lists;
 

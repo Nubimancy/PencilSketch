@@ -6,6 +6,8 @@ page 59001 "Dimensional Work Center Card"
     PageType = Card;
     SourceTable = "Dimensional Work Center";
     ApplicationArea = All;
+    AboutTitle = 'Manage dimensional work centers';
+    AboutText = 'Configure and monitor dimensional work centers with time acceleration capabilities. Manage temporal anchor stability, safety check schedules, and staff hour limits for production in pocket dimensions.';
 
     layout
     {

@@ -5,6 +5,8 @@ page 58010 "Research Publications"
     ApplicationArea = All;
     Caption = 'Research Publications';
     PageType = List;
+    AboutTitle = 'About Research Publications';
+    AboutText = 'Track research publications linked to projects, including authors, journal names, publication status, and DOI references. Documents the scientific output and knowledge contributions from habitat research initiatives.';
     SourceTable = "Research Publication";
 
     layout

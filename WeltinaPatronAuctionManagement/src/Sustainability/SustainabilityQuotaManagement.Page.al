@@ -4,6 +4,8 @@ page 57010 "Sustainability Quota Management"
 {
     Caption = 'Sustainability Quota Management';
     PageType = List;
+    AboutTitle = 'About Sustainability Quotas';
+    AboutText = 'Define and monitor harvesting quotas by species and component type to prevent over-harvesting. Tracks quota limits, quantities harvested, conservation priorities, and prohibited species to ensure sustainable practices.';
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "Harvesting Quota";

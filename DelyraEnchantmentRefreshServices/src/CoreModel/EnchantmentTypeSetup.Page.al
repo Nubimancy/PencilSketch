@@ -6,6 +6,8 @@ page 60000 "Enchantment Type Setup"
     Caption = 'Enchantment Type Setup';
     Editable = true;
     PageType = List;
+    AboutTitle = 'Configure enchantment types';
+    AboutText = 'Define enchantment types with decay rates, degradation thresholds, and refresh methods. Configure expected lifespans, material potency requirements, and optimal lunar alignment for each enchantment category.';
     SourceTable = "Enchantment Type";
     UsageCategory = Administration;
 

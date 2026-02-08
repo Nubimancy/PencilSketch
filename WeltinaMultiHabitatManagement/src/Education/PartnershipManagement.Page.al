@@ -5,6 +5,8 @@ page 58006 "Partnership Management"
     ApplicationArea = All;
     Caption = 'Partnership Management';
     PageType = List;
+    AboutTitle = 'About Educational Partnerships';
+    AboutText = 'Manage institutional partnerships for educational programs, tracking contract terms, visit allowances, curriculum focus, and schedule frequency. Builds relationships with schools and organizations to promote conservation education.';
     SourceTable = "Educational Partnership";
     UsageCategory = Lists;
 

@@ -5,6 +5,8 @@ page 52000 "Market Analysis Dashboard"
     ApplicationArea = All;
     Caption = 'Market Analysis Dashboard';
     PageType = List;
+    AboutTitle = 'About Market Analysis';
+    AboutText = 'Analyze market conditions across cities with demand levels, pricing trends, competitor counts, market saturation, and supply levels for festival trade opportunities.';
     SourceTable = "City Market Analysis";
     UsageCategory = Lists;
     Editable = false;

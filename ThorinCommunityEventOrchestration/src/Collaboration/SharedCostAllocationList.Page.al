@@ -6,6 +6,8 @@ page 64012 "Shared Cost Allocation List"
 {
     Caption = 'Shared Cost Allocations';
     PageType = List;
+    AboutTitle = 'About Shared Cost Allocations';
+    AboutText = 'View cost allocations for shared convoys between Thorin and Bran. Track allocation methods, percentage splits, and amounts between ale and scroll transport operations.';
     SourceTable = "Shared Logistics Cost Allocation";
     ApplicationArea = All;
     UsageCategory = Lists;

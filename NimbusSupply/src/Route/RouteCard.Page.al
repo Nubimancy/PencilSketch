@@ -10,6 +10,8 @@ page 81011 RouteCard
 {
     Caption = 'Route Card';
     PageType = Card;
+    AboutTitle = 'About Route';
+    AboutText = 'View and edit detailed information for a supply route. Configure route details, segments, transport modes, difficulty levels, and seasonal availability. Navigate related records using the navigation pane.';
     SourceTable = RouteHeader;
     ApplicationArea = All;
 

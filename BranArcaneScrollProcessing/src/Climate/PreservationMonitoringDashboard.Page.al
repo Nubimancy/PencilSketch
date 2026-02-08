@@ -4,6 +4,8 @@ page 51005 "Preservation Monitor Dashboard"
 {
     Caption = 'Preservation Monitoring Dashboard';
     PageType = List;
+    AboutTitle = 'About Preservation Monitoring';
+    AboutText = 'Monitor scroll preservation effectiveness across locations with visual indicators for climate compatibility, effectiveness percentages, degradation rates, and renewal schedules.';
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "Preservation Effectiveness";

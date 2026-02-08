@@ -6,6 +6,8 @@ page 53032 "Peak Invitation Management"
 {
     Caption = 'Peak Invitation Management';
     PageType = Worksheet;
+    AboutTitle = 'Manage Peak Championship Qualifications';
+    AboutText = 'Use this worksheet to track fighter qualification standings, issue wildcard invitations, and manage entry slots for The Peak championship tournament.';
     SourceTable = "Qualification Point Ledger";
     ApplicationArea = All;
     UsageCategory = Tasks;

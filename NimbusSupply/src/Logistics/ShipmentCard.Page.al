@@ -4,6 +4,8 @@ page 81021 "Shipment Card"
 {
     Caption = 'Shipment Card';
     PageType = Card;
+    AboutTitle = 'About Shipment';
+    AboutText = 'View and edit detailed information for a shipment. Manage shipping details, track delivery dates, monitor costs, and view shipment lines and tracking entries. Navigate related records using the navigation pane.';
     SourceTable = "Shipment Header";
     ApplicationArea = All;
 

@@ -5,6 +5,8 @@ page 63040 "Alebound Courier Management"
     ApplicationArea = All;
     Caption = 'Alebound Courier Management';
     PageType = List;
+    AboutTitle = 'About Alebound Courier Management';
+    AboutText = 'Manage Alebound Couriers with territories, certification levels, tavern assignments, route optimization, on-time delivery rates, and cross-training with Bran Caravan Captains.';
     SourceTable = Resource;
     SourceTableView = where("Is Alebound Courier" = const(true));
     UsageCategory = Lists;

@@ -5,6 +5,8 @@ page 82010 "Event List"
     ApplicationArea = All;
     Caption = 'Event List';
     PageType = List;
+    AboutTitle = 'About Events';
+    AboutText = 'View and manage events. Use filters to find events by status, type, dates, location, or capacity and drill down for details.';
     SourceTable = "Event Header";
     UsageCategory = Lists;
     CardPageId = "Event Card";

@@ -7,6 +7,8 @@ page 80030 "Trade Restriction List"
     CardPageId = "Trade Restriction Card";
     Editable = false;
     PageType = List;
+    AboutTitle = 'About Trade Restrictions';
+    AboutText = 'View and manage trade restrictions across realms and item categories. Use filters to find specific restrictions by realm, item type, or restriction severity and drill down for detailed configuration.';
     SourceTable = "Trade Restriction";
     UsageCategory = Lists;
 

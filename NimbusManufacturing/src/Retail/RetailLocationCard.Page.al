@@ -4,6 +4,8 @@ page 83061 "Retail Location Card"
 {
     Caption = 'Retail Location Card';
     PageType = Card;
+    AboutTitle = 'About Retail Location Profile';
+    AboutText = 'View and edit detailed information for a retail location profile. Configure demand patterns, inventory settings, reorder points, safety stock, and geographic details. Navigate related records using the navigation pane.';
     SourceTable = "Retail Location Profile";
     ApplicationArea = All;
 

@@ -9,6 +9,8 @@ page 61000 "Portal Network Dashboard"
     SourceTable = "Portal Gateway";
     CardPageId = "Gateway Maintenance Planner";
     Editable = false;
+    AboutTitle = 'Monitor portal gateway network';
+    AboutText = 'Oversee the entire portal gateway network connecting shop locations. Monitor gateway status, transfer capacity, maintenance schedules, and manage emergency protocols for the portal infrastructure.';
 
     layout
     {

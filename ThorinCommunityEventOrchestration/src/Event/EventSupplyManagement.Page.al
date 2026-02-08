@@ -6,6 +6,8 @@ page 64020 "Event Supply Management"
 {
     Caption = 'Event Supply Management';
     PageType = Document;
+    AboutTitle = 'About Event Supply Management';
+    AboutText = 'Manage community event supply contracts including deliveries, staging, and profitability calculation. Plan delivery schedules and track ale quality for events throughout Nimbus.';
     SourceTable = "Event Supply Contract";
     ApplicationArea = All;
     UsageCategory = Documents;

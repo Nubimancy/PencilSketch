@@ -10,6 +10,8 @@ page 61003 "Cross-Shop Inventory Browser"
     UsageCategory = Lists;
     SourceTable = Item;
     Editable = false;
+    AboutTitle = 'Browse inventory across shops';
+    AboutText = 'Search and view item availability across all portal-connected shop locations. Create cross-location reservations and coordinate inventory transfers through the portal gateway network.';
 
     layout
     {

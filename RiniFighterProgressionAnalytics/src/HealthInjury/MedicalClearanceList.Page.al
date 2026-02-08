@@ -5,6 +5,8 @@ page 54004 "Medical Clearance List"
     ApplicationArea = All;
     Caption = 'Medical Clearances';
     PageType = List;
+    AboutTitle = 'Track Fighter Medical Clearances';
+    AboutText = 'Manage healer sign-offs, clearance status, arena restrictions, and follow-up requirements for fighter health monitoring and safe competition approval.';
     SourceTable = "Medical Clearance";
     UsageCategory = Lists;
 

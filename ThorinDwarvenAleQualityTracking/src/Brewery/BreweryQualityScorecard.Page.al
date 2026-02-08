@@ -5,6 +5,8 @@ page 62050 "Brewery Quality Scorecard"
     ApplicationArea = All;
     Caption = 'Brewery Quality Scorecard';
     PageType = List;
+    AboutTitle = 'About Brewery Quality Scorecard';
+    AboutText = 'Evaluate brewery vendor performance with quality trend scores, batch quality distribution, quality incident tracking, certification status, and trend analysis for supplier management.';
     SourceTable = "Brewery Quality Score";
     UsageCategory = Lists;
     Editable = false;

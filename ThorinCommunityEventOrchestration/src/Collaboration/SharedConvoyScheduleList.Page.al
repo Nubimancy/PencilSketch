@@ -6,6 +6,8 @@ page 64011 "Shared Convoy Schedule List"
 {
     Caption = 'Shared Convoy Schedules';
     PageType = List;
+    AboutTitle = 'About Shared Convoy Schedules';
+    AboutText = 'View shared convoy schedules between Thorin and Bran operations. Monitor routes, departure dates, arrival times, costs, and convoy status for cross-hero logistics.';
     SourceTable = "Shared Convoy Schedule";
     ApplicationArea = All;
     UsageCategory = Lists;

@@ -4,6 +4,8 @@ page 55031 "Season Narratives List"
 {
     Caption = 'Season Narratives';
     PageType = List;
+    AboutTitle = 'Manage Season Storylines and Narratives';
+    AboutText = 'Track fighter rivalries, tournament storylines, fan engagement scores, trending narratives, and promotional priority for broadcast content generation.';
     SourceTable = "Season Narrative";
     ApplicationArea = All;
     UsageCategory = Lists;

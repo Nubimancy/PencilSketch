@@ -5,6 +5,8 @@ page 56002 "Species Compatibility Setup"
     ApplicationArea = All;
     Caption = 'Species Compatibility Setup';
     PageType = List;
+    AboutTitle = 'About Species Compatibility';
+    AboutText = 'Define compatibility ratings between species pairs for habitat assignments. Track diet, temperature, and temperament compatibility along with supervision requirements to ensure safe multi-species environments.';
     SourceTable = "Species Compatibility Matrix";
     UsageCategory = Administration;
 

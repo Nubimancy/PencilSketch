@@ -6,6 +6,8 @@ page 53030 "Qualification Standings"
 {
     Caption = 'Qualification Standings Dashboard';
     PageType = List;
+    AboutTitle = 'View Fighter Qualification Standings';
+    AboutText = 'Monitor fighter qualification points, weighted scores by arena difficulty, and championship qualification status across seasonal competitions.';
     SourceTable = "Qualification Point Ledger";
     ApplicationArea = All;
     UsageCategory = Lists;

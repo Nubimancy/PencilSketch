@@ -6,6 +6,8 @@ page 64001 "Multi-Modal Route Planner"
 {
     Caption = 'Multi-Modal Route Planner';
     PageType = Document;
+    AboutTitle = 'About Multi-Modal Route Planner';
+    AboutText = 'Design and optimize routes combining multiple transport modes for ale delivery. Plan segments, evaluate preservation forecasts, create backup routes, and adapt to weather conditions.';
     SourceTable = "Multi-Modal Route Plan";
     ApplicationArea = All;
     UsageCategory = Documents;

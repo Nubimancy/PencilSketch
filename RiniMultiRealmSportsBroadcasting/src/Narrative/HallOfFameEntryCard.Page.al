@@ -4,6 +4,8 @@ page 55035 "Hall of Fame Entry Card"
 {
     Caption = 'Hall of Fame Entry';
     PageType = Card;
+    AboutTitle = 'Document Fighter Legacy and Achievements';
+    AboutText = 'Record Hall of Fame inductee profiles with career statistics, championship wins, legendary matches, historical significance, and achievement highlights for fan engagement.';
     SourceTable = "Hall of Fame Entry";
     ApplicationArea = All;
 

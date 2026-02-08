@@ -5,6 +5,8 @@ page 62048 "Quality Incident List"
     ApplicationArea = All;
     Caption = 'Quality Incident List';
     PageType = List;
+    AboutTitle = 'About Quality Incidents';
+    AboutText = 'View quality incidents detected during ale quality checks. Monitor incident status, affected batches, quality grades at detection, and assigned investigators for resolution.';
     SourceTable = "Quality Incident";
     UsageCategory = Lists;
     Editable = false;

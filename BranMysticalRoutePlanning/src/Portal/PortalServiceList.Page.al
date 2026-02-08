@@ -8,6 +8,8 @@ page 50002 "Portal Service List"
     ApplicationArea = All;
     Caption = 'Portal Services';
     PageType = List;
+    AboutTitle = 'About Portal Services';
+    AboutText = 'Browse available portal services with provider names, origin and destination cities, capacity limits, pricing, dimensional capability, and operational status for mystical routing.';
     SourceTable = "Portal Service";
     UsageCategory = Lists;
     CardPageId = "Portal Service Card";

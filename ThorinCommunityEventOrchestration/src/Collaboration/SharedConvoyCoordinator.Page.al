@@ -6,6 +6,8 @@ page 64010 "Shared Convoy Coordinator"
 {
     Caption = 'Shared Convoy Coordinator';
     PageType = Document;
+    AboutTitle = 'About Shared Convoy Coordination';
+    AboutText = 'Coordinate shared convoys between Thorin ale deliveries and Bran scroll shipments. Manage cost allocation, guild assignments, routes, and security levels for cross-hero logistics.';
     SourceTable = "Shared Convoy Schedule";
     ApplicationArea = All;
     UsageCategory = Documents;

@@ -9,6 +9,8 @@ page 61006 "Portal Pickup Scheduling"
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "Portal Pickup Schedule";
+    AboutTitle = 'Schedule customer portal pickups';
+    AboutText = 'Manage customer pickup schedules for items transferred through portal gateways. Track pickup status, scheduled times, and coordinate portal transfers for customer collection at designated locations.';
 
     layout
     {

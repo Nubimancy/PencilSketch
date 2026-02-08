@@ -4,6 +4,8 @@ page 57020 "Auction Planning Workspace"
 {
     Caption = 'Auction Planning Workspace';
     PageType = Card;
+    AboutTitle = 'About Auction Planning';
+    AboutText = 'Plan upcoming auction events including scheduling, auctioneer assignment, bid increment settings, and auction rules. Configure event details and track total lots and projected revenue for sustainable component auctions.';
     ApplicationArea = All;
     UsageCategory = Tasks;
     SourceTable = "Auction Event";

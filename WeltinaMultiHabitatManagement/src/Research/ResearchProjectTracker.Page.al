@@ -5,6 +5,8 @@ page 58009 "Research Project Tracker"
     ApplicationArea = All;
     Caption = 'Research Project Tracker';
     PageType = List;
+    AboutTitle = 'About Research Projects';
+    AboutText = 'Monitor research projects with partner institutions, tracking milestones, publications, species focus, and data sharing. Supports collaborative scientific research to advance conservation knowledge and practices.';
     SourceTable = "Research Project";
     UsageCategory = Lists;
 

@@ -8,6 +8,8 @@ page 61007 "Location Demand Analytics"
     UsageCategory = ReportsAndAnalysis;
     SourceTable = "Location Demand Profile";
     Editable = false;
+    AboutTitle = 'Analyze shop location demand';
+    AboutText = 'Analyze demand patterns across shop locations by item category. Monitor sales trends, cultural preferences, and generate inventory rebalancing recommendations for portal gateway transfers.';
 
     layout
     {

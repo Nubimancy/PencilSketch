@@ -4,6 +4,8 @@ page 57001 "Patron Profile Card"
 {
     Caption = 'Patron Profile Card';
     PageType = Card;
+    AboutTitle = 'About Patron Profiles';
+    AboutText = 'Detailed patron information including patronage tier, funding history, conservation preferences, recognition level, engagement metrics, and renewal tracking. Builds personalized relationships with supporters of conservation efforts.';
     ApplicationArea = All;
     UsageCategory = None;
     SourceTable = Customer;

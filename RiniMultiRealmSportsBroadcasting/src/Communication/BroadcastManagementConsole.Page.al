@@ -4,6 +4,8 @@ page 55000 "Broadcast Management Console"
 {
     Caption = 'Broadcast Management Console';
     PageType = Document;
+    AboutTitle = 'Distribute Multi-Realm Broadcast Messages';
+    AboutText = 'Create and distribute broadcast messages across cities using tavern networks, track delivery status, manage recipients, and coordinate event announcements and promotional content.';
     SourceTable = "Broadcast Message";
     ApplicationArea = All;
     UsageCategory = Tasks;

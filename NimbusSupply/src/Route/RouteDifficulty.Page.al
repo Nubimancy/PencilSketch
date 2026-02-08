@@ -10,6 +10,8 @@ page 81001 RouteDifficulty
     UsageCategory = Lists;
     SourceTable = RouteDifficulty;
     Caption = 'Route Difficulty';
+    AboutTitle = 'About Route Difficulty';
+    AboutText = 'View and manage route difficulty levels. Use filters to find difficulty levels and configure cost multipliers, speed factors, and safety ratings that affect route planning.';
     CardPageId = RouteDifficultyCard;
 
     layout

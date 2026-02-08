@@ -4,6 +4,8 @@ page 81020 "Shipment List"
 {
     Caption = 'Shipment List';
     PageType = List;
+    AboutTitle = 'About Shipments';
+    AboutText = 'View and manage shipments between locations. Use filters to find shipments by status, route, origin, destination, or shipping agent and drill down for details.';
     SourceTable = "Shipment Header";
     CardPageId = "Shipment Card";
     ApplicationArea = All;

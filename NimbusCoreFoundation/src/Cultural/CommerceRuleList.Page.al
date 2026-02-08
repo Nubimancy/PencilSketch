@@ -5,6 +5,8 @@ page 80020 "Commerce Rule List"
     ApplicationArea = All;
     Caption = 'Commerce Rules';
     PageType = List;
+    AboutTitle = 'About Commerce Rules';
+    AboutText = 'View and manage commerce rules for realms and cities. Use filters to find rules by realm, city, item category, or rule type. Configure blocking behavior and effective dates for compliance.';
     SourceTable = "Commerce Rule";
     UsageCategory = Lists;
 

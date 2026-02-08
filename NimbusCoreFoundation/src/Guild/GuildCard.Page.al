@@ -5,6 +5,8 @@ page 80011 "Guild Card"
     ApplicationArea = All;
     Caption = 'Guild Card';
     PageType = Card;
+    AboutTitle = 'About Guild';
+    AboutText = 'View and edit detailed information for a guild. Manage guild type, status, location, members, and operational details. Navigate related records using the navigation pane.';
     SourceTable = Guild;
 
     layout

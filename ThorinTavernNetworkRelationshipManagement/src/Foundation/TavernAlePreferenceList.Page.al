@@ -4,6 +4,8 @@ page 63003 "Tavern Ale Preference List"
 {
     Caption = 'Tavern Ale Preferences';
     PageType = List;
+    AboutTitle = 'About Tavern Ale Preferences';
+    AboutText = 'View tavern ale preferences including historical selections, recommendations, sales volumes, customer ratings, and seasonal availability for tavern network curation.';
     SourceTable = "Tavern Ale Preference";
     ApplicationArea = All;
     UsageCategory = Lists;

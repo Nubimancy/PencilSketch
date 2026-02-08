@@ -5,6 +5,8 @@ page 62041 "Barrel Lifecycle Card"
     ApplicationArea = All;
     Caption = 'Barrel Lifecycle Card';
     PageType = Card;
+    AboutTitle = 'About Barrel Lifecycle';
+    AboutText = 'Manage individual barrel lifecycle including enchantment history, preservation measurements, re-enchantment count, total trips, and retirement details for ale quality tracking.';
     SourceTable = "Barrel Asset";
 
     layout

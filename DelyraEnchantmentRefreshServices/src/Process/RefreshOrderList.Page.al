@@ -7,6 +7,8 @@ page 60011 "Refresh Order List"
     CardPageId = "Refresh Order Workspace";
     Editable = false;
     PageType = List;
+    AboutTitle = 'Process enchantment refresh orders';
+    AboutText = 'Manage enchantment refresh orders through their lifecycle, from initial degradation assessment to completion. Track refresh methods, process steps, and effectiveness restoration.';
     SourceTable = "Refresh Order";
     UsageCategory = Lists;
 

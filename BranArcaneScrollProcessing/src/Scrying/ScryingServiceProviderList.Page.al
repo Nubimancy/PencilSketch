@@ -4,6 +4,8 @@ page 51004 "Scrying Service Provider List"
 {
     Caption = 'Scrying Service Provider List';
     PageType = List;
+    AboutTitle = 'About Scrying Service Providers';
+    AboutText = 'Manage scrying service providers for inventory verification. Track accuracy ratings, scrying frequency, scheduled dates, and total scryings performed for reliable inventory updates.';
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "Scrying Service Provider";

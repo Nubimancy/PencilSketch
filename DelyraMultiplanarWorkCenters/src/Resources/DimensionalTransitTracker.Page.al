@@ -8,6 +8,8 @@ page 59004 "Dimensional Transit Tracker"
     ApplicationArea = All;
     UsageCategory = Lists;
     Editable = false;
+    AboutTitle = 'Track dimensional material transit';
+    AboutText = 'Monitor material and resource movement between dimensional work centers and the real world. Track transit direction, stability ratings at transfer, and dimensional crossing logs for production materials.';
 
     layout
     {

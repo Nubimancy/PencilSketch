@@ -7,6 +7,8 @@ page 56005 "Veterinary Workspace"
     ApplicationArea = All;
     Caption = 'Veterinary Workspace';
     PageType = List;
+    AboutTitle = 'About Veterinary Records';
+    AboutText = 'Maintain veterinary examination records including diagnoses, treatment plans, medical clearances, and follow-up schedules. Supports health risk assessments and ensures creatures receive appropriate veterinary care.';
     SourceTable = "Veterinary Record";
     UsageCategory = Tasks;
 

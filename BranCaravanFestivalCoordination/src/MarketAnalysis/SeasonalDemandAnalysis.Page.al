@@ -5,6 +5,8 @@ page 52002 "Seasonal Demand Analysis"
     ApplicationArea = All;
     Caption = 'Seasonal Demand Analysis';
     PageType = List;
+    AboutTitle = 'About Seasonal Demand Patterns';
+    AboutText = 'Analyze seasonal demand patterns by city and category with sales quantities, seasonal indices, forecast quantities, peak season indicators, and pattern confidence for festival planning.';
     SourceTable = "Seasonal Demand Pattern";
     UsageCategory = Lists;
     Editable = false;

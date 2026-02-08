@@ -6,6 +6,8 @@ page 80051 "Communication Log"
     Caption = 'Communication Log';
     Editable = false;
     PageType = List;
+    AboutTitle = 'About Communication Log';
+    AboutText = 'View communication history across realms and contacts. Use filters to find messages by date, contact, realm, or protocol. Track cross-business communications and communication patterns.';
     SourceTable = "Interaction Log Entry";
     SourceTableView = sorting("Entry No.") order(descending);
     UsageCategory = History;

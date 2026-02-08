@@ -4,6 +4,8 @@ page 55030 "Season Overview Dashboard"
 {
     Caption = 'Season Overview Dashboard';
     PageType = Card;
+    AboutTitle = 'View Season-Wide Broadcasting Overview';
+    AboutText = 'Access trending storylines, upcoming events across all arenas, championship rankings, and fan engagement metrics for comprehensive season broadcasting coordination.';
     ApplicationArea = All;
     UsageCategory = Tasks;
     SourceTable = "Season Narrative";

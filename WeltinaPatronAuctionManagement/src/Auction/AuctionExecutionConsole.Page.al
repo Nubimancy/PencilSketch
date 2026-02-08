@@ -6,6 +6,8 @@ page 57030 "Auction Execution Console"
 {
     Caption = 'Auction Execution Console';
     PageType = Card;
+    AboutTitle = 'About Auction Execution';
+    AboutText = 'Execute live auction events including opening and closing bidding, managing auction lots, and processing settlements. Tracks auction status, lot details, and total revenue generated from sustainably sourced creature components.';
     ApplicationArea = All;
     UsageCategory = Tasks;
     SourceTable = "Auction Event";

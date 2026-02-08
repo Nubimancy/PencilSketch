@@ -4,6 +4,8 @@ page 57002 "Patron Management Dashboard"
 {
     Caption = 'Patron Management Dashboard';
     PageType = List;
+    AboutTitle = 'About Patron Management';
+    AboutText = 'Manage patron relationships including patronage levels, tier assignments, lifetime funding amounts, renewal dates, engagement scores, and retention risk. Cultivates ongoing support for conservation initiatives through meaningful patron relationships.';
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = Customer;

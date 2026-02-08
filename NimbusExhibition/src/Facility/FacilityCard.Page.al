@@ -4,6 +4,8 @@ page 82021 "Facility Card"
 {
     Caption = 'Facility Card';
     PageType = Card;
+    AboutTitle = 'About Facility';
+    AboutText = 'View and edit detailed information for a facility. Configure facility type, location, capacity, daily rates, maintenance schedules, and availability. Navigate related records using the navigation pane.';
     SourceTable = "Facility Profile";
     ApplicationArea = All;
 

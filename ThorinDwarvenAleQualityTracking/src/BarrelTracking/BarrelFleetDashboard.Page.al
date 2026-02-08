@@ -5,6 +5,8 @@ page 62042 "Barrel Fleet Dashboard"
     ApplicationArea = All;
     Caption = 'Barrel Fleet Dashboard';
     PageType = List;
+    AboutTitle = 'About Barrel Fleet Dashboard';
+    AboutText = 'Monitor barrel fleet status with visual indicators for preservation levels, enchantment status, and total trips. Track re-enchantment schedules and barrel performance across all locations.';
     SourceTable = "Barrel Asset";
     UsageCategory = Lists;
     Editable = false;

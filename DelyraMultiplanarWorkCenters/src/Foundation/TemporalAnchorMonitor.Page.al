@@ -8,6 +8,8 @@ page 59002 "Temporal Anchor Monitor"
     ApplicationArea = All;
     UsageCategory = Lists;
     Editable = false;
+    AboutTitle = 'Monitor temporal anchor stability';
+    AboutText = 'Track temporal anchor stability checks for dimensional work centers. Monitor drift detection, stability status, recalibration requirements, and safety check history to ensure secure pocket dimension operations.';
 
     layout
     {

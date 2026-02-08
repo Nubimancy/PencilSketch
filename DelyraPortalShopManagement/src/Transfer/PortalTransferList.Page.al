@@ -11,6 +11,8 @@ page 61005 "Portal Transfer List"
     SourceTable = "Portal Transfer Order";
     CardPageId = "Portal Transfer Management";
     Editable = false;
+    AboutTitle = 'Manage portal transfers';
+    AboutText = 'Track item transfers through portal gateways between shop locations. Monitor transfer status, scheduled dates, emergency transfers, and coordinate gateway capacity for inventory movement.';
 
     layout
     {

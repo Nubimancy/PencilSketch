@@ -5,6 +5,8 @@ page 54000 "Fighter Career Dashboard"
     ApplicationArea = All;
     Caption = 'Fighter Career Dashboard';
     PageType = Card;
+    AboutTitle = 'View Comprehensive Fighter Career Profile';
+    AboutText = 'Access complete fighter analytics including career stage, combat style, match records, performance scores, health status, and mentorship assignments for progression tracking.';
     SourceTable = Resource;
     UsageCategory = Documents;
 

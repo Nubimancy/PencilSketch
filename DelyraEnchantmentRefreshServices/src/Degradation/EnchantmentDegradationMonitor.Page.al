@@ -8,6 +8,8 @@ page 60020 "Enchantment Degradation Monitor"
     Caption = 'Enchantment Degradation Monitor';
     Editable = false;
     PageType = List;
+    AboutTitle = 'Monitor enchantment degradation';
+    AboutText = 'Track enchantment effectiveness degradation over time. Monitor effectiveness percentages, degradation levels, predicted days remaining, and recommended refresh methods to maintain optimal enchantment performance.';
     SourceTable = "Degradation Measurement";
     SourceTableView = sorting("Enchantment Type Code", "Measurement Date") order(descending);
     UsageCategory = Lists;

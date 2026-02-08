@@ -6,6 +6,8 @@ page 57021 "Auction Lot List"
 {
     Caption = 'Auction Lot List';
     PageType = List;
+    AboutTitle = 'About Auction Lots';
+    AboutText = 'Browse auction lots including species, component types, quantities, reserve prices, opening bids, current high bids, and provenance status. Each lot represents sustainably harvested creature components available for auction.';
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "Auction Lot";

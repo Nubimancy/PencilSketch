@@ -4,6 +4,8 @@ page 53000 "Arena Profile Card"
 {
     Caption = 'Arena Profile Card';
     PageType = Card;
+    AboutTitle = 'Configure Arena Environmental Profiles';
+    AboutText = 'Set up arena profiles with environmental risk factors, safety thresholds, capacity limits, difficulty weightings, and cultural combat rules for multi-realm tournaments.';
     SourceTable = "Arena Profile";
     ApplicationArea = All;
     UsageCategory = None;

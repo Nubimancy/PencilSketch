@@ -10,6 +10,8 @@ page 50003 "Portal Reservation List"
     ApplicationArea = All;
     Caption = 'Portal Reservations';
     PageType = List;
+    AboutTitle = 'About Portal Reservations';
+    AboutText = 'Manage portal bookings with reservation dates, time slots, transfer orders, shipment weights, estimated costs, confirmation numbers, and reservation status tracking.';
     SourceTable = "Portal Reservation";
     UsageCategory = Lists;
 

@@ -5,6 +5,8 @@ page 63001 "Tavern Profile Card"
     ApplicationArea = All;
     Caption = 'Tavern Profile Card';
     PageType = Card;
+    AboutTitle = 'About Tavern Profile';
+    AboutText = 'Manage tavern details including partnership level, clientele demographics, cultural context, storage capacity, ale preferences, satisfaction ratings, and customer feedback.';
     SourceTable = Customer;
     SourceTableView = where("Is Tavern" = const(true));
 

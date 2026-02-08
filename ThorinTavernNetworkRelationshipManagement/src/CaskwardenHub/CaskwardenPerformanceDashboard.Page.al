@@ -5,6 +5,8 @@ page 63030 "Caskwarden Perf. Dashboard"
     ApplicationArea = All;
     Caption = 'Caskwarden Performance Dashboard';
     PageType = List;
+    AboutTitle = 'About Caskwarden Performance';
+    AboutText = 'Evaluate Caskwarden performance with delivery quality, inventory accuracy, satisfaction scores, on-time delivery rates, revenue vs budget, tavern growth, and quality incidents.';
     SourceTable = "Caskwarden Performance Record";
     UsageCategory = ReportsAndAnalysis;
     Editable = false;

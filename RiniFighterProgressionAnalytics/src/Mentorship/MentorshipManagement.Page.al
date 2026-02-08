@@ -5,6 +5,8 @@ page 54005 "Mentorship Management"
     ApplicationArea = All;
     Caption = 'Mentorship Management';
     PageType = List;
+    AboutTitle = 'Manage Fighter Mentorship Programs';
+    AboutText = 'Track mentorship assignments, effectiveness scores, advancement rates, and cross-cultural pairing compatibility for fighter development programs.';
     SourceTable = "Mentorship Assignment";
     UsageCategory = Lists;
 

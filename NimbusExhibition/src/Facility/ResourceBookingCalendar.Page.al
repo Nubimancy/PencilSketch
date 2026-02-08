@@ -6,6 +6,8 @@ page 82022 "Resource Booking Calendar"
 {
     Caption = 'Resource Booking Calendar';
     PageType = List;
+    AboutTitle = 'About Resource Booking Calendar';
+    AboutText = 'View and manage resource bookings across events. Use filters to find bookings by resource, date, event, or location. Monitor scheduling and resource availability.';
     SourceTable = "Event Schedule Entry";
     ApplicationArea = All;
     UsageCategory = Lists;

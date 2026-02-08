@@ -5,6 +5,8 @@ page 58001 "Habitat Configuration Setup"
     ApplicationArea = All;
     Caption = 'Habitat Configuration';
     PageType = Card;
+    AboutTitle = 'About Habitat Configuration';
+    AboutText = 'Configure detailed habitat settings including environmental requirements (temperature, humidity, lighting, terrain), capacity management, seasonal adjustments, and maintenance schedules to ensure optimal creature living conditions.';
     SourceTable = "Habitat Profile";
 
     layout

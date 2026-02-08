@@ -5,6 +5,8 @@ page 52032 "Competitive Intelligence List"
     ApplicationArea = All;
     Caption = 'Competitive Intelligence';
     PageType = List;
+    AboutTitle = 'About Competitive Intelligence';
+    AboutText = 'Track competitor information by city and category with market share estimates, price levels, strengths, weaknesses, and activity status for competitive trade analysis.';
     SourceTable = "Competitive Intelligence";
     UsageCategory = Lists;
 

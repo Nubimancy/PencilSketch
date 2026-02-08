@@ -4,6 +4,8 @@ page 55034 "Hall of Fame"
 {
     Caption = 'Hall of Fame';
     PageType = List;
+    AboutTitle = 'Browse Hall of Fame Inductees';
+    AboutText = 'View Hall of Fame entries with inductee achievements, championship records, career statistics, featured entries, and historical fighter legacies for fan engagement content.';
     SourceTable = "Hall of Fame Entry";
     ApplicationArea = All;
     UsageCategory = Tasks;

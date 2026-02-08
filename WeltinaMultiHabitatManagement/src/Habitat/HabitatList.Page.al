@@ -7,6 +7,8 @@ page 58002 "Habitat List"
     CardPageId = "Habitat Configuration Setup";
     Editable = false;
     PageType = List;
+    AboutTitle = 'About Habitats';
+    AboutText = 'View all habitat profiles with capacity metrics, creature assignments, and location information. Each habitat is configured for specific climate zones and habitat types to meet species requirements.';
     SourceTable = "Habitat Profile";
     UsageCategory = Lists;
 

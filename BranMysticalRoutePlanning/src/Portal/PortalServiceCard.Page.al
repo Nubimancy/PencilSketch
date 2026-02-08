@@ -8,6 +8,8 @@ page 50007 "Portal Service Card"
     ApplicationArea = All;
     Caption = 'Portal Service Card';
     PageType = Card;
+    AboutTitle = 'About Portal Service Details';
+    AboutText = 'Manage portal service details including routes, pricing, weight and volume capacity, daily reservation limits, transit times, operating hours, and dimensional capabilities.';
     SourceTable = "Portal Service";
 
     layout

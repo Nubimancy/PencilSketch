@@ -5,6 +5,8 @@ page 54006 "Career Transition Planner"
     ApplicationArea = All;
     Caption = 'Career Transition Planner';
     PageType = List;
+    AboutTitle = 'Plan Fighter Career Stage Transitions';
+    AboutText = 'Evaluate readiness scores for career transitions using age, injury, performance, and skill factors. Generate recommendations for retirement, training, or guard placement roles.';
     SourceTable = "Career Transition Plan";
     UsageCategory = Lists;
 

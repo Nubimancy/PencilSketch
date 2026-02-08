@@ -6,6 +6,8 @@ page 61001 "Gateway Maintenance Planner"
     PageType = Card;
     ApplicationArea = All;
     SourceTable = "Portal Gateway";
+    AboutTitle = 'Plan portal gateway maintenance';
+    AboutText = 'Manage portal gateway maintenance schedules, monitor transfer capacity utilization, track operational costs, and coordinate portal mage assignments for gateway upkeep and repairs.';
 
     layout
     {
