@@ -178,6 +178,7 @@ table 58000 "Habitat Profile"
     begin
         HabitatCreatureAssignment.SetRange("Habitat Code", "Code");
         HabitatCreatureAssignment.SetRange(Active, true);
+        HabitatCreatureAssignment.SetLoadFields("Space Required (Sq M)");
         if HabitatCreatureAssignment.FindSet() then
             repeat
                 TotalUsed += HabitatCreatureAssignment."Space Required (Sq M)";

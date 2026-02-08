@@ -28,6 +28,7 @@ codeunit 61002 "Portal Transfer Processor"
 
         // Resolve gateway codes from locations
         PortalGateway.SetRange("Location Code", OriginLocation);
+        PortalGateway.SetLoadFields(Code);
         if PortalGateway.FindFirst() then begin
             PortalTransferOrder."Origin Gateway Code" := PortalGateway.Code;
             if not GatewayMonitor.IsGatewayOperational(PortalGateway.Code) then begin
@@ -40,6 +41,7 @@ codeunit 61002 "Portal Transfer Processor"
         end;
 
         PortalGateway.SetRange("Location Code", DestinationLocation);
+        PortalGateway.SetLoadFields(Code);
         if PortalGateway.FindFirst() then
             PortalTransferOrder."Destination Gateway Code" := PortalGateway.Code;
 

@@ -74,6 +74,7 @@ codeunit 61004 "Portal Shop Integration"
         GatewayMonitor: Codeunit "Gateway Status Monitor";
     begin
         PortalGateway.SetRange("Location Code", OriginLocationCode);
+        PortalGateway.SetLoadFields(Code);
         if not PortalGateway.FindFirst() then
             exit(false);
 

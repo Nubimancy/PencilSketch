@@ -20,14 +20,17 @@ codeunit 83010 "Production Order Manager"
 
         ProdOrderLine.SetRange(Status, ProductionOrder.Status);
         ProdOrderLine.SetRange("Prod. Order No.", ProductionOrderNo);
+        ProdOrderLine.SetLoadFields(Status, "Prod. Order No.", "Line No.");
         if ProdOrderLine.FindSet() then
             repeat
                 ProdOrderComponent.SetRange(Status, ProdOrderLine.Status);
                 ProdOrderComponent.SetRange("Prod. Order No.", ProdOrderLine."Prod. Order No.");
                 ProdOrderComponent.SetRange("Prod. Order Line No.", ProdOrderLine."Line No.");
+                ProdOrderComponent.SetLoadFields("Item No.", "Expected Quantity");
                 if ProdOrderComponent.FindSet() then
                     repeat
                         Item.SetLoadFields(Inventory);
+                        Item.SetAutoCalcFields(Inventory);
                         if Item.Get(ProdOrderComponent."Item No.") then begin
                             Item.CalcFields(Inventory);
                             AvailableQuantity := Item.Inventory;

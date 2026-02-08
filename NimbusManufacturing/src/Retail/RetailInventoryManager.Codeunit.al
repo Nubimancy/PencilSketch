@@ -25,7 +25,8 @@ codeunit 83060 "Retail Inventory Manager"
         end;
 
         Item.SetFilter("Location Filter", LocationCode);
-        Item.SetLoadFields(Inventory);
+        Item.SetLoadFields(Inventory, Description);
+        Item.SetAutoCalcFields(Inventory);
         if Item.FindSet() then
             repeat
                 Item.CalcFields(Inventory);
@@ -53,6 +54,7 @@ codeunit 83060 "Retail Inventory Manager"
     begin
         SuggestionsFound := false;
 
+        // TODO: Refactor nested loops for performance (3-level nesting with complex field usage)
         TargetProfile.SetRange(Active, true);
         if TargetProfile.FindSet() then
             repeat
@@ -91,6 +93,8 @@ codeunit 83060 "Retail Inventory Manager"
     var
         Item: Record Item;
     begin
+        Item.SetLoadFields(Inventory);
+        Item.SetAutoCalcFields(Inventory);
         if not Item.Get(ItemNo) then
             exit(0);
 
