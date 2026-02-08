@@ -1,8 +1,8 @@
-namespace Nubimancy.Tournament.Structure;
+﻿namespace Nubimancy.Tournament.Structure;
 
 using Nubimancy.Tournament.Arena;
 
-page 53011 "Tournament Template Card"
+page 53011 TournamentTemplateCard
 {
     Caption = 'Tournament Template Card';
     PageType = Card;

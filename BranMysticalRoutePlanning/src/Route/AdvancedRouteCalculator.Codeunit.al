@@ -11,7 +11,7 @@ using Nubimancy.Supply.Logistics;
 /// Calculates optimal routes with geographic challenges and portal options.
 /// Integrates geographic difficulty scoring and lunar cycle danger adjustments.
 /// </summary>
-codeunit 50001 "Advanced Route Calculator"
+codeunit 50001 AdvancedRouteCalculator
 {
     /// <summary>
     /// Calculates difficulty for all segments in a route and updates the RouteSegmentDetail records.

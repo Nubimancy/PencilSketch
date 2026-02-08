@@ -3,7 +3,7 @@ namespace Nubimancy.CaravanFestival.Compliance;
 using Nubimancy.CaravanFestival.MarketAnalysis;
 using Microsoft.Sales.Document;
 
-codeunit 52010 "Cultural Rule Validator"
+codeunit 52010 CulturalRuleValidator
 {
     var
         ProhibitedErr: Label '%1 prohibited in %2 (cultural rule #%3).', Comment = '%1 = Item/Category, %2 = Realm/City, %3 = Rule No.';

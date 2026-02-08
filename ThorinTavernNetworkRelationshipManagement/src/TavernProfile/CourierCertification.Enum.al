@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.TavernProfile;
+﻿namespace Nubimancy.TavernNetwork.TavernProfile;
 
-enum 63002 "Courier Certification"
+enum 63002 CourierCertification
 {
     Extensible = true;
     Caption = 'Courier Certification';

@@ -1,8 +1,8 @@
-namespace Nubimancy.EnchantRefresh.Material;
+﻿namespace Nubimancy.EnchantRefresh.Material;
 
 using Nubimancy.EnchantRefresh.CoreModel;
 
-page 60030 "Material Potency Dashboard"
+page 60030 MaterialPotencyDashboard
 {
     ApplicationArea = All;
     Caption = 'Material Potency Dashboard';

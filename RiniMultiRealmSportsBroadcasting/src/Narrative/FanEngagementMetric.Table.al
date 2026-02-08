@@ -1,103 +1,103 @@
-namespace Nubimancy.SportsBroadcasting.Narrative;
+﻿namespace Nubimancy.SportsBroadcasting.Narrative;
 
 using Nubimancy.Core.Geography;
 
-table 55031 "Fan Engagement Metric"
+table 55031 FanEngagementMetric
 {
     Caption = 'Fan Engagement Metric';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique identifier for this engagement metric.';
             ApplicationArea = All;
             AutoIncrement = true;
         }
-        field(10; "Metric Type"; Enum "Engagement Metric Type")
+        field(10; MetricType; Enum "Engagement Metric Type")
         {
             Caption = 'Metric Type';
             ToolTip = 'Specifies the type of engagement metric.';
             ApplicationArea = All;
         }
-        field(11; "Measurement Date"; Date)
+        field(11; MeasurementDate; Date)
         {
             Caption = 'Measurement Date';
             ToolTip = 'Specifies the date this metric was measured.';
             ApplicationArea = All;
         }
-        field(20; "Arena Code"; Code[20])
+        field(20; ArenaCode; Code[20])
         {
             Caption = 'Arena Code';
             ToolTip = 'Specifies the arena for this metric.';
             ApplicationArea = All;
             TableRelation = City."City Code";
         }
-        field(21; "Event No."; Code[20])
+        field(21; EventNo.; Code[20])
         {
             Caption = 'Event No.';
             ToolTip = 'Specifies the event this metric relates to.';
             ApplicationArea = All;
         }
-        field(22; "Fighter Code"; Code[20])
+        field(22; FighterCode; Code[20])
         {
             Caption = 'Fighter Code';
             ToolTip = 'Specifies the fighter this metric relates to.';
             ApplicationArea = All;
         }
-        field(23; "Narrative Code"; Code[20])
+        field(23; NarrativeCode; Code[20])
         {
             Caption = 'Narrative Code';
             ToolTip = 'Specifies the narrative this metric relates to.';
             ApplicationArea = All;
             TableRelation = "Season Narrative"."Narrative Code";
         }
-        field(30; "Attendance Count"; Integer)
+        field(30; AttendanceCount; Integer)
         {
             Caption = 'Attendance Count';
             ToolTip = 'Specifies the attendance count.';
             ApplicationArea = All;
         }
-        field(31; "Baseline Attendance"; Integer)
+        field(31; BaselineAttendance; Integer)
         {
             Caption = 'Baseline Attendance';
             ToolTip = 'Specifies the baseline attendance for comparison.';
             ApplicationArea = All;
         }
-        field(32; "Engagement Percentage"; Decimal)
+        field(32; EngagementPercentage; Decimal)
         {
             Caption = 'Engagement Percentage';
             ToolTip = 'Specifies the engagement as percentage of baseline.';
             ApplicationArea = All;
         }
-        field(40; "Broadcast Views"; Integer)
+        field(40; BroadcastViews; Integer)
         {
             Caption = 'Broadcast Views';
             ToolTip = 'Specifies the number of broadcast views.';
             ApplicationArea = All;
         }
-        field(41; "Social Mentions"; Integer)
+        field(41; SocialMentions; Integer)
         {
             Caption = 'Social Mentions';
             ToolTip = 'Specifies the number of social/tavern mentions.';
             ApplicationArea = All;
         }
-        field(42; "Merchandise Sales"; Decimal)
+        field(42; MerchandiseSales; Decimal)
         {
             Caption = 'Merchandise Sales';
             ToolTip = 'Specifies merchandise sales related to this metric.';
             ApplicationArea = All;
         }
-        field(50; "Trending Score"; Decimal)
+        field(50; TrendingScore; Decimal)
         {
             Caption = 'Trending Score';
             ToolTip = 'Specifies the calculated trending score.';
             ApplicationArea = All;
             Editable = false;
         }
-        field(51; "Is Peak"; Boolean)
+        field(51; IsPeak; Boolean)
         {
             Caption = 'Is Peak';
             ToolTip = 'Specifies whether this represents a peak engagement period.';

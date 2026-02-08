@@ -1,6 +1,6 @@
-namespace Nubimancy.CoreFoundation.Lunar;
+﻿namespace Nubimancy.CoreFoundation.Lunar;
 
-table 80041 "Moon Phase"
+table 80041 MoonPhase
 {
     Caption = 'Moon Phase';
     DataClassification = CustomerContent;
@@ -11,17 +11,17 @@ table 80041 "Moon Phase"
         {
             Caption = 'Date';
         }
-        field(2; "Moon Type"; Enum "Moon Type")
+        field(2; MoonType; Enum "Moon Type")
         {
             Caption = 'Moon Type';
             ToolTip = 'Specifies which moon (Silvara or Coprus).';
         }
-        field(10; "Cycle Phase"; Enum "Cycle Phase")
+        field(10; CyclePhase; Enum "Cycle Phase")
         {
             Caption = 'Cycle Phase';
             ToolTip = 'Specifies the current phase of the moon on this date.';
         }
-        field(20; "Illumination Pct"; Decimal)
+        field(20; IlluminationPct; Decimal)
         {
             Caption = 'Illumination %';
             MinValue = 0;
@@ -29,7 +29,7 @@ table 80041 "Moon Phase"
             DecimalPlaces = 1;
             ToolTip = 'Specifies the percentage of the moon that is illuminated.';
         }
-        field(30; "Days Into Cycle"; Integer)
+        field(30; DaysIntoCycle; Integer)
         {
             Caption = 'Days Into Cycle';
             ToolTip = 'Specifies the number of days since the start of the current cycle.';

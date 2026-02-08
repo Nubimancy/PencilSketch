@@ -1,6 +1,6 @@
-namespace Nubimancy.Supply.Logistics;
+﻿namespace Nubimancy.Supply.Logistics;
 
-codeunit 81021 "Shipment Tracking Manager"
+codeunit 81021 ShipmentTrackingManager
 {
     procedure AddTrackingEntry(ShipmentNo: Code[20]; StatusUpdate: Text[250]; LocationCode: Code[10])
     var

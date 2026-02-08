@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Warden;
+﻿namespace Nubimancy.MultiHabitat.Warden;
 
-enum 58001 "Mission Status"
+enum 58001 MissionStatus
 {
     Extensible = true;
     Caption = 'Mission Status';

@@ -1,10 +1,10 @@
-namespace Nubimancy.Exhibition.Education;
+﻿namespace Nubimancy.Exhibition.Education;
 
 /// <summary>
 /// Displays a list of program sessions with scheduling details,
 /// instructor assignments, and session status. Used as a ListPart.
 /// </summary>
-page 82040 "Program Session Schedule"
+page 82040 ProgramSessionSchedule
 {
     Caption = 'Program Session Schedule';
     PageType = ListPart;

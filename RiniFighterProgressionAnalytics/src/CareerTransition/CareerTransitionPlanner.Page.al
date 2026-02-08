@@ -1,6 +1,6 @@
-namespace Nubimancy.FighterProgression.CareerTransition;
+﻿namespace Nubimancy.FighterProgression.CareerTransition;
 
-page 54006 "Career Transition Planner"
+page 54006 CareerTransitionPlanner
 {
     ApplicationArea = All;
     Caption = 'Career Transition Planner';

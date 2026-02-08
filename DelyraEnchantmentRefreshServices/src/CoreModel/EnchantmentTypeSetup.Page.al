@@ -1,6 +1,6 @@
 namespace Nubimancy.EnchantRefresh.CoreModel;
 
-page 60000 "Enchantment Type Setup"
+page 60000 EnchantmentTypeSetup
 {
     ApplicationArea = All;
     Caption = 'Enchantment Type Setup';
@@ -8,7 +8,7 @@ page 60000 "Enchantment Type Setup"
     PageType = List;
     AboutTitle = 'Configure enchantment types';
     AboutText = 'Define enchantment types with decay rates, degradation thresholds, and refresh methods. Configure expected lifespans, material potency requirements, and optimal lunar alignment for each enchantment category.';
-    SourceTable = "Enchantment Type";
+    SourceTable = EnchantmentType;
     UsageCategory = Administration;
 
     layout
@@ -17,7 +17,7 @@ page 60000 "Enchantment Type Setup"
         {
             repeater(General)
             {
-                field("Code"; Rec."Code")
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                 }
@@ -31,62 +31,62 @@ page 60000 "Enchantment Type Setup"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the enchantment category.';
                 }
-                field("Expected Lifespan (Days)"; Rec."Expected Lifespan (Days)")
+                field("Expected Lifespan (Days)"; Rec.ExpectedLifespanDays)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the expected lifespan in days.';
                 }
-                field("Decay Rate Formula"; Rec."Decay Rate Formula")
+                field("Decay Rate Formula"; Rec.DecayRateFormula)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the decay rate formula.';
                 }
-                field("Decay Rate Pct"; Rec."Decay Rate Pct")
+                field("Decay Rate Pct"; Rec.DecayRatePct)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the daily decay rate percentage.';
                 }
-                field("Default Refresh Method"; Rec."Default Refresh Method")
+                field("Default Refresh Method"; Rec.DefaultRefreshMethod)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the default refresh method.';
                 }
-                field("Critical Refresh Method"; Rec."Critical Refresh Method")
+                field("Critical Refresh Method"; Rec.CriticalRefreshMethod)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the refresh method for critical degradation.';
                 }
-                field("Requires Lunar Alignment"; Rec."Requires Lunar Alignment")
+                field("Requires Lunar Alignment"; Rec.RequiresLunarAlignment)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies whether lunar alignment is required.';
                 }
-                field("Optimal Moon Phase"; Rec."Optimal Moon Phase")
+                field("Optimal Moon Phase"; Rec.OptimalMoonPhase)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the optimal moon phase for refresh.';
                 }
-                field("Full Threshold Pct"; Rec."Full Threshold Pct")
+                field("Full Threshold Pct"; Rec.FullThresholdPct)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Full degradation threshold percentage.';
                 }
-                field("Moderate Threshold Pct"; Rec."Moderate Threshold Pct")
+                field("Moderate Threshold Pct"; Rec.ModerateThresholdPct)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Moderate degradation threshold percentage.';
                 }
-                field("Low Threshold Pct"; Rec."Low Threshold Pct")
+                field("Low Threshold Pct"; Rec.LowThresholdPct)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Low degradation threshold percentage.';
                 }
-                field("Critical Threshold Pct"; Rec."Critical Threshold Pct")
+                field("Critical Threshold Pct"; Rec.CriticalThresholdPct)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Critical degradation threshold percentage.';
                 }
-                field("Active Measurements"; Rec."Active Measurements")
+                field("Active Measurements"; Rec.ActiveMeasurements)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the number of active degradation measurements.';

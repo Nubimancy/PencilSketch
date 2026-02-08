@@ -1,21 +1,21 @@
-namespace Nubimancy.SportsBroadcasting.Communication;
+﻿namespace Nubimancy.SportsBroadcasting.Communication;
 
 using Nubimancy.Core.Geography;
 
-table 55000 "Broadcast Message"
+table 55000 BroadcastMessage
 {
     Caption = 'Broadcast Message';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Message No."; Code[20])
+        field(1; MessageNo.; Code[20])
         {
             Caption = 'Message No.';
             ToolTip = 'Specifies the unique identifier for this broadcast message.';
             ApplicationArea = All;
         }
-        field(10; "Message Type"; Enum "Broadcast Message Type")
+        field(10; MessageType; Enum "Broadcast Message Type")
         {
             Caption = 'Message Type';
             ToolTip = 'Specifies the type of broadcast message (match result, ranking update, schedule change, etc.).';
@@ -39,53 +39,53 @@ table 55000 "Broadcast Message"
             ToolTip = 'Specifies the delivery priority for this broadcast message.';
             ApplicationArea = All;
         }
-        field(20; "Source Arena Code"; Code[20])
+        field(20; SourceArenaCode; Code[20])
         {
             Caption = 'Source Arena Code';
             ToolTip = 'Specifies the arena where the broadcast originated.';
             ApplicationArea = All;
             TableRelation = City."City Code";
         }
-        field(21; "Source Event No."; Code[20])
+        field(21; SourceEventNo.; Code[20])
         {
             Caption = 'Source Event No.';
             ToolTip = 'Specifies the event that triggered this broadcast message.';
             ApplicationArea = All;
         }
-        field(22; "Related Tournament Code"; Code[20])
+        field(22; RelatedTournamentCode; Code[20])
         {
             Caption = 'Related Tournament Code';
             ToolTip = 'Specifies the tournament related to this broadcast.';
             ApplicationArea = All;
         }
-        field(30; "Distribution Channel"; Enum "Broadcast Channel")
+        field(30; DistributionChannel; Enum "Broadcast Channel")
         {
             Caption = 'Distribution Channel';
             ToolTip = 'Specifies the primary distribution channel (scroll network, magical communication, tavern announcements).';
             ApplicationArea = All;
         }
-        field(31; "Total Recipients"; Integer)
+        field(31; TotalRecipients; Integer)
         {
             Caption = 'Total Recipients';
             ToolTip = 'Specifies the total number of recipients for this broadcast.';
             ApplicationArea = All;
             Editable = false;
         }
-        field(32; "Delivered Count"; Integer)
+        field(32; DeliveredCount; Integer)
         {
             Caption = 'Delivered Count';
             ToolTip = 'Specifies the number of successfully delivered messages.';
             ApplicationArea = All;
             Editable = false;
         }
-        field(33; "In Transit Count"; Integer)
+        field(33; InTransitCount; Integer)
         {
             Caption = 'In Transit Count';
             ToolTip = 'Specifies the number of messages currently in transit.';
             ApplicationArea = All;
             Editable = false;
         }
-        field(34; "Failed Count"; Integer)
+        field(34; FailedCount; Integer)
         {
             Caption = 'Failed Count';
             ToolTip = 'Specifies the number of messages that failed delivery.';
@@ -98,21 +98,21 @@ table 55000 "Broadcast Message"
             ToolTip = 'Specifies the current status of this broadcast message.';
             ApplicationArea = All;
         }
-        field(41; "Created Date Time"; DateTime)
+        field(41; CreatedDateTime; DateTime)
         {
             Caption = 'Created Date Time';
             ToolTip = 'Specifies when this broadcast message was created.';
             ApplicationArea = All;
             Editable = false;
         }
-        field(42; "Sent Date Time"; DateTime)
+        field(42; SentDateTime; DateTime)
         {
             Caption = 'Sent Date Time';
             ToolTip = 'Specifies when this broadcast message was sent.';
             ApplicationArea = All;
             Editable = false;
         }
-        field(43; "Created By"; Code[50])
+        field(43; CreatedBy; Code[50])
         {
             Caption = 'Created By';
             ToolTip = 'Specifies the user who created this broadcast message.';
@@ -125,7 +125,7 @@ table 55000 "Broadcast Message"
             ToolTip = 'Specifies whether this message was automatically generated from an event.';
             ApplicationArea = All;
         }
-        field(51; "Include Tavern Network"; Boolean)
+        field(51; IncludeTavernNetwork; Boolean)
         {
             Caption = 'Include Tavern Network';
             ToolTip = 'Specifies whether to distribute this message to the tavern network.';

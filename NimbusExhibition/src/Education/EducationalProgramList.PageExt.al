@@ -1,4 +1,4 @@
-namespace Nubimancy.Exhibition.Education;
+﻿namespace Nubimancy.Exhibition.Education;
 
 using Microsoft.Service.Document;
 
@@ -6,7 +6,7 @@ using Microsoft.Service.Document;
 /// Extends the Service Orders page to display educational program fields
 /// and provide quick access to program coordination features.
 /// </summary>
-pageextension 82040 "Educational Program List" extends "Service Orders"
+pageextension 82040 EducationalProgramList extends "Service Orders"
 {
     layout
     {

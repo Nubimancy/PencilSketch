@@ -1,8 +1,8 @@
-namespace Nubimancy.Manufacturing.Quality;
+﻿namespace Nubimancy.Manufacturing.Quality;
 
 using Nubimancy.Manufacturing.Enums;
 
-codeunit 83030 "Quality Control Engine"
+codeunit 83030 QualityControlEngine
 {
     Access = Public;
 

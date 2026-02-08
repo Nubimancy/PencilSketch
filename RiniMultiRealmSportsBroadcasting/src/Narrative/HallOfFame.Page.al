@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Narrative;
+﻿namespace Nubimancy.SportsBroadcasting.Narrative;
 
-page 55034 "Hall of Fame"
+page 55034 HallofFame
 {
     Caption = 'Hall of Fame';
     PageType = List;

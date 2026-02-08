@@ -1,11 +1,11 @@
-namespace Nubimancy.CreatureCare.Breeding;
+﻿namespace Nubimancy.CreatureCare.Breeding;
 
 using Microsoft.Projects.Resources;
 using Nubimancy.CreatureCare.Species;
 using Nubimancy.CreatureCare.Veterinary;
 using Nubimancy.CreatureCare.Tracking;
 
-codeunit 56002 "Breeding Compat. Calculator"
+codeunit 56002 BreedingCompat.Calculator
 {
     /// <summary>
     /// Calculates genetic diversity scores and validates breeding compatibility

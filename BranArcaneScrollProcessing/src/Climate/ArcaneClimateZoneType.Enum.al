@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Climate;
 
-enum 51000 "Arcane Climate Zone Type"
+enum 51000 ArcaneClimateZoneType
 {
     Extensible = true;
     Caption = 'Arcane Climate Zone Type';

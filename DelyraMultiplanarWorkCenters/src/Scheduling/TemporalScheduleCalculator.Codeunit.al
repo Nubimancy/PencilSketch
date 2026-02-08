@@ -1,8 +1,8 @@
-namespace Nubimancy.MultiPlanar.Scheduling;
+﻿namespace Nubimancy.MultiPlanar.Scheduling;
 
 using Nubimancy.MultiPlanar.Foundation;
 
-codeunit 59001 "Temporal Schedule Calculator"
+codeunit 59001 TemporalScheduleCalculator
 {
     /// <summary>
     /// Converts between pocket dimension time and real-world time.

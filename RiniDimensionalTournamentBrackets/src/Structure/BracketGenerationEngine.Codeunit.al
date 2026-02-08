@@ -1,10 +1,10 @@
-namespace Nubimancy.Tournament.Structure;
+﻿namespace Nubimancy.Tournament.Structure;
 
 using Nubimancy.Tournament.Arena;
 using Nubimancy.Tournament.Match;
 using Nubimancy.Exhibition.Event;
 
-codeunit 53010 "Bracket Generation Engine"
+codeunit 53010 BracketGenerationEngine
 {
     Caption = 'Bracket Generation Engine';
 

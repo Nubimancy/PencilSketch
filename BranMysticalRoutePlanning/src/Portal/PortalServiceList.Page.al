@@ -3,7 +3,7 @@ namespace Nubimancy.MysticalRoute.Portal;
 /// <summary>
 /// Browse available portal services with capacity and pricing.
 /// </summary>
-page 50002 "Portal Service List"
+page 50002 PortalServiceList
 {
     ApplicationArea = All;
     Caption = 'Portal Services';

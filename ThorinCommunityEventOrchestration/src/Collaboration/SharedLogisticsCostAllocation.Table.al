@@ -1,15 +1,15 @@
-namespace Nubimancy.CommunityEvent.Collaboration;
+﻿namespace Nubimancy.CommunityEvent.Collaboration;
 
 using Nubimancy.CommunityEvent.Collaboration;
 
-table 64011 "Shared Logistics Cost Allocation"
+table 64011 SharedLogisticsCostAllocation
 {
     Caption = 'Shared Logistics Cost Allocation';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number.';
@@ -17,7 +17,7 @@ table 64011 "Shared Logistics Cost Allocation"
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Convoy No."; Code[20])
+        field(2; ConvoyNo.; Code[20])
         {
             Caption = 'Convoy No.';
             ToolTip = 'Specifies the convoy this allocation applies to.';
@@ -25,7 +25,7 @@ table 64011 "Shared Logistics Cost Allocation"
             DataClassification = CustomerContent;
             TableRelation = "Shared Convoy Schedule"."Convoy No.";
         }
-        field(3; "Allocation Type"; Option)
+        field(3; AllocationType; Option)
         {
             Caption = 'Allocation Type';
             ToolTip = 'Specifies the type of cost allocation.';
@@ -34,7 +34,7 @@ table 64011 "Shared Logistics Cost Allocation"
             OptionMembers = " ","Transport","Warehouse","Security","Insurance","Administrative";
             OptionCaption = ' ,Transport,Warehouse,Security,Insurance,Administrative';
         }
-        field(10; "Total Cost"; Decimal)
+        field(10; TotalCost; Decimal)
         {
             Caption = 'Total Cost';
             ToolTip = 'Specifies the total cost to be allocated.';
@@ -42,7 +42,7 @@ table 64011 "Shared Logistics Cost Allocation"
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
-        field(11; "Allocation Method"; Option)
+        field(11; AllocationMethod; Option)
         {
             Caption = 'Allocation Method';
             ToolTip = 'Specifies the method used for cost allocation.';
@@ -51,7 +51,7 @@ table 64011 "Shared Logistics Cost Allocation"
             OptionMembers = " ","Weight-Based","Volume-Based","Distance-Based","Equal Split","Custom";
             OptionCaption = ' ,Weight-Based,Volume-Based,Distance-Based,Equal Split,Custom';
         }
-        field(20; "Thorin Allocation %"; Decimal)
+        field(20; ThorinAllocation%; Decimal)
         {
             Caption = 'Thorin Allocation %';
             ToolTip = 'Specifies the percentage allocated to Thorin.';
@@ -61,7 +61,7 @@ table 64011 "Shared Logistics Cost Allocation"
             MinValue = 0;
             MaxValue = 100;
         }
-        field(21; "Thorin Allocation Amount"; Decimal)
+        field(21; ThorinAllocationAmount; Decimal)
         {
             Caption = 'Thorin Allocation Amount';
             ToolTip = 'Specifies the amount allocated to Thorin.';
@@ -69,7 +69,7 @@ table 64011 "Shared Logistics Cost Allocation"
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
-        field(22; "Bran Allocation %"; Decimal)
+        field(22; BranAllocation%; Decimal)
         {
             Caption = 'Bran Allocation %';
             ToolTip = 'Specifies the percentage allocated to Bran.';
@@ -79,7 +79,7 @@ table 64011 "Shared Logistics Cost Allocation"
             MinValue = 0;
             MaxValue = 100;
         }
-        field(23; "Bran Allocation Amount"; Decimal)
+        field(23; BranAllocationAmount; Decimal)
         {
             Caption = 'Bran Allocation Amount';
             ToolTip = 'Specifies the amount allocated to Bran.';
@@ -87,21 +87,21 @@ table 64011 "Shared Logistics Cost Allocation"
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
-        field(30; "Allocation Date"; Date)
+        field(30; AllocationDate; Date)
         {
             Caption = 'Allocation Date';
             ToolTip = 'Specifies the date when the allocation was calculated.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(31; "Posted to G/L"; Boolean)
+        field(31; PostedtoG/L; Boolean)
         {
             Caption = 'Posted to G/L';
             ToolTip = 'Specifies if this allocation has been posted to the general ledger.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(32; "G/L Entry No."; Integer)
+        field(32; G/LEntryNo.; Integer)
         {
             Caption = 'G/L Entry No.';
             ToolTip = 'Specifies the G/L entry number if posted.';

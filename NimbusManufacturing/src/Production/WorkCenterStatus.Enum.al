@@ -1,6 +1,6 @@
 namespace Nubimancy.Manufacturing.Production;
 
-enum 83003 "Work Center Status"
+enum 83003 WorkCenterStatus
 {
     Caption = 'Work Center Status';
     Extensible = true;

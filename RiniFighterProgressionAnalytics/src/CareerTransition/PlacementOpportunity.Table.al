@@ -1,21 +1,21 @@
-namespace Nubimancy.FighterProgression.CareerTransition;
+﻿namespace Nubimancy.FighterProgression.CareerTransition;
 
 using Nubimancy.FighterProgression.FighterProfile;
 
-table 54007 "Placement Opportunity"
+table 54007 PlacementOpportunity
 {
     Caption = 'Placement Opportunity';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             AutoIncrement = true;
             ToolTip = 'Specifies the unique entry number for this placement opportunity.';
         }
-        field(2; "Opportunity Code"; Code[20])
+        field(2; OpportunityCode; Code[20])
         {
             Caption = 'Opportunity Code';
             ToolTip = 'Specifies the code for this placement opportunity.';
@@ -25,17 +25,17 @@ table 54007 "Placement Opportunity"
             Caption = 'Description';
             ToolTip = 'Specifies the description of the placement opportunity.';
         }
-        field(4; "Role Type"; Text[50])
+        field(4; RoleType; Text[50])
         {
             Caption = 'Role Type';
             ToolTip = 'Specifies the role type (Guard, Trainer, Arena Staff).';
         }
-        field(10; "Employer Name"; Text[100])
+        field(10; EmployerName; Text[100])
         {
             Caption = 'Employer Name';
             ToolTip = 'Specifies the name of the employer (e.g., Brans Caravans).';
         }
-        field(11; "Employer Code"; Code[20])
+        field(11; EmployerCode; Code[20])
         {
             Caption = 'Employer Code';
             ToolTip = 'Specifies the employer code for integration.';
@@ -45,7 +45,7 @@ table 54007 "Placement Opportunity"
             Caption = 'Location';
             ToolTip = 'Specifies the location of the opportunity.';
         }
-        field(20; "Route Difficulty"; Text[20])
+        field(20; RouteDifficulty; Text[20])
         {
             Caption = 'Route Difficulty';
             ToolTip = 'Specifies the route difficulty level (for guard roles: Green, Yellow, Red).';
@@ -55,59 +55,59 @@ table 54007 "Placement Opportunity"
             Caption = 'Climate';
             ToolTip = 'Specifies the climate conditions for the opportunity.';
         }
-        field(22; "Contract Duration"; Text[50])
+        field(22; ContractDuration; Text[50])
         {
             Caption = 'Contract Duration';
             ToolTip = 'Specifies the contract duration (e.g., 6-month contract).';
         }
-        field(23; "Compensation Per Month"; Decimal)
+        field(23; CompensationPerMonth; Decimal)
         {
             Caption = 'Compensation Per Month';
             DecimalPlaces = 2;
             ToolTip = 'Specifies the monthly compensation amount.';
         }
-        field(24; "Compensation Currency"; Code[10])
+        field(24; CompensationCurrency; Code[10])
         {
             Caption = 'Compensation Currency';
             ToolTip = 'Specifies the compensation currency.';
         }
-        field(30; "Required Skill: Endurance"; Enum "Skill Level")
+        field(30; RequiredSkill:Endurance; Enum "Skill Level")
         {
             Caption = 'Required Skill: Endurance';
             ToolTip = 'Specifies the minimum endurance skill level required.';
         }
-        field(31; "Required Skill: Perception"; Enum "Skill Level")
+        field(31; RequiredSkill:Perception; Enum "Skill Level")
         {
             Caption = 'Required Skill: Perception';
             ToolTip = 'Specifies the minimum perception skill level required.';
         }
-        field(32; "Required Skill: Combat"; Enum "Skill Level")
+        field(32; RequiredSkill:Combat; Enum "Skill Level")
         {
             Caption = 'Required Skill: Combat';
             ToolTip = 'Specifies the minimum combat skill level required.';
         }
-        field(33; "Required Skill: Leadership"; Enum "Skill Level")
+        field(33; RequiredSkill:Leadership; Enum "Skill Level")
         {
             Caption = 'Required Skill: Leadership';
             ToolTip = 'Specifies the minimum leadership skill level required.';
         }
-        field(34; "Required Skill: Teaching"; Enum "Skill Level")
+        field(34; RequiredSkill:Teaching; Enum "Skill Level")
         {
             Caption = 'Required Skill: Teaching';
             ToolTip = 'Specifies the minimum teaching skill level required (for trainer roles).';
         }
-        field(40; "Is Open"; Boolean)
+        field(40; IsOpen; Boolean)
         {
             Caption = 'Is Open';
             ToolTip = 'Specifies whether this placement opportunity is currently open.';
         }
-        field(41; "Assigned Fighter No."; Code[20])
+        field(41; AssignedFighterNo.; Code[20])
         {
             Caption = 'Assigned Fighter No.';
             TableRelation = Resource."No.";
             ToolTip = 'Specifies the fighter assigned to this opportunity.';
         }
-        field(42; "Assignment Date"; Date)
+        field(42; AssignmentDate; Date)
         {
             Caption = 'Assignment Date';
             ToolTip = 'Specifies the date the fighter was assigned to this opportunity.';

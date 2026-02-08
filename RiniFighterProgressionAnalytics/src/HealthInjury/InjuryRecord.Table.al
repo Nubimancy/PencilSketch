@@ -1,42 +1,42 @@
-namespace Nubimancy.FighterProgression.HealthInjury;
+﻿namespace Nubimancy.FighterProgression.HealthInjury;
 
 using Nubimancy.FighterProgression.FighterProfile;
 
-table 54003 "Injury Record"
+table 54003 InjuryRecord
 {
     Caption = 'Injury Record';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             AutoIncrement = true;
             ToolTip = 'Specifies the unique entry number for this injury record.';
         }
-        field(2; "Fighter Resource No."; Code[20])
+        field(2; FighterResourceNo.; Code[20])
         {
             Caption = 'Fighter Resource No.';
             TableRelation = Resource."No.";
             ToolTip = 'Specifies the resource number of the injured fighter.';
         }
-        field(3; "Injury Date"; Date)
+        field(3; InjuryDate; Date)
         {
             Caption = 'Injury Date';
             ToolTip = 'Specifies the date the injury occurred.';
         }
-        field(4; "Injury Description"; Text[250])
+        field(4; InjuryDescription; Text[250])
         {
             Caption = 'Injury Description';
             ToolTip = 'Specifies a description of the injury.';
         }
-        field(5; "Injury Type"; Text[50])
+        field(5; InjuryType; Text[50])
         {
             Caption = 'Injury Type';
             ToolTip = 'Specifies the type of injury (e.g., Concussion, Fracture, Laceration).';
         }
-        field(6; "Body Region"; Text[50])
+        field(6; BodyRegion; Text[50])
         {
             Caption = 'Body Region';
             ToolTip = 'Specifies the body region affected (e.g., Head, Torso, Limb).';
@@ -46,68 +46,68 @@ table 54003 "Injury Record"
             Caption = 'Severity';
             ToolTip = 'Specifies the severity level of the injury.';
         }
-        field(11; "Recovery Weeks Estimate"; Integer)
+        field(11; RecoveryWeeksEstimate; Integer)
         {
             Caption = 'Recovery Weeks Estimate';
             ToolTip = 'Specifies the estimated recovery time in weeks (Minor=1-2, Moderate=3-6, Serious=8-26, Critical=26+).';
             MinValue = 0;
         }
-        field(12; "Recovery Start Date"; Date)
+        field(12; RecoveryStartDate; Date)
         {
             Caption = 'Recovery Start Date';
             ToolTip = 'Specifies the date recovery began.';
         }
-        field(13; "Expected Return Date"; Date)
+        field(13; ExpectedReturnDate; Date)
         {
             Caption = 'Expected Return Date';
             ToolTip = 'Specifies the expected date of return to competition.';
         }
-        field(14; "Actual Return Date"; Date)
+        field(14; ActualReturnDate; Date)
         {
             Caption = 'Actual Return Date';
             ToolTip = 'Specifies the actual date the fighter returned to competition.';
         }
-        field(20; "Arena Code"; Code[20])
+        field(20; ArenaCode; Code[20])
         {
             Caption = 'Arena Code';
             ToolTip = 'Specifies the arena where the injury occurred.';
         }
-        field(21; "Arena Name"; Text[100])
+        field(21; ArenaName; Text[100])
         {
             Caption = 'Arena Name';
             ToolTip = 'Specifies the name of the arena where the injury occurred.';
         }
-        field(22; "Match Record No."; Code[20])
+        field(22; MatchRecordNo.; Code[20])
         {
             Caption = 'Match Record No.';
             ToolTip = 'Specifies the match record number from Tournament Brackets.';
         }
-        field(23; "Match Context"; Text[250])
+        field(23; MatchContext; Text[250])
         {
             Caption = 'Match Context';
             ToolTip = 'Specifies the context in which the injury occurred during the match.';
         }
-        field(30; "Is Active"; Boolean)
+        field(30; IsActive; Boolean)
         {
             Caption = 'Is Active';
             ToolTip = 'Specifies whether this injury is currently active (not fully recovered).';
         }
-        field(31; "Pattern Alert"; Boolean)
+        field(31; PatternAlert; Boolean)
         {
             Caption = 'Pattern Alert';
             ToolTip = 'Specifies whether a cumulative injury pattern alert has been triggered.';
         }
-        field(32; "Pattern Alert Description"; Text[250])
+        field(32; PatternAlertDescription; Text[250])
         {
             Caption = 'Pattern Alert Description';
             ToolTip = 'Specifies the description of the cumulative injury pattern alert.';
         }
-        field(40; "Healer Name"; Text[100])
+        field(40; HealerName; Text[100])
         {
             Caption = 'Healer Name';
             ToolTip = 'Specifies the name of the healer who treated the injury.';
         }
-        field(41; "Healer Notes"; Text[250])
+        field(41; HealerNotes; Text[250])
         {
             Caption = 'Healer Notes';
             ToolTip = 'Specifies notes from the treating healer.';

@@ -1,8 +1,8 @@
-namespace Nubimancy.Tournament.Qualification;
+﻿namespace Nubimancy.Tournament.Qualification;
 
 using Nubimancy.Tournament.Arena;
 
-page 53031 "Qualification Summary FactBox"
+page 53031 QualificationSummaryFactBox
 {
     Caption = 'Qualification Summary';
     PageType = CardPart;

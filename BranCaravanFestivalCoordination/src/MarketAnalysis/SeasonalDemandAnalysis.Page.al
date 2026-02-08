@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.MarketAnalysis;
 
-page 52002 "Seasonal Demand Analysis"
+page 52002 SeasonalDemandAnalysis
 {
     ApplicationArea = All;
     Caption = 'Seasonal Demand Analysis';

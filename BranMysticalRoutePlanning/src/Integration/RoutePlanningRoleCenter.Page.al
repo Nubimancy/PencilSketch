@@ -4,7 +4,7 @@ namespace Nubimancy.MysticalRoute.Integration;
 /// Role Center for the Mystical Logistics Coordinator.
 /// Provides quick access to route planning, portal services, and tracking.
 /// </summary>
-page 50010 "Route Planning Role Center"
+page 50010 RoutePlanningRoleCenter
 {
     ApplicationArea = All;
     Caption = 'Mystical Route Planning';

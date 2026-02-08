@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Production;
+﻿namespace Nubimancy.Manufacturing.Production;
 
-pageextension 83010 "Production Order Card" extends "Released Production Order"
+pageextension 83010 ProductionOrderCard extends "Released Production Order"
 {
     layout
     {

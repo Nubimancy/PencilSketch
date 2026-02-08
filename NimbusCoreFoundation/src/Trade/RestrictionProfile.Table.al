@@ -1,6 +1,6 @@
-namespace Nubimancy.CoreFoundation.Trade;
+﻿namespace Nubimancy.CoreFoundation.Trade;
 
-table 80032 "Restriction Profile"
+table 80032 RestrictionProfile
 {
     Caption = 'Restriction Profile';
     DataClassification = CustomerContent;
@@ -19,14 +19,14 @@ table 80032 "Restriction Profile"
             Caption = 'Description';
             ToolTip = 'Specifies a description of this cross-kingdom restriction profile.';
         }
-        field(10; "Country/Region Filter"; Code[10])
+        field(10; Country/RegionFilter; Code[10])
         {
             Caption = 'Country/Region Filter';
             FieldClass = FlowFilter;
             TableRelation = "Country/Region".Code;
             ToolTip = 'Specifies the realm filter for viewing restrictions under this profile.';
         }
-        field(20; "Active Restrictions"; Integer)
+        field(20; ActiveRestrictions; Integer)
         {
             Caption = 'Active Restrictions';
             Editable = false;

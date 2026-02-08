@@ -1,25 +1,25 @@
-namespace Nubimancy.CoreFoundation.Guild;
+﻿namespace Nubimancy.CoreFoundation.Guild;
 
-table 80011 "Guild Member"
+table 80011 GuildMember
 {
     Caption = 'Guild Member';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Guild Code"; Code[20])
+        field(1; GuildCode; Code[20])
         {
             Caption = 'Guild Code';
             TableRelation = Guild.Code;
             ToolTip = 'Specifies the guild this member belongs to.';
         }
-        field(2; "Member No."; Code[20])
+        field(2; MemberNo.; Code[20])
         {
             Caption = 'Member No.';
             NotBlank = true;
             ToolTip = 'Specifies the unique identifier for this guild member.';
         }
-        field(3; "Member Name"; Text[100])
+        field(3; MemberName; Text[100])
         {
             Caption = 'Member Name';
             ToolTip = 'Specifies the name of the guild member.';
@@ -29,7 +29,7 @@ table 80011 "Guild Member"
             Caption = 'Role';
             ToolTip = 'Specifies the role or position of this member within the guild.';
         }
-        field(20; "Join Date"; Date)
+        field(20; JoinDate; Date)
         {
             Caption = 'Join Date';
             ToolTip = 'Specifies the date this member joined the guild.';
@@ -41,7 +41,7 @@ table 80011 "Guild Member"
             OptionCaption = ' ,Active,Inactive,Suspended';
             ToolTip = 'Specifies the current membership status.';
         }
-        field(40; "Resource No."; Code[20])
+        field(40; ResourceNo.; Code[20])
         {
             Caption = 'Resource No.';
             TableRelation = Resource."No.";

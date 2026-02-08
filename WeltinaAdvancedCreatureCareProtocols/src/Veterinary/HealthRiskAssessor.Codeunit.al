@@ -1,10 +1,10 @@
-namespace Nubimancy.CreatureCare.Veterinary;
+﻿namespace Nubimancy.CreatureCare.Veterinary;
 
 using Microsoft.Projects.Resources;
 using Nubimancy.CreatureCare.Species;
 using Nubimancy.CreatureCare.Tracking;
 
-codeunit 56001 "Health Risk Assessor"
+codeunit 56001 HealthRiskAssessor
 {
     /// <summary>
     /// Detects patterns in creature health history including recurring conditions,

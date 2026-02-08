@@ -1,9 +1,9 @@
-namespace Nubimancy.SportsBroadcasting.Integration;
+﻿namespace Nubimancy.SportsBroadcasting.Integration;
 
 using Nubimancy.SportsBroadcasting.Communication;
 using Nubimancy.SportsBroadcasting.Promotion;
 
-codeunit 55041 "Tavern Network Coordinator"
+codeunit 55041 TavernNetworkCoordinator
 {
     /// <summary>
     /// Coordinates with Thorin's Port & Pour tavern network for promotional campaigns.

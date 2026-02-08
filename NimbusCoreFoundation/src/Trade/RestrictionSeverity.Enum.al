@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Trade;
 
-enum 80011 "Restriction Severity"
+enum 80011 RestrictionSeverity
 {
     Extensible = true;
     Caption = 'Restriction Severity';

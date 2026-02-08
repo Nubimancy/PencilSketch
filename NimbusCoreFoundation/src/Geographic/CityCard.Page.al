@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Geographic;
 
-page 80002 "City Card"
+page 80002 CityCard
 {
     ApplicationArea = All;
     Caption = 'City Card';

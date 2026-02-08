@@ -1,8 +1,8 @@
-namespace Nubimancy.PortalShop.Transfer;
+﻿namespace Nubimancy.PortalShop.Transfer;
 
 using Nubimancy.PortalShop.Gateway;
 
-page 61004 "Portal Transfer Management"
+page 61004 PortalTransferManagement
 {
     Caption = 'Portal Transfer Management';
     PageType = Card;

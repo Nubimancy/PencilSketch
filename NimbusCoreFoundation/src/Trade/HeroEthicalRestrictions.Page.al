@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Trade;
 
-page 80034 "Hero Ethical Restrictions"
+page 80034 HeroEthicalRestrictions
 {
     ApplicationArea = All;
     Caption = 'Hero Ethical Restrictions';

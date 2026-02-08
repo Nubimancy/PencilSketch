@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.AleType;
+﻿namespace Nubimancy.AleQuality.AleType;
 
-page 62045 "Ale Type Card"
+page 62045 AleTypeCard
 {
     ApplicationArea = All;
     Caption = 'Ale Type Card';

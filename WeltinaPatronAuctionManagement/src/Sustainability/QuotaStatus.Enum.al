@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Sustainability;
+﻿namespace Nubimancy.PatronAuction.Sustainability;
 
-enum 57003 "Quota Status"
+enum 57003 QuotaStatus
 {
     Extensible = true;
 

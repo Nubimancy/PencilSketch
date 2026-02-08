@@ -1,8 +1,8 @@
-namespace Nubimancy.EnchantRefresh.Degradation;
+﻿namespace Nubimancy.EnchantRefresh.Degradation;
 
 using Nubimancy.EnchantRefresh.CoreModel;
 
-codeunit 60020 "Degradation Predictor"
+codeunit 60020 DegradationPredictor
 {
     /// Calculates the current effectiveness percentage based on enchantment type and days since enchantment.
     /// Uses the decay rate formula defined on the enchantment type.

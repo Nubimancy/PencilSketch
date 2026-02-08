@@ -1,10 +1,10 @@
-namespace Nubimancy.Exhibition.Education;
+﻿namespace Nubimancy.Exhibition.Education;
 
 /// <summary>
 /// Displays a list of program enrollments with participant information,
 /// enrollment status, and completion scores. Used as a ListPart.
 /// </summary>
-page 82041 "Program Enrollment List"
+page 82041 ProgramEnrollmentList
 {
     Caption = 'Program Enrollment List';
     PageType = ListPart;

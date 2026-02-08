@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.MarketAnalysis;
 
-enum 52000 "Market Demand Level"
+enum 52000 MarketDemandLevel
 {
     Extensible = true;
     Caption = 'Market Demand Level';

@@ -1,8 +1,8 @@
-namespace Nubimancy.CommunityEvent.Collaboration;
+﻿namespace Nubimancy.CommunityEvent.Collaboration;
 
 using Nubimancy.CommunityEvent.Collaboration;
 
-page 64011 "Shared Convoy Schedule List"
+page 64011 SharedConvoyScheduleList
 {
     Caption = 'Shared Convoy Schedules';
     PageType = List;

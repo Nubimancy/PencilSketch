@@ -1,6 +1,6 @@
-namespace Nubimancy.Supply.Logistics;
+﻿namespace Nubimancy.Supply.Logistics;
 
-enum 81003 "Shipment Status"
+enum 81003 ShipmentStatus
 {
     Caption = 'Shipment Status';
     Extensible = true;

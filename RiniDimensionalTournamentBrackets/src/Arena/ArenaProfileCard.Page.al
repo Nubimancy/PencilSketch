@@ -1,6 +1,6 @@
-namespace Nubimancy.Tournament.Arena;
+﻿namespace Nubimancy.Tournament.Arena;
 
-page 53000 "Arena Profile Card"
+page 53000 ArenaProfileCard
 {
     Caption = 'Arena Profile Card';
     PageType = Card;

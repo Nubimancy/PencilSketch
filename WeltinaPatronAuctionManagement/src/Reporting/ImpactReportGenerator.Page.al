@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Reporting;
+﻿namespace Nubimancy.PatronAuction.Reporting;
 
-page 57040 "Impact Report Generator"
+page 57040 ImpactReportGenerator
 {
     Caption = 'Impact Report Generator';
     PageType = List;

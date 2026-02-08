@@ -1,15 +1,15 @@
-namespace Nubimancy.MultiPlanar.Scheduling;
+﻿namespace Nubimancy.MultiPlanar.Scheduling;
 
 using Nubimancy.MultiPlanar.Foundation;
 
-table 59002 "Temporal Schedule"
+table 59002 TemporalSchedule
 {
     Caption = 'Temporal Schedule';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the entry number.';
@@ -17,14 +17,14 @@ table 59002 "Temporal Schedule"
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Production Order No."; Code[20])
+        field(2; ProductionOrderNo.; Code[20])
         {
             Caption = 'Production Order No.';
             ToolTip = 'Specifies the related production order number.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(3; "Dimensional Work Center"; Code[20])
+        field(3; DimensionalWorkCenter; Code[20])
         {
             Caption = 'Dimensional Work Center';
             ToolTip = 'Specifies the dimensional work center assigned to this schedule.';
@@ -32,21 +32,21 @@ table 59002 "Temporal Schedule"
             DataClassification = CustomerContent;
             TableRelation = "Dimensional Work Center".Code;
         }
-        field(10; "Dimension Start DateTime"; DateTime)
+        field(10; DimensionStartDateTime; DateTime)
         {
             Caption = 'Dimension Start DateTime';
             ToolTip = 'Specifies the start date/time in pocket dimension time.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(11; "Dimension End DateTime"; DateTime)
+        field(11; DimensionEndDateTime; DateTime)
         {
             Caption = 'Dimension End DateTime';
             ToolTip = 'Specifies the end date/time in pocket dimension time.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(12; "Dimension Days Required"; Decimal)
+        field(12; DimensionDaysRequired; Decimal)
         {
             Caption = 'Dimension Days Required';
             ToolTip = 'Specifies the total days of work required in pocket dimension time.';
@@ -54,21 +54,21 @@ table 59002 "Temporal Schedule"
             DataClassification = CustomerContent;
             DecimalPlaces = 1 : 2;
         }
-        field(20; "Real World Start Date"; Date)
+        field(20; RealWorldStartDate; Date)
         {
             Caption = 'Real World Start Date';
             ToolTip = 'Specifies the start date in real-world calendar time.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(21; "Real World End Date"; Date)
+        field(21; RealWorldEndDate; Date)
         {
             Caption = 'Real World End Date';
             ToolTip = 'Specifies the end date in real-world calendar time.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(22; "Real World Days Required"; Decimal)
+        field(22; RealWorldDaysRequired; Decimal)
         {
             Caption = 'Real World Days Required';
             ToolTip = 'Specifies the total real-world days calculated from dimension days and acceleration ratio.';
@@ -76,7 +76,7 @@ table 59002 "Temporal Schedule"
             DataClassification = CustomerContent;
             DecimalPlaces = 1 : 2;
         }
-        field(30; "Time Acceleration Ratio"; Decimal)
+        field(30; TimeAccelerationRatio; Decimal)
         {
             Caption = 'Time Acceleration Ratio';
             ToolTip = 'Specifies the acceleration ratio used for this schedule calculation.';
@@ -84,14 +84,14 @@ table 59002 "Temporal Schedule"
             DataClassification = CustomerContent;
             DecimalPlaces = 1 : 2;
         }
-        field(40; "Assigned Staff Code"; Code[50])
+        field(40; AssignedStaffCode; Code[50])
         {
             Caption = 'Assigned Staff Code';
             ToolTip = 'Specifies the staff assigned to this temporal schedule.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(41; "Staff Real Hours Per Day"; Decimal)
+        field(41; StaffRealHoursPerDay; Decimal)
         {
             Caption = 'Staff Real Hours Per Day';
             ToolTip = 'Specifies real-world hours per day the staff works in this schedule.';
@@ -99,28 +99,28 @@ table 59002 "Temporal Schedule"
             DataClassification = CustomerContent;
             DecimalPlaces = 1 : 2;
         }
-        field(42; "Staff Rotation Days"; Integer)
+        field(42; StaffRotationDays; Integer)
         {
             Caption = 'Staff Rotation Days';
             ToolTip = 'Specifies the number of real-world days required considering staff rotation limits.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(50; "Is Completed"; Boolean)
+        field(50; IsCompleted; Boolean)
         {
             Caption = 'Is Completed';
             ToolTip = 'Specifies whether this temporal schedule has been completed.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(51; "Is Rush Order"; Boolean)
+        field(51; IsRushOrder; Boolean)
         {
             Caption = 'Is Rush Order';
             ToolTip = 'Specifies whether this is a rush order using temporal acceleration.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(52; "Rush Premium Multiplier"; Decimal)
+        field(52; RushPremiumMultiplier; Decimal)
         {
             Caption = 'Rush Premium Multiplier';
             ToolTip = 'Specifies the rush premium pricing multiplier.';

@@ -7,7 +7,7 @@ using Nubimancy.MysticalRoute.Route;
 /// Creates, updates, and distributes tracking events for shipment progress.
 /// Manages the full lifecycle of delivery tracking from departure to confirmation.
 /// </summary>
-codeunit 50003 "Tracking Event Manager"
+codeunit 50003 TrackingEventManager
 {
     /// <summary>
     /// Creates a new tracking event and updates the transfer header with latest tracking info.

@@ -1,6 +1,6 @@
-namespace Nubimancy.CreatureCare.Species;
+﻿namespace Nubimancy.CreatureCare.Species;
 
-page 56002 "Species Compatibility Setup"
+page 56002 SpeciesCompatibilitySetup
 {
     ApplicationArea = All;
     Caption = 'Species Compatibility Setup';

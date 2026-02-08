@@ -1,8 +1,8 @@
-namespace Nubimancy.FighterProgression.SkillTranslation;
+﻿namespace Nubimancy.FighterProgression.SkillTranslation;
 
 using Nubimancy.FighterProgression.FighterProfile;
 
-codeunit 54001 "Skill Translation Engine"
+codeunit 54001 SkillTranslationEngine
 {
     /// Analyzes arena compatibility for a fighter based on their skill profile.
     /// Returns a text description of strength/weakness for the target arena.

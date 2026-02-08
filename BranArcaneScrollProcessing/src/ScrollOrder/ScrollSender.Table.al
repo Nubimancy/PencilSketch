@@ -1,6 +1,6 @@
-namespace Nubimancy.ArcaneScroll.ScrollOrder;
+﻿namespace Nubimancy.ArcaneScroll.ScrollOrder;
 
-table 51005 "Scroll Sender"
+table 51005 ScrollSender
 {
     Caption = 'Scroll Sender';
     DataClassification = CustomerContent;
@@ -9,7 +9,7 @@ table 51005 "Scroll Sender"
 
     fields
     {
-        field(1; "Code"; Code[20])
+        field(1; Code; Code[20])
         {
             Caption = 'Code';
             ToolTip = 'Specifies the unique code for the scroll sender.';
@@ -22,7 +22,7 @@ table 51005 "Scroll Sender"
             ToolTip = 'Specifies the name of the scroll sender.';
             DataClassification = CustomerContent;
         }
-        field(3; "Authentication Key"; Text[250])
+        field(3; AuthenticationKey; Text[250])
         {
             Caption = 'Authentication Key';
             ToolTip = 'Specifies the authentication key used to validate scrolls from this sender.';
@@ -34,7 +34,7 @@ table 51005 "Scroll Sender"
             ToolTip = 'Specifies the realm the scroll sender operates from.';
             DataClassification = CustomerContent;
         }
-        field(5; "Contact Name"; Text[100])
+        field(5; ContactName; Text[100])
         {
             Caption = 'Contact Name';
             ToolTip = 'Specifies the contact name for this scroll sender.';
@@ -47,19 +47,19 @@ table 51005 "Scroll Sender"
             DataClassification = CustomerContent;
             InitValue = true;
         }
-        field(7; "Total Scrolls Received"; Integer)
+        field(7; TotalScrollsReceived; Integer)
         {
             Caption = 'Total Scrolls Received';
             ToolTip = 'Specifies the total number of scrolls received from this sender.';
             DataClassification = CustomerContent;
         }
-        field(8; "Last Scroll Date"; Date)
+        field(8; LastScrollDate; Date)
         {
             Caption = 'Last Scroll Date';
             ToolTip = 'Specifies the date of the last scroll received from this sender.';
             DataClassification = CustomerContent;
         }
-        field(9; "Customer No."; Code[20])
+        field(9; CustomerNo.; Code[20])
         {
             Caption = 'Customer No.';
             ToolTip = 'Specifies the customer number linked to this scroll sender.';
@@ -70,7 +70,7 @@ table 51005 "Scroll Sender"
 
     keys
     {
-        key(PK; "Code")
+        key(PK; Code)
         {
             Clustered = true;
         }

@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiPlanar.Quality;
+﻿namespace Nubimancy.MultiPlanar.Quality;
 
-page 59005 "Cross-Dim. Quality Dashboard"
+page 59005 Cross-Dim.QualityDashboard
 {
     Caption = 'Cross-Dimensional Quality Dashboard';
     PageType = List;

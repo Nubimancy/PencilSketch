@@ -1,8 +1,8 @@
-namespace Nubimancy.Exhibition.Facility;
+﻿namespace Nubimancy.Exhibition.Facility;
 
 using Nubimancy.Exhibition.Event;
 
-codeunit 82020 "Resource Booking Manager"
+codeunit 82020 ResourceBookingManager
 {
     procedure CheckBookingConflict(ResourceNo: Code[20]; StartDate: Date; EndDate: Date): Boolean
     var

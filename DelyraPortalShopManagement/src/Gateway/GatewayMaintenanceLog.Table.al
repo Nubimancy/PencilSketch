@@ -1,13 +1,13 @@
-namespace Nubimancy.PortalShop.Gateway;
+﻿namespace Nubimancy.PortalShop.Gateway;
 
-table 61001 "Gateway Maintenance Log"
+table 61001 GatewayMaintenanceLog
 {
     Caption = 'Gateway Maintenance Log';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for this maintenance log.';
@@ -15,7 +15,7 @@ table 61001 "Gateway Maintenance Log"
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Gateway Code"; Code[20])
+        field(2; GatewayCode; Code[20])
         {
             Caption = 'Gateway Code';
             ToolTip = 'Specifies the portal gateway this maintenance log relates to.';
@@ -23,14 +23,14 @@ table 61001 "Gateway Maintenance Log"
             DataClassification = CustomerContent;
             TableRelation = "Portal Gateway";
         }
-        field(3; "Maintenance Date"; Date)
+        field(3; MaintenanceDate; Date)
         {
             Caption = 'Maintenance Date';
             ToolTip = 'Specifies the date the maintenance was performed or is scheduled.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(4; "Maintenance Time"; Time)
+        field(4; MaintenanceTime; Time)
         {
             Caption = 'Maintenance Time';
             ToolTip = 'Specifies the time the maintenance is scheduled to begin.';
@@ -44,7 +44,7 @@ table 61001 "Gateway Maintenance Log"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(6; "Portal Mage Code"; Code[20])
+        field(6; PortalMageCode; Code[20])
         {
             Caption = 'Portal Mage Code';
             ToolTip = 'Specifies the portal mage who performed or will perform this maintenance.';
@@ -58,14 +58,14 @@ table 61001 "Gateway Maintenance Log"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(8; "Completion Date"; Date)
+        field(8; CompletionDate; Date)
         {
             Caption = 'Completion Date';
             ToolTip = 'Specifies the date the maintenance was completed.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(9; "Estimated Duration (Hours)"; Decimal)
+        field(9; EstimatedDuration(Hours); Decimal)
         {
             Caption = 'Estimated Duration (Hours)';
             ToolTip = 'Specifies the estimated duration of the maintenance in hours.';

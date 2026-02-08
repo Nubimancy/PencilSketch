@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.MarketAnalysis;
 
-enum 52004 "Cost Component Type"
+enum 52004 CostComponentType
 {
     Extensible = true;
     Caption = 'Cost Component Type';

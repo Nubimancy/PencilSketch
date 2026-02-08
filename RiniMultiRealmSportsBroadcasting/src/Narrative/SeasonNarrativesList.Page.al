@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Narrative;
+﻿namespace Nubimancy.SportsBroadcasting.Narrative;
 
-page 55031 "Season Narratives List"
+page 55031 SeasonNarrativesList
 {
     Caption = 'Season Narratives';
     PageType = List;

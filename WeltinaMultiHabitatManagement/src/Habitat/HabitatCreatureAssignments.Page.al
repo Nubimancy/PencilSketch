@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Habitat;
+﻿namespace Nubimancy.MultiHabitat.Habitat;
 
-page 58004 "Habitat Creature Assignments"
+page 58004 HabitatCreatureAssignments
 {
     ApplicationArea = All;
     Caption = 'Habitat Creature Assignments';

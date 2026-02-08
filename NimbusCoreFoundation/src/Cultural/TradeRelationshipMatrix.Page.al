@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Cultural;
 
-page 80050 "Trade Relationship Matrix"
+page 80050 TradeRelationshipMatrix
 {
     ApplicationArea = All;
     Caption = 'Trade Relationship Matrix';

@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Climate;
 
-page 51005 "Preservation Monitor Dashboard"
+page 51005 PreservationMonitorDashboard
 {
     Caption = 'Preservation Monitoring Dashboard';
     PageType = List;

@@ -1,6 +1,6 @@
 namespace Nubimancy.EnchantRefresh.CoreModel;
 
-enum 60003 "Enchant Contract Status"
+enum 60003 EnchantContractStatus
 {
     Extensible = true;
     Caption = 'Contract Status';

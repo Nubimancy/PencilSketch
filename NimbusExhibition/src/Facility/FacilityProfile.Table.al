@@ -1,8 +1,8 @@
-namespace Nubimancy.Exhibition.Facility;
+﻿namespace Nubimancy.Exhibition.Facility;
 
 using Nubimancy.CoreFoundation.Geographic;
 
-table 82020 "Facility Profile"
+table 82020 FacilityProfile
 {
     Caption = 'Facility Profile';
     DataClassification = CustomerContent;
@@ -24,20 +24,20 @@ table 82020 "Facility Profile"
             ToolTip = 'Specifies the name of the facility.';
             DataClassification = CustomerContent;
         }
-        field(3; "Facility Type"; Enum FacilityType)
+        field(3; FacilityType; Enum FacilityType)
         {
             Caption = 'Facility Type';
             ToolTip = 'Specifies the type of facility (Arena, Preserve, Workshop, Classroom, Venue).';
             DataClassification = CustomerContent;
         }
-        field(4; "City Code"; Code[20])
+        field(4; CityCode; Code[20])
         {
             Caption = 'City Code';
             ToolTip = 'Specifies the city code where the facility is located.';
             DataClassification = CustomerContent;
             TableRelation = City.Code;
         }
-        field(5; "Location Code"; Code[10])
+        field(5; LocationCode; Code[10])
         {
             Caption = 'Location Code';
             ToolTip = 'Specifies the location code for the facility.';
@@ -51,7 +51,7 @@ table 82020 "Facility Profile"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(7; "Daily Rate"; Decimal)
+        field(7; DailyRate; Decimal)
         {
             Caption = 'Daily Rate';
             ToolTip = 'Specifies the daily rental rate for the facility.';
@@ -71,7 +71,7 @@ table 82020 "Facility Profile"
             DataClassification = CustomerContent;
             InitValue = true;
         }
-        field(10; "Maintenance Schedule"; Text[100])
+        field(10; MaintenanceSchedule; Text[100])
         {
             Caption = 'Maintenance Schedule';
             ToolTip = 'Specifies the maintenance schedule for the facility.';

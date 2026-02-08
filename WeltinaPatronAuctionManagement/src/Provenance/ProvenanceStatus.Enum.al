@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Provenance;
+﻿namespace Nubimancy.PatronAuction.Provenance;
 
-enum 57004 "Provenance Status"
+enum 57004 ProvenanceStatus
 {
     Extensible = true;
 

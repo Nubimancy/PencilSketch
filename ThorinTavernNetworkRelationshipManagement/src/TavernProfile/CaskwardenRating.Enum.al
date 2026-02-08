@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.TavernProfile;
+﻿namespace Nubimancy.TavernNetwork.TavernProfile;
 
-enum 63001 "Caskwarden Rating"
+enum 63001 CaskwardenRating
 {
     Extensible = true;
     Caption = 'Caskwarden Rating';

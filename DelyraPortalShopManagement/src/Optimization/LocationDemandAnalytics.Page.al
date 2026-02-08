@@ -1,6 +1,6 @@
-namespace Nubimancy.PortalShop.Optimization;
+﻿namespace Nubimancy.PortalShop.Optimization;
 
-page 61007 "Location Demand Analytics"
+page 61007 LocationDemandAnalytics
 {
     Caption = 'Location Demand Analytics';
     PageType = List;

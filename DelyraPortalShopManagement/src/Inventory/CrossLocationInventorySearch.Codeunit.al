@@ -1,9 +1,9 @@
-namespace Nubimancy.PortalShop.Inventory;
+﻿namespace Nubimancy.PortalShop.Inventory;
 
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Ledger;
 
-codeunit 61001 "Cross-Location Inv. Search"
+codeunit 61001 Cross-LocationInv.Search
 {
     Caption = 'Cross-Location Inventory Search';
 

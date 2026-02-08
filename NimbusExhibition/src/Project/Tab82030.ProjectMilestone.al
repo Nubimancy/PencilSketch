@@ -1,22 +1,22 @@
-namespace Nubimancy.Exhibition.Project;
+﻿namespace Nubimancy.Exhibition.Project;
 
 using Microsoft.Projects.Project.Job;
 
-table 82030 "Project Milestone"
+table 82030 ProjectMilestone
 {
     Caption = 'Project Milestone';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique identifier for this milestone entry.';
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(10; "Job No."; Code[20])
+        field(10; JobNo.; Code[20])
         {
             Caption = 'Job No.';
             ToolTip = 'Specifies the job number that this milestone belongs to.';
@@ -29,13 +29,13 @@ table 82030 "Project Milestone"
             ToolTip = 'Specifies a description of the milestone.';
             DataClassification = CustomerContent;
         }
-        field(30; "Milestone Date"; Date)
+        field(30; MilestoneDate; Date)
         {
             Caption = 'Milestone Date';
             ToolTip = 'Specifies the planned date for this milestone.';
             DataClassification = CustomerContent;
         }
-        field(31; "Completed Date"; Date)
+        field(31; CompletedDate; Date)
         {
             Caption = 'Completed Date';
             ToolTip = 'Specifies the date when this milestone was completed.';
@@ -49,7 +49,7 @@ table 82030 "Project Milestone"
             OptionCaption = ' ,Pending,In Progress,Completed,Overdue';
             DataClassification = CustomerContent;
         }
-        field(50; "Sequence Order"; Integer)
+        field(50; SequenceOrder; Integer)
         {
             Caption = 'Sequence Order';
             ToolTip = 'Specifies the order in which this milestone should be completed.';

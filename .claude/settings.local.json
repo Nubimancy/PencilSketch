@@ -25,7 +25,13 @@
       "Bash(dir:*)",
       "Bash(findstr:*)",
       "Bash(dir /s /b \"C:\\\\Work\\\\nubi-ado\\\\private\\\\NubimancyPencilSketch\\\\*Thorin*.al\")",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(pwsh -Command:*)",
+      "Bash(for ext in BranMysticalRoutePlanning BranArcaneScrollProcessing BranCaravanFestivalCoordination)",
+      "Bash(do echo \"\")",
+      "Bash(echo:*)",
+      "Bash(done)",
+      "Bash(powershell.exe:*)"
     ],
     "additionalDirectories": [
       "C:\\Work\\nubi-gh\\public\\Knowledge\\hero-businesses\\delyra-art-of-facts",

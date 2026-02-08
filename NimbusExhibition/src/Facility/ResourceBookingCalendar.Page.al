@@ -1,8 +1,8 @@
-namespace Nubimancy.Exhibition.Facility;
+﻿namespace Nubimancy.Exhibition.Facility;
 
 using Nubimancy.Exhibition.Event;
 
-page 82022 "Resource Booking Calendar"
+page 82022 ResourceBookingCalendar
 {
     Caption = 'Resource Booking Calendar';
     PageType = List;

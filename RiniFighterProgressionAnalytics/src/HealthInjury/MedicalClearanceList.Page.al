@@ -1,6 +1,6 @@
-namespace Nubimancy.FighterProgression.HealthInjury;
+﻿namespace Nubimancy.FighterProgression.HealthInjury;
 
-page 54004 "Medical Clearance List"
+page 54004 MedicalClearanceList
 {
     ApplicationArea = All;
     Caption = 'Medical Clearances';

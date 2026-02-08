@@ -1,10 +1,10 @@
-namespace Nubimancy.MultiPlanar.Integration;
+﻿namespace Nubimancy.MultiPlanar.Integration;
 
 using Nubimancy.MultiPlanar.Foundation;
 using Nubimancy.MultiPlanar.Scheduling;
 using Nubimancy.MultiPlanar.Quality;
 
-codeunit 59005 "Production Shop Integration"
+codeunit 59005 ProductionShopIntegration
 {
     /// <summary>
     /// Integrates multi-planar work center production with portal shop management.

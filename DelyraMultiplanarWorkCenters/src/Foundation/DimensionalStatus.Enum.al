@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiPlanar.Foundation;
+﻿namespace Nubimancy.MultiPlanar.Foundation;
 
-enum 59000 "Dimensional Status"
+enum 59000 DimensionalStatus
 {
     Extensible = true;
 

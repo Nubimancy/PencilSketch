@@ -1,6 +1,6 @@
-namespace Nubimancy.FighterProgression.CareerTransition;
+﻿namespace Nubimancy.FighterProgression.CareerTransition;
 
-page 54007 "Guard Placement Board"
+page 54007 GuardPlacementBoard
 {
     ApplicationArea = All;
     Caption = 'Guard Placement Board';

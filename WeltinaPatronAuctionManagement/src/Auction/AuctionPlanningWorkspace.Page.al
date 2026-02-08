@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Auction;
+﻿namespace Nubimancy.PatronAuction.Auction;
 
-page 57020 "Auction Planning Workspace"
+page 57020 AuctionPlanningWorkspace
 {
     Caption = 'Auction Planning Workspace';
     PageType = Card;

@@ -1,6 +1,6 @@
-namespace Nubimancy.Tournament.Structure;
+﻿namespace Nubimancy.Tournament.Structure;
 
-page 53012 "Arena Rule Set Setup"
+page 53012 ArenaRuleSetSetup
 {
     Caption = 'Arena Rule Set Setup';
     PageType = List;

@@ -1,8 +1,8 @@
-namespace Nubimancy.CommunityEvent.Transport;
+﻿namespace Nubimancy.CommunityEvent.Transport;
 
 using Nubimancy.CommunityEvent.Transport;
 
-page 64002 "Route Plan Segment List"
+page 64002 RoutePlanSegmentList
 {
     Caption = 'Route Plan Segments';
     PageType = ListPart;

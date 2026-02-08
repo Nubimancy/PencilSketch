@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Warden;
+﻿namespace Nubimancy.MultiHabitat.Warden;
 
-table 58006 "Warden Territory"
+table 58006 WardenTerritory
 {
     Caption = 'Warden Territory';
     DataClassification = CustomerContent;
@@ -23,39 +23,39 @@ table 58006 "Warden Territory"
             Caption = 'Description';
             ToolTip = 'Specifies a description of this territory.';
         }
-        field(10; "Region Code"; Code[20])
+        field(10; RegionCode; Code[20])
         {
             Caption = 'Region Code';
             ToolTip = 'Specifies the geographic region code for this territory.';
         }
-        field(11; "Country/Region Code"; Code[10])
+        field(11; Country/RegionCode; Code[10])
         {
             Caption = 'Country/Region Code';
             TableRelation = "Country/Region".Code;
             ToolTip = 'Specifies the realm this territory belongs to.';
         }
-        field(20; "Species Expertise Required"; Text[250])
+        field(20; SpeciesExpertiseRequired; Text[250])
         {
             Caption = 'Species Expertise Required';
             ToolTip = 'Specifies the species expertise needed for operations in this territory.';
         }
-        field(21; "Terrain Type"; Text[50])
+        field(21; TerrainType; Text[50])
         {
             Caption = 'Terrain Type';
             ToolTip = 'Specifies the dominant terrain type of this territory.';
         }
-        field(22; "Climate Zone"; Text[50])
+        field(22; ClimateZone; Text[50])
         {
             Caption = 'Climate Zone';
             ToolTip = 'Specifies the climate zone of this territory.';
         }
-        field(30; "Active Wardens"; Integer)
+        field(30; ActiveWardens; Integer)
         {
             Caption = 'Active Wardens';
             Editable = false;
             ToolTip = 'Specifies the number of Wardens currently assigned to this territory.';
         }
-        field(31; "Active Missions"; Integer)
+        field(31; ActiveMissions; Integer)
         {
             Caption = 'Active Missions';
             Editable = false;
@@ -63,12 +63,12 @@ table 58006 "Warden Territory"
             FieldClass = FlowField;
             CalcFormula = count("Warden Mission" where("Territory Code" = field("Code"), "Mission Status" = filter(Planned | Briefed | InProgress)));
         }
-        field(40; "Seasonal Availability"; Text[100])
+        field(40; SeasonalAvailability; Text[100])
         {
             Caption = 'Seasonal Availability';
             ToolTip = 'Specifies seasonal creature availability patterns for this territory.';
         }
-        field(50; "Risk Level"; Option)
+        field(50; RiskLevel; Option)
         {
             Caption = 'Risk Level';
             OptionMembers = " ",Low,Medium,High,Extreme;

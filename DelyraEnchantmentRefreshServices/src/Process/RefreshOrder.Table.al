@@ -2,16 +2,16 @@ namespace Nubimancy.EnchantRefresh.Process;
 
 using Nubimancy.EnchantRefresh.CoreModel;
 
-table 60012 "Refresh Order"
+table 60012 RefreshOrder
 {
     Caption = 'Refresh Order';
     DataClassification = CustomerContent;
-    DrillDownPageId = "Refresh Order Workspace";
-    LookupPageId = "Refresh Order List";
+    DrillDownPageId = RefreshOrderWorkspace;
+    LookupPageId = RefreshOrderList;
 
     fields
     {
-        field(1; "No."; Code[20])
+        field(1; No; Code[20])
         {
             Caption = 'No.';
             ToolTip = 'Specifies the unique number for this refresh order.';
@@ -21,45 +21,45 @@ table 60012 "Refresh Order"
             Caption = 'Description';
             ToolTip = 'Specifies a description of this refresh order.';
         }
-        field(10; "Customer No."; Code[20])
+        field(10; CustomerNo; Code[20])
         {
             Caption = 'Customer No.';
             TableRelation = Customer."No.";
             ToolTip = 'Specifies the customer who requested this refresh.';
         }
-        field(11; "Customer Name"; Text[100])
+        field(11; CustomerName; Text[100])
         {
-            CalcFormula = lookup(Customer.Name where("No." = field("Customer No.")));
+            CalcFormula = lookup(Customer.Name where("No." = field(CustomerNo)));
             Caption = 'Customer Name';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the name of the customer.';
         }
-        field(15; "Service Item No."; Code[20])
+        field(15; ServiceItemNo; Code[20])
         {
             Caption = 'Service Item No.';
             TableRelation = "Service Item"."No.";
             ToolTip = 'Specifies the service item to be refreshed.';
         }
-        field(16; "Item No."; Code[20])
+        field(16; ItemNo; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item."No.";
             ToolTip = 'Specifies the item being refreshed.';
         }
-        field(20; "Enchantment Type Code"; Code[20])
+        field(20; EnchantmentTypeCode; Code[20])
         {
             Caption = 'Enchantment Type Code';
-            TableRelation = "Enchantment Type".Code;
+            TableRelation = EnchantmentType.Code;
             ToolTip = 'Specifies the enchantment type on the item being refreshed.';
         }
-        field(21; "Template Code"; Code[20])
+        field(21; TemplateCode; Code[20])
         {
             Caption = 'Template Code';
-            TableRelation = "Refresh Process Template".Code;
+            TableRelation = RefreshProcessTemplate.Code;
             ToolTip = 'Specifies the process template being followed for this refresh order.';
         }
-        field(22; "Refresh Method"; Enum "Refresh Method")
+        field(22; RefreshMethod; Enum RefreshMethod)
         {
             Caption = 'Refresh Method';
             ToolTip = 'Specifies the refresh method selected for this order.';
@@ -71,60 +71,60 @@ table 60012 "Refresh Order"
             OptionMembers = Open,"In Progress","Pending Approval","On Hold",Completed,Cancelled;
             ToolTip = 'Specifies the current status of this refresh order.';
         }
-        field(31; "Current Step No."; Integer)
+        field(31; CurrentStepNo; Integer)
         {
             Caption = 'Current Step No.';
             ToolTip = 'Specifies the current process step number.';
         }
-        field(32; "Current Step Name"; Text[100])
+        field(32; CurrentStepName; Text[100])
         {
             Caption = 'Current Step Name';
             ToolTip = 'Specifies the name of the current process step.';
         }
-        field(40; "Order Date"; Date)
+        field(40; OrderDate; Date)
         {
             Caption = 'Order Date';
             ToolTip = 'Specifies the date this refresh order was created.';
         }
-        field(41; "Requested Completion Date"; Date)
+        field(41; RequestedCompletionDate; Date)
         {
             Caption = 'Requested Completion Date';
             ToolTip = 'Specifies the date by which the client requests the refresh to be completed.';
         }
-        field(42; "Estimated Completion Date"; Date)
+        field(42; EstimatedCompletionDate; Date)
         {
             Caption = 'Estimated Completion Date';
             ToolTip = 'Specifies the estimated completion date based on the process template.';
         }
-        field(43; "Actual Completion Date"; Date)
+        field(43; ActualCompletionDate; Date)
         {
             Caption = 'Actual Completion Date';
             ToolTip = 'Specifies the actual date the refresh was completed.';
         }
-        field(50; "Rush Processing"; Boolean)
+        field(50; RushProcessing; Boolean)
         {
             Caption = 'Rush Processing';
             ToolTip = 'Specifies whether this order is flagged for rush processing.';
         }
-        field(51; "Standard Price"; Decimal)
+        field(51; StandardPrice; Decimal)
         {
             Caption = 'Standard Price';
             DecimalPlaces = 2 : 2;
             ToolTip = 'Specifies the standard price for this refresh service.';
         }
-        field(52; "Rush Premium Amount"; Decimal)
+        field(52; RushPremiumAmount; Decimal)
         {
             Caption = 'Rush Premium Amount';
             DecimalPlaces = 2 : 2;
             ToolTip = 'Specifies the additional rush premium amount.';
         }
-        field(53; "Total Price"; Decimal)
+        field(53; TotalPrice; Decimal)
         {
             Caption = 'Total Price';
             DecimalPlaces = 2 : 2;
             ToolTip = 'Specifies the total price including any rush premium.';
         }
-        field(60; "Initial Effectiveness Pct"; Decimal)
+        field(60; InitialEffectivenessPct; Decimal)
         {
             Caption = 'Initial Effectiveness %';
             DecimalPlaces = 2 : 2;
@@ -132,7 +132,7 @@ table 60012 "Refresh Order"
             MinValue = 0;
             ToolTip = 'Specifies the effectiveness percentage measured at order intake.';
         }
-        field(61; "Final Effectiveness Pct"; Decimal)
+        field(61; FinalEffectivenessPct; Decimal)
         {
             Caption = 'Final Effectiveness %';
             DecimalPlaces = 2 : 2;
@@ -140,29 +140,29 @@ table 60012 "Refresh Order"
             MinValue = 0;
             ToolTip = 'Specifies the effectiveness percentage measured after refresh completion.';
         }
-        field(62; "Degradation Level"; Enum "Degradation Level")
+        field(62; DegradationLevel; Enum DegradationLevel)
         {
             Caption = 'Degradation Level';
             ToolTip = 'Specifies the degradation level at order intake.';
         }
-        field(70; "Service Contract No."; Code[20])
+        field(70; ServiceContractNo; Code[20])
         {
             Caption = 'Service Contract No.';
             TableRelation = "Service Contract Header"."Contract No.";
             ToolTip = 'Specifies the service contract this order is linked to, if any.';
         }
-        field(80; "Assigned Resource"; Code[20])
+        field(80; AssignedResource; Code[20])
         {
             Caption = 'Assigned Resource';
             TableRelation = Resource."No.";
             ToolTip = 'Specifies the resource assigned to perform this refresh.';
         }
-        field(90; "Step Started DateTime"; DateTime)
+        field(90; StepStartedDateTime; DateTime)
         {
             Caption = 'Step Started DateTime';
             ToolTip = 'Specifies the date and time the current step was started.';
         }
-        field(91; "Step Due DateTime"; DateTime)
+        field(91; StepDueDateTime; DateTime)
         {
             Caption = 'Step Due DateTime';
             ToolTip = 'Specifies the date and time by which the current step must be completed.';
@@ -171,27 +171,27 @@ table 60012 "Refresh Order"
 
     keys
     {
-        key(PK; "No.")
+        key(PK; No)
         {
             Clustered = true;
         }
-        key(CustomerKey; "Customer No.", "Order Date")
+        key(CustomerKey; CustomerNo, OrderDate)
         {
         }
-        key(StatusKey; Status, "Order Date")
+        key(StatusKey; Status, OrderDate)
         {
         }
-        key(ContractKey; "Service Contract No.")
+        key(ContractKey; ServiceContractNo)
         {
         }
     }
 
     fieldgroups
     {
-        fieldgroup(DropDown; "No.", Description, "Customer No.", Status)
+        fieldgroup(DropDown; No, Description, CustomerNo, Status)
         {
         }
-        fieldgroup(Brick; "No.", Description, Status, "Current Step Name")
+        fieldgroup(Brick; No, Description, Status, CurrentStepName)
         {
         }
     }

@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Communication;
+﻿namespace Nubimancy.SportsBroadcasting.Communication;
 
-enum 55003 "Broadcast Status"
+enum 55003 BroadcastStatus
 {
     Extensible = true;
     Caption = 'Broadcast Status';

@@ -1,8 +1,8 @@
-namespace Nubimancy.CommunityEvent.Collaboration;
+﻿namespace Nubimancy.CommunityEvent.Collaboration;
 
 using Nubimancy.CommunityEvent.Collaboration;
 
-codeunit 64001 "Shared Logistics Cost Allocator"
+codeunit 64001 SharedLogisticsCostAllocator
 {
     /// <summary>
     /// Calculates fair cost distribution between Thorin and Bran for shared convoys.

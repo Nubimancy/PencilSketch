@@ -1,8 +1,8 @@
-namespace Nubimancy.Tournament.Qualification;
+﻿namespace Nubimancy.Tournament.Qualification;
 
 using Nubimancy.Tournament.Arena;
 
-page 53030 "Qualification Standings"
+page 53030 QualificationStandings
 {
     Caption = 'Qualification Standings Dashboard';
     PageType = List;

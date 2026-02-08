@@ -1,6 +1,6 @@
-namespace Nubimancy.Exhibition.CRM;
+﻿namespace Nubimancy.Exhibition.CRM;
 
-profile 82000 "Arena Manager"
+profile 82000 ArenaManager
 {
     Caption = 'Arena Manager (Rini)';
     Description = 'Profile for arena and tournament management with focus on event scheduling, competitor registration, and facility booking.';

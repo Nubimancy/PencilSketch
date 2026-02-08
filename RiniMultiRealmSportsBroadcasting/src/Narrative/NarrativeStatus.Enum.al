@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Narrative;
+﻿namespace Nubimancy.SportsBroadcasting.Narrative;
 
-enum 55031 "Narrative Status"
+enum 55031 NarrativeStatus
 {
     Extensible = true;
     Caption = 'Narrative Status';

@@ -1,6 +1,6 @@
-namespace Nubimancy.FighterProgression.Mentorship;
+﻿namespace Nubimancy.FighterProgression.Mentorship;
 
-page 54005 "Mentorship Management"
+page 54005 MentorshipManagement
 {
     ApplicationArea = All;
     Caption = 'Mentorship Management';

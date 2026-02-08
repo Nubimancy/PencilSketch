@@ -2,7 +2,7 @@ namespace Nubimancy.Tournament.Structure;
 
 using Nubimancy.Tournament.Arena;
 
-table 53011 "Arena Rule Set"
+table 53011 ArenaRuleSet
 {
     Caption = 'Arena Rule Set';
     DataClassification = CustomerContent;
@@ -11,7 +11,7 @@ table 53011 "Arena Rule Set"
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for the rule set.';
@@ -19,36 +19,36 @@ table 53011 "Arena Rule Set"
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Arena Type"; Enum "Arena Type")
+        field(2; ArenaType; Enum ArenaType)
         {
             Caption = 'Arena Type';
             ToolTip = 'Specifies which arena type this rule applies to.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(3; "Arena Profile Code"; Code[20])
+        field(3; ArenaProfileCode; Code[20])
         {
             Caption = 'Arena Profile Code';
             ToolTip = 'Specifies the specific arena this rule applies to. Blank means all arenas of the type.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            TableRelation = "Arena Profile".Code;
+            TableRelation = ArenaProfile.Code;
         }
-        field(4; "Rule Code"; Code[20])
+        field(4; RuleCode; Code[20])
         {
             Caption = 'Rule Code';
             ToolTip = 'Specifies the unique code for this rule.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(5; "Rule Description"; Text[250])
+        field(5; RuleDescription; Text[250])
         {
             Caption = 'Rule Description';
             ToolTip = 'Specifies a detailed description of the rule.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; "Rule Category"; Option)
+        field(10; RuleCategory; Option)
         {
             Caption = 'Rule Category';
             ToolTip = 'Specifies the category of the rule.';
@@ -57,7 +57,7 @@ table 53011 "Arena Rule Set"
             OptionMembers = " ","Technique Restriction","Weight Class Modifier","Scoring Modifier","Environmental","Cultural","Timing";
             OptionCaption = ' ,Technique Restriction,Weight Class Modifier,Scoring Modifier,Environmental,Cultural,Timing';
         }
-        field(11; "Modifier Value"; Decimal)
+        field(11; ModifierValue; Decimal)
         {
             Caption = 'Modifier Value';
             ToolTip = 'Specifies the numeric modifier value for this rule (e.g., +10% weight class adjustment).';
@@ -65,14 +65,14 @@ table 53011 "Arena Rule Set"
             DataClassification = CustomerContent;
             DecimalPlaces = 2;
         }
-        field(12; "Restricted Technique"; Text[100])
+        field(12; RestrictedTechnique; Text[100])
         {
             Caption = 'Restricted Technique';
             ToolTip = 'Specifies the technique that is restricted by this rule.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(13; "Enforcement Level"; Option)
+        field(13; EnforcementLevel; Option)
         {
             Caption = 'Enforcement Level';
             ToolTip = 'Specifies how strictly this rule is enforced.';
@@ -92,14 +92,14 @@ table 53011 "Arena Rule Set"
 
     keys
     {
-        key(PK; "Entry No.")
+        key(PK; EntryNo)
         {
             Clustered = true;
         }
-        key(ArenaTypeKey; "Arena Type", "Rule Category")
+        key(ArenaTypeKey; ArenaType, RuleCategory)
         {
         }
-        key(ArenaProfileKey; "Arena Profile Code", "Rule Category")
+        key(ArenaProfileKey; ArenaProfileCode, RuleCategory)
         {
         }
     }

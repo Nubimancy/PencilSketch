@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.MarketAnalysis;
 
-page 52001 "Market Analysis Card"
+page 52001 MarketAnalysisCard
 {
     ApplicationArea = All;
     Caption = 'Market Analysis Card';

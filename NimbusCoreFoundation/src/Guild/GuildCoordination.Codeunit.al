@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Guild;
 
-codeunit 80010 "Guild Coordination"
+codeunit 80010 GuildCoordination
 {
     /// Finds guild members with a specific certification who are active.
     /// Used for cross-guild queries to find qualified staff across hero businesses.

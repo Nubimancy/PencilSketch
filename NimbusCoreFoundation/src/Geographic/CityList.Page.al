@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Geographic;
 
-page 80001 "City List"
+page 80001 CityList
 {
     ApplicationArea = All;
     Caption = 'Cities';

@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.CaskwardenHub;
+﻿namespace Nubimancy.TavernNetwork.CaskwardenHub;
 
-page 63031 "Caskwarden Profile Card"
+page 63031 CaskwardenProfileCard
 {
     ApplicationArea = All;
     Caption = 'Caskwarden Profile Card';

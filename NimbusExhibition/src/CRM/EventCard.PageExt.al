@@ -1,8 +1,8 @@
-namespace Nubimancy.Exhibition.CRM;
+﻿namespace Nubimancy.Exhibition.CRM;
 
 using Microsoft.Service.Document;
 
-pageextension 82060 "Event Card Exhibition Ext" extends "Service Order"
+pageextension 82060 EventCardExhibitionExt extends "Service Order"
 {
     layout
     {

@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiPlanar.Foundation;
+﻿namespace Nubimancy.MultiPlanar.Foundation;
 
-page 59002 "Temporal Anchor Monitor"
+page 59002 TemporalAnchorMonitor
 {
     Caption = 'Temporal Anchor Monitor';
     PageType = List;

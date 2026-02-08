@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Education;
+﻿namespace Nubimancy.MultiHabitat.Education;
 
-table 58004 "Educational Partnership"
+table 58004 EducationalPartnership
 {
     Caption = 'Educational Partnership';
     DataClassification = CustomerContent;
@@ -13,12 +13,12 @@ table 58004 "Educational Partnership"
             NotBlank = true;
             ToolTip = 'Specifies the unique code for this partnership.';
         }
-        field(2; "Institution Name"; Text[100])
+        field(2; InstitutionName; Text[100])
         {
             Caption = 'Institution Name';
             ToolTip = 'Specifies the name of the partner institution.';
         }
-        field(3; "Contact Name"; Text[100])
+        field(3; ContactName; Text[100])
         {
             Caption = 'Contact Name';
             ToolTip = 'Specifies the primary contact at the partner institution.';
@@ -28,23 +28,23 @@ table 58004 "Educational Partnership"
             Caption = 'Status';
             ToolTip = 'Specifies the current status of the partnership.';
         }
-        field(20; "Contract Start Date"; Date)
+        field(20; ContractStartDate; Date)
         {
             Caption = 'Contract Start Date';
             ToolTip = 'Specifies when the partnership contract begins.';
         }
-        field(21; "Contract End Date"; Date)
+        field(21; ContractEndDate; Date)
         {
             Caption = 'Contract End Date';
             ToolTip = 'Specifies when the partnership contract ends.';
         }
-        field(22; "Max. Visits Per Year"; Integer)
+        field(22; Max.VisitsPerYear; Integer)
         {
             Caption = 'Max. Visits Per Year';
             MinValue = 0;
             ToolTip = 'Specifies the maximum number of visits allowed per contract year.';
         }
-        field(23; "Visits Used"; Integer)
+        field(23; VisitsUsed; Integer)
         {
             Caption = 'Visits Used';
             Editable = false;
@@ -53,23 +53,23 @@ table 58004 "Educational Partnership"
             FieldClass = FlowField;
             CalcFormula = count("Educational Session" where("Partnership Code" = field("Code"), "Session Date" = field("Date Filter")));
         }
-        field(24; "Date Filter"; Date)
+        field(24; DateFilter; Date)
         {
             Caption = 'Date Filter';
             FieldClass = FlowFilter;
             ToolTip = 'Specifies a date filter for calculating visits used.';
         }
-        field(30; "Curriculum Focus"; Text[100])
+        field(30; CurriculumFocus; Text[100])
         {
             Caption = 'Curriculum Focus';
             ToolTip = 'Specifies the curriculum focus agreed in the contract.';
         }
-        field(31; "Schedule Frequency"; Text[50])
+        field(31; ScheduleFrequency; Text[50])
         {
             Caption = 'Schedule Frequency';
             ToolTip = 'Specifies the agreed schedule frequency (e.g., Monthly, Quarterly).';
         }
-        field(40; "City Code"; Code[20])
+        field(40; CityCode; Code[20])
         {
             Caption = 'City Code';
             ToolTip = 'Specifies the city where the institution is located.';

@@ -1,8 +1,8 @@
-namespace Nubimancy.PatronAuction.Reporting;
+﻿namespace Nubimancy.PatronAuction.Reporting;
 
 using Nubimancy.PatronAuction.Patronage;
 
-codeunit 57030 "Patron Impact Calculator"
+codeunit 57030 PatronImpactCalculator
 {
     /// <summary>
     /// Aggregates conservation outcomes per patron funding.

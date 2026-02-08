@@ -1,8 +1,8 @@
-namespace Nubimancy.CommunityEvent.Collaboration;
+﻿namespace Nubimancy.CommunityEvent.Collaboration;
 
 using Nubimancy.CommunityEvent.Collaboration;
 
-page 64013 "Cross-Guild Assignment List"
+page 64013 Cross-GuildAssignmentList
 {
     Caption = 'Cross-Guild Assignments';
     PageType = List;

@@ -1,6 +1,6 @@
-namespace Nubimancy.PortalShop.Gateway;
+﻿namespace Nubimancy.PortalShop.Gateway;
 
-codeunit 61000 "Gateway Status Monitor"
+codeunit 61000 GatewayStatusMonitor
 {
     Caption = 'Gateway Status Monitor';
 

@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Compliance;
+﻿namespace Nubimancy.PatronAuction.Compliance;
 
-page 57050 "Standing Order List"
+page 57050 StandingOrderList
 {
     Caption = 'Standing Order List';
     PageType = List;

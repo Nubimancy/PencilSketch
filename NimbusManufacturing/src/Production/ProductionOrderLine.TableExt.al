@@ -1,22 +1,22 @@
-namespace Nubimancy.Manufacturing.Production;
+﻿namespace Nubimancy.Manufacturing.Production;
 
-tableextension 83011 "Prod. Order Line" extends "Prod. Order Line"
+tableextension 83011 Prod.OrderLine extends "Prod. Order Line"
 {
     fields
     {
-        field(83010; "Quality Checkpoint Required"; Boolean)
+        field(83010; QualityCheckpointRequired; Boolean)
         {
             Caption = 'Quality Checkpoint Required';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies whether a quality checkpoint is required for this production order line.';
         }
-        field(83011; "Enchantment Specification"; Text[250])
+        field(83011; EnchantmentSpecification; Text[250])
         {
             Caption = 'Enchantment Specification';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the magical enchantment specifications and requirements for this production line.';
         }
-        field(83012; "Estimated Magical Yield"; Decimal)
+        field(83012; EstimatedMagicalYield; Decimal)
         {
             Caption = 'Estimated Magical Yield';
             DataClassification = CustomerContent;

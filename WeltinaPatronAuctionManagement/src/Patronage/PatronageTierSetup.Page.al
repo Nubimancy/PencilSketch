@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Patronage;
+﻿namespace Nubimancy.PatronAuction.Patronage;
 
-page 57000 "Patronage Tier Setup"
+page 57000 PatronageTierSetup
 {
     Caption = 'Patronage Tier Setup';
     PageType = List;

@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.Brewery;
+﻿namespace Nubimancy.AleQuality.Brewery;
 
-page 62050 "Brewery Quality Scorecard"
+page 62050 BreweryQualityScorecard
 {
     ApplicationArea = All;
     Caption = 'Brewery Quality Scorecard';

@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.TavernProfile;
+﻿namespace Nubimancy.TavernNetwork.TavernProfile;
 
-enum 63003 "Clientele Demographic"
+enum 63003 ClienteleDemographic
 {
     Extensible = true;
     Caption = 'Clientele Demographic';

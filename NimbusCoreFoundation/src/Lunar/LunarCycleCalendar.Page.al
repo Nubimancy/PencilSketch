@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Lunar;
 
-page 80041 "Lunar Cycle Calendar"
+page 80041 LunarCycleCalendar
 {
     ApplicationArea = All;
     Caption = 'Lunar Cycle Calendar';

@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Climate;
 
-page 51000 "Climate Zone Setup"
+page 51000 ClimateZoneSetup
 {
     Caption = 'Climate Zone Setup';
     PageType = List;

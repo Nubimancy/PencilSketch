@@ -1,4 +1,4 @@
-namespace Nubimancy.Supply.Logistics;
+﻿namespace Nubimancy.Supply.Logistics;
 
 using Microsoft.Inventory.Location;
 using Nubimancy.Supply.Route;
@@ -10,7 +10,7 @@ tableextension 81000 Location extends Location
 {
     fields
     {
-        field(81000; "Location Type"; Enum LocationType)
+        field(81000; LocationType; Enum LocationType)
         {
             Caption = 'Location Type';
             ToolTip = 'Specifies the type of location in the supply chain (Distribution Center, Regional Hub, etc.).';
@@ -36,7 +36,7 @@ tableextension 81000 Location extends Location
                 end;
             end;
         }
-        field(81002; "Geographic Challenge Ref"; Code[20])
+        field(81002; GeographicChallengeRef; Code[20])
         {
             Caption = 'Geographic Challenge Ref';
             ToolTip = 'Specifies the geographic challenge or route difficulty reference for accessing this location.';

@@ -1,8 +1,8 @@
-namespace Nubimancy.PatronAuction.Auction;
+﻿namespace Nubimancy.PatronAuction.Auction;
 
 using Nubimancy.PatronAuction.Provenance;
 
-page 57030 "Auction Execution Console"
+page 57030 AuctionExecutionConsole
 {
     Caption = 'Auction Execution Console';
     PageType = Card;

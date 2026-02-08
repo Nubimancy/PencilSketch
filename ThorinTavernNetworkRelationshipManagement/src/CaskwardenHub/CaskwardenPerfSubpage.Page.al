@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.CaskwardenHub;
+﻿namespace Nubimancy.TavernNetwork.CaskwardenHub;
 
-page 63032 "Caskwarden Perf. Subpage"
+page 63032 CaskwardenPerf.Subpage
 {
     ApplicationArea = All;
     Caption = 'Performance History';

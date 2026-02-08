@@ -1,6 +1,6 @@
 namespace Nubimancy.FighterProgression.FighterProfile;
 
-enum 54002 "Clearance Status"
+enum 54002 ClearanceStatus
 {
     Extensible = true;
     Caption = 'Clearance Status';

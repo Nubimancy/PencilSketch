@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.TavernProfile;
+﻿namespace Nubimancy.TavernNetwork.TavernProfile;
 
-page 63003 "Tavern Feedback Subpage"
+page 63003 TavernFeedbackSubpage
 {
     ApplicationArea = All;
     Caption = 'Tavern Feedback';

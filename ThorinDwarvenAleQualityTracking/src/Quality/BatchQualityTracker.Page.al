@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.Quality;
+﻿namespace Nubimancy.AleQuality.Quality;
 
-page 62047 "Batch Quality Tracker"
+page 62047 BatchQualityTracker
 {
     ApplicationArea = All;
     Caption = 'Batch Quality Tracker';

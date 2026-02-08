@@ -1,6 +1,6 @@
-namespace Nubimancy.PortalShop.Gateway;
+﻿namespace Nubimancy.PortalShop.Gateway;
 
-page 61000 "Portal Network Dashboard"
+page 61000 PortalNetworkDashboard
 {
     Caption = 'Portal Network Dashboard';
     PageType = List;

@@ -1,12 +1,12 @@
-namespace Nubimancy.MultiPlanar.Foundation;
+﻿namespace Nubimancy.MultiPlanar.Foundation;
 
 using Microsoft.Manufacturing.WorkCenter;
 
-tableextension 59000 "Work Center Ext." extends "Work Center"
+tableextension 59000 WorkCenterExt. extends "Work Center"
 {
     fields
     {
-        field(59000; "Time Acceleration Ratio"; Decimal)
+        field(59000; TimeAccelerationRatio; Decimal)
         {
             Caption = 'Time Acceleration Ratio';
             ToolTip = 'Specifies the time acceleration ratio for this work center when used as a dimensional workshop.';
@@ -15,21 +15,21 @@ tableextension 59000 "Work Center Ext." extends "Work Center"
             MinValue = 0;
             DecimalPlaces = 1 : 2;
         }
-        field(59001; "Dimensional Status"; Enum "Dimensional Status")
+        field(59001; DimensionalStatus; Enum "Dimensional Status")
         {
             Caption = 'Dimensional Status';
             ToolTip = 'Specifies the dimensional status of this work center.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(59002; "Last Dimensional Safety Check"; Date)
+        field(59002; LastDimensionalSafetyCheck; Date)
         {
             Caption = 'Last Dimensional Safety Check';
             ToolTip = 'Specifies the date of the last dimensional safety check.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(59003; "Dimensional Work Center Code"; Code[20])
+        field(59003; DimensionalWorkCenterCode; Code[20])
         {
             Caption = 'Dimensional Work Center Code';
             ToolTip = 'Specifies the linked dimensional work center.';

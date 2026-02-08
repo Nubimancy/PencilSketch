@@ -1,86 +1,86 @@
-namespace Nubimancy.CreatureCare.Tracking;
+﻿namespace Nubimancy.CreatureCare.Tracking;
 
 using Microsoft.Projects.Resources;
 using Nubimancy.CreatureCare.Species;
 
-table 56004 "Creature Behavioral Log"
+table 56004 CreatureBehavioralLog
 {
     Caption = 'Creature Behavioral Log';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for this behavioral log record.';
             AutoIncrement = true;
         }
-        field(2; "Resource No."; Code[20])
+        field(2; ResourceNo.; Code[20])
         {
             Caption = 'Resource No.';
             ToolTip = 'Specifies the resource number of the creature.';
             TableRelation = Resource."No.";
         }
-        field(3; "Species Code"; Code[20])
+        field(3; SpeciesCode; Code[20])
         {
             Caption = 'Species Code';
             ToolTip = 'Specifies the species of the creature.';
             TableRelation = "Species Profile"."Species Code";
         }
-        field(10; "Observation Date"; Date)
+        field(10; ObservationDate; Date)
         {
             Caption = 'Observation Date';
             ToolTip = 'Specifies the date of the behavioral observation.';
         }
-        field(11; "Observation Time"; Time)
+        field(11; ObservationTime; Time)
         {
             Caption = 'Observation Time';
             ToolTip = 'Specifies the time of the behavioral observation.';
         }
-        field(12; "Behavioral State"; Enum "Behavioral State")
+        field(12; BehavioralState; Enum "Behavioral State")
         {
             Caption = 'Behavioral State';
             ToolTip = 'Specifies the behavioral state observed.';
         }
-        field(20; "Stress Level"; Integer)
+        field(20; StressLevel; Integer)
         {
             Caption = 'Stress Level';
             ToolTip = 'Specifies the observed stress level (0-10).';
             MinValue = 0;
             MaxValue = 10;
         }
-        field(21; "Social Interaction"; Text[100])
+        field(21; SocialInteraction; Text[100])
         {
             Caption = 'Social Interaction';
             ToolTip = 'Specifies the social interaction behavior observed.';
         }
-        field(22; "Enrichment Response"; Text[100])
+        field(22; EnrichmentResponse; Text[100])
         {
             Caption = 'Enrichment Response';
             ToolTip = 'Specifies the creature response to enrichment activities.';
         }
-        field(23; "Temperament Notes"; Text[250])
+        field(23; TemperamentNotes; Text[250])
         {
             Caption = 'Temperament Notes';
             ToolTip = 'Specifies observations about the creature temperament.';
         }
-        field(30; "Observation Notes"; Text[250])
+        field(30; ObservationNotes; Text[250])
         {
             Caption = 'Observation Notes';
             ToolTip = 'Specifies detailed notes about the behavioral observation.';
         }
-        field(40; "Lunar Phase"; Text[50])
+        field(40; LunarPhase; Text[50])
         {
             Caption = 'Lunar Phase';
             ToolTip = 'Specifies the lunar phase at the time of observation.';
         }
-        field(41; "Moon Name"; Text[50])
+        field(41; MoonName; Text[50])
         {
             Caption = 'Moon Name';
             ToolTip = 'Specifies the relevant moon name during observation.';
         }
-        field(42; "Lunar Triggered"; Boolean)
+        field(42; LunarTriggered; Boolean)
         {
             Caption = 'Lunar Triggered';
             ToolTip = 'Specifies whether the behavioral change was triggered by lunar cycle.';

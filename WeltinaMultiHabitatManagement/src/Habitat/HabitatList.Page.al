@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Habitat;
+﻿namespace Nubimancy.MultiHabitat.Habitat;
 
-page 58002 "Habitat List"
+page 58002 HabitatList
 {
     ApplicationArea = All;
     Caption = 'Habitats';

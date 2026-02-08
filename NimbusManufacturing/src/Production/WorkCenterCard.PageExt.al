@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Production;
+﻿namespace Nubimancy.Manufacturing.Production;
 
-pageextension 83021 "Nubimancy Work Center Card" extends "Work Center Card"
+pageextension 83021 NubimancyWorkCenterCard extends "Work Center Card"
 {
     layout
     {

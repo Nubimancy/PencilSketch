@@ -1,8 +1,8 @@
-namespace Nubimancy.Exhibition.Event;
+﻿namespace Nubimancy.Exhibition.Event;
 
 using Nubimancy.CoreFoundation.Geographic;
 
-table 82010 "Event Header"
+table 82010 EventHeader
 {
     Caption = 'Event Header';
     DataClassification = CustomerContent;
@@ -24,13 +24,13 @@ table 82010 "Event Header"
             ToolTip = 'Specifies the description of the event.';
             DataClassification = CustomerContent;
         }
-        field(3; "Event Status"; Enum EventStatus)
+        field(3; EventStatus; Enum EventStatus)
         {
             Caption = 'Event Status';
             ToolTip = 'Specifies the current status of the event.';
             DataClassification = CustomerContent;
         }
-        field(4; "Event Type"; Option)
+        field(4; EventType; Option)
         {
             Caption = 'Event Type';
             ToolTip = 'Specifies the type of event.';
@@ -38,27 +38,27 @@ table 82010 "Event Header"
             OptionMembers = " ",Tournament,Exhibition,Educational,Conservation,Auction;
             OptionCaption = ' ,Tournament,Exhibition,Educational,Conservation,Auction';
         }
-        field(5; "City Code"; Code[20])
+        field(5; CityCode; Code[20])
         {
             Caption = 'City Code';
             ToolTip = 'Specifies the city where the event takes place.';
             DataClassification = CustomerContent;
             TableRelation = City.Code;
         }
-        field(6; "Location Code"; Code[10])
+        field(6; LocationCode; Code[10])
         {
             Caption = 'Location Code';
             ToolTip = 'Specifies the location code for the event.';
             DataClassification = CustomerContent;
             TableRelation = Location.Code;
         }
-        field(7; "Start Date"; Date)
+        field(7; StartDate; Date)
         {
             Caption = 'Start Date';
             ToolTip = 'Specifies the start date of the event.';
             DataClassification = CustomerContent;
         }
-        field(8; "End Date"; Date)
+        field(8; EndDate; Date)
         {
             Caption = 'End Date';
             ToolTip = 'Specifies the end date of the event.';
@@ -71,7 +71,7 @@ table 82010 "Event Header"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(10; "Current Registrations"; Integer)
+        field(10; CurrentRegistrations; Integer)
         {
             Caption = 'Current Registrations';
             ToolTip = 'Specifies the current number of confirmed registrations for the event.';
@@ -79,14 +79,14 @@ table 82010 "Event Header"
             CalcFormula = count("Registration Entry" where("Event No." = field("No."), "Registration Status" = const(Confirmed)));
             Editable = false;
         }
-        field(11; "Organizer Contact No."; Code[20])
+        field(11; OrganizerContactNo.; Code[20])
         {
             Caption = 'Organizer Contact No.';
             ToolTip = 'Specifies the contact number of the event organizer.';
             DataClassification = CustomerContent;
             TableRelation = Contact."No.";
         }
-        field(12; "Description 2"; Text[250])
+        field(12; Description2; Text[250])
         {
             Caption = 'Description 2';
             ToolTip = 'Specifies additional description for the event.';

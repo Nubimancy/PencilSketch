@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Climate;
 
-codeunit 51002 "Climate Compatibility Engine"
+codeunit 51002 ClimateCompatibilityEngine
 {
     Caption = 'Climate Compatibility Engine';
 

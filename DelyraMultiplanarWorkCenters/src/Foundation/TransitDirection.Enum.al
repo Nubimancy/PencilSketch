@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiPlanar.Foundation;
+﻿namespace Nubimancy.MultiPlanar.Foundation;
 
-enum 59002 "Transit Direction"
+enum 59002 TransitDirection
 {
     Extensible = true;
 

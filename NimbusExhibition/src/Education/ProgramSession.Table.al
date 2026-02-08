@@ -1,4 +1,4 @@
-namespace Nubimancy.Exhibition.Education;
+﻿namespace Nubimancy.Exhibition.Education;
 
 using Microsoft.Inventory.Location;
 using Microsoft.Projects.Resources.Resource;
@@ -7,7 +7,7 @@ using Microsoft.Projects.Resources.Resource;
 /// Manages individual educational program sessions including scheduling,
 /// instructor assignments, and session status tracking.
 /// </summary>
-table 82040 "Program Session"
+table 82040 ProgramSession
 {
     Caption = 'Program Session';
     DataClassification = CustomerContent;
@@ -16,45 +16,45 @@ table 82040 "Program Session"
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique identifier for this program session.';
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(10; "Program No."; Code[20])
+        field(10; ProgramNo.; Code[20])
         {
             Caption = 'Program No.';
             ToolTip = 'Specifies the service order number that this session is linked to.';
             DataClassification = CustomerContent;
         }
-        field(20; "Session Date"; Date)
+        field(20; SessionDate; Date)
         {
             Caption = 'Session Date';
             ToolTip = 'Specifies the date when this session is scheduled.';
             DataClassification = CustomerContent;
         }
-        field(21; "Start Time"; Time)
+        field(21; StartTime; Time)
         {
             Caption = 'Start Time';
             ToolTip = 'Specifies the start time of the session.';
             DataClassification = CustomerContent;
         }
-        field(22; "End Time"; Time)
+        field(22; EndTime; Time)
         {
             Caption = 'End Time';
             ToolTip = 'Specifies the end time of the session.';
             DataClassification = CustomerContent;
         }
-        field(30; "Instructor Resource No."; Code[20])
+        field(30; InstructorResourceNo.; Code[20])
         {
             Caption = 'Instructor Resource No.';
             ToolTip = 'Specifies the resource number of the instructor conducting this session.';
             DataClassification = CustomerContent;
             TableRelation = Resource."No.";
         }
-        field(40; "Location Code"; Code[10])
+        field(40; LocationCode; Code[10])
         {
             Caption = 'Location Code';
             ToolTip = 'Specifies the location where this session will be held.';
@@ -67,7 +67,7 @@ table 82040 "Program Session"
             ToolTip = 'Specifies the topic or subject matter covered in this session.';
             DataClassification = CustomerContent;
         }
-        field(60; "Max Participants"; Integer)
+        field(60; MaxParticipants; Integer)
         {
             Caption = 'Max Participants';
             ToolTip = 'Specifies the maximum number of participants allowed in this session.';

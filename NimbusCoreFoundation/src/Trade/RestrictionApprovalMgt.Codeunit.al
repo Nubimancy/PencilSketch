@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Trade;
 
-codeunit 80031 "Restriction Approval Mgt"
+codeunit 80031 RestrictionApprovalMgt
 {
     /// Creates an approval entry for a permit-required trade restriction.
     /// Uses BC native Approval Entry (table 454) for workflow integration.

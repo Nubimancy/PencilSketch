@@ -1,13 +1,13 @@
-namespace Nubimancy.PatronAuction.Auction;
+﻿namespace Nubimancy.PatronAuction.Auction;
 
-table 57022 "Auction Bid"
+table 57022 AuctionBid
 {
     Caption = 'Auction Bid';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for the bid.';
@@ -15,7 +15,7 @@ table 57022 "Auction Bid"
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Lot No."; Code[20])
+        field(2; LotNo.; Code[20])
         {
             Caption = 'Lot No.';
             ToolTip = 'Specifies the auction lot this bid is for.';
@@ -23,7 +23,7 @@ table 57022 "Auction Bid"
             DataClassification = CustomerContent;
             TableRelation = "Auction Lot"."Lot No.";
         }
-        field(3; "Bidder Contact No."; Code[20])
+        field(3; BidderContactNo.; Code[20])
         {
             Caption = 'Bidder Contact No.';
             ToolTip = 'Specifies the contact number of the bidder.';
@@ -31,7 +31,7 @@ table 57022 "Auction Bid"
             DataClassification = CustomerContent;
             TableRelation = Contact."No.";
         }
-        field(4; "Bidder Name"; Text[100])
+        field(4; BidderName; Text[100])
         {
             Caption = 'Bidder Name';
             ToolTip = 'Specifies the name of the bidder.';
@@ -40,7 +40,7 @@ table 57022 "Auction Bid"
             CalcFormula = lookup(Contact.Name where("No." = field("Bidder Contact No.")));
             Editable = false;
         }
-        field(5; "Bid Amount"; Decimal)
+        field(5; BidAmount; Decimal)
         {
             Caption = 'Bid Amount';
             ToolTip = 'Specifies the bid amount.';
@@ -48,21 +48,21 @@ table 57022 "Auction Bid"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(6; "Bid Date-Time"; DateTime)
+        field(6; BidDate-Time; DateTime)
         {
             Caption = 'Bid Date-Time';
             ToolTip = 'Specifies the date and time the bid was placed.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(7; "Bid Status"; Enum "Bid Status")
+        field(7; BidStatus; Enum "Bid Status")
         {
             Caption = 'Bid Status';
             ToolTip = 'Specifies the current status of this bid.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(8; "Previous Bid Entry No."; Integer)
+        field(8; PreviousBidEntryNo.; Integer)
         {
             Caption = 'Previous Bid Entry No.';
             ToolTip = 'Specifies the entry number of the previous high bid.';

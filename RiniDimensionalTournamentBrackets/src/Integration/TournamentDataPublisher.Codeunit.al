@@ -1,4 +1,4 @@
-namespace Nubimancy.Tournament.Integration;
+﻿namespace Nubimancy.Tournament.Integration;
 
 using Nubimancy.Tournament.Match;
 using Nubimancy.Tournament.Qualification;
@@ -9,7 +9,7 @@ using Nubimancy.Tournament.Arena;
 /// - Fighter Progression Analytics PTE (54,000-54,799): match results, qualification points, career milestones
 /// - Multi-Realm Sports Broadcasting PTE (55,000-55,799): bracket updates, qualification announcements, match schedules
 /// </summary>
-codeunit 53040 "Tournament Data Publisher"
+codeunit 53040 TournamentDataPublisher
 {
     Caption = 'Tournament Data Publisher';
 

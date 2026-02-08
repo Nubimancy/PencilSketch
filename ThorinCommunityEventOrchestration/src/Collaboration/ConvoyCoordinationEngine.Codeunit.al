@@ -1,9 +1,9 @@
-namespace Nubimancy.CommunityEvent.Collaboration;
+﻿namespace Nubimancy.CommunityEvent.Collaboration;
 
 using Nubimancy.CommunityEvent.Collaboration;
 using Nubimancy.CommunityEvent.Transport;
 
-codeunit 64002 "Convoy Coordination Engine"
+codeunit 64002 ConvoyCoordinationEngine
 {
     /// <summary>
     /// Aligns Port & Pour deliveries with Bran's Caravan routes for efficiency.

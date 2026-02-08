@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.BarrelTracking;
+﻿namespace Nubimancy.AleQuality.BarrelTracking;
 
-page 62041 "Barrel Lifecycle Card"
+page 62041 BarrelLifecycleCard
 {
     ApplicationArea = All;
     Caption = 'Barrel Lifecycle Card';

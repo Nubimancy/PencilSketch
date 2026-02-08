@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Climate;
 
-enum 51003 "Climate Sensitivity"
+enum 51003 ClimateSensitivity
 {
     Extensible = true;
     Caption = 'Climate Sensitivity';

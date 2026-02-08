@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.MarketAnalysis;
 
-enum 52002 "Compliance Status"
+enum 52002 ComplianceStatus
 {
     Extensible = true;
     Caption = 'Compliance Status';

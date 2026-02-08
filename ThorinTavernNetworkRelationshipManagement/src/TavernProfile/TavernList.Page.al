@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.TavernProfile;
+﻿namespace Nubimancy.TavernNetwork.TavernProfile;
 
-page 63000 "Tavern List"
+page 63000 TavernList
 {
     ApplicationArea = All;
     Caption = 'Tavern List';

@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.AleboundCourier;
+﻿namespace Nubimancy.TavernNetwork.AleboundCourier;
 
-page 63040 "Alebound Courier Management"
+page 63040 AleboundCourierManagement
 {
     ApplicationArea = All;
     Caption = 'Alebound Courier Management';

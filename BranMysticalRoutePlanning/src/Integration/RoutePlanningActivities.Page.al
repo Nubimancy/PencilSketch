@@ -7,7 +7,7 @@ using Nubimancy.MysticalRoute.Geographic;
 /// <summary>
 /// Activities cue for the Route Planning Role Center.
 /// </summary>
-page 50011 "Route Planning Activities"
+page 50011 RoutePlanningActivities
 {
     ApplicationArea = All;
     Caption = 'Route Planning Activities';

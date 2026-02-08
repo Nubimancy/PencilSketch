@@ -1,6 +1,6 @@
-namespace Nubimancy.CreatureCare.Species;
+﻿namespace Nubimancy.CreatureCare.Species;
 
-enum 56000 "Lifecycle Stage"
+enum 56000 LifecycleStage
 {
     Extensible = true;
 

@@ -1,6 +1,6 @@
-namespace Nubimancy.Exhibition.Event;
+﻿namespace Nubimancy.Exhibition.Event;
 
-table 82012 "Registration Entry"
+table 82012 RegistrationEntry
 {
     Caption = 'Registration Entry';
     DataClassification = CustomerContent;
@@ -8,46 +8,46 @@ table 82012 "Registration Entry"
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique identifier for the registration entry.';
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Event No."; Code[20])
+        field(2; EventNo.; Code[20])
         {
             Caption = 'Event No.';
             ToolTip = 'Specifies the event number this registration belongs to.';
             DataClassification = CustomerContent;
             TableRelation = "Event Header"."No.";
         }
-        field(3; "Participant Contact No."; Code[20])
+        field(3; ParticipantContactNo.; Code[20])
         {
             Caption = 'Participant Contact No.';
             ToolTip = 'Specifies the contact number of the participant.';
             DataClassification = CustomerContent;
             TableRelation = Contact."No.";
         }
-        field(4; "Participant Name"; Text[100])
+        field(4; ParticipantName; Text[100])
         {
             Caption = 'Participant Name';
             ToolTip = 'Specifies the name of the participant.';
             DataClassification = CustomerContent;
         }
-        field(5; "Registration Status"; Enum RegistrationStatus)
+        field(5; RegistrationStatus; Enum RegistrationStatus)
         {
             Caption = 'Registration Status';
             ToolTip = 'Specifies the current status of the registration.';
             DataClassification = CustomerContent;
         }
-        field(6; "Registration Date"; Date)
+        field(6; RegistrationDate; Date)
         {
             Caption = 'Registration Date';
             ToolTip = 'Specifies the date when the registration was created.';
             DataClassification = CustomerContent;
         }
-        field(7; "Confirmed Date"; Date)
+        field(7; ConfirmedDate; Date)
         {
             Caption = 'Confirmed Date';
             ToolTip = 'Specifies the date when the registration was confirmed.';

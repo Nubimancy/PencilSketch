@@ -1,9 +1,9 @@
-namespace Nubimancy.PatronAuction.Provenance;
+﻿namespace Nubimancy.PatronAuction.Provenance;
 
 using Nubimancy.PatronAuction.Auction;
 using Nubimancy.PatronAuction.Sustainability;
 
-codeunit 57020 "Provenance Chain Builder"
+codeunit 57020 ProvenanceChainBuilder
 {
     /// <summary>
     /// Assembles full provenance documentation for auction lots.

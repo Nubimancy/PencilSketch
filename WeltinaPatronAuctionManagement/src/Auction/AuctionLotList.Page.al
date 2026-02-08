@@ -1,8 +1,8 @@
-namespace Nubimancy.PatronAuction.Auction;
+﻿namespace Nubimancy.PatronAuction.Auction;
 
 using Nubimancy.PatronAuction.Provenance;
 
-page 57021 "Auction Lot List"
+page 57021 AuctionLotList
 {
     Caption = 'Auction Lot List';
     PageType = List;

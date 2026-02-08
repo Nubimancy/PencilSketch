@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Portal;
+﻿namespace Nubimancy.SportsBroadcasting.Portal;
 
-page 55021 "Portal Mage Services"
+page 55021 PortalMageServices
 {
     Caption = 'Portal Mage Services';
     PageType = List;

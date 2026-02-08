@@ -1,8 +1,8 @@
-namespace Nubimancy.Exhibition.Project;
+﻿namespace Nubimancy.Exhibition.Project;
 
 using Microsoft.Projects.Project.Job;
 
-pageextension 82030 "Service Project List" extends "Job List"
+pageextension 82030 ServiceProjectList extends "Job List"
 {
     layout
     {

@@ -1,6 +1,6 @@
-namespace Nubimancy.Exhibition.Event;
+﻿namespace Nubimancy.Exhibition.Event;
 
-codeunit 82011 "Registration Processor"
+codeunit 82011 RegistrationProcessor
 {
     var
         EventNotFoundErr: Label 'Event %1 does not exist.';

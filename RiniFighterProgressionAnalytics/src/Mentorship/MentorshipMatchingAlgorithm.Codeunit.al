@@ -1,9 +1,9 @@
-namespace Nubimancy.FighterProgression.Mentorship;
+﻿namespace Nubimancy.FighterProgression.Mentorship;
 
 using Nubimancy.FighterProgression.FighterProfile;
 using Nubimancy.FighterProgression.SkillTranslation;
 
-codeunit 54002 "Mentorship Matching Algorithm"
+codeunit 54002 MentorshipMatchingAlgorithm
 {
     /// Calculates a matching score between a potential mentor and mentee.
     /// Considers combat style, specialization, personality alignment, and career goals.

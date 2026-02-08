@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Promotion;
+﻿namespace Nubimancy.SportsBroadcasting.Promotion;
 
-enum 55011 "Campaign Status"
+enum 55011 CampaignStatus
 {
     Extensible = true;
     Caption = 'Campaign Status';

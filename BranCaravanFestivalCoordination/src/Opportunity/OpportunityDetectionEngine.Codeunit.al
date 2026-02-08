@@ -2,7 +2,7 @@ namespace Nubimancy.CaravanFestival.Opportunity;
 
 using Nubimancy.CaravanFestival.MarketAnalysis;
 
-codeunit 52030 "Opportunity Detection Engine"
+codeunit 52030 OpportunityDetectionEngine
 {
     /// <summary>
     /// Arbitrage threshold: only opportunities with price differential > 20% are flagged.

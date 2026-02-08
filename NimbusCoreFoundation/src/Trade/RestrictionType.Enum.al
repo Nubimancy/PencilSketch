@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Trade;
 
-enum 80010 "Restriction Type"
+enum 80010 RestrictionType
 {
     Extensible = true;
     Caption = 'Restriction Type';

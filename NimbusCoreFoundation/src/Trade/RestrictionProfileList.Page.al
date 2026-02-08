@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Trade;
 
-page 80032 "Restriction Profile List"
+page 80032 RestrictionProfileList
 {
     ApplicationArea = All;
     Caption = 'Restriction Profiles';

@@ -1,9 +1,9 @@
-namespace Nubimancy.EnchantRefresh.Integration;
+﻿namespace Nubimancy.EnchantRefresh.Integration;
 
 using Nubimancy.EnchantRefresh.CoreModel;
 using Nubimancy.EnchantRefresh.Degradation;
 
-page 60050 "Refresh Scheduling Calendar"
+page 60050 RefreshSchedulingCalendar
 {
     ApplicationArea = All;
     Caption = 'Refresh Scheduling Calendar';

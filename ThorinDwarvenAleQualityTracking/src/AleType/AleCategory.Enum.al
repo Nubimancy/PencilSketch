@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.AleType;
+﻿namespace Nubimancy.AleQuality.AleType;
 
-enum 62001 "Ale Category"
+enum 62001 AleCategory
 {
     Extensible = true;
     Caption = 'Ale Category';

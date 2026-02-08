@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.ScrollOrder;
 
-page 51007 "Scroll Order Card"
+page 51007 ScrollOrderCard
 {
     Caption = 'Scroll Order Card';
     PageType = Card;

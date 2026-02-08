@@ -1,6 +1,6 @@
-namespace Nubimancy.CoreFoundation.Cultural;
+﻿namespace Nubimancy.CoreFoundation.Cultural;
 
-table 80020 "Culture Affinity"
+table 80020 CultureAffinity
 {
     Caption = 'Culture Affinity';
     DataClassification = CustomerContent;
@@ -19,24 +19,24 @@ table 80020 "Culture Affinity"
             Caption = 'Description';
             ToolTip = 'Specifies a description of this cultural affinity classification.';
         }
-        field(10; "Cultural Affinity"; Enum "Cultural Affinity")
+        field(10; CulturalAffinity; Enum "Cultural Affinity")
         {
             Caption = 'Cultural Affinity';
             ToolTip = 'Specifies the cultural affinity type.';
         }
-        field(20; "Country/Region Code"; Code[10])
+        field(20; Country/RegionCode; Code[10])
         {
             Caption = 'Country/Region Code';
             TableRelation = "Country/Region".Code;
             ToolTip = 'Specifies the realm this cultural affinity applies to.';
         }
-        field(21; "City Code"; Code[20])
+        field(21; CityCode; Code[20])
         {
             Caption = 'City Code';
             TableRelation = City.Code;
             ToolTip = 'Specifies the city this cultural affinity applies to. If blank, applies to the entire realm.';
         }
-        field(30; "Business Etiquette Notes"; Text[250])
+        field(30; BusinessEtiquetteNotes; Text[250])
         {
             Caption = 'Business Etiquette Notes';
             ToolTip = 'Specifies cultural business etiquette requirements relevant to commerce.';

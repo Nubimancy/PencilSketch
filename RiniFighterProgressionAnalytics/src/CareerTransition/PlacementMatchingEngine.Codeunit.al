@@ -1,9 +1,9 @@
-namespace Nubimancy.FighterProgression.CareerTransition;
+﻿namespace Nubimancy.FighterProgression.CareerTransition;
 
 using Nubimancy.FighterProgression.FighterProfile;
 using Nubimancy.FighterProgression.SkillTranslation;
 
-codeunit 54004 "Placement Matching Engine"
+codeunit 54004 PlacementMatchingEngine
 {
     /// Calculates a match score between a fighter and a placement opportunity.
     /// Guard roles weight: Endurance + Perception + Combat.

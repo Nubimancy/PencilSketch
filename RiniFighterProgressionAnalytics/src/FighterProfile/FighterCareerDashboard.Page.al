@@ -1,6 +1,6 @@
-namespace Nubimancy.FighterProgression.FighterProfile;
+﻿namespace Nubimancy.FighterProgression.FighterProfile;
 
-page 54000 "Fighter Career Dashboard"
+page 54000 FighterCareerDashboard
 {
     ApplicationArea = All;
     Caption = 'Fighter Career Dashboard';

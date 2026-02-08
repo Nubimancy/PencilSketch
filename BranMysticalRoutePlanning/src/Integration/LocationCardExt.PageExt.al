@@ -5,7 +5,7 @@ using Nubimancy.CoreFoundation.Geographic;
 /// <summary>
 /// Extends the Location Card page with realm metadata, geographic challenge, and portal accessibility.
 /// </summary>
-pageextension 50001 "Location Card Ext" extends "Location Card"
+pageextension 50001 LocationCardExt extends "Location Card"
 {
     layout
     {

@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiPlanar.Foundation;
+﻿namespace Nubimancy.MultiPlanar.Foundation;
 
-codeunit 59000 "Temporal Anchor Safety Mon."
+codeunit 59000 TemporalAnchorSafetyMon.
 {
     /// <summary>
     /// Monitors dimensional work center anchor stability and triggers alerts when safety checks are overdue or instability is detected.

@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Quality;
+﻿namespace Nubimancy.Manufacturing.Quality;
 
-page 83031 "Quality Checkpoint List"
+page 83031 QualityCheckpointList
 {
     Caption = 'Quality Checkpoint List';
     PageType = List;

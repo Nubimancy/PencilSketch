@@ -1,8 +1,8 @@
-namespace Nubimancy.TavernNetwork.PartnershipTier;
+﻿namespace Nubimancy.TavernNetwork.PartnershipTier;
 
 using Nubimancy.TavernNetwork.TavernProfile;
 
-codeunit 63000 "Tier Evaluation Engine"
+codeunit 63000 TierEvaluationEngine
 {
     /// Evaluates all tavern customers for tier advancement or demotion.
     procedure EvaluateAllTaverns()

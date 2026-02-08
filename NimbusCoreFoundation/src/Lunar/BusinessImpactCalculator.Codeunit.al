@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Lunar;
 
-codeunit 80041 "Business Impact Calculator"
+codeunit 80041 BusinessImpactCalculator
 {
     /// Generates business impact alerts for a given date based on lunar conditions.
     procedure GenerateAlerts(TargetDate: Date)

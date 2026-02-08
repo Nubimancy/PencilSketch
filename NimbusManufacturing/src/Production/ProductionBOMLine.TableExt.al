@@ -1,17 +1,17 @@
-namespace Nubimancy.Manufacturing.Production;
+﻿namespace Nubimancy.Manufacturing.Production;
 
-tableextension 83013 "Production BOM Line" extends "Production BOM Line"
+tableextension 83013 ProductionBOMLine extends "Production BOM Line"
 {
     fields
     {
-        field(83010; "Substitute Item No."; Code[20])
+        field(83010; SubstituteItemNo.; Code[20])
         {
             Caption = 'Substitute Item No.';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies an alternative item that can be substituted for this BOM component.';
             TableRelation = Item."No.";
         }
-        field(83011; "Substitute Effectiveness Pct"; Decimal)
+        field(83011; SubstituteEffectivenessPct; Decimal)
         {
             Caption = 'Substitute Effectiveness %';
             DataClassification = CustomerContent;
@@ -20,7 +20,7 @@ tableextension 83013 "Production BOM Line" extends "Production BOM Line"
             MaxValue = 100;
             DecimalPlaces = 0 : 2;
         }
-        field(83012; "Magical Property Inheritance"; Boolean)
+        field(83012; MagicalPropertyInheritance; Boolean)
         {
             Caption = 'Magical Property Inheritance';
             DataClassification = CustomerContent;

@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.AleboundCourier;
+﻿namespace Nubimancy.TavernNetwork.AleboundCourier;
 
-page 63042 "Courier Detail Card"
+page 63042 CourierDetailCard
 {
     ApplicationArea = All;
     Caption = 'Courier Detail Card';

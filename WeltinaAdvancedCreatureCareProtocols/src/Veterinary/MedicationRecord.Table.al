@@ -1,34 +1,34 @@
-namespace Nubimancy.CreatureCare.Veterinary;
+﻿namespace Nubimancy.CreatureCare.Veterinary;
 
 using Microsoft.Projects.Resources;
 using Nubimancy.CreatureCare.Species;
 
-table 56006 "Medication Record"
+table 56006 MedicationRecord
 {
     Caption = 'Medication Record';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for this medication record.';
             AutoIncrement = true;
         }
-        field(2; "Resource No."; Code[20])
+        field(2; ResourceNo.; Code[20])
         {
             Caption = 'Resource No.';
             ToolTip = 'Specifies the resource number of the creature.';
             TableRelation = Resource."No.";
         }
-        field(3; "Veterinary Record No."; Integer)
+        field(3; VeterinaryRecordNo.; Integer)
         {
             Caption = 'Veterinary Record No.';
             ToolTip = 'Specifies the related veterinary record entry number.';
             TableRelation = "Veterinary Record"."Entry No.";
         }
-        field(10; "Medication Name"; Text[100])
+        field(10; MedicationName; Text[100])
         {
             Caption = 'Medication Name';
             ToolTip = 'Specifies the name of the medication administered.';
@@ -48,12 +48,12 @@ table 56006 "Medication Record"
             Caption = 'Route';
             ToolTip = 'Specifies the administration route (oral, injection, topical, etc.).';
         }
-        field(20; "Start Date"; Date)
+        field(20; StartDate; Date)
         {
             Caption = 'Start Date';
             ToolTip = 'Specifies the date medication administration begins.';
         }
-        field(21; "End Date"; Date)
+        field(21; EndDate; Date)
         {
             Caption = 'End Date';
             ToolTip = 'Specifies the date medication administration ends.';
@@ -63,17 +63,17 @@ table 56006 "Medication Record"
             Caption = 'Active';
             ToolTip = 'Specifies whether this medication is currently being administered.';
         }
-        field(30; "Side Effects Observed"; Text[250])
+        field(30; SideEffectsObserved; Text[250])
         {
             Caption = 'Side Effects Observed';
             ToolTip = 'Specifies any observed side effects from the medication.';
         }
-        field(31; "Effectiveness Notes"; Text[250])
+        field(31; EffectivenessNotes; Text[250])
         {
             Caption = 'Effectiveness Notes';
             ToolTip = 'Specifies notes on how effective the medication has been.';
         }
-        field(40; "Prescribing Veterinarian"; Text[100])
+        field(40; PrescribingVeterinarian; Text[100])
         {
             Caption = 'Prescribing Veterinarian';
             ToolTip = 'Specifies the veterinarian who prescribed this medication.';

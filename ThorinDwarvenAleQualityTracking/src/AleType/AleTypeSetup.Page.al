@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.AleType;
+﻿namespace Nubimancy.AleQuality.AleType;
 
-page 62044 "Ale Type Setup"
+page 62044 AleTypeSetup
 {
     ApplicationArea = All;
     Caption = 'Ale Type Setup';

@@ -1,11 +1,11 @@
-namespace Nubimancy.Exhibition.CRM;
+﻿namespace Nubimancy.Exhibition.CRM;
 
 using Nubimancy.Exhibition.Setup;
 using Nubimancy.Exhibition.Event;
 using Microsoft.CRM.Contact;
 using Microsoft.CRM.Interaction;
 
-codeunit 82060 "CRM Manager"
+codeunit 82060 CRMManager
 {
     var
         TierUpdatedMsg: Label 'Relationship tier for contact %1 has been updated to %2.';

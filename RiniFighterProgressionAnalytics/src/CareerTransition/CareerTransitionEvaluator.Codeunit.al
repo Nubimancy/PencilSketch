@@ -1,10 +1,10 @@
-namespace Nubimancy.FighterProgression.CareerTransition;
+﻿namespace Nubimancy.FighterProgression.CareerTransition;
 
 using Nubimancy.FighterProgression.FighterProfile;
 using Nubimancy.FighterProgression.HealthInjury;
 using Nubimancy.FighterProgression.PerformanceAnalytics;
 
-codeunit 54003 "Career Transition Evaluator"
+codeunit 54003 CareerTransitionEvaluator
 {
     /// Evaluates a fighter's readiness for career transition.
     /// Weighted factors: Age (25%), Injury History (25%), Performance Trend (25%), Skills (25%)

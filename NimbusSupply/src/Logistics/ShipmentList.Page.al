@@ -1,6 +1,6 @@
-namespace Nubimancy.Supply.Logistics;
+﻿namespace Nubimancy.Supply.Logistics;
 
-page 81020 "Shipment List"
+page 81020 ShipmentList
 {
     Caption = 'Shipment List';
     PageType = List;

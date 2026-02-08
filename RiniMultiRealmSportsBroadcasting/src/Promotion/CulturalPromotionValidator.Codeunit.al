@@ -1,8 +1,8 @@
-namespace Nubimancy.SportsBroadcasting.Promotion;
+﻿namespace Nubimancy.SportsBroadcasting.Promotion;
 
 using Nubimancy.Core.Geography;
 
-codeunit 55010 "Cultural Promotion Validator"
+codeunit 55010 CulturalPromotionValidator
 {
     /// <summary>
     /// Validates promotional content against city cultural rules.

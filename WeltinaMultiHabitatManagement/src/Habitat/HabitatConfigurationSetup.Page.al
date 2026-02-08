@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Habitat;
+﻿namespace Nubimancy.MultiHabitat.Habitat;
 
-page 58001 "Habitat Configuration Setup"
+page 58001 HabitatConfigurationSetup
 {
     ApplicationArea = All;
     Caption = 'Habitat Configuration';

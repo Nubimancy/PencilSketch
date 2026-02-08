@@ -1,13 +1,13 @@
-namespace Nubimancy.PatronAuction.Patronage;
+﻿namespace Nubimancy.PatronAuction.Patronage;
 
-table 57002 "Conservation Sponsorship"
+table 57002 ConservationSponsorship
 {
     Caption = 'Conservation Sponsorship';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for the sponsorship.';
@@ -15,7 +15,7 @@ table 57002 "Conservation Sponsorship"
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Patron No."; Code[20])
+        field(2; PatronNo.; Code[20])
         {
             Caption = 'Patron No.';
             ToolTip = 'Specifies the customer number of the sponsoring patron.';
@@ -23,7 +23,7 @@ table 57002 "Conservation Sponsorship"
             DataClassification = CustomerContent;
             TableRelation = Customer."No.";
         }
-        field(3; "Patron Name"; Text[100])
+        field(3; PatronName; Text[100])
         {
             Caption = 'Patron Name';
             ToolTip = 'Specifies the name of the sponsoring patron.';
@@ -32,42 +32,42 @@ table 57002 "Conservation Sponsorship"
             CalcFormula = lookup(Customer.Name where("No." = field("Patron No.")));
             Editable = false;
         }
-        field(4; "Program Name"; Text[100])
+        field(4; ProgramName; Text[100])
         {
             Caption = 'Program Name';
             ToolTip = 'Specifies the name of the conservation program being sponsored.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(5; "Species Code"; Code[20])
+        field(5; SpeciesCode; Code[20])
         {
             Caption = 'Species Code';
             ToolTip = 'Specifies the species associated with this conservation program.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(6; "Creature Code"; Code[20])
+        field(6; CreatureCode; Code[20])
         {
             Caption = 'Creature Code';
             ToolTip = 'Specifies the specific creature sponsored, if applicable.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(7; "Start Date"; Date)
+        field(7; StartDate; Date)
         {
             Caption = 'Start Date';
             ToolTip = 'Specifies the start date of the sponsorship.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(8; "End Date"; Date)
+        field(8; EndDate; Date)
         {
             Caption = 'End Date';
             ToolTip = 'Specifies the end date of the sponsorship.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(9; "Annual Funding Amount"; Decimal)
+        field(9; AnnualFundingAmount; Decimal)
         {
             Caption = 'Annual Funding Amount';
             ToolTip = 'Specifies the annual funding allocated to this program.';
@@ -75,7 +75,7 @@ table 57002 "Conservation Sponsorship"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(10; "Harvesting Restriction"; Boolean)
+        field(10; HarvestingRestriction; Boolean)
         {
             Caption = 'Harvesting Restriction';
             ToolTip = 'Specifies whether harvesting is prohibited for the sponsored creature.';
@@ -91,7 +91,7 @@ table 57002 "Conservation Sponsorship"
             OptionMembers = Active,Completed,Cancelled;
             OptionCaption = 'Active,Completed,Cancelled';
         }
-        field(12; "Conservation Outcome"; Text[250])
+        field(12; ConservationOutcome; Text[250])
         {
             Caption = 'Conservation Outcome';
             ToolTip = 'Specifies the documented conservation outcomes achieved.';

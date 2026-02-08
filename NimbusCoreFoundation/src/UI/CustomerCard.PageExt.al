@@ -2,7 +2,7 @@ namespace Nubimancy.CoreFoundation.UI;
 
 using Nubimancy.CoreFoundation.Geographic;
 
-pageextension 80000 "Customer Card Ext" extends "Customer Card"
+pageextension 80000 CustomerCardExt extends "Customer Card"
 {
     layout
     {

@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.ScrollOrder;
 
-page 51006 "Scroll Order Processing"
+page 51006 ScrollOrderProcessing
 {
     Caption = 'Scroll Order Processing';
     PageType = List;

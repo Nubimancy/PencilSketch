@@ -1,4 +1,4 @@
-namespace Nubimancy.AleQuality.Preservation;
+﻿namespace Nubimancy.AleQuality.Preservation;
 
 using Nubimancy.AleQuality.BarrelTracking;
 using Nubimancy.AleQuality.AleType;
@@ -6,7 +6,7 @@ using Nubimancy.AleQuality.AleType;
 /// Forecasts preservation degradation based on barrel contents,
 /// route climate exposure, and ale type degradation curves.
 /// Integrates with climate zone data from Supply Location extensions.
-codeunit 62060 "Preservation Degradation Pred."
+codeunit 62060 PreservationDegradationPred.
 {
     /// Predicts the preservation effectiveness percentage after a given number of days
     /// for a specific barrel, accounting for ale type and climate zone.

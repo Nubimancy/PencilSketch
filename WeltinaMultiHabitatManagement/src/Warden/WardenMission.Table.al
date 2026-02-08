@@ -1,19 +1,19 @@
-namespace Nubimancy.MultiHabitat.Warden;
+﻿namespace Nubimancy.MultiHabitat.Warden;
 
-table 58007 "Warden Mission"
+table 58007 WardenMission
 {
     Caption = 'Warden Mission';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Mission No."; Code[20])
+        field(1; MissionNo.; Code[20])
         {
             Caption = 'Mission No.';
             NotBlank = true;
             ToolTip = 'Specifies the unique mission number.';
         }
-        field(2; "Mission Name"; Text[100])
+        field(2; MissionName; Text[100])
         {
             Caption = 'Mission Name';
             ToolTip = 'Specifies the name of this mission.';
@@ -23,102 +23,102 @@ table 58007 "Warden Mission"
             Caption = 'Description';
             ToolTip = 'Specifies a description of this mission.';
         }
-        field(10; "Territory Code"; Code[20])
+        field(10; TerritoryCode; Code[20])
         {
             Caption = 'Territory Code';
             TableRelation = "Warden Territory".Code;
             ToolTip = 'Specifies the territory for this mission.';
         }
-        field(11; "Mission Type"; Enum "Mission Type")
+        field(11; MissionType; Enum "Mission Type")
         {
             Caption = 'Mission Type';
             ToolTip = 'Specifies the type of mission.';
         }
-        field(12; "Mission Status"; Enum "Mission Status")
+        field(12; MissionStatus; Enum "Mission Status")
         {
             Caption = 'Mission Status';
             ToolTip = 'Specifies the current status of this mission.';
         }
-        field(20; "Assigned Warden Code"; Code[20])
+        field(20; AssignedWardenCode; Code[20])
         {
             Caption = 'Assigned Warden Code';
             ToolTip = 'Specifies the guild member code of the assigned Warden.';
         }
-        field(21; "Assigned Warden Name"; Text[100])
+        field(21; AssignedWardenName; Text[100])
         {
             Caption = 'Assigned Warden Name';
             ToolTip = 'Specifies the name of the assigned Warden.';
         }
-        field(30; "Planned Start Date"; Date)
+        field(30; PlannedStartDate; Date)
         {
             Caption = 'Planned Start Date';
             ToolTip = 'Specifies the planned start date.';
         }
-        field(31; "Planned End Date"; Date)
+        field(31; PlannedEndDate; Date)
         {
             Caption = 'Planned End Date';
             ToolTip = 'Specifies the planned end date.';
         }
-        field(32; "Actual Start Date"; Date)
+        field(32; ActualStartDate; Date)
         {
             Caption = 'Actual Start Date';
             ToolTip = 'Specifies the actual start date.';
         }
-        field(33; "Actual End Date"; Date)
+        field(33; ActualEndDate; Date)
         {
             Caption = 'Actual End Date';
             ToolTip = 'Specifies the actual end date.';
         }
-        field(40; "Briefing Notes"; Text[250])
+        field(40; BriefingNotes; Text[250])
         {
             Caption = 'Briefing Notes';
             ToolTip = 'Specifies the mission briefing notes.';
         }
-        field(41; "Field Report"; Text[250])
+        field(41; FieldReport; Text[250])
         {
             Caption = 'Field Report';
             ToolTip = 'Specifies the field report from mission execution.';
         }
-        field(42; "Debrief Notes"; Text[250])
+        field(42; DebriefNotes; Text[250])
         {
             Caption = 'Debrief Notes';
             ToolTip = 'Specifies the mission debrief notes.';
         }
-        field(50; "Collection Target"; Text[100])
+        field(50; CollectionTarget; Text[100])
         {
             Caption = 'Collection Target';
             ToolTip = 'Specifies the target species or materials for collection missions.';
         }
-        field(51; "Planned Quantity"; Integer)
+        field(51; PlannedQuantity; Integer)
         {
             Caption = 'Planned Quantity';
             MinValue = 0;
             ToolTip = 'Specifies the planned collection quantity.';
         }
-        field(52; "Actual Quantity"; Integer)
+        field(52; ActualQuantity; Integer)
         {
             Caption = 'Actual Quantity';
             MinValue = 0;
             ToolTip = 'Specifies the actual collected quantity.';
         }
-        field(60; "Compliance Validated"; Boolean)
+        field(60; ComplianceValidated; Boolean)
         {
             Caption = 'Compliance Validated';
             Editable = false;
             ToolTip = 'Specifies whether mission compliance has been validated against sustainability quotas.';
         }
-        field(61; "Compliance Notes"; Text[250])
+        field(61; ComplianceNotes; Text[250])
         {
             Caption = 'Compliance Notes';
             ToolTip = 'Specifies any compliance validation notes.';
         }
-        field(70; "Safety Incidents"; Integer)
+        field(70; SafetyIncidents; Integer)
         {
             Caption = 'Safety Incidents';
             MinValue = 0;
             ToolTip = 'Specifies the number of safety incidents during this mission.';
         }
-        field(71; "Ethical Compliance Score"; Decimal)
+        field(71; EthicalComplianceScore; Decimal)
         {
             Caption = 'Ethical Compliance Score';
             DecimalPlaces = 1;

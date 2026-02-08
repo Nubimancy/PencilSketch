@@ -1,4 +1,4 @@
-namespace Nubimancy.Supply.Orders;
+﻿namespace Nubimancy.Supply.Orders;
 
 using Nubimancy.Supply.Route;
 using Nubimancy.Supply.Logistics;
@@ -6,7 +6,7 @@ using Nubimancy.Supply.Logistics;
 /// <summary>
 /// Manages transfer order operations including route assignment, delivery calculation, and shipment creation.
 /// </summary>
-codeunit 81040 "Transfer Order Manager"
+codeunit 81040 TransferOrderManager
 {
     /// <summary>
     /// Assigns a route to a transfer order and updates related fields.

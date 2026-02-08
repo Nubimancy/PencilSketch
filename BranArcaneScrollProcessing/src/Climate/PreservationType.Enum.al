@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Climate;
 
-enum 51001 "Preservation Type"
+enum 51001 PreservationType
 {
     Extensible = true;
     Caption = 'Preservation Type';

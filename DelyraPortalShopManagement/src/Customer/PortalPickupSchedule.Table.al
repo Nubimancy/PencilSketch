@@ -1,15 +1,15 @@
-namespace Nubimancy.PortalShop.Customer;
+﻿namespace Nubimancy.PortalShop.Customer;
 
 using Nubimancy.PortalShop.Gateway;
 
-table 61004 "Portal Pickup Schedule"
+table 61004 PortalPickupSchedule
 {
     Caption = 'Portal Pickup Schedule';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for this pickup schedule.';
@@ -17,7 +17,7 @@ table 61004 "Portal Pickup Schedule"
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Customer No."; Code[20])
+        field(2; CustomerNo.; Code[20])
         {
             Caption = 'Customer No.';
             ToolTip = 'Specifies the customer for this pickup appointment.';
@@ -25,7 +25,7 @@ table 61004 "Portal Pickup Schedule"
             DataClassification = CustomerContent;
             TableRelation = Customer;
         }
-        field(3; "Location Code"; Code[10])
+        field(3; LocationCode; Code[10])
         {
             Caption = 'Location Code';
             ToolTip = 'Specifies the location for pickup.';
@@ -33,14 +33,14 @@ table 61004 "Portal Pickup Schedule"
             DataClassification = CustomerContent;
             TableRelation = Location;
         }
-        field(4; "Pickup Date"; Date)
+        field(4; PickupDate; Date)
         {
             Caption = 'Pickup Date';
             ToolTip = 'Specifies the scheduled pickup date.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(5; "Pickup Time"; Time)
+        field(5; PickupTime; Time)
         {
             Caption = 'Pickup Time';
             ToolTip = 'Specifies the scheduled pickup time.';
@@ -54,21 +54,21 @@ table 61004 "Portal Pickup Schedule"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(7; "Transfer Order No."; Code[20])
+        field(7; TransferOrderNo.; Code[20])
         {
             Caption = 'Transfer Order No.';
             ToolTip = 'Specifies the portal transfer order for this pickup.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(8; "Sales Order No."; Code[20])
+        field(8; SalesOrderNo.; Code[20])
         {
             Caption = 'Sales Order No.';
             ToolTip = 'Specifies the sales order associated with this pickup.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(9; "Item No."; Code[20])
+        field(9; ItemNo.; Code[20])
         {
             Caption = 'Item No.';
             ToolTip = 'Specifies the item for pickup.';
@@ -84,7 +84,7 @@ table 61004 "Portal Pickup Schedule"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(11; "Collected Date"; Date)
+        field(11; CollectedDate; Date)
         {
             Caption = 'Collected Date';
             ToolTip = 'Specifies the date the item was collected.';

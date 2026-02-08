@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.Opportunity;
 
-page 52032 "Competitive Intelligence List"
+page 52032 CompetitiveIntelligenceList
 {
     ApplicationArea = All;
     Caption = 'Competitive Intelligence';

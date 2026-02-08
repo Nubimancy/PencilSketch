@@ -5,7 +5,7 @@ using Nubimancy.Supply.Setup;
 /// <summary>
 /// List page for Route Segment Details within a route.
 /// </summary>
-page 50005 "Route Segment Detail List"
+page 50005 RouteSegmentDetailList
 {
     ApplicationArea = All;
     Caption = 'Route Segment Details';

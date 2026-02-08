@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.BarrelTracking;
+﻿namespace Nubimancy.AleQuality.BarrelTracking;
 
-enum 62000 "Barrel Status"
+enum 62000 BarrelStatus
 {
     Extensible = true;
     Caption = 'Barrel Status';

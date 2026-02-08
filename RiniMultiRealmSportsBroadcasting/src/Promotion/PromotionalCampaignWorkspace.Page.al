@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Promotion;
+﻿namespace Nubimancy.SportsBroadcasting.Promotion;
 
-page 55010 "Promotional Campaign Workspace"
+page 55010 PromotionalCampaignWorkspace
 {
     Caption = 'Promotional Campaign Workspace';
     PageType = Document;

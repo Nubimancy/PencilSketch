@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.MarketAnalysis;
 
-enum 52003 "Opportunity Type"
+enum 52003 OpportunityType
 {
     Extensible = true;
     Caption = 'Opportunity Type';

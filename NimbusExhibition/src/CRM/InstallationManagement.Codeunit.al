@@ -1,8 +1,8 @@
-namespace Nubimancy.Exhibition.CRM;
+﻿namespace Nubimancy.Exhibition.CRM;
 
 using Nubimancy.Exhibition.Setup;
 
-codeunit 82061 "Installation Management"
+codeunit 82061 InstallationManagement
 {
     Subtype = Install;
 

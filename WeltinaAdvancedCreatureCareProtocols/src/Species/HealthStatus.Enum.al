@@ -1,6 +1,6 @@
-namespace Nubimancy.CreatureCare.Species;
+﻿namespace Nubimancy.CreatureCare.Species;
 
-enum 56001 "Health Status"
+enum 56001 HealthStatus
 {
     Extensible = true;
 

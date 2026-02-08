@@ -1,65 +1,65 @@
-namespace Nubimancy.SportsBroadcasting.Promotion;
+﻿namespace Nubimancy.SportsBroadcasting.Promotion;
 
 using Nubimancy.Core.Geography;
 
-table 55011 "Campaign City Target"
+table 55011 CampaignCityTarget
 {
     Caption = 'Campaign City Target';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Campaign No."; Code[20])
+        field(1; CampaignNo.; Code[20])
         {
             Caption = 'Campaign No.';
             ToolTip = 'Specifies the campaign number.';
             ApplicationArea = All;
             TableRelation = "Promotional Campaign"."Campaign No.";
         }
-        field(2; "Line No."; Integer)
+        field(2; LineNo.; Integer)
         {
             Caption = 'Line No.';
             ToolTip = 'Specifies the line number.';
             ApplicationArea = All;
         }
-        field(10; "City Code"; Code[20])
+        field(10; CityCode; Code[20])
         {
             Caption = 'City Code';
             ToolTip = 'Specifies the target city code.';
             ApplicationArea = All;
             TableRelation = City."City Code";
         }
-        field(11; "City Name"; Text[100])
+        field(11; CityName; Text[100])
         {
             Caption = 'City Name';
             ToolTip = 'Specifies the city name.';
             ApplicationArea = All;
         }
-        field(20; "Custom Content"; Blob)
+        field(20; CustomContent; Blob)
         {
             Caption = 'Custom Content';
             ToolTip = 'Specifies city-specific custom content.';
             ApplicationArea = All;
         }
-        field(21; "Delayed Distribution"; Boolean)
+        field(21; DelayedDistribution; Boolean)
         {
             Caption = 'Delayed Distribution';
             ToolTip = 'Specifies whether distribution is delayed for this city.';
             ApplicationArea = All;
         }
-        field(22; "Distribution Date"; Date)
+        field(22; DistributionDate; Date)
         {
             Caption = 'Distribution Date';
             ToolTip = 'Specifies the distribution date for this city.';
             ApplicationArea = All;
         }
-        field(30; "Cultural Validation Status"; Enum "Cultural Validation Status")
+        field(30; CulturalValidationStatus; Enum "Cultural Validation Status")
         {
             Caption = 'Cultural Validation Status';
             ToolTip = 'Specifies the cultural validation status for this city.';
             ApplicationArea = All;
         }
-        field(31; "Validation Notes"; Text[250])
+        field(31; ValidationNotes; Text[250])
         {
             Caption = 'Validation Notes';
             ToolTip = 'Specifies validation notes for this city.';

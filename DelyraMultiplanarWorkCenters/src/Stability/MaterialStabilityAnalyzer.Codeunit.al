@@ -1,9 +1,9 @@
-namespace Nubimancy.MultiPlanar.Stability;
+﻿namespace Nubimancy.MultiPlanar.Stability;
 
 using Nubimancy.MultiPlanar.Foundation;
 using Nubimancy.MultiPlanar.Resources;
 
-codeunit 59004 "Material Stability Analyzer"
+codeunit 59004 MaterialStabilityAnalyzer
 {
     /// <summary>
     /// Tracks material behavior across dimensional boundaries.

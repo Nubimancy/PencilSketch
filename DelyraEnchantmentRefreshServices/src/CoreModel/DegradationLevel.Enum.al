@@ -1,6 +1,6 @@
 namespace Nubimancy.EnchantRefresh.CoreModel;
 
-enum 60001 "Degradation Level"
+enum 60001 DegradationLevel
 {
     Extensible = true;
     Caption = 'Degradation Level';

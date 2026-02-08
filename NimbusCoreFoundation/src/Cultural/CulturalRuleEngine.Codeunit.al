@@ -2,7 +2,7 @@ namespace Nubimancy.CoreFoundation.Cultural;
 
 using Nubimancy.CoreFoundation.Geographic;
 
-codeunit 80020 "Cultural Rule Engine"
+codeunit 80020 CulturalRuleEngine
 {
     /// Validates a transaction against cultural commerce rules for the given realm and city.
     /// Returns true if the transaction is allowed, false if blocked.

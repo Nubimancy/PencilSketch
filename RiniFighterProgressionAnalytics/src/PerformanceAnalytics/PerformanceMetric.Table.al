@@ -1,8 +1,8 @@
-namespace Nubimancy.FighterProgression.PerformanceAnalytics;
+﻿namespace Nubimancy.FighterProgression.PerformanceAnalytics;
 
 using Nubimancy.FighterProgression.FighterProfile;
 
-table 54000 "Performance Metric"
+table 54000 PerformanceMetric
 {
     Caption = 'Performance Metric';
     DataClassification = CustomerContent;
@@ -11,64 +11,64 @@ table 54000 "Performance Metric"
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             AutoIncrement = true;
             ToolTip = 'Specifies the unique entry number for this performance metric.';
         }
-        field(2; "Fighter Resource No."; Code[20])
+        field(2; FighterResourceNo.; Code[20])
         {
             Caption = 'Fighter Resource No.';
             TableRelation = Resource."No.";
             ToolTip = 'Specifies the resource number of the fighter.';
         }
-        field(3; "Arena Code"; Code[20])
+        field(3; ArenaCode; Code[20])
         {
             Caption = 'Arena Code';
             ToolTip = 'Specifies the arena where the performance was recorded.';
         }
-        field(4; "Arena Name"; Text[100])
+        field(4; ArenaName; Text[100])
         {
             Caption = 'Arena Name';
             ToolTip = 'Specifies the name of the arena.';
         }
-        field(5; "Season Code"; Code[20])
+        field(5; SeasonCode; Code[20])
         {
             Caption = 'Season Code';
             ToolTip = 'Specifies the season during which this metric was captured.';
         }
-        field(10; "Match Date"; Date)
+        field(10; MatchDate; Date)
         {
             Caption = 'Match Date';
             ToolTip = 'Specifies the date of the match.';
         }
-        field(11; "Match Record No."; Code[20])
+        field(11; MatchRecordNo.; Code[20])
         {
             Caption = 'Match Record No.';
             ToolTip = 'Specifies the match record number from the Tournament Brackets system.';
         }
-        field(20; "Raw Score"; Decimal)
+        field(20; RawScore; Decimal)
         {
             Caption = 'Raw Score';
             DecimalPlaces = 2;
             ToolTip = 'Specifies the raw performance score before normalization.';
         }
-        field(21; "Arena Difficulty Factor"; Decimal)
+        field(21; ArenaDifficultyFactor; Decimal)
         {
             Caption = 'Arena Difficulty Factor';
             DecimalPlaces = 2;
             InitValue = 1;
             ToolTip = 'Specifies the difficulty weighting factor for the arena (e.g., Volcanic=1.5, Sea=1.3, Desert=1.2, Underground=1.1, Mountain=1.0).';
         }
-        field(22; "Opponent Strength Factor"; Decimal)
+        field(22; OpponentStrengthFactor; Decimal)
         {
             Caption = 'Opponent Strength Factor';
             DecimalPlaces = 2;
             InitValue = 1;
             ToolTip = 'Specifies the opponent strength weighting factor (e.g., Difficult=1.2, Moderate=1.1, Easy=0.9).';
         }
-        field(23; "Normalized Score"; Decimal)
+        field(23; NormalizedScore; Decimal)
         {
             Caption = 'Normalized Score';
             DecimalPlaces = 2;
@@ -80,12 +80,12 @@ table 54000 "Performance Metric"
             Caption = 'Win';
             ToolTip = 'Specifies whether this match was a win.';
         }
-        field(31; "Technique Used"; Text[100])
+        field(31; TechniqueUsed; Text[100])
         {
             Caption = 'Technique Used';
             ToolTip = 'Specifies the primary technique used in this match.';
         }
-        field(32; "Technique Effectiveness %"; Decimal)
+        field(32; TechniqueEffectiveness%; Decimal)
         {
             Caption = 'Technique Effectiveness %';
             DecimalPlaces = 2;
@@ -93,24 +93,24 @@ table 54000 "Performance Metric"
             MaxValue = 100;
             ToolTip = 'Specifies how effective the primary technique was in this match.';
         }
-        field(40; "Arena Strength Rating"; Decimal)
+        field(40; ArenaStrengthRating; Decimal)
         {
             Caption = 'Arena Strength Rating';
             DecimalPlaces = 2;
             ToolTip = 'Specifies the fighters strength rating at this specific arena.';
         }
-        field(41; "Arena Weakness Rating"; Decimal)
+        field(41; ArenaWeaknessRating; Decimal)
         {
             Caption = 'Arena Weakness Rating';
             DecimalPlaces = 2;
             ToolTip = 'Specifies the fighters weakness rating at this specific arena.';
         }
-        field(50; "Peer Rank Tier"; Text[50])
+        field(50; PeerRankTier; Text[50])
         {
             Caption = 'Peer Rank Tier';
             ToolTip = 'Specifies the peer rank tier for comparative analytics.';
         }
-        field(51; "Peer Average Score"; Decimal)
+        field(51; PeerAverageScore; Decimal)
         {
             Caption = 'Peer Average Score';
             DecimalPlaces = 2;

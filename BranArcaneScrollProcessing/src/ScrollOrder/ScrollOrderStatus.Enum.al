@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.ScrollOrder;
 
-enum 51006 "Scroll Order Status"
+enum 51006 ScrollOrderStatus
 {
     Extensible = true;
     Caption = 'Scroll Order Status';

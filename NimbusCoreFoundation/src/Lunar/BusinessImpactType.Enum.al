@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Lunar;
 
-enum 80022 "Business Impact Type"
+enum 80022 BusinessImpactType
 {
     Extensible = true;
     Caption = 'Business Impact Type';

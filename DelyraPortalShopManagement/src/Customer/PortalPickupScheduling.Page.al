@@ -1,8 +1,8 @@
-namespace Nubimancy.PortalShop.Customer;
+﻿namespace Nubimancy.PortalShop.Customer;
 
 using Nubimancy.PortalShop.Gateway;
 
-page 61006 "Portal Pickup Scheduling"
+page 61006 PortalPickupScheduling
 {
     Caption = 'Portal Pickup Scheduling';
     PageType = List;

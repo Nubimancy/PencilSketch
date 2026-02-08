@@ -1,9 +1,9 @@
-namespace Nubimancy.EnchantRefresh.Contract;
+﻿namespace Nubimancy.EnchantRefresh.Contract;
 
 using Nubimancy.EnchantRefresh.CoreModel;
 using Nubimancy.EnchantRefresh.Degradation;
 
-page 60040 "Service Contract Management"
+page 60040 ServiceContractManagement
 {
     ApplicationArea = All;
     Caption = 'Service Contract Management';

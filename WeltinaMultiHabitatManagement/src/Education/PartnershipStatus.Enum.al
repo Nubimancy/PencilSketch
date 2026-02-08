@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Education;
+﻿namespace Nubimancy.MultiHabitat.Education;
 
-enum 58003 "Partnership Status"
+enum 58003 PartnershipStatus
 {
     Extensible = true;
     Caption = 'Partnership Status';

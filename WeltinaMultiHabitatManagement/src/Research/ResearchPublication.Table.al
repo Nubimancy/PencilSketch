@@ -1,19 +1,19 @@
-namespace Nubimancy.MultiHabitat.Research;
+﻿namespace Nubimancy.MultiHabitat.Research;
 
-table 58010 "Research Publication"
+table 58010 ResearchPublication
 {
     Caption = 'Research Publication';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             AutoIncrement = true;
             ToolTip = 'Specifies the unique entry number for this publication.';
         }
-        field(2; "Project Code"; Code[20])
+        field(2; ProjectCode; Code[20])
         {
             Caption = 'Project Code';
             TableRelation = "Research Project".Code;
@@ -29,17 +29,17 @@ table 58010 "Research Publication"
             Caption = 'Authors';
             ToolTip = 'Specifies the publication authors.';
         }
-        field(11; "Journal Name"; Text[100])
+        field(11; JournalName; Text[100])
         {
             Caption = 'Journal Name';
             ToolTip = 'Specifies the journal or publication venue.';
         }
-        field(20; "Publication Date"; Date)
+        field(20; PublicationDate; Date)
         {
             Caption = 'Publication Date';
             ToolTip = 'Specifies the publication date.';
         }
-        field(21; "Expected Publication Date"; Date)
+        field(21; ExpectedPublicationDate; Date)
         {
             Caption = 'Expected Publication Date';
             ToolTip = 'Specifies the expected publication date if not yet published.';
@@ -56,7 +56,7 @@ table 58010 "Research Publication"
             Caption = 'Abstract';
             ToolTip = 'Specifies the publication abstract.';
         }
-        field(50; "DOI Reference"; Text[100])
+        field(50; DOIReference; Text[100])
         {
             Caption = 'DOI Reference';
             ToolTip = 'Specifies the digital object identifier for this publication.';

@@ -1,6 +1,6 @@
 namespace Nubimancy.EnchantRefresh.CoreModel;
 
-enum 60002 "Potency Status"
+enum 60002 PotencyStatus
 {
     Extensible = true;
     Caption = 'Potency Status';

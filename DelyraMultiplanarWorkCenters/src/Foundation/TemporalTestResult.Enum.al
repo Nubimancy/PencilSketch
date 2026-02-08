@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiPlanar.Foundation;
+﻿namespace Nubimancy.MultiPlanar.Foundation;
 
-enum 59003 "Temporal Test Result"
+enum 59003 TemporalTestResult
 {
     Extensible = true;
 

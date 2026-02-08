@@ -1,8 +1,8 @@
-namespace Nubimancy.CreatureCare.Tracking;
+﻿namespace Nubimancy.CreatureCare.Tracking;
 
 using Microsoft.Projects.Resources;
 
-page 56004 "Creature List"
+page 56004 CreatureList
 {
     ApplicationArea = All;
     Caption = 'Creature List';

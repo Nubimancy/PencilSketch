@@ -1,8 +1,8 @@
-namespace Nubimancy.Supply.Warehouse;
+﻿namespace Nubimancy.Supply.Warehouse;
 
 using Microsoft.Inventory.Location;
 
-table 81030 "Warehouse Zone"
+table 81030 WarehouseZone
 {
     Caption = 'Warehouse Zone';
     DataClassification = CustomerContent;
@@ -16,7 +16,7 @@ table 81030 "Warehouse Zone"
             ToolTip = 'Specifies the unique code for the warehouse zone.';
             DataClassification = CustomerContent;
         }
-        field(2; "Location Code"; Code[10])
+        field(2; LocationCode; Code[10])
         {
             Caption = 'Location Code';
             ToolTip = 'Specifies the location code where this warehouse zone is located.';
@@ -29,7 +29,7 @@ table 81030 "Warehouse Zone"
             ToolTip = 'Specifies a description of the warehouse zone.';
             DataClassification = CustomerContent;
         }
-        field(20; "Zone Type"; Option)
+        field(20; ZoneType; Option)
         {
             Caption = 'Zone Type';
             ToolTip = 'Specifies the type of warehouse zone (e.g., Receiving, Storage, Picking, Shipping, Climate Controlled).';
@@ -44,25 +44,25 @@ table 81030 "Warehouse Zone"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(31; "Current Utilization"; Decimal)
+        field(31; CurrentUtilization; Decimal)
         {
             Caption = 'Current Utilization';
             ToolTip = 'Specifies the current utilization level of the warehouse zone.';
             DataClassification = CustomerContent;
         }
-        field(40; "Temperature Controlled"; Boolean)
+        field(40; TemperatureControlled; Boolean)
         {
             Caption = 'Temperature Controlled';
             ToolTip = 'Specifies if the warehouse zone is temperature controlled.';
             DataClassification = CustomerContent;
         }
-        field(50; "Shared Facility"; Boolean)
+        field(50; SharedFacility; Boolean)
         {
             Caption = 'Shared Facility';
             ToolTip = 'Specifies if this warehouse zone is part of a shared facility (e.g., Bran-Thorin shared warehouses).';
             DataClassification = CustomerContent;
         }
-        field(51; "Cost Allocation Pct"; Decimal)
+        field(51; CostAllocationPct; Decimal)
         {
             Caption = 'Cost Allocation %';
             ToolTip = 'Specifies the cost allocation percentage for shared facilities.';

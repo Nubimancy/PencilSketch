@@ -1,8 +1,8 @@
-namespace Nubimancy.EnchantRefresh.Material;
+﻿namespace Nubimancy.EnchantRefresh.Material;
 
 using Nubimancy.EnchantRefresh.CoreModel;
 
-codeunit 60030 "Material Potency Monitor"
+codeunit 60030 MaterialPotencyMonitor
 {
     var
         InsufficientQuantityAvailableMsg: Label 'Insufficient quantity available. Available: %1, Requested: %2.', Comment = '%1 = Available Quantity, %2 = Requested Quantity';

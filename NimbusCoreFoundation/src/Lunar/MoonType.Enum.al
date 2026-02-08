@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Lunar;
 
-enum 80020 "Moon Type"
+enum 80020 MoonType
 {
     Extensible = true;
     Caption = 'Moon Type';

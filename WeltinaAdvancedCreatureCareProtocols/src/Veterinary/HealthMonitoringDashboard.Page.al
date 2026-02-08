@@ -1,9 +1,9 @@
-namespace Nubimancy.CreatureCare.Veterinary;
+﻿namespace Nubimancy.CreatureCare.Veterinary;
 
 using Nubimancy.CreatureCare.Tracking;
 using Nubimancy.CreatureCare.Species;
 
-page 56006 "Health Monitoring Dashboard"
+page 56006 HealthMonitoringDashboard
 {
     ApplicationArea = All;
     Caption = 'Health Monitoring Dashboard';

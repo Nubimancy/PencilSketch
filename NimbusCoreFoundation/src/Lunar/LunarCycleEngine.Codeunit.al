@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Lunar;
 
-codeunit 80040 "Lunar Cycle Engine"
+codeunit 80040 LunarCycleEngine
 {
     /// Calculates the moon phase for a given date and moon type.
     /// Silvara has a 28-day cycle, Coprus has a 20-day cycle.

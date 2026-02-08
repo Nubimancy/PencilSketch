@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.CustomOrder;
+﻿namespace Nubimancy.Manufacturing.CustomOrder;
 
-page 83040 "Custom Order List"
+page 83040 CustomOrderList
 {
     Caption = 'Custom Orders';
     PageType = List;

@@ -2,7 +2,7 @@ namespace Nubimancy.CaravanFestival.Compliance;
 
 using Nubimancy.CaravanFestival.MarketAnalysis;
 
-page 52010 "Cultural Compliance Monitor"
+page 52010 CulturalComplianceMonitor
 {
     ApplicationArea = All;
     Caption = 'Cultural Compliance Monitor';

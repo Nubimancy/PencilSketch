@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.ScrollOrder;
 
-page 51008 "Scroll Sender Registry"
+page 51008 ScrollSenderRegistry
 {
     Caption = 'Scroll Sender Registry';
     PageType = List;

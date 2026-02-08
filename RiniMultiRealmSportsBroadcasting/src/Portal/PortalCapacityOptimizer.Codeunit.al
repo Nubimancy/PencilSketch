@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Portal;
+﻿namespace Nubimancy.SportsBroadcasting.Portal;
 
-codeunit 55020 "Portal Capacity Optimizer"
+codeunit 55020 PortalCapacityOptimizer
 {
     /// <summary>
     /// Optimizes portal capacity allocation for The Peak championship.

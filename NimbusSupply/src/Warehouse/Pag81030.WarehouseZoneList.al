@@ -1,6 +1,6 @@
-namespace Nubimancy.Supply.Warehouse;
+﻿namespace Nubimancy.Supply.Warehouse;
 
-page 81030 "Warehouse Zone List"
+page 81030 WarehouseZoneList
 {
     Caption = 'Warehouse Zones';
     PageType = List;

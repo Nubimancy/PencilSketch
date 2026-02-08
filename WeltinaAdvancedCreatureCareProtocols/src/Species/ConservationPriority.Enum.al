@@ -1,6 +1,6 @@
-namespace Nubimancy.CreatureCare.Species;
+﻿namespace Nubimancy.CreatureCare.Species;
 
-enum 56004 "Conservation Priority"
+enum 56004 ConservationPriority
 {
     Extensible = true;
 

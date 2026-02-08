@@ -1,6 +1,6 @@
-namespace Nubimancy.PortalShop.Gateway;
+﻿namespace Nubimancy.PortalShop.Gateway;
 
-enum 61002 "Pickup Status"
+enum 61002 PickupStatus
 {
     Extensible = true;
 

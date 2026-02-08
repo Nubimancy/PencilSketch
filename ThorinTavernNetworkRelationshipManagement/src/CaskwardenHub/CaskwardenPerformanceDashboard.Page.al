@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.CaskwardenHub;
+﻿namespace Nubimancy.TavernNetwork.CaskwardenHub;
 
-page 63030 "Caskwarden Perf. Dashboard"
+page 63030 CaskwardenPerf.Dashboard
 {
     ApplicationArea = All;
     Caption = 'Caskwarden Performance Dashboard';

@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiPlanar.Foundation;
+﻿namespace Nubimancy.MultiPlanar.Foundation;
 
-table 59000 "Dimensional Work Center"
+table 59000 DimensionalWorkCenter
 {
     Caption = 'Dimensional Work Center';
     DataClassification = CustomerContent;
@@ -31,7 +31,7 @@ table 59000 "Dimensional Work Center"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; "Time Acceleration Ratio"; Decimal)
+        field(10; TimeAccelerationRatio; Decimal)
         {
             Caption = 'Time Acceleration Ratio';
             ToolTip = 'Specifies the time acceleration ratio (e.g., 5.0 means 5 pocket dimension days = 1 real-world day).';
@@ -40,21 +40,21 @@ table 59000 "Dimensional Work Center"
             MinValue = 1;
             DecimalPlaces = 1 : 2;
         }
-        field(11; "Dimensional Status"; Enum "Dimensional Status")
+        field(11; DimensionalStatus; Enum "Dimensional Status")
         {
             Caption = 'Dimensional Status';
             ToolTip = 'Specifies the current operational status of the dimensional work center.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(12; "Last Safety Check Date"; Date)
+        field(12; LastSafetyCheckDate; Date)
         {
             Caption = 'Last Safety Check Date';
             ToolTip = 'Specifies the date of the last temporal anchor safety check.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(13; "Safety Check Interval (Days)"; Integer)
+        field(13; SafetyCheckInterval(Days); Integer)
         {
             Caption = 'Safety Check Interval (Days)';
             ToolTip = 'Specifies the number of days between required safety checks.';
@@ -63,14 +63,14 @@ table 59000 "Dimensional Work Center"
             MinValue = 1;
             InitValue = 30;
         }
-        field(14; "Next Safety Check Date"; Date)
+        field(14; NextSafetyCheckDate; Date)
         {
             Caption = 'Next Safety Check Date';
             ToolTip = 'Specifies the date of the next required safety check.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(20; "Work Center No."; Code[20])
+        field(20; WorkCenterNo.; Code[20])
         {
             Caption = 'Work Center No.';
             ToolTip = 'Specifies the linked BC work center number.';
@@ -78,7 +78,7 @@ table 59000 "Dimensional Work Center"
             DataClassification = CustomerContent;
             TableRelation = "Work Center"."No.";
         }
-        field(21; "Max Staff Hours Per Day"; Decimal)
+        field(21; MaxStaffHoursPerDay; Decimal)
         {
             Caption = 'Max Staff Hours Per Day';
             ToolTip = 'Specifies the maximum real-world hours staff may work per day in accelerated time.';
@@ -88,14 +88,14 @@ table 59000 "Dimensional Work Center"
             InitValue = 8;
             DecimalPlaces = 1 : 2;
         }
-        field(30; "Location Code"; Code[20])
+        field(30; LocationCode; Code[20])
         {
             Caption = 'Location Code';
             ToolTip = 'Specifies the physical location associated with this dimensional work center.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(31; "Active Production Orders"; Integer)
+        field(31; ActiveProductionOrders; Integer)
         {
             Caption = 'Active Production Orders';
             ToolTip = 'Specifies the count of active production orders in this work center.';

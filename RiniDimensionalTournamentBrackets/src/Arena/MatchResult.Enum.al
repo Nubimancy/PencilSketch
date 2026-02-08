@@ -1,6 +1,6 @@
 namespace Nubimancy.Tournament.Arena;
 
-enum 53001 "Match Result"
+enum 53001 MatchResult
 {
     Extensible = true;
     Caption = 'Match Result';

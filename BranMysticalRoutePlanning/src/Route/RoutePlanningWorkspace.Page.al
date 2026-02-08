@@ -8,7 +8,7 @@ using Nubimancy.MysticalRoute.Geographic;
 /// Design and optimize multi-leg routes with difficulty visualization.
 /// Provides route planning with geographic challenge and lunar cycle warnings.
 /// </summary>
-page 50001 "Route Planning Workspace"
+page 50001 RoutePlanningWorkspace
 {
     ApplicationArea = All;
     Caption = 'Route Planning Workspace';

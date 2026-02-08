@@ -2,7 +2,7 @@ namespace Nubimancy.CaravanFestival.Opportunity;
 
 using Nubimancy.CaravanFestival.MarketAnalysis;
 
-codeunit 52031 "Seasonal Pattern Analyzer"
+codeunit 52031 SeasonalPatternAnalyzer
 {
     /// <summary>
     /// Detects recurring seasonal demand patterns using year-over-year comparison.

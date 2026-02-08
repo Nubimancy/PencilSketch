@@ -1,6 +1,6 @@
 namespace Nubimancy.Manufacturing.Production;
 
-enum 83002 "Custom Order Status"
+enum 83002 CustomOrderStatus
 {
     Caption = 'Custom Order Status';
     Extensible = true;

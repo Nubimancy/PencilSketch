@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Scrying;
 
-codeunit 51000 "Scrying Integration"
+codeunit 51000 ScryingIntegration
 {
     Caption = 'Scrying Integration';
 

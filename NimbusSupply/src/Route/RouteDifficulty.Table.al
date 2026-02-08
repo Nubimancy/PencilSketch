@@ -1,4 +1,4 @@
-namespace Nubimancy.Supply.Route;
+﻿namespace Nubimancy.Supply.Route;
 
 using Nubimancy.Supply.Setup;
 
@@ -26,7 +26,7 @@ table 81001 RouteDifficulty
             ToolTip = 'Specifies a description of the route difficulty level.';
             DataClassification = CustomerContent;
         }
-        field(10; "Difficulty Level"; Enum RouteDifficultyLevel)
+        field(10; DifficultyLevel; Enum RouteDifficultyLevel)
         {
             Caption = 'Difficulty Level';
             ToolTip = 'Specifies the difficulty level category (Green, Yellow, Orange, Red).';
@@ -67,7 +67,7 @@ table 81001 RouteDifficulty
                 end;
             end;
         }
-        field(11; "Cost Multiplier"; Decimal)
+        field(11; CostMultiplier; Decimal)
         {
             Caption = 'Cost Multiplier';
             ToolTip = 'Specifies the cost multiplier for routes with this difficulty (Green=1.0, Yellow=1.3, Orange=1.6, Red=2.0).';
@@ -88,7 +88,7 @@ table 81001 RouteDifficulty
                 end;
             end;
         }
-        field(12; "Speed Factor"; Decimal)
+        field(12; SpeedFactor; Decimal)
         {
             Caption = 'Speed Factor';
             ToolTip = 'Specifies the speed factor for routes with this difficulty (1.0 = normal speed, <1.0 = slower).';
@@ -109,7 +109,7 @@ table 81001 RouteDifficulty
                 end;
             end;
         }
-        field(13; "Safety Rating"; Integer)
+        field(13; SafetyRating; Integer)
         {
             Caption = 'Safety Rating';
             ToolTip = 'Specifies the safety rating for this route difficulty (1-10 scale, 10 being safest).';

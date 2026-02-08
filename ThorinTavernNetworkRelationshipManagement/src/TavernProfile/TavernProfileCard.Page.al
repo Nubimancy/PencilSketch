@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.TavernProfile;
+﻿namespace Nubimancy.TavernNetwork.TavernProfile;
 
-page 63001 "Tavern Profile Card"
+page 63001 TavernProfileCard
 {
     ApplicationArea = All;
     Caption = 'Tavern Profile Card';

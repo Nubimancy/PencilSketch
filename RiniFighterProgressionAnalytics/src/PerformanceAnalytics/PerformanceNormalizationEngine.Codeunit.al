@@ -1,8 +1,8 @@
-namespace Nubimancy.FighterProgression.PerformanceAnalytics;
+﻿namespace Nubimancy.FighterProgression.PerformanceAnalytics;
 
 using Nubimancy.FighterProgression.FighterProfile;
 
-codeunit 54000 "Perf. Normalization Engine"
+codeunit 54000 Perf.NormalizationEngine
 {
     /// Calculates the normalized score for a performance metric entry.
     /// Formula: Normalized = Raw Score x Arena Difficulty Factor x Opponent Strength Factor

@@ -1,11 +1,11 @@
-namespace Nubimancy.AleQuality.Preservation;
+﻿namespace Nubimancy.AleQuality.Preservation;
 
 using Nubimancy.AleQuality.BarrelTracking;
 
 /// Checks preservation and quality measurements against defined thresholds
 /// and triggers alerts when barrels approach minimum acceptable levels.
 /// Threshold constants: Full >= 95%, Good >= 80%, Adequate >= 65%, Low >= 50%, Critical < 50%.
-codeunit 62061 "Quality Threshold Monitor"
+codeunit 62061 QualityThresholdMonitor
 {
     /// Evaluates all active barrels and returns a count of barrels below the alert threshold.
     procedure EvaluateFleetPreservation(): Integer

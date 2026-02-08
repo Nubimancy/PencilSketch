@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.Quality;
+﻿namespace Nubimancy.AleQuality.Quality;
 
-enum 62002 "Quality Grade"
+enum 62002 QualityGrade
 {
     Extensible = true;
     Caption = 'Quality Grade';

@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Setup;
+﻿namespace Nubimancy.Manufacturing.Setup;
 
-page 83000 "Manufacturing Setup"
+page 83000 ManufacturingSetup
 {
     Caption = 'Manufacturing Setup';
     PageType = Card;

@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Setup;
 
-page 80000 "General Setup"
+page 80000 GeneralSetup
 {
     ApplicationArea = All;
     Caption = 'Nubimancy General Setup';

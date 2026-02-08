@@ -1,13 +1,13 @@
-namespace Nubimancy.MultiPlanar.Scheduling;
+﻿namespace Nubimancy.MultiPlanar.Scheduling;
 
 using Microsoft.Manufacturing.Document;
 using Nubimancy.MultiPlanar.Foundation;
 
-tableextension 59001 "Production Order Ext." extends "Production Order"
+tableextension 59001 ProductionOrderExt. extends "Production Order"
 {
     fields
     {
-        field(59000; "Dimensional Work Center Code"; Code[20])
+        field(59000; DimensionalWorkCenterCode; Code[20])
         {
             Caption = 'Dimensional Work Center Code';
             ToolTip = 'Specifies the dimensional work center used for this production order.';
@@ -15,21 +15,21 @@ tableextension 59001 "Production Order Ext." extends "Production Order"
             DataClassification = CustomerContent;
             TableRelation = "Dimensional Work Center".Code;
         }
-        field(59001; "Real World Delivery Date"; Date)
+        field(59001; RealWorldDeliveryDate; Date)
         {
             Caption = 'Real World Delivery Date';
             ToolTip = 'Specifies the expected delivery date in real-world time.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(59002; "Pocket Dim. Completion Date"; Date)
+        field(59002; PocketDim.CompletionDate; Date)
         {
             Caption = 'Pocket Dimension Completion Date';
             ToolTip = 'Specifies the completion date in pocket dimension time.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(59003; "Uses Temporal Acceleration"; Boolean)
+        field(59003; UsesTemporalAcceleration; Boolean)
         {
             Caption = 'Uses Temporal Acceleration';
             ToolTip = 'Specifies whether this production order uses temporal acceleration.';

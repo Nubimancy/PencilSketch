@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Communication;
+﻿namespace Nubimancy.SportsBroadcasting.Communication;
 
-enum 55000 "Broadcast Message Type"
+enum 55000 BroadcastMessageType
 {
     Extensible = true;
     Caption = 'Broadcast Message Type';

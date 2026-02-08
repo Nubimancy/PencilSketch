@@ -1,6 +1,6 @@
 namespace Nubimancy.FighterProgression.FighterProfile;
 
-enum 54000 "Career Stage"
+enum 54000 CareerStage
 {
     Extensible = true;
     Caption = 'Career Stage';

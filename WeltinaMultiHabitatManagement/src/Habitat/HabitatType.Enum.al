@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Habitat;
+﻿namespace Nubimancy.MultiHabitat.Habitat;
 
-enum 58000 "Habitat Type"
+enum 58000 HabitatType
 {
     Extensible = true;
     Caption = 'Habitat Type';

@@ -1,6 +1,6 @@
-namespace Nubimancy.PortalShop.Gateway;
+﻿namespace Nubimancy.PortalShop.Gateway;
 
-page 61001 "Gateway Maintenance Planner"
+page 61001 GatewayMaintenancePlanner
 {
     Caption = 'Gateway Maintenance Planner';
     PageType = Card;

@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.PartnershipTier;
+﻿namespace Nubimancy.TavernNetwork.PartnershipTier;
 
-page 63010 "Partnership Tier Setup"
+page 63010 PartnershipTierSetup
 {
     ApplicationArea = All;
     Caption = 'Partnership Tier Setup';

@@ -1,8 +1,8 @@
-namespace Nubimancy.CreatureCare.Tracking;
+﻿namespace Nubimancy.CreatureCare.Tracking;
 
 using Microsoft.Projects.Resources;
 
-page 56003 "Creature Profile Card"
+page 56003 CreatureProfileCard
 {
     ApplicationArea = All;
     Caption = 'Creature Profile Card';

@@ -1,8 +1,8 @@
-namespace Nubimancy.AleQuality.Preservation;
+﻿namespace Nubimancy.AleQuality.Preservation;
 
 using Nubimancy.AleQuality.BarrelTracking;
 
-page 62043 "Preservation Monitor Console"
+page 62043 PreservationMonitorConsole
 {
     ApplicationArea = All;
     Caption = 'Preservation Monitoring Console';

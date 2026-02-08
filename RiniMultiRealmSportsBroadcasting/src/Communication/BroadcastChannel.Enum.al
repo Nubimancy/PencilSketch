@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Communication;
+﻿namespace Nubimancy.SportsBroadcasting.Communication;
 
-enum 55002 "Broadcast Channel"
+enum 55002 BroadcastChannel
 {
     Extensible = true;
     Caption = 'Broadcast Channel';

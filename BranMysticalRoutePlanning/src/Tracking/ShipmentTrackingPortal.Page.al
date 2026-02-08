@@ -6,7 +6,7 @@ using Nubimancy.MysticalRoute.Geographic;
 /// Customer-facing tracking view showing shipment progress.
 /// Only shows customer-visible events; no internal operations exposed.
 /// </summary>
-page 50004 "Shipment Tracking Portal"
+page 50004 ShipmentTrackingPortal
 {
     ApplicationArea = All;
     Caption = 'Shipment Tracking Portal';

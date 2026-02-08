@@ -1,6 +1,6 @@
 namespace Nubimancy.FighterProgression.FighterProfile;
 
-enum 54001 "Injury Severity"
+enum 54001 InjurySeverity
 {
     Extensible = true;
     Caption = 'Injury Severity';

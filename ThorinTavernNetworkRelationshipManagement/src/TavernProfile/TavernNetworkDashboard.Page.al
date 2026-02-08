@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.TavernProfile;
+﻿namespace Nubimancy.TavernNetwork.TavernProfile;
 
-page 63004 "Tavern Network Dashboard"
+page 63004 TavernNetworkDashboard
 {
     ApplicationArea = All;
     Caption = 'Tavern Network Dashboard';

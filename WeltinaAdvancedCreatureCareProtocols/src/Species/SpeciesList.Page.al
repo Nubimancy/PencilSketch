@@ -1,6 +1,6 @@
-namespace Nubimancy.CreatureCare.Species;
+﻿namespace Nubimancy.CreatureCare.Species;
 
-page 56001 "Species List"
+page 56001 SpeciesList
 {
     ApplicationArea = All;
     Caption = 'Species List';

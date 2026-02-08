@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Cultural;
 
-enum 80003 "Cultural Affinity"
+enum 80003 CulturalAffinity
 {
     Extensible = true;
     Caption = 'Cultural Affinity';

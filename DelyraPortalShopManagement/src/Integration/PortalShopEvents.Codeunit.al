@@ -1,8 +1,8 @@
-namespace Nubimancy.PortalShop.Integration;
+﻿namespace Nubimancy.PortalShop.Integration;
 
 using Nubimancy.PortalShop.Gateway;
 
-codeunit 61005 "Portal Shop Events"
+codeunit 61005 PortalShopEvents
 {
     Caption = 'Portal Shop Events';
 

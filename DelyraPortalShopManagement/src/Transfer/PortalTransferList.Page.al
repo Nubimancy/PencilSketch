@@ -1,8 +1,8 @@
-namespace Nubimancy.PortalShop.Transfer;
+﻿namespace Nubimancy.PortalShop.Transfer;
 
 using Nubimancy.PortalShop.Gateway;
 
-page 61005 "Portal Transfer List"
+page 61005 PortalTransferList
 {
     Caption = 'Portal Transfer List';
     PageType = List;

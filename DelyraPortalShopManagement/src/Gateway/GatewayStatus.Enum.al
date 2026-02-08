@@ -1,6 +1,6 @@
-namespace Nubimancy.PortalShop.Gateway;
+﻿namespace Nubimancy.PortalShop.Gateway;
 
-enum 61000 "Gateway Status"
+enum 61000 GatewayStatus
 {
     Extensible = true;
 

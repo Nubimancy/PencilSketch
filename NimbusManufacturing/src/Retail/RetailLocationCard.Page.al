@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Retail;
+﻿namespace Nubimancy.Manufacturing.Retail;
 
-page 83061 "Retail Location Card"
+page 83061 RetailLocationCard
 {
     Caption = 'Retail Location Card';
     PageType = Card;

@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Retail;
+﻿namespace Nubimancy.Manufacturing.Retail;
 
-codeunit 83061 "Retail Installation Mgmt"
+codeunit 83061 RetailInstallationMgmt
 {
     Subtype = Install;
 

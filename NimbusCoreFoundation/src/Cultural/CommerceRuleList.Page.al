@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Cultural;
 
-page 80020 "Commerce Rule List"
+page 80020 CommerceRuleList
 {
     ApplicationArea = All;
     Caption = 'Commerce Rules';

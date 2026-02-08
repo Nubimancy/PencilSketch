@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Portal;
+﻿namespace Nubimancy.SportsBroadcasting.Portal;
 
-enum 55020 "Portal Specialization"
+enum 55020 PortalSpecialization
 {
     Extensible = true;
     Caption = 'Portal Specialization';

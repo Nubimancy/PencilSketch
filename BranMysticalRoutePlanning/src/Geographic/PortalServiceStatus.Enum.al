@@ -3,7 +3,7 @@ namespace Nubimancy.MysticalRoute.Geographic;
 /// <summary>
 /// Status values for portal services.
 /// </summary>
-enum 50001 "Portal Service Status"
+enum 50001 PortalServiceStatus
 {
     Extensible = true;
     Caption = 'Portal Service Status';
@@ -24,7 +24,7 @@ enum 50001 "Portal Service Status"
     {
         Caption = 'Offline';
     }
-    value(4; "Capacity Full")
+    value(4; CapacityFull)
     {
         Caption = 'Capacity Full';
     }

@@ -1,8 +1,8 @@
-namespace Nubimancy.CommunityEvent.Transport;
+﻿namespace Nubimancy.CommunityEvent.Transport;
 
 using Nubimancy.CommunityEvent.Transport;
 
-page 64000 "Transport Mode Setup"
+page 64000 TransportModeSetup
 {
     Caption = 'Transport Mode Setup';
     PageType = List;

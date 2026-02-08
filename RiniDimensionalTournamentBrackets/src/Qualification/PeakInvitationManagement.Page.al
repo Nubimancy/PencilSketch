@@ -1,8 +1,8 @@
-namespace Nubimancy.Tournament.Qualification;
+﻿namespace Nubimancy.Tournament.Qualification;
 
 using Nubimancy.Tournament.Arena;
 
-page 53032 "Peak Invitation Management"
+page 53032 PeakInvitationManagement
 {
     Caption = 'Peak Invitation Management';
     PageType = Worksheet;

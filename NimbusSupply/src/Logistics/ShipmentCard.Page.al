@@ -1,6 +1,6 @@
-namespace Nubimancy.Supply.Logistics;
+﻿namespace Nubimancy.Supply.Logistics;
 
-page 81021 "Shipment Card"
+page 81021 ShipmentCard
 {
     Caption = 'Shipment Card';
     PageType = Card;

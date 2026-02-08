@@ -1,6 +1,6 @@
 namespace Nubimancy.Manufacturing.Quality;
 
-enum 83001 "Quality Result"
+enum 83001 QualityResult
 {
     Caption = 'Quality Result';
     Extensible = true;

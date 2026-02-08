@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Geographic;
 
-enum 80005 "Geographic Challenge Type"
+enum 80005 GeographicChallengeType
 {
     Extensible = true;
     Caption = 'Geographic Challenge Type';

@@ -2,14 +2,14 @@ namespace Nubimancy.EnchantRefresh.Process;
 
 using Nubimancy.EnchantRefresh.CoreModel;
 
-table 60010 "Refresh Process Template"
+table 60010 RefreshProcessTemplate
 {
     Caption = 'Refresh Process Template';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Code"; Code[20])
+        field(1; Code; Code[20])
         {
             Caption = 'Code';
             NotBlank = true;
@@ -20,50 +20,50 @@ table 60010 "Refresh Process Template"
             Caption = 'Description';
             ToolTip = 'Specifies the description of this refresh process template.';
         }
-        field(10; "Enchantment Type Code"; Code[20])
+        field(10; EnchantmentTypeCode; Code[20])
         {
             Caption = 'Enchantment Type Code';
-            TableRelation = "Enchantment Type".Code;
+            TableRelation = EnchantmentType.Code;
             ToolTip = 'Specifies the enchantment type this template is designed for.';
         }
-        field(11; "Refresh Method"; Enum "Refresh Method")
+        field(11; RefreshMethod; Enum RefreshMethod)
         {
             Caption = 'Refresh Method';
             ToolTip = 'Specifies the refresh method used by this template.';
         }
-        field(20; "Total Steps"; Integer)
+        field(20; TotalSteps; Integer)
         {
-            CalcFormula = count("Refresh Process Step" where("Template Code" = field("Code")));
+            CalcFormula = count(RefreshProcessStep where(TemplateCode = field(Code)));
             Caption = 'Total Steps';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the total number of steps in this template.';
         }
-        field(21; "Estimated Duration (Days)"; Integer)
+        field(21; EstimatedDurationDays; Integer)
         {
             Caption = 'Estimated Duration (Days)';
             MinValue = 0;
             ToolTip = 'Specifies the estimated total duration in days for the complete refresh process.';
         }
-        field(30; "Rush Capable"; Boolean)
+        field(30; RushCapable; Boolean)
         {
             Caption = 'Rush Capable';
             ToolTip = 'Specifies whether this template supports rush processing.';
         }
-        field(31; "Rush Duration (Days)"; Integer)
+        field(31; RushDurationDays; Integer)
         {
             Caption = 'Rush Duration (Days)';
             MinValue = 0;
             ToolTip = 'Specifies the estimated duration in days when rush processing is applied.';
         }
-        field(32; "Rush Premium Multiplier"; Decimal)
+        field(32; RushPremiumMultiplier; Decimal)
         {
             Caption = 'Rush Premium Multiplier';
             DecimalPlaces = 2 : 2;
             InitValue = 1.5;
             ToolTip = 'Specifies the pricing multiplier applied for rush processing (e.g., 1.5 = 50% premium).';
         }
-        field(40; "Requires Lunar Alignment"; Boolean)
+        field(40; RequiresLunarAlignment; Boolean)
         {
             Caption = 'Requires Lunar Alignment';
             ToolTip = 'Specifies whether this template requires specific lunar alignment for optimal quality.';
@@ -78,18 +78,18 @@ table 60010 "Refresh Process Template"
 
     keys
     {
-        key(PK; "Code")
+        key(PK; Code)
         {
             Clustered = true;
         }
-        key(EnchantTypeKey; "Enchantment Type Code", "Refresh Method")
+        key(EnchantTypeKey; EnchantmentTypeCode, RefreshMethod)
         {
         }
     }
 
     fieldgroups
     {
-        fieldgroup(DropDown; "Code", Description, "Refresh Method")
+        fieldgroup(DropDown; Code, Description, RefreshMethod)
         {
         }
     }

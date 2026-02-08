@@ -2,7 +2,7 @@ namespace Nubimancy.ArcaneScroll.Integration;
 
 using Nubimancy.ArcaneScroll.Climate;
 
-codeunit 51005 "Arcane Scroll Event Subs"
+codeunit 51005 ArcaneScrollEventSubs
 {
     Caption = 'Arcane Scroll Event Subscribers';
 

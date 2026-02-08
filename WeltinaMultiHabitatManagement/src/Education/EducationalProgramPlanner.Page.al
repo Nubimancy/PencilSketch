@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Education;
+﻿namespace Nubimancy.MultiHabitat.Education;
 
-page 58005 "Educational Program Planner"
+page 58005 EducationalProgramPlanner
 {
     ApplicationArea = All;
     Caption = 'Educational Program Planner';

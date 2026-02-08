@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.BarrelTracking;
+﻿namespace Nubimancy.AleQuality.BarrelTracking;
 
-page 62042 "Barrel Fleet Dashboard"
+page 62042 BarrelFleetDashboard
 {
     ApplicationArea = All;
     Caption = 'Barrel Fleet Dashboard';

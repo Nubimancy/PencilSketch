@@ -1,8 +1,8 @@
-namespace Nubimancy.MultiHabitat.Research;
+﻿namespace Nubimancy.MultiHabitat.Research;
 
 using Nubimancy.MultiHabitat.Education;
 
-table 58009 "Research Project"
+table 58009 ResearchProject
 {
     Caption = 'Research Project';
     DataClassification = CustomerContent;
@@ -25,23 +25,23 @@ table 58009 "Research Project"
             Caption = 'Description';
             ToolTip = 'Specifies a description of the research project.';
         }
-        field(10; "Partner Institution"; Text[100])
+        field(10; PartnerInstitution; Text[100])
         {
             Caption = 'Partner Institution';
             ToolTip = 'Specifies the partner institution for this research.';
         }
-        field(11; "Partnership Code"; Code[20])
+        field(11; PartnershipCode; Code[20])
         {
             Caption = 'Partnership Code';
             TableRelation = "Educational Partnership".Code;
             ToolTip = 'Specifies the educational partnership linked to this project.';
         }
-        field(20; "Start Date"; Date)
+        field(20; StartDate; Date)
         {
             Caption = 'Start Date';
             ToolTip = 'Specifies the project start date.';
         }
-        field(21; "End Date"; Date)
+        field(21; EndDate; Date)
         {
             Caption = 'End Date';
             ToolTip = 'Specifies the expected project end date.';
@@ -53,34 +53,34 @@ table 58009 "Research Project"
             OptionCaption = ' ,Proposed,Active,On Hold,Completed,Cancelled';
             ToolTip = 'Specifies the current status of this research project.';
         }
-        field(30; "Research Focus"; Text[100])
+        field(30; ResearchFocus; Text[100])
         {
             Caption = 'Research Focus';
             ToolTip = 'Specifies the primary research focus area.';
         }
-        field(31; "Species Focus"; Text[100])
+        field(31; SpeciesFocus; Text[100])
         {
             Caption = 'Species Focus';
             ToolTip = 'Specifies the species being studied.';
         }
-        field(40; "Total Milestones"; Integer)
+        field(40; TotalMilestones; Integer)
         {
             Caption = 'Total Milestones';
             MinValue = 0;
             ToolTip = 'Specifies the total number of project milestones.';
         }
-        field(41; "Completed Milestones"; Integer)
+        field(41; CompletedMilestones; Integer)
         {
             Caption = 'Completed Milestones';
             MinValue = 0;
             ToolTip = 'Specifies the number of completed milestones.';
         }
-        field(42; "Current Milestone"; Text[100])
+        field(42; CurrentMilestone; Text[100])
         {
             Caption = 'Current Milestone';
             ToolTip = 'Specifies the current active milestone.';
         }
-        field(50; "No. of Publications"; Integer)
+        field(50; No.ofPublications; Integer)
         {
             Caption = 'No. of Publications';
             Editable = false;
@@ -88,17 +88,17 @@ table 58009 "Research Project"
             FieldClass = FlowField;
             CalcFormula = count("Research Publication" where("Project Code" = field("Code")));
         }
-        field(60; "Data Sharing Enabled"; Boolean)
+        field(60; DataSharingEnabled; Boolean)
         {
             Caption = 'Data Sharing Enabled';
             ToolTip = 'Specifies whether data sharing is enabled with partner institutions.';
         }
-        field(61; "Data Sharing Notes"; Text[250])
+        field(61; DataSharingNotes; Text[250])
         {
             Caption = 'Data Sharing Notes';
             ToolTip = 'Specifies data sharing terms and conditions.';
         }
-        field(70; "Lead Researcher"; Text[100])
+        field(70; LeadResearcher; Text[100])
         {
             Caption = 'Lead Researcher';
             ToolTip = 'Specifies the lead researcher for this project.';

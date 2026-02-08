@@ -1,6 +1,6 @@
-namespace Nubimancy.Exhibition.Facility;
+﻿namespace Nubimancy.Exhibition.Facility;
 
-page 82021 "Facility Card"
+page 82021 FacilityCard
 {
     Caption = 'Facility Card';
     PageType = Card;

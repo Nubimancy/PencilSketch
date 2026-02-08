@@ -1,6 +1,6 @@
-namespace Nubimancy.Exhibition.Event;
+﻿namespace Nubimancy.Exhibition.Event;
 
-page 82012 "Registration List"
+page 82012 RegistrationList
 {
     ApplicationArea = All;
     Caption = 'Registration List';

@@ -1,4 +1,4 @@
-namespace Nubimancy.CommunityEvent.Transport;
+﻿namespace Nubimancy.CommunityEvent.Transport;
 
 using Nubimancy.CommunityEvent.Transport;
 
@@ -23,14 +23,14 @@ table 64000 TransportMode
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(3; "Mode Type"; Enum TransportModeType)
+        field(3; ModeType; Enum TransportModeType)
         {
             Caption = 'Mode Type';
             ToolTip = 'Specifies the type of transport mode (Land, Sea, Portal, River, Mixed).';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; "Cost per Mile"; Decimal)
+        field(10; CostperMile; Decimal)
         {
             Caption = 'Cost per Mile';
             ToolTip = 'Specifies the cost per mile for this transport mode.';
@@ -38,7 +38,7 @@ table 64000 TransportMode
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 5;
         }
-        field(11; "Average Speed (MPH)"; Decimal)
+        field(11; AverageSpeed(MPH); Decimal)
         {
             Caption = 'Average Speed (MPH)';
             ToolTip = 'Specifies the average speed in miles per hour.';
@@ -46,14 +46,14 @@ table 64000 TransportMode
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
         }
-        field(12; "Capacity (Barrels)"; Integer)
+        field(12; Capacity(Barrels); Integer)
         {
             Caption = 'Capacity (Barrels)';
             ToolTip = 'Specifies the maximum barrel capacity for this transport mode.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(20; "Preservation Capability"; Integer)
+        field(20; PreservationCapability; Integer)
         {
             Caption = 'Preservation Capability';
             ToolTip = 'Specifies the preservation effectiveness rating (0-100) for this transport mode.';
@@ -62,28 +62,28 @@ table 64000 TransportMode
             MinValue = 0;
             MaxValue = 100;
         }
-        field(21; "Weather Dependent"; Boolean)
+        field(21; WeatherDependent; Boolean)
         {
             Caption = 'Weather Dependent';
             ToolTip = 'Specifies if this transport mode is affected by weather conditions.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(22; "Seasonal Limitations"; Text[250])
+        field(22; SeasonalLimitations; Text[250])
         {
             Caption = 'Seasonal Limitations';
             ToolTip = 'Specifies any seasonal limitations for this transport mode.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(30; "Access Requirements"; Text[250])
+        field(30; AccessRequirements; Text[250])
         {
             Caption = 'Access Requirements';
             ToolTip = 'Specifies the infrastructure requirements for this transport mode (port, portal, road).';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(31; "Security Level"; Option)
+        field(31; SecurityLevel; Option)
         {
             Caption = 'Security Level';
             ToolTip = 'Specifies the security level of this transport mode.';

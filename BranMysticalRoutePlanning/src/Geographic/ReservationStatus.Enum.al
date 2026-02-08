@@ -3,7 +3,7 @@ namespace Nubimancy.MysticalRoute.Geographic;
 /// <summary>
 /// Status values for portal reservations.
 /// </summary>
-enum 50002 "Reservation Status"
+enum 50002 ReservationStatus
 {
     Extensible = true;
     Caption = 'Reservation Status';
@@ -20,7 +20,7 @@ enum 50002 "Reservation Status"
     {
         Caption = 'Confirmed';
     }
-    value(3; "In Transit")
+    value(3; InTransit)
     {
         Caption = 'In Transit';
     }

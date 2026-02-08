@@ -1,4 +1,4 @@
-namespace Nubimancy.AleQuality.Reenchantment;
+﻿namespace Nubimancy.AleQuality.Reenchantment;
 
 using Nubimancy.AleQuality.BarrelTracking;
 using Nubimancy.AleQuality.Preservation;
@@ -6,7 +6,7 @@ using Nubimancy.AleQuality.Preservation;
 /// Optimizes re-enchantment timing for enchanted barrels and coordinates
 /// with Delyra's Enchantment Refresh Services for barrel maintenance.
 /// Considers barrel age, usage patterns, degradation rate, and cost-effectiveness.
-codeunit 62063 "Barrel Reenchant. Scheduler"
+codeunit 62063 BarrelReenchant.Scheduler
 {
     /// Evaluates all active barrels and schedules re-enchantment for those approaching the critical threshold.
     procedure EvaluateFleetReenchantmentNeeds(): Integer

@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.TavernProfile;
+﻿namespace Nubimancy.TavernNetwork.TavernProfile;
 
-page 63002 "Tavern Ale Preference Subpage"
+page 63002 TavernAlePreferenceSubpage
 {
     ApplicationArea = All;
     Caption = 'Tavern Ale Preferences';

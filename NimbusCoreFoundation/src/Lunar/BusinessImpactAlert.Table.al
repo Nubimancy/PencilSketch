@@ -1,6 +1,6 @@
-namespace Nubimancy.CoreFoundation.Lunar;
+﻿namespace Nubimancy.CoreFoundation.Lunar;
 
-table 80043 "Business Impact Alert"
+table 80043 BusinessImpactAlert
 {
     Caption = 'Business Impact Alert';
     DataClassification = CustomerContent;
@@ -9,17 +9,17 @@ table 80043 "Business Impact Alert"
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             AutoIncrement = true;
         }
-        field(10; "Alert Date"; Date)
+        field(10; AlertDate; Date)
         {
             Caption = 'Alert Date';
             ToolTip = 'Specifies the date this alert is relevant for.';
         }
-        field(20; "Impact Type"; Enum "Business Impact Type")
+        field(20; ImpactType; Enum "Business Impact Type")
         {
             Caption = 'Impact Type';
             ToolTip = 'Specifies the type of business impact (Route Danger, Ingredient Availability, etc.).';
@@ -36,17 +36,17 @@ table 80043 "Business Impact Alert"
             Caption = 'Description';
             ToolTip = 'Specifies a description of the business impact.';
         }
-        field(50; "Silvara Phase"; Enum "Cycle Phase")
+        field(50; SilvaraPhase; Enum "Cycle Phase")
         {
             Caption = 'Silvara Phase';
             ToolTip = 'Specifies Silvara''s phase when this alert applies.';
         }
-        field(51; "Coprus Phase"; Enum "Cycle Phase")
+        field(51; CoprusPhase; Enum "Cycle Phase")
         {
             Caption = 'Coprus Phase';
             ToolTip = 'Specifies Coprus''s phase when this alert applies.';
         }
-        field(60; "Application Area Filter"; Text[100])
+        field(60; ApplicationAreaFilter; Text[100])
         {
             Caption = 'Application Area Filter';
             ToolTip = 'Specifies which hero application areas should see this alert (e.g., Nubimancy-Logistics).';

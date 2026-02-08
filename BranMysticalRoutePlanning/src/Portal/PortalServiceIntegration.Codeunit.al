@@ -6,7 +6,7 @@ using Nubimancy.MysticalRoute.Geographic;
 /// Manages portal reservations and availability checking.
 /// Handles portal booking, capacity management, and cost calculation.
 /// </summary>
-codeunit 50002 "Portal Service Integration"
+codeunit 50002 PortalServiceIntegration
 {
     /// <summary>
     /// Checks if a portal service has available capacity on a given date.

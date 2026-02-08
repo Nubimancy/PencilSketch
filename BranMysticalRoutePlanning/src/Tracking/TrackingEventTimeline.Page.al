@@ -6,7 +6,7 @@ using Nubimancy.MysticalRoute.Geographic;
 /// Timeline subpage showing tracking events for a shipment.
 /// Customer-facing: only shows customer-visible events.
 /// </summary>
-page 50008 "Tracking Event Timeline"
+page 50008 TrackingEventTimeline
 {
     ApplicationArea = All;
     Caption = 'Tracking Timeline';

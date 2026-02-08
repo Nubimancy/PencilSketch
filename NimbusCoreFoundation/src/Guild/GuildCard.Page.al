@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Guild;
 
-page 80011 "Guild Card"
+page 80011 GuildCard
 {
     ApplicationArea = All;
     Caption = 'Guild Card';

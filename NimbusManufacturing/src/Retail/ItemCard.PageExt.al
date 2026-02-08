@@ -1,8 +1,8 @@
-namespace Nubimancy.Manufacturing.Retail;
+﻿namespace Nubimancy.Manufacturing.Retail;
 
 using Nubimancy.Manufacturing.Production;
 
-pageextension 83060 "Item Card Mfg Ext" extends "Item Card"
+pageextension 83060 ItemCardMfgExt extends "Item Card"
 {
     layout
     {

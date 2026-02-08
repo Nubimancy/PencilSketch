@@ -1,10 +1,10 @@
-namespace Nubimancy.Exhibition.Education;
+﻿namespace Nubimancy.Exhibition.Education;
 
 /// <summary>
 /// Provides coordination functions for educational programs including
 /// participant enrollment, session capacity management, and session completion.
 /// </summary>
-codeunit 82040 "Program Coordinator"
+codeunit 82040 ProgramCoordinator
 {
     /// <summary>
     /// Enrolls a participant in a specific program session.

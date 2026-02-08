@@ -4,7 +4,7 @@ namespace Nubimancy.MysticalRoute.Integration;
 /// Profile configuration for the Logistics Coordinator role.
 /// Provides Bran-specific route planning and portal management features.
 /// </summary>
-profile "Mystical Logistics Coordinator"
+profile MysticalLogisticsCoordinator
 {
     Caption = 'Mystical Logistics Coordinator';
     Description = 'Role for managing inter-realm route planning, portal shipping, and delivery tracking.';

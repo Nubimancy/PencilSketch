@@ -1,19 +1,19 @@
-namespace Nubimancy.SportsBroadcasting.Narrative;
+﻿namespace Nubimancy.SportsBroadcasting.Narrative;
 
-table 55030 "Season Narrative"
+table 55030 SeasonNarrative
 {
     Caption = 'Season Narrative';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Narrative Code"; Code[20])
+        field(1; NarrativeCode; Code[20])
         {
             Caption = 'Narrative Code';
             ToolTip = 'Specifies the unique identifier for this season narrative.';
             ApplicationArea = All;
         }
-        field(10; "Narrative Type"; Enum "Narrative Type")
+        field(10; NarrativeType; Enum "Narrative Type")
         {
             Caption = 'Narrative Type';
             ToolTip = 'Specifies the type of narrative (rivalry, underdog story, championship race, etc.).';
@@ -31,69 +31,69 @@ table 55030 "Season Narrative"
             ToolTip = 'Specifies a description of this narrative.';
             ApplicationArea = All;
         }
-        field(13; "Full Story"; Blob)
+        field(13; FullStory; Blob)
         {
             Caption = 'Full Story';
             ToolTip = 'Specifies the full storyline content.';
             ApplicationArea = All;
         }
-        field(20; "Season Code"; Code[20])
+        field(20; SeasonCode; Code[20])
         {
             Caption = 'Season Code';
             ToolTip = 'Specifies the season this narrative belongs to.';
             ApplicationArea = All;
         }
-        field(21; "Tournament Code"; Code[20])
+        field(21; TournamentCode; Code[20])
         {
             Caption = 'Tournament Code';
             ToolTip = 'Specifies the tournament related to this narrative.';
             ApplicationArea = All;
         }
-        field(30; "Primary Fighter Code"; Code[20])
+        field(30; PrimaryFighterCode; Code[20])
         {
             Caption = 'Primary Fighter Code';
             ToolTip = 'Specifies the primary fighter in this narrative.';
             ApplicationArea = All;
         }
-        field(31; "Secondary Fighter Code"; Code[20])
+        field(31; SecondaryFighterCode; Code[20])
         {
             Caption = 'Secondary Fighter Code';
             ToolTip = 'Specifies the secondary fighter (for rivalries).';
             ApplicationArea = All;
         }
-        field(40; "Storyline Tags"; Text[250])
+        field(40; StorylineTags; Text[250])
         {
             Caption = 'Storyline Tags';
             ToolTip = 'Specifies tags for categorizing this narrative (e.g., "Fire/Ice Rivalry", "Peak Championship").';
             ApplicationArea = All;
         }
-        field(41; "Promotional Priority"; Integer)
+        field(41; PromotionalPriority; Integer)
         {
             Caption = 'Promotional Priority';
             ToolTip = 'Specifies the priority for promotional use (1-10, higher is more important).';
             ApplicationArea = All;
         }
-        field(50; "Match Count"; Integer)
+        field(50; MatchCount; Integer)
         {
             Caption = 'Match Count';
             ToolTip = 'Specifies the number of matches in this narrative.';
             ApplicationArea = All;
             Editable = false;
         }
-        field(51; "Win-Loss Record"; Text[20])
+        field(51; Win-LossRecord; Text[20])
         {
             Caption = 'Win-Loss Record';
             ToolTip = 'Specifies the win-loss record (e.g., "3-2").';
             ApplicationArea = All;
         }
-        field(52; "Avg Score Differential"; Decimal)
+        field(52; AvgScoreDifferential; Decimal)
         {
             Caption = 'Avg Score Differential';
             ToolTip = 'Specifies the average score differential in matches.';
             ApplicationArea = All;
             Editable = false;
         }
-        field(60; "Fan Engagement Score"; Decimal)
+        field(60; FanEngagementScore; Decimal)
         {
             Caption = 'Fan Engagement Score';
             ToolTip = 'Specifies the fan engagement score for this narrative.';
@@ -112,13 +112,13 @@ table 55030 "Season Narrative"
             ToolTip = 'Specifies the status of this narrative.';
             ApplicationArea = All;
         }
-        field(71; "Start Date"; Date)
+        field(71; StartDate; Date)
         {
             Caption = 'Start Date';
             ToolTip = 'Specifies when this narrative began.';
             ApplicationArea = All;
         }
-        field(72; "Last Update Date"; Date)
+        field(72; LastUpdateDate; Date)
         {
             Caption = 'Last Update Date';
             ToolTip = 'Specifies when this narrative was last updated.';

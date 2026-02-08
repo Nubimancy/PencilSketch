@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Scrying;
 
-page 51002 "Scrying Update Management"
+page 51002 ScryingUpdateManagement
 {
     Caption = 'Scrying Update Management';
     PageType = List;

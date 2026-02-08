@@ -1,47 +1,47 @@
-namespace Nubimancy.AleQuality.BarrelTracking;
+﻿namespace Nubimancy.AleQuality.BarrelTracking;
 
-table 62011 "Barrel Enchantment Record"
+table 62011 BarrelEnchantmentRecord
 {
     Caption = 'Barrel Enchantment Record';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for this enchantment record.';
             AutoIncrement = true;
         }
-        field(2; "Barrel No."; Code[20])
+        field(2; BarrelNo.; Code[20])
         {
             Caption = 'Barrel No.';
             DataClassification = CustomerContent;
             TableRelation = "Barrel Asset"."No.";
             ToolTip = 'Specifies the barrel this enchantment was applied to.';
         }
-        field(10; "Enchantment Date"; Date)
+        field(10; EnchantmentDate; Date)
         {
             Caption = 'Enchantment Date';
             ToolTip = 'Specifies the date the enchantment was applied.';
         }
-        field(11; "Enchantment Type"; Text[50])
+        field(11; EnchantmentType; Text[50])
         {
             Caption = 'Enchantment Type';
             ToolTip = 'Specifies the type of preservation enchantment applied.';
         }
-        field(12; "Performed By"; Text[100])
+        field(12; PerformedBy; Text[100])
         {
             Caption = 'Performed By';
             ToolTip = 'Specifies who performed the enchantment (e.g., Delyra).';
         }
-        field(20; "Expected Lifespan (Days)"; Integer)
+        field(20; ExpectedLifespan(Days); Integer)
         {
             Caption = 'Expected Lifespan (Days)';
             ToolTip = 'Specifies the expected enchantment lifespan in days at time of application.';
             MinValue = 0;
         }
-        field(21; "Initial Effectiveness %"; Decimal)
+        field(21; InitialEffectiveness%; Decimal)
         {
             Caption = 'Initial Effectiveness %';
             ToolTip = 'Specifies the measured effectiveness percentage immediately after enchantment.';
@@ -56,7 +56,7 @@ table 62011 "Barrel Enchantment Record"
             MinValue = 0;
             DecimalPlaces = 2;
         }
-        field(31; "Vendor No."; Code[20])
+        field(31; VendorNo.; Code[20])
         {
             Caption = 'Vendor No.';
             DataClassification = CustomerContent;

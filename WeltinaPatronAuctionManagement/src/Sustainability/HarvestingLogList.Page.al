@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Sustainability;
+﻿namespace Nubimancy.PatronAuction.Sustainability;
 
-page 57011 "Harvesting Log List"
+page 57011 HarvestingLogList
 {
     Caption = 'Harvesting Log List';
     PageType = List;

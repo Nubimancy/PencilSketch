@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Communication;
+﻿namespace Nubimancy.SportsBroadcasting.Communication;
 
-enum 55005 "Delivery Status"
+enum 55005 DeliveryStatus
 {
     Extensible = true;
     Caption = 'Delivery Status';

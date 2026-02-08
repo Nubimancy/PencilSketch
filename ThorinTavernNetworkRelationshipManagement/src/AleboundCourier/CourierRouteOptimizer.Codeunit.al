@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.AleboundCourier;
+﻿namespace Nubimancy.TavernNetwork.AleboundCourier;
 
-codeunit 63003 "Courier Route Optimizer"
+codeunit 63003 CourierRouteOptimizer
 {
     /// Analyzes territory balance across all Alebound Couriers and suggests reassignments.
     procedure AnalyzeTerritoryBalance()

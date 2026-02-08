@@ -1,6 +1,6 @@
-namespace Nubimancy.Exhibition.Project;
+﻿namespace Nubimancy.Exhibition.Project;
 
-codeunit 82030 "Project Management"
+codeunit 82030 ProjectManagement
 {
     procedure UpdateMilestoneStatus(EntryNo: Integer; NewStatus: Integer)
     var

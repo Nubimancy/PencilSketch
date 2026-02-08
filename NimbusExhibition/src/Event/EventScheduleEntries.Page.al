@@ -1,6 +1,6 @@
-namespace Nubimancy.Exhibition.Event;
+﻿namespace Nubimancy.Exhibition.Event;
 
-page 82013 "Event Schedule Entries"
+page 82013 EventScheduleEntries
 {
     ApplicationArea = All;
     Caption = 'Event Schedule Entries';

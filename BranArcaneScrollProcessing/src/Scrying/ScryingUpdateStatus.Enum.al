@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Scrying;
 
-enum 51007 "Scrying Update Status"
+enum 51007 ScryingUpdateStatus
 {
     Extensible = true;
     Caption = 'Scrying Update Status';

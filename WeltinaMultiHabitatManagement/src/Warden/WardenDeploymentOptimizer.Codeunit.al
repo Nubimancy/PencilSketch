@@ -1,8 +1,8 @@
-namespace Nubimancy.MultiHabitat.Warden;
+﻿namespace Nubimancy.MultiHabitat.Warden;
 
 using Nubimancy.CoreFoundation.Guild;
 
-codeunit 58002 "Warden Deployment Optimizer"
+codeunit 58002 WardenDeploymentOptimizer
 {
     /// Suggests the best Warden assignment for a mission based on expertise, location, and availability.
     procedure SuggestAssignment(MissionNo: Code[20]): Code[20]

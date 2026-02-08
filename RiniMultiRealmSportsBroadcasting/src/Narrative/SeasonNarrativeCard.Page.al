@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Narrative;
+﻿namespace Nubimancy.SportsBroadcasting.Narrative;
 
-page 55032 "Season Narrative Card"
+page 55032 SeasonNarrativeCard
 {
     Caption = 'Season Narrative';
     PageType = Card;

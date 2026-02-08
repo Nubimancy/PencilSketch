@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Patronage;
+﻿namespace Nubimancy.PatronAuction.Patronage;
 
-page 57002 "Patron Management Dashboard"
+page 57002 PatronManagementDashboard
 {
     Caption = 'Patron Management Dashboard';
     PageType = List;

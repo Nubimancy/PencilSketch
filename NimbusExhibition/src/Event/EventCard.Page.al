@@ -1,6 +1,6 @@
-namespace Nubimancy.Exhibition.Event;
+﻿namespace Nubimancy.Exhibition.Event;
 
-page 82011 "Event Card"
+page 82011 EventCard
 {
     ApplicationArea = All;
     Caption = 'Event Card';

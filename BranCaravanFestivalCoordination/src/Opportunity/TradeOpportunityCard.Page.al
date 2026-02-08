@@ -2,7 +2,7 @@ namespace Nubimancy.CaravanFestival.Opportunity;
 
 using Nubimancy.CaravanFestival.MarketAnalysis;
 
-page 52031 "Trade Opportunity Card"
+page 52031 TradeOpportunityCard
 {
     ApplicationArea = All;
     Caption = 'Trade Opportunity Card';

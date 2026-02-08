@@ -1,42 +1,42 @@
 namespace Nubimancy.EnchantRefresh.CoreModel;
 
-table 60001 "Degradation Measurement"
+table 60001 DegradationMeasurement
 {
     Caption = 'Degradation Measurement';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo; Integer)
         {
             AutoIncrement = true;
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for this degradation measurement.';
         }
-        field(2; "Enchantment Type Code"; Code[20])
+        field(2; EnchantmentTypeCode; Code[20])
         {
             Caption = 'Enchantment Type Code';
-            TableRelation = "Enchantment Type".Code;
+            TableRelation = EnchantmentType.Code;
             ToolTip = 'Specifies the enchantment type being measured.';
         }
-        field(3; "Item No."; Code[20])
+        field(3; ItemNo; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item."No.";
             ToolTip = 'Specifies the item whose enchantment is being measured.';
         }
-        field(4; "Service Item No."; Code[20])
+        field(4; ServiceItemNo; Code[20])
         {
             Caption = 'Service Item No.';
             TableRelation = "Service Item"."No.";
             ToolTip = 'Specifies the service item linked to this measurement.';
         }
-        field(10; "Measurement Date"; Date)
+        field(10; MeasurementDate; Date)
         {
             Caption = 'Measurement Date';
             ToolTip = 'Specifies the date this degradation measurement was taken.';
         }
-        field(11; "Effectiveness Pct"; Decimal)
+        field(11; EffectivenessPct; Decimal)
         {
             Caption = 'Effectiveness %';
             DecimalPlaces = 2 : 2;
@@ -44,22 +44,22 @@ table 60001 "Degradation Measurement"
             MinValue = 0;
             ToolTip = 'Specifies the measured effectiveness percentage of the enchantment.';
         }
-        field(12; "Degradation Level"; Enum "Degradation Level")
+        field(12; DegradationLevel; Enum DegradationLevel)
         {
             Caption = 'Degradation Level';
             ToolTip = 'Specifies the degradation level based on the effectiveness measurement.';
         }
-        field(20; "Days Since Enchantment"; Integer)
+        field(20; DaysSinceEnchantment; Integer)
         {
             Caption = 'Days Since Enchantment';
             ToolTip = 'Specifies the number of days since the enchantment was applied or last refreshed.';
         }
-        field(21; "Predicted Days Remaining"; Integer)
+        field(21; PredictedDaysRemaining; Integer)
         {
             Caption = 'Predicted Days Remaining';
             ToolTip = 'Specifies the predicted number of days before the enchantment reaches critical level.';
         }
-        field(30; "Recommended Method"; Enum "Refresh Method")
+        field(30; RecommendedMethod; Enum RefreshMethod)
         {
             Caption = 'Recommended Method';
             ToolTip = 'Specifies the recommended refresh method based on this measurement.';
@@ -69,7 +69,7 @@ table 60001 "Degradation Measurement"
             Caption = 'Notes';
             ToolTip = 'Specifies additional notes about this measurement.';
         }
-        field(50; "Measured By"; Code[50])
+        field(50; MeasuredBy; Code[50])
         {
             Caption = 'Measured By';
             TableRelation = User."User Name";
@@ -79,17 +79,17 @@ table 60001 "Degradation Measurement"
 
     keys
     {
-        key(PK; "Entry No.")
+        key(PK; EntryNo)
         {
             Clustered = true;
         }
-        key(ItemKey; "Item No.", "Measurement Date")
+        key(ItemKey; ItemNo, MeasurementDate)
         {
         }
-        key(EnchantTypeKey; "Enchantment Type Code", "Measurement Date")
+        key(EnchantTypeKey; EnchantmentTypeCode, MeasurementDate)
         {
         }
-        key(ServiceItemKey; "Service Item No.", "Measurement Date")
+        key(ServiceItemKey; ServiceItemNo, MeasurementDate)
         {
         }
     }

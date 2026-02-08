@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Quality;
+﻿namespace Nubimancy.Manufacturing.Quality;
 
-page 83030 "Quality Dashboard"
+page 83030 QualityDashboard
 {
     Caption = 'Quality Dashboard';
     PageType = List;

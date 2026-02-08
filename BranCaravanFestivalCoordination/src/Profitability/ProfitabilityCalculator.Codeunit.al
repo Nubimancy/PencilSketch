@@ -2,7 +2,7 @@ namespace Nubimancy.CaravanFestival.Profitability;
 
 using Nubimancy.CaravanFestival.MarketAnalysis;
 
-codeunit 52020 "Profitability Calculator"
+codeunit 52020 ProfitabilityCalculator
 {
     /// <summary>
     /// Profitability formula:

@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Lunar;
 
-enum 80021 "Cycle Phase"
+enum 80021 CyclePhase
 {
     Extensible = true;
     Caption = 'Cycle Phase';

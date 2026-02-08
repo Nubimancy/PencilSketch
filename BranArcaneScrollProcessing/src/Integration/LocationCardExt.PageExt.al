@@ -3,7 +3,7 @@ namespace Nubimancy.ArcaneScroll.Integration;
 using Microsoft.Inventory.Location;
 using Nubimancy.ArcaneScroll.Climate;
 
-pageextension 51001 "Location Card Ext. - Arcane" extends "Location Card"
+pageextension 51001 LocationCardExt-Arcane extends "Location Card"
 {
     layout
     {

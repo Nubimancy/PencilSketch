@@ -1,4 +1,4 @@
-namespace Nubimancy.Tournament.Integration;
+﻿namespace Nubimancy.Tournament.Integration;
 
 using Nubimancy.Tournament.Arena;
 using Nubimancy.Tournament.Match;
@@ -8,7 +8,7 @@ using Nubimancy.CoreFoundation.Geographic;
 /// Integrates environmental monitoring with Nimbus Core climate data.
 /// Bridges arena environmental conditions with the core climate zone hierarchy.
 /// </summary>
-codeunit 53041 "Environmental Monitor Integration"
+codeunit 53041 EnvironmentalMonitorIntegration
 {
     Caption = 'Environmental Monitor Integration';
 

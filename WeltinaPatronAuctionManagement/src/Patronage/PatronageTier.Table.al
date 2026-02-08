@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Patronage;
+﻿namespace Nubimancy.PatronAuction.Patronage;
 
-table 57000 "Patronage Tier"
+table 57000 PatronageTier
 {
     Caption = 'Patronage Tier';
     DataClassification = CustomerContent;
@@ -24,14 +24,14 @@ table 57000 "Patronage Tier"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(3; "Patronage Level"; Enum "Patronage Level")
+        field(3; PatronageLevel; Enum "Patronage Level")
         {
             Caption = 'Patronage Level';
             ToolTip = 'Specifies the patronage level associated with this tier.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(4; "Minimum Annual Funding"; Decimal)
+        field(4; MinimumAnnualFunding; Decimal)
         {
             Caption = 'Minimum Annual Funding';
             ToolTip = 'Specifies the minimum annual funding required for this tier.';
@@ -39,42 +39,42 @@ table 57000 "Patronage Tier"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(5; "Benefits Description"; Text[250])
+        field(5; BenefitsDescription; Text[250])
         {
             Caption = 'Benefits Description';
             ToolTip = 'Specifies the benefits included in this patronage tier.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(6; "Exclusive Tour Access"; Boolean)
+        field(6; ExclusiveTourAccess; Boolean)
         {
             Caption = 'Exclusive Tour Access';
             ToolTip = 'Specifies whether this tier includes access to exclusive tours.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(7; "Research Briefing Access"; Boolean)
+        field(7; ResearchBriefingAccess; Boolean)
         {
             Caption = 'Research Briefing Access';
             ToolTip = 'Specifies whether this tier includes access to research briefings.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(8; "Named Program Eligibility"; Boolean)
+        field(8; NamedProgramEligibility; Boolean)
         {
             Caption = 'Named Program Eligibility';
             ToolTip = 'Specifies whether patrons at this tier can sponsor named conservation programs.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(9; "Recognition Level"; Text[50])
+        field(9; RecognitionLevel; Text[50])
         {
             Caption = 'Recognition Level';
             ToolTip = 'Specifies the public recognition level for this tier.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; "Sort Order"; Integer)
+        field(10; SortOrder; Integer)
         {
             Caption = 'Sort Order';
             ToolTip = 'Specifies the display sort order for this tier.';

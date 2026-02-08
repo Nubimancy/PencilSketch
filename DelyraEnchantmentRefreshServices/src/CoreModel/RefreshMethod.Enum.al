@@ -1,6 +1,6 @@
 namespace Nubimancy.EnchantRefresh.CoreModel;
 
-enum 60000 "Refresh Method"
+enum 60000 RefreshMethod
 {
     Extensible = true;
     Caption = 'Refresh Method';

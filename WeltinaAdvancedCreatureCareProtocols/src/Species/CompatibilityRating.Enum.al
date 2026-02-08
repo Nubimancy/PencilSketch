@@ -1,6 +1,6 @@
-namespace Nubimancy.CreatureCare.Species;
+﻿namespace Nubimancy.CreatureCare.Species;
 
-enum 56003 "Compatibility Rating"
+enum 56003 CompatibilityRating
 {
     Extensible = true;
 

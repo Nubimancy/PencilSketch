@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiPlanar.Foundation;
+﻿namespace Nubimancy.MultiPlanar.Foundation;
 
-enum 59001 "Stability Rating"
+enum 59001 StabilityRating
 {
     Extensible = true;
 

@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Climate;
 
-codeunit 51001 "Preservation Manager"
+codeunit 51001 PreservationManager
 {
     Caption = 'Preservation Manager';
 

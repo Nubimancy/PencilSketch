@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Warden;
+﻿namespace Nubimancy.MultiHabitat.Warden;
 
-codeunit 58003 "Mission Compliance Checker"
+codeunit 58003 MissionComplianceChecker
 {
     /// Validates mission outcomes against sustainability quotas and ethics standards.
     /// Returns true if the mission is compliant.

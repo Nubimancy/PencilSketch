@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Geographic;
 
-enum 80001 "Realm Type"
+enum 80001 RealmType
 {
     Extensible = true;
     Caption = 'Realm Type';

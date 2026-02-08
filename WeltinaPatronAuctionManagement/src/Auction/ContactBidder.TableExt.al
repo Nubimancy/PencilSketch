@@ -1,19 +1,19 @@
-namespace Nubimancy.PatronAuction.Auction;
+﻿namespace Nubimancy.PatronAuction.Auction;
 
 using Nubimancy.PatronAuction.Patronage;
 
-tableextension 57001 "Contact Bidder" extends Contact
+tableextension 57001 ContactBidder extends Contact
 {
     fields
     {
-        field(57000; "Bidder Registration"; Boolean)
+        field(57000; BidderRegistration; Boolean)
         {
             Caption = 'Bidder Registration';
             ToolTip = 'Specifies whether this contact is registered as an auction bidder.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(57001; "Qualification Status"; Option)
+        field(57001; QualificationStatus; Option)
         {
             Caption = 'Qualification Status';
             ToolTip = 'Specifies the bidder qualification status.';
@@ -22,28 +22,28 @@ tableextension 57001 "Contact Bidder" extends Contact
             OptionMembers = ' ',Pending,Approved,Blocked;
             OptionCaption = ' ,Pending,Approved,Blocked';
         }
-        field(57002; "Qualification Date"; Date)
+        field(57002; QualificationDate; Date)
         {
             Caption = 'Qualification Date';
             ToolTip = 'Specifies the date the bidder was qualified or blocked.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(57003; "Cross-Realm Patron"; Boolean)
+        field(57003; Cross-RealmPatron; Boolean)
         {
             Caption = 'Cross-Realm Patron';
             ToolTip = 'Specifies whether this contact is a cross-realm patron.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(57004; "Origin Realm"; Text[50])
+        field(57004; OriginRealm; Text[50])
         {
             Caption = 'Origin Realm';
             ToolTip = 'Specifies the origin realm for cross-realm patron coordination.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(57005; "Bidder Notes"; Text[250])
+        field(57005; BidderNotes; Text[250])
         {
             Caption = 'Bidder Notes';
             ToolTip = 'Specifies notes about the bidder qualification or history.';

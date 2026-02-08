@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Provenance;
+﻿namespace Nubimancy.PatronAuction.Provenance;
 
-page 57031 "Component Provenance Viewer"
+page 57031 ComponentProvenanceViewer
 {
     Caption = 'Component Provenance Viewer';
     PageType = List;

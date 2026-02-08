@@ -1,8 +1,8 @@
-namespace Nubimancy.PortalShop.Transfer;
+﻿namespace Nubimancy.PortalShop.Transfer;
 
 using Nubimancy.PortalShop.Gateway;
 
-codeunit 61002 "Portal Transfer Processor"
+codeunit 61002 PortalTransferProcessor
 {
     Caption = 'Portal Transfer Processor';
 

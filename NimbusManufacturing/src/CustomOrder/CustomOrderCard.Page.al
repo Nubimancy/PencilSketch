@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.CustomOrder;
+﻿namespace Nubimancy.Manufacturing.CustomOrder;
 
-page 83041 "Custom Order Card"
+page 83041 CustomOrderCard
 {
     Caption = 'Custom Order Card';
     PageType = Card;

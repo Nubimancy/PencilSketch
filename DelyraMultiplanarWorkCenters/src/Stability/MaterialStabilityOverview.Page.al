@@ -1,8 +1,8 @@
-namespace Nubimancy.MultiPlanar.Stability;
+﻿namespace Nubimancy.MultiPlanar.Stability;
 
 using Nubimancy.MultiPlanar.Resources;
 
-page 59006 "Material Stability Overview"
+page 59006 MaterialStabilityOverview
 {
     Caption = 'Material Stability Overview';
     PageType = List;

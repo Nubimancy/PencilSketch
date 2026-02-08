@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Production;
+﻿namespace Nubimancy.Manufacturing.Production;
 
-codeunit 83011 "BOM Management"
+codeunit 83011 BOMManagement
 {
     /// <summary>
     /// Calculates the total cost rollup for a production BOM.

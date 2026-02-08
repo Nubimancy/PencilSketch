@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Narrative;
+﻿namespace Nubimancy.SportsBroadcasting.Narrative;
 
-page 55030 "Season Overview Dashboard"
+page 55030 SeasonOverviewDashboard
 {
     Caption = 'Season Overview Dashboard';
     PageType = Card;

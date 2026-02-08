@@ -3,7 +3,7 @@ namespace Nubimancy.MysticalRoute.Route;
 /// <summary>
 /// FactBox showing detailed geographic challenge information for a route segment.
 /// </summary>
-page 50006 "Route Segment FactBox"
+page 50006 RouteSegmentFactBox
 {
     ApplicationArea = All;
     Caption = 'Segment Challenge Detail';

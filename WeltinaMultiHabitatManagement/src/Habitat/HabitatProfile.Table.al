@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Habitat;
+﻿namespace Nubimancy.MultiHabitat.Habitat;
 
-table 58000 "Habitat Profile"
+table 58000 HabitatProfile
 {
     Caption = 'Habitat Profile';
     DataClassification = CustomerContent;
@@ -25,29 +25,29 @@ table 58000 "Habitat Profile"
             Caption = 'Description';
             ToolTip = 'Specifies a description of the habitat.';
         }
-        field(10; "Habitat Type"; Enum "Habitat Type")
+        field(10; HabitatType; Enum "Habitat Type")
         {
             Caption = 'Habitat Type';
             ToolTip = 'Specifies the type of habitat environment.';
         }
-        field(11; "Climate Zone"; Text[50])
+        field(11; ClimateZone; Text[50])
         {
             Caption = 'Climate Zone';
             ToolTip = 'Specifies the climate zone classification for this habitat.';
         }
-        field(20; "Min. Temperature (C)"; Decimal)
+        field(20; Min.Temperature(C); Decimal)
         {
             Caption = 'Min. Temperature (C)';
             DecimalPlaces = 1;
             ToolTip = 'Specifies the minimum required temperature in Celsius.';
         }
-        field(21; "Max. Temperature (C)"; Decimal)
+        field(21; Max.Temperature(C); Decimal)
         {
             Caption = 'Max. Temperature (C)';
             DecimalPlaces = 1;
             ToolTip = 'Specifies the maximum required temperature in Celsius.';
         }
-        field(22; "Min. Humidity (%)"; Decimal)
+        field(22; Min.Humidity(%); Decimal)
         {
             Caption = 'Min. Humidity (%)';
             DecimalPlaces = 1;
@@ -55,7 +55,7 @@ table 58000 "Habitat Profile"
             MaxValue = 100;
             ToolTip = 'Specifies the minimum required humidity percentage.';
         }
-        field(23; "Max. Humidity (%)"; Decimal)
+        field(23; Max.Humidity(%); Decimal)
         {
             Caption = 'Max. Humidity (%)';
             DecimalPlaces = 1;
@@ -63,24 +63,24 @@ table 58000 "Habitat Profile"
             MaxValue = 100;
             ToolTip = 'Specifies the maximum required humidity percentage.';
         }
-        field(30; "Lighting Type"; Text[50])
+        field(30; LightingType; Text[50])
         {
             Caption = 'Lighting Type';
             ToolTip = 'Specifies the lighting requirements for this habitat.';
         }
-        field(31; "Terrain Type"; Text[50])
+        field(31; TerrainType; Text[50])
         {
             Caption = 'Terrain Type';
             ToolTip = 'Specifies the terrain configuration for this habitat.';
         }
-        field(40; "Total Capacity (Sq M)"; Decimal)
+        field(40; TotalCapacity(SqM); Decimal)
         {
             Caption = 'Total Capacity (Sq M)';
             DecimalPlaces = 0;
             MinValue = 0;
             ToolTip = 'Specifies the total capacity of the habitat in square meters.';
         }
-        field(41; "Used Capacity (Sq M)"; Decimal)
+        field(41; UsedCapacity(SqM); Decimal)
         {
             Caption = 'Used Capacity (Sq M)';
             DecimalPlaces = 0;
@@ -88,7 +88,7 @@ table 58000 "Habitat Profile"
             Editable = false;
             ToolTip = 'Specifies the currently used capacity in square meters.';
         }
-        field(42; "Remaining Capacity (Sq M)"; Decimal)
+        field(42; RemainingCapacity(SqM); Decimal)
         {
             Caption = 'Remaining Capacity (Sq M)';
             DecimalPlaces = 0;
@@ -97,46 +97,46 @@ table 58000 "Habitat Profile"
             FieldClass = FlowField;
             // Calculated as Total - Used
         }
-        field(50; "Location Code"; Code[10])
+        field(50; LocationCode; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location.Code;
             ToolTip = 'Specifies the BC Location associated with this habitat.';
         }
-        field(60; "Seasonal Adjustment"; Boolean)
+        field(60; SeasonalAdjustment; Boolean)
         {
             Caption = 'Seasonal Adjustment';
             ToolTip = 'Specifies whether this habitat requires seasonal environmental adjustments.';
         }
-        field(61; "Summer Max. Temp. (C)"; Decimal)
+        field(61; SummerMax.Temp.(C); Decimal)
         {
             Caption = 'Summer Max. Temp. (C)';
             DecimalPlaces = 1;
             ToolTip = 'Specifies the summer maximum temperature override in Celsius.';
         }
-        field(62; "Winter Min. Temp. (C)"; Decimal)
+        field(62; WinterMin.Temp.(C); Decimal)
         {
             Caption = 'Winter Min. Temp. (C)';
             DecimalPlaces = 1;
             ToolTip = 'Specifies the winter minimum temperature override in Celsius.';
         }
-        field(70; "Maintenance Interval (Days)"; Integer)
+        field(70; MaintenanceInterval(Days); Integer)
         {
             Caption = 'Maintenance Interval (Days)';
             MinValue = 0;
             ToolTip = 'Specifies the number of days between scheduled maintenance cycles.';
         }
-        field(71; "Last Maintenance Date"; Date)
+        field(71; LastMaintenanceDate; Date)
         {
             Caption = 'Last Maintenance Date';
             ToolTip = 'Specifies the date of the last completed maintenance.';
         }
-        field(72; "Next Maintenance Date"; Date)
+        field(72; NextMaintenanceDate; Date)
         {
             Caption = 'Next Maintenance Date';
             ToolTip = 'Specifies the next scheduled maintenance date.';
         }
-        field(80; "No. of Creatures"; Integer)
+        field(80; No.ofCreatures; Integer)
         {
             Caption = 'No. of Creatures';
             Editable = false;

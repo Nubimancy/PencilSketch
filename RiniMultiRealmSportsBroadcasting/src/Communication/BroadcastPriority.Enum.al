@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Communication;
+﻿namespace Nubimancy.SportsBroadcasting.Communication;
 
-enum 55001 "Broadcast Priority"
+enum 55001 BroadcastPriority
 {
     Extensible = true;
     Caption = 'Broadcast Priority';

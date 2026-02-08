@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.AleCuration;
+﻿namespace Nubimancy.TavernNetwork.AleCuration;
 
-page 63020 "Ale Curation Workspace"
+page 63020 AleCurationWorkspace
 {
     ApplicationArea = All;
     Caption = 'Ale Curation Workspace';

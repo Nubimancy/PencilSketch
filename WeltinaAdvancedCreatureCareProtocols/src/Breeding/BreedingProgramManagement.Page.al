@@ -1,8 +1,8 @@
-namespace Nubimancy.CreatureCare.Breeding;
+﻿namespace Nubimancy.CreatureCare.Breeding;
 
 using Nubimancy.CreatureCare.Species;
 
-page 56007 "Breeding Program Management"
+page 56007 BreedingProgramManagement
 {
     ApplicationArea = All;
     Caption = 'Breeding Program Management';

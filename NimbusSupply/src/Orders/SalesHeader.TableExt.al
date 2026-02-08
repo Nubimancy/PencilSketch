@@ -1,20 +1,20 @@
-namespace Nubimancy.Supply.Orders;
+﻿namespace Nubimancy.Supply.Orders;
 
 /// <summary>
 /// Extends Sales Header with fulfillment location and shipping priority.
 /// </summary>
-tableextension 81021 "Sales Header" extends "Sales Header"
+tableextension 81021 SalesHeader extends "Sales Header"
 {
     fields
     {
-        field(81010; "Fulfillment Location Code"; Code[10])
+        field(81010; FulfillmentLocationCode; Code[10])
         {
             Caption = 'Fulfillment Location Code';
             ToolTip = 'Specifies the location code from which the sales order will be fulfilled.';
             DataClassification = CustomerContent;
             TableRelation = Location.Code;
         }
-        field(81011; "Shipping Priority"; Option)
+        field(81011; ShippingPriority; Option)
         {
             Caption = 'Shipping Priority';
             ToolTip = 'Specifies the shipping priority level for this sales order.';

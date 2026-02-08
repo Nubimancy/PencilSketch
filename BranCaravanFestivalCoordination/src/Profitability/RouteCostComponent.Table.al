@@ -1,35 +1,35 @@
-namespace Nubimancy.CaravanFestival.Profitability;
+﻿namespace Nubimancy.CaravanFestival.Profitability;
 
 using Nubimancy.CaravanFestival.MarketAnalysis;
 
-table 52021 "Route Cost Component"
+table 52021 RouteCostComponent
 {
     Caption = 'Route Cost Component';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number.';
             AutoIncrement = true;
             DataClassification = CustomerContent;
         }
-        field(10; "Route Profitability Entry No."; Integer)
+        field(10; RouteProfitabilityEntryNo.; Integer)
         {
             Caption = 'Route Profitability Entry No.';
             ToolTip = 'Specifies the parent route profitability entry.';
             DataClassification = CustomerContent;
             TableRelation = "Route Profitability"."Entry No.";
         }
-        field(11; "Route Code"; Code[20])
+        field(11; RouteCode; Code[20])
         {
             Caption = 'Route Code';
             ToolTip = 'Specifies the route this cost component belongs to.';
             DataClassification = CustomerContent;
         }
-        field(20; "Component Type"; Enum "Cost Component Type")
+        field(20; ComponentType; Enum "Cost Component Type")
         {
             Caption = 'Component Type';
             ToolTip = 'Specifies the type of cost component.';
@@ -48,14 +48,14 @@ table 52021 "Route Cost Component"
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 5;
         }
-        field(50; "Cost Pct of Total"; Decimal)
+        field(50; CostPctofTotal; Decimal)
         {
             Caption = 'Cost % of Total';
             ToolTip = 'Specifies this component as a percentage of total route cost.';
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
-        field(60; "Calculation Date"; Date)
+        field(60; CalculationDate; Date)
         {
             Caption = 'Calculation Date';
             ToolTip = 'Specifies when this cost was calculated.';

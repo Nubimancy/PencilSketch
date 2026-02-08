@@ -1,8 +1,8 @@
-namespace Nubimancy.SportsBroadcasting.Communication;
+﻿namespace Nubimancy.SportsBroadcasting.Communication;
 
 using Nubimancy.Core.Geography;
 
-codeunit 55000 "Broadcast Distribution Engine"
+codeunit 55000 BroadcastDistributionEngine
 {
     /// <summary>
     /// Routes broadcast messages to appropriate cities via communication protocols.

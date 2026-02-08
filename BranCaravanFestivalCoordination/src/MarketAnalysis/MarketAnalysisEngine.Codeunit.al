@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.MarketAnalysis;
 
-codeunit 52000 "Market Analysis Engine"
+codeunit 52000 MarketAnalysisEngine
 {
     /// <summary>
     /// Demand level thresholds:

@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Portal;
+﻿namespace Nubimancy.SportsBroadcasting.Portal;
 
-enum 55021 "Service Status"
+enum 55021 ServiceStatus
 {
     Extensible = true;
     Caption = 'Service Status';

@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiPlanar.Scheduling;
+﻿namespace Nubimancy.MultiPlanar.Scheduling;
 
-page 59003 "Temporal Production Scheduler"
+page 59003 TemporalProductionScheduler
 {
     Caption = 'Temporal Production Scheduler';
     PageType = List;

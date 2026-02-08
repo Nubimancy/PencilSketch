@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Narrative;
+﻿namespace Nubimancy.SportsBroadcasting.Narrative;
 
-enum 55032 "Engagement Metric Type"
+enum 55032 EngagementMetricType
 {
     Extensible = true;
     Caption = 'Engagement Metric Type';

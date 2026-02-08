@@ -1,8 +1,8 @@
-namespace Nubimancy.Supply.Logistics;
+﻿namespace Nubimancy.Supply.Logistics;
 
 using Nubimancy.Supply.Route;
 
-codeunit 81020 "Shipping Cost Calculator"
+codeunit 81020 ShippingCostCalculator
 {
     procedure CalculateShipmentCost(ShipmentNo: Code[20]): Decimal
     var

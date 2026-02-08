@@ -1,6 +1,6 @@
 namespace Nubimancy.FighterProgression.FighterProfile;
 
-enum 54003 "Skill Level"
+enum 54003 SkillLevel
 {
     Extensible = true;
     Caption = 'Skill Level';

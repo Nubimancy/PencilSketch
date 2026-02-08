@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Production;
+﻿namespace Nubimancy.Manufacturing.Production;
 
-codeunit 83010 "Production Order Manager"
+codeunit 83010 ProductionOrderManager
 {
     /// <summary>
     /// Validates that all required components are available for the production order.

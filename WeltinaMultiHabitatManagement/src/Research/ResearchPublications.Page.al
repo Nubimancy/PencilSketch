@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Research;
+﻿namespace Nubimancy.MultiHabitat.Research;
 
-page 58010 "Research Publications"
+page 58010 ResearchPublications
 {
     ApplicationArea = All;
     Caption = 'Research Publications';

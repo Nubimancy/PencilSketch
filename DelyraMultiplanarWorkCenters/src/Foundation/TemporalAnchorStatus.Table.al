@@ -1,13 +1,13 @@
-namespace Nubimancy.MultiPlanar.Foundation;
+﻿namespace Nubimancy.MultiPlanar.Foundation;
 
-table 59001 "Temporal Anchor Status"
+table 59001 TemporalAnchorStatus
 {
     Caption = 'Temporal Anchor Status';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the entry number.';
@@ -15,7 +15,7 @@ table 59001 "Temporal Anchor Status"
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Dimensional Work Center"; Code[20])
+        field(2; DimensionalWorkCenter; Code[20])
         {
             Caption = 'Dimensional Work Center';
             ToolTip = 'Specifies the dimensional work center for this anchor status record.';
@@ -23,35 +23,35 @@ table 59001 "Temporal Anchor Status"
             DataClassification = CustomerContent;
             TableRelation = "Dimensional Work Center".Code;
         }
-        field(3; "Check Date"; Date)
+        field(3; CheckDate; Date)
         {
             Caption = 'Check Date';
             ToolTip = 'Specifies the date the anchor status was checked.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(4; "Check Time"; Time)
+        field(4; CheckTime; Time)
         {
             Caption = 'Check Time';
             ToolTip = 'Specifies the time the anchor status was checked.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; "Anchor Stable"; Boolean)
+        field(10; AnchorStable; Boolean)
         {
             Caption = 'Anchor Stable';
             ToolTip = 'Specifies whether the temporal anchor is stable.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(11; "Drift Detected"; Boolean)
+        field(11; DriftDetected; Boolean)
         {
             Caption = 'Drift Detected';
             ToolTip = 'Specifies whether temporal drift was detected during the check.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(12; "Drift Magnitude"; Decimal)
+        field(12; DriftMagnitude; Decimal)
         {
             Caption = 'Drift Magnitude';
             ToolTip = 'Specifies the magnitude of temporal drift detected (0 = none).';
@@ -59,14 +59,14 @@ table 59001 "Temporal Anchor Status"
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 4;
         }
-        field(13; "Status After Check"; Enum "Dimensional Status")
+        field(13; StatusAfterCheck; Enum "Dimensional Status")
         {
             Caption = 'Status After Check';
             ToolTip = 'Specifies the dimensional status assigned after this check.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(20; "Checked By"; Code[50])
+        field(20; CheckedBy; Code[50])
         {
             Caption = 'Checked By';
             ToolTip = 'Specifies who performed the anchor check.';
@@ -80,7 +80,7 @@ table 59001 "Temporal Anchor Status"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(22; "Recalibration Required"; Boolean)
+        field(22; RecalibrationRequired; Boolean)
         {
             Caption = 'Recalibration Required';
             ToolTip = 'Specifies whether recalibration is required after this check.';

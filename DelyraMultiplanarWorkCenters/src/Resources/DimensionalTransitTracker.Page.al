@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiPlanar.Resources;
+﻿namespace Nubimancy.MultiPlanar.Resources;
 
-page 59004 "Dimensional Transit Tracker"
+page 59004 DimensionalTransitTracker
 {
     Caption = 'Dimensional Transit Tracker';
     PageType = List;

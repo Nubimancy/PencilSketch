@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Retail;
+﻿namespace Nubimancy.Manufacturing.Retail;
 
-profile 83000 "Workshop Manager"
+profile 83000 WorkshopManager
 {
     Caption = 'Workshop Manager (Delyra)';
     RoleCenter = "Business Manager Role Center";

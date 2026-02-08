@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Trade;
 
-page 80030 "Trade Restriction List"
+page 80030 TradeRestrictionList
 {
     ApplicationArea = All;
     Caption = 'Trade Restrictions';

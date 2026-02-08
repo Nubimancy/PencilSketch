@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Communication;
 
-page 80051 "Communication Log"
+page 80051 CommunicationLog
 {
     ApplicationArea = All;
     Caption = 'Communication Log';

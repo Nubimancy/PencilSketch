@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Warden;
+﻿namespace Nubimancy.MultiHabitat.Warden;
 
-enum 58002 "Mission Type"
+enum 58002 MissionType
 {
     Extensible = true;
     Caption = 'Mission Type';

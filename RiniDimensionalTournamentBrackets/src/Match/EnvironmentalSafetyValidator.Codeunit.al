@@ -1,8 +1,8 @@
-namespace Nubimancy.Tournament.Match;
+﻿namespace Nubimancy.Tournament.Match;
 
 using Nubimancy.Tournament.Arena;
 
-codeunit 53021 "Environmental Safety Validator"
+codeunit 53021 EnvironmentalSafetyValidator
 {
     Caption = 'Environmental Safety Validator';
 

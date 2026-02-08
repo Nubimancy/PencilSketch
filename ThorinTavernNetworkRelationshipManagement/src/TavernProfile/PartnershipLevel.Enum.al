@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.TavernProfile;
+﻿namespace Nubimancy.TavernNetwork.TavernProfile;
 
-enum 63000 "Partnership Level"
+enum 63000 PartnershipLevel
 {
     Extensible = true;
     Caption = 'Partnership Level';

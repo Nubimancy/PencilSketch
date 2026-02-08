@@ -1,6 +1,6 @@
-namespace Nubimancy.Exhibition.CRM;
+﻿namespace Nubimancy.Exhibition.CRM;
 
-profile 82001 "Conservation Coordinator"
+profile 82001 ConservationCoordinator
 {
     Caption = 'Conservation Coordinator (Weltina)';
     Description = 'Profile for conservation program coordination with focus on donor management, educational programs, and species preservation projects.';

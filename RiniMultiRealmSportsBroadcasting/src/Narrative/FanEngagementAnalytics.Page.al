@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Narrative;
+﻿namespace Nubimancy.SportsBroadcasting.Narrative;
 
-page 55033 "Fan Engagement Analytics"
+page 55033 FanEngagementAnalytics
 {
     Caption = 'Fan Engagement Analytics';
     PageType = List;

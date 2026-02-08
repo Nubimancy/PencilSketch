@@ -1,12 +1,12 @@
-namespace Nubimancy.CoreFoundation.Extensions;
+﻿namespace Nubimancy.CoreFoundation.Extensions;
 
 using Nubimancy.CoreFoundation.Geographic;
 
-tableextension 80003 "Vendor Ext" extends Vendor
+tableextension 80003 VendorExt extends Vendor
 {
     fields
     {
-        field(80000; "City Code"; Code[20])
+        field(80000; CityCode; Code[20])
         {
             Caption = 'City Code';
             DataClassification = CustomerContent;

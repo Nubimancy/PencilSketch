@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.BarrelTracking;
+﻿namespace Nubimancy.AleQuality.BarrelTracking;
 
-page 62040 "Barrel List"
+page 62040 BarrelList
 {
     ApplicationArea = All;
     Caption = 'Barrel List';

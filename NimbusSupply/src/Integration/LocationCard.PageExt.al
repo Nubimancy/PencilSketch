@@ -1,9 +1,9 @@
-namespace Nubimancy.Supply.Integration;
+﻿namespace Nubimancy.Supply.Integration;
 
 using Nubimancy.Supply.Route;
 using Nubimancy.Supply.Setup;
 
-pageextension 81060 "Location Card Supply Ext" extends "Location Card"
+pageextension 81060 LocationCardSupplyExt extends "Location Card"
 {
     layout
     {

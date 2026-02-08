@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.Quality;
+﻿namespace Nubimancy.AleQuality.Quality;
 
-page 62049 "Quality Incident Management"
+page 62049 QualityIncidentManagement
 {
     ApplicationArea = All;
     Caption = 'Quality Incident Management';

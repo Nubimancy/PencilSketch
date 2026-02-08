@@ -1,8 +1,8 @@
-namespace Nubimancy.CommunityEvent.Collaboration;
+﻿namespace Nubimancy.CommunityEvent.Collaboration;
 
 using Nubimancy.CommunityEvent.Collaboration;
 
-page 64030 "Cross-Hero Logistics Dashboard"
+page 64030 Cross-HeroLogisticsDashboard
 {
     Caption = 'Cross-Hero Logistics Dashboard';
     PageType = Card;

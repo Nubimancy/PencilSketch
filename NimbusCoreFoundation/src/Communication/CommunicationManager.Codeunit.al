@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Communication;
 
-codeunit 80050 "Communication Manager"
+codeunit 80050 CommunicationManager
 {
     /// Logs an inter-realm communication message in the Interaction Log.
     procedure LogMessage(ContactNo: Code[20]; SourceRealmCode: Code[10]; DestRealmCode: Code[10]; ProtocolCode: Code[20]; MessageDescription: Text[100]; IsCrossBusiness: Boolean)

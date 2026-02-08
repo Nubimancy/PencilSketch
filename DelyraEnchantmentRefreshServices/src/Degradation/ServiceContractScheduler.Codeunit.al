@@ -1,8 +1,8 @@
-namespace Nubimancy.EnchantRefresh.Degradation;
+﻿namespace Nubimancy.EnchantRefresh.Degradation;
 
 using Nubimancy.EnchantRefresh.CoreModel;
 
-codeunit 60021 "Service Contract Scheduler"
+codeunit 60021 ServiceContractScheduler
 {
     var
         NotificationSentMsg: Label 'Notification sent: Scheduled refresh approaching for Contract %1 on %2.', Comment = '%1 = Contract No., %2 = Scheduled Date';

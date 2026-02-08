@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Scrying;
 
-page 51004 "Scrying Service Provider List"
+page 51004 ScryingServiceProviderList
 {
     Caption = 'Scrying Service Provider List';
     PageType = List;

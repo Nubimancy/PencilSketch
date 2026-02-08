@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Lunar;
 
-page 80040 "Business Impact Alerts"
+page 80040 BusinessImpactAlerts
 {
     ApplicationArea = All;
     Caption = 'Business Impact Alerts';

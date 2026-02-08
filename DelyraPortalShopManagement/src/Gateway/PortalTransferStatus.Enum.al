@@ -1,6 +1,6 @@
-namespace Nubimancy.PortalShop.Gateway;
+﻿namespace Nubimancy.PortalShop.Gateway;
 
-enum 61001 "Portal Transfer Status"
+enum 61001 PortalTransferStatus
 {
     Extensible = true;
 

@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Climate;
 
-page 51001 "Preservation Requirement Setup"
+page 51001 PreservationRequirementSetup
 {
     Caption = 'Preservation Requirement Setup';
     PageType = List;

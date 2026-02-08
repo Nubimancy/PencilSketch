@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.Quality;
+﻿namespace Nubimancy.AleQuality.Quality;
 
-table 62015 "Quality Checkpoint"
+table 62015 QualityCheckpoint
 {
     Caption = 'Quality Checkpoint';
     DataClassification = CustomerContent;
@@ -20,40 +20,40 @@ table 62015 "Quality Checkpoint"
             Caption = 'Description';
             ToolTip = 'Specifies the description of this quality checkpoint.';
         }
-        field(10; "Checkpoint Type"; Text[30])
+        field(10; CheckpointType; Text[30])
         {
             Caption = 'Checkpoint Type';
             ToolTip = 'Specifies the type of checkpoint (e.g., Brewery Seal, Hub Receipt, Pre-Delivery, Tavern Delivery).';
         }
-        field(11; "Sequence No."; Integer)
+        field(11; SequenceNo.; Integer)
         {
             Caption = 'Sequence No.';
             ToolTip = 'Specifies the order of this checkpoint in the distribution chain.';
             MinValue = 0;
         }
-        field(20; "Location Code"; Code[10])
+        field(20; LocationCode; Code[10])
         {
             Caption = 'Location Code';
             DataClassification = CustomerContent;
             TableRelation = Location.Code;
             ToolTip = 'Specifies the location associated with this checkpoint.';
         }
-        field(30; "Requires Taste Profile"; Boolean)
+        field(30; RequiresTasteProfile; Boolean)
         {
             Caption = 'Requires Taste Profile';
             ToolTip = 'Specifies whether taste profile measurement is required at this checkpoint.';
         }
-        field(31; "Requires Purity Score"; Boolean)
+        field(31; RequiresPurityScore; Boolean)
         {
             Caption = 'Requires Purity Score';
             ToolTip = 'Specifies whether purity score measurement is required at this checkpoint.';
         }
-        field(32; "Requires Potency Rating"; Boolean)
+        field(32; RequiresPotencyRating; Boolean)
         {
             Caption = 'Requires Potency Rating';
             ToolTip = 'Specifies whether potency rating is required at this checkpoint.';
         }
-        field(33; "Requires Preservation Check"; Boolean)
+        field(33; RequiresPreservationCheck; Boolean)
         {
             Caption = 'Requires Preservation Check';
             ToolTip = 'Specifies whether preservation status verification is required at this checkpoint.';

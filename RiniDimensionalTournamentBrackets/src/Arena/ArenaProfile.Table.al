@@ -2,7 +2,7 @@ namespace Nubimancy.Tournament.Arena;
 
 using Nubimancy.CoreFoundation.Geographic;
 
-table 53000 "Arena Profile"
+table 53000 ArenaProfile
 {
     Caption = 'Arena Profile';
     DataClassification = CustomerContent;
@@ -11,7 +11,7 @@ table 53000 "Arena Profile"
 
     fields
     {
-        field(1; "Code"; Code[20])
+        field(1; Code; Code[20])
         {
             Caption = 'Code';
             ToolTip = 'Specifies the unique code for the arena.';
@@ -26,14 +26,14 @@ table 53000 "Arena Profile"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(3; "Arena Type"; Enum "Arena Type")
+        field(3; ArenaType; Enum ArenaType)
         {
             Caption = 'Arena Type';
             ToolTip = 'Specifies the type of arena environment (Sea, Underground, Volcanic, Desert, Mountain).';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(4; "City Code"; Code[20])
+        field(4; CityCode; Code[20])
         {
             Caption = 'City Code';
             ToolTip = 'Specifies the city where this arena is located.';
@@ -56,7 +56,7 @@ table 53000 "Arena Profile"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(11; "Fighter Capacity"; Integer)
+        field(11; FighterCapacity; Integer)
         {
             Caption = 'Fighter Capacity';
             ToolTip = 'Specifies the maximum number of fighters the arena can host simultaneously.';
@@ -64,7 +64,7 @@ table 53000 "Arena Profile"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(20; "Difficulty Weighting"; Decimal)
+        field(20; DifficultyWeighting; Decimal)
         {
             Caption = 'Difficulty Weighting';
             ToolTip = 'Specifies the point multiplier for this arena (e.g., Volcanic=1.5, Sea=1.3, Desert=1.2, Underground=1.1, Mountain=1.0).';
@@ -73,7 +73,7 @@ table 53000 "Arena Profile"
             DecimalPlaces = 2;
             MinValue = 0;
         }
-        field(21; "Environmental Risk %"; Decimal)
+        field(21; EnvironmentalRiskPct; Decimal)
         {
             Caption = 'Environmental Risk %';
             ToolTip = 'Specifies the baseline environmental risk percentage for the arena.';
@@ -83,7 +83,7 @@ table 53000 "Arena Profile"
             MinValue = 0;
             MaxValue = 100;
         }
-        field(22; "Safety Threshold %"; Decimal)
+        field(22; SafetyThresholdPct; Decimal)
         {
             Caption = 'Safety Threshold %';
             ToolTip = 'Specifies the maximum environmental severity percentage before matches are delayed.';
@@ -93,21 +93,21 @@ table 53000 "Arena Profile"
             MinValue = 0;
             MaxValue = 100;
         }
-        field(30; "Cultural Combat Rules"; Text[250])
+        field(30; CulturalCombatRules; Text[250])
         {
             Caption = 'Cultural Combat Rules';
             ToolTip = 'Specifies cultural combat rules specific to this arena location.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(31; "Restricted Techniques"; Text[250])
+        field(31; RestrictedTechniques; Text[250])
         {
             Caption = 'Restricted Techniques';
             ToolTip = 'Specifies techniques that are restricted at this arena.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(32; "Required Rituals"; Text[250])
+        field(32; RequiredRituals; Text[250])
         {
             Caption = 'Required Rituals';
             ToolTip = 'Specifies rituals required before matches at this arena.';
@@ -125,24 +125,24 @@ table 53000 "Arena Profile"
 
     keys
     {
-        key(PK; "Code")
+        key(PK; Code)
         {
             Clustered = true;
         }
-        key(ArenaTypeKey; "Arena Type")
+        key(ArenaTypeKey; ArenaType)
         {
         }
-        key(CityKey; "City Code")
+        key(CityKey; CityCode)
         {
         }
     }
 
     fieldgroups
     {
-        fieldgroup(DropDown; "Code", Name, "Arena Type")
+        fieldgroup(DropDown; Code, Name, ArenaType)
         {
         }
-        fieldgroup(Brick; "Code", Name, "Arena Type", "Difficulty Weighting")
+        fieldgroup(Brick; Code, Name, ArenaType, DifficultyWeighting)
         {
         }
     }

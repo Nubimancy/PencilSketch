@@ -1,4 +1,4 @@
-namespace Nubimancy.Exhibition.Education;
+﻿namespace Nubimancy.Exhibition.Education;
 
 using Microsoft.Service.Document;
 
@@ -6,11 +6,11 @@ using Microsoft.Service.Document;
 /// Extends Service Header table to support educational program coordination
 /// for workshops, courses, seminars, and field studies.
 /// </summary>
-tableextension 82030 "Educational Program Header" extends "Service Header"
+tableextension 82030 EducationalProgramHeader extends "Service Header"
 {
     fields
     {
-        field(82020; "Program Type"; Option)
+        field(82020; ProgramType; Option)
         {
             Caption = 'Program Type';
             ToolTip = 'Specifies the type of educational program (Workshop, Course, Seminar, or Field Study).';
@@ -18,19 +18,19 @@ tableextension 82030 "Educational Program Header" extends "Service Header"
             OptionMembers = " ",Workshop,Course,Seminar,FieldStudy;
             OptionCaption = ' ,Workshop,Course,Seminar,Field Study';
         }
-        field(82021; "Curriculum Code"; Code[20])
+        field(82021; CurriculumCode; Code[20])
         {
             Caption = 'Curriculum Code';
             ToolTip = 'Specifies the curriculum code for this educational program.';
             DataClassification = CustomerContent;
         }
-        field(82022; "Institutional Partner"; Text[100])
+        field(82022; InstitutionalPartner; Text[100])
         {
             Caption = 'Institutional Partner';
             ToolTip = 'Specifies the name of the institutional partner collaborating on this program.';
             DataClassification = CustomerContent;
         }
-        field(82023; "Max Enrollment"; Integer)
+        field(82023; MaxEnrollment; Integer)
         {
             Caption = 'Max Enrollment';
             ToolTip = 'Specifies the maximum number of participants allowed to enroll in this program.';

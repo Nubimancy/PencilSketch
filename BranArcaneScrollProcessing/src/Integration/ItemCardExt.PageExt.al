@@ -3,7 +3,7 @@ namespace Nubimancy.ArcaneScroll.Integration;
 using Microsoft.Inventory.Item;
 using Nubimancy.ArcaneScroll.Climate;
 
-pageextension 51000 "Item Card Ext. - Arcane Scroll" extends "Item Card"
+pageextension 51000 ItemCardExt-ArcaneScroll extends "Item Card"
 {
     layout
     {

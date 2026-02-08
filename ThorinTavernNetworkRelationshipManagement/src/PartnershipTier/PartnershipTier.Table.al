@@ -1,8 +1,8 @@
-namespace Nubimancy.TavernNetwork.PartnershipTier;
+﻿namespace Nubimancy.TavernNetwork.PartnershipTier;
 
 using Nubimancy.TavernNetwork.TavernProfile;
 
-table 63002 "Partnership Tier"
+table 63002 PartnershipTier
 {
     Caption = 'Partnership Tier';
     DataClassification = CustomerContent;
@@ -22,24 +22,24 @@ table 63002 "Partnership Tier"
             Caption = 'Description';
             ToolTip = 'Specifies the description of this partnership tier.';
         }
-        field(3; "Partnership Level"; Enum "Partnership Level")
+        field(3; PartnershipLevel; Enum "Partnership Level")
         {
             Caption = 'Partnership Level';
             ToolTip = 'Specifies the partnership level (Basic, Curated, or Premium).';
         }
-        field(10; "Min. Annual Barrels"; Integer)
+        field(10; Min.AnnualBarrels; Integer)
         {
             Caption = 'Min. Annual Barrels';
             MinValue = 0;
             ToolTip = 'Specifies the minimum annual barrel volume required for this tier (Basic: 0, Curated: 51, Premium: 201).';
         }
-        field(11; "Max. Annual Barrels"; Integer)
+        field(11; Max.AnnualBarrels; Integer)
         {
             Caption = 'Max. Annual Barrels';
             MinValue = 0;
             ToolTip = 'Specifies the maximum annual barrel volume for this tier (Basic: 50, Curated: 200, Premium: unlimited).';
         }
-        field(12; "Min. Payment On-Time Pct."; Decimal)
+        field(12; Min.PaymentOn-TimePct.; Decimal)
         {
             Caption = 'Min. Payment On-Time %';
             DecimalPlaces = 1;
@@ -47,7 +47,7 @@ table 63002 "Partnership Tier"
             MaxValue = 100;
             ToolTip = 'Specifies the minimum on-time payment percentage required for this tier.';
         }
-        field(13; "Min. Satisfaction Rating"; Decimal)
+        field(13; Min.SatisfactionRating; Decimal)
         {
             Caption = 'Min. Satisfaction Rating';
             DecimalPlaces = 1;
@@ -55,33 +55,33 @@ table 63002 "Partnership Tier"
             MaxValue = 5;
             ToolTip = 'Specifies the minimum satisfaction rating required for this tier.';
         }
-        field(20; "Delivery Priority"; Integer)
+        field(20; DeliveryPriority; Integer)
         {
             Caption = 'Delivery Priority';
             MinValue = 0;
             ToolTip = 'Specifies the delivery priority level for this tier (lower number = higher priority).';
         }
-        field(21; "Exclusive Ale Access"; Boolean)
+        field(21; ExclusiveAleAccess; Boolean)
         {
             Caption = 'Exclusive Ale Access';
             ToolTip = 'Specifies whether taverns in this tier have access to exclusive ales.';
         }
-        field(22; "Event Invitations"; Boolean)
+        field(22; EventInvitations; Boolean)
         {
             Caption = 'Event Invitations';
             ToolTip = 'Specifies whether taverns in this tier receive event invitations.';
         }
-        field(23; "Promotional Support"; Boolean)
+        field(23; PromotionalSupport; Boolean)
         {
             Caption = 'Promotional Support';
             ToolTip = 'Specifies whether taverns in this tier receive promotional support materials.';
         }
-        field(24; "Curated Selection Service"; Boolean)
+        field(24; CuratedSelectionService; Boolean)
         {
             Caption = 'Curated Selection Service';
             ToolTip = 'Specifies whether taverns in this tier receive ale curation recommendations.';
         }
-        field(30; "Discount Percentage"; Decimal)
+        field(30; DiscountPercentage; Decimal)
         {
             Caption = 'Discount Percentage';
             DecimalPlaces = 2;
@@ -89,7 +89,7 @@ table 63002 "Partnership Tier"
             MaxValue = 100;
             ToolTip = 'Specifies the discount percentage for taverns in this tier.';
         }
-        field(31; "Grace Period Days"; Integer)
+        field(31; GracePeriodDays; Integer)
         {
             Caption = 'Grace Period Days';
             MinValue = 0;

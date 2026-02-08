@@ -1,6 +1,6 @@
-namespace Nubimancy.Exhibition.Project;
+﻿namespace Nubimancy.Exhibition.Project;
 
-page 82030 "Project Milestone List"
+page 82030 ProjectMilestoneList
 {
     Caption = 'Project Milestone List';
     PageType = ListPart;

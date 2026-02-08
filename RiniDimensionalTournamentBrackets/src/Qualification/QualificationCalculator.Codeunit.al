@@ -1,8 +1,8 @@
-namespace Nubimancy.Tournament.Qualification;
+﻿namespace Nubimancy.Tournament.Qualification;
 
 using Nubimancy.Tournament.Arena;
 
-codeunit 53030 "Qualification Calculator"
+codeunit 53030 QualificationCalculator
 {
     Caption = 'Qualification Calculator';
 

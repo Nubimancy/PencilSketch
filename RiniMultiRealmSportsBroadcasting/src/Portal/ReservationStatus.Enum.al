@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Portal;
+﻿namespace Nubimancy.SportsBroadcasting.Portal;
 
-enum 55023 "Reservation Status"
+enum 55023 ReservationStatus
 {
     Extensible = true;
     Caption = 'Reservation Status';

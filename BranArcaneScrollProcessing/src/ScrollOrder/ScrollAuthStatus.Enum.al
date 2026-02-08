@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.ScrollOrder;
 
-enum 51005 "Scroll Auth. Status"
+enum 51005 ScrollAuth.Status
 {
     Extensible = true;
     Caption = 'Scroll Authentication Status';

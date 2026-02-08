@@ -1,16 +1,16 @@
-namespace Nubimancy.Manufacturing.Production;
+﻿namespace Nubimancy.Manufacturing.Production;
 
-tableextension 83010 "Production Order" extends "Production Order"
+tableextension 83010 ProductionOrder extends "Production Order"
 {
     fields
     {
-        field(83010; "Custom Order No."; Code[20])
+        field(83010; CustomOrderNo.; Code[20])
         {
             Caption = 'Custom Order No.';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the custom commission order number associated with this production order.';
         }
-        field(83011; "Enchantment Level"; Integer)
+        field(83011; EnchantmentLevel; Integer)
         {
             Caption = 'Enchantment Level';
             DataClassification = CustomerContent;
@@ -18,13 +18,13 @@ tableextension 83010 "Production Order" extends "Production Order"
             MinValue = 0;
             MaxValue = 10;
         }
-        field(83012; "Magical Component Required"; Boolean)
+        field(83012; MagicalComponentRequired; Boolean)
         {
             Caption = 'Magical Component Required';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies whether this production order requires magical components during manufacturing.';
         }
-        field(83013; "Priority Rating"; Integer)
+        field(83013; PriorityRating; Integer)
         {
             Caption = 'Priority Rating';
             DataClassification = CustomerContent;
@@ -32,7 +32,7 @@ tableextension 83010 "Production Order" extends "Production Order"
             MinValue = 1;
             MaxValue = 5;
         }
-        field(83014; "Production Notes"; Text[250])
+        field(83014; ProductionNotes; Text[250])
         {
             Caption = 'Production Notes';
             DataClassification = CustomerContent;

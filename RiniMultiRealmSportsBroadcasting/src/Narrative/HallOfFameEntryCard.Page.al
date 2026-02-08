@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Narrative;
+﻿namespace Nubimancy.SportsBroadcasting.Narrative;
 
-page 55035 "Hall of Fame Entry Card"
+page 55035 HallofFameEntryCard
 {
     Caption = 'Hall of Fame Entry';
     PageType = Card;

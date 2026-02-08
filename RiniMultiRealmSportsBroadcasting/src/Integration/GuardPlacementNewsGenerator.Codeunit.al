@@ -1,9 +1,9 @@
-namespace Nubimancy.SportsBroadcasting.Integration;
+﻿namespace Nubimancy.SportsBroadcasting.Integration;
 
 using Nubimancy.SportsBroadcasting.Communication;
 using Nubimancy.SportsBroadcasting.Narrative;
 
-codeunit 55043 "Guard Placement News Generator"
+codeunit 55043 GuardPlacementNewsGenerator
 {
     /// <summary>
     /// Generates news content for fighter career transitions to guard placements.

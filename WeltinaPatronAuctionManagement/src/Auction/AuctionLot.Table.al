@@ -1,22 +1,22 @@
-namespace Nubimancy.PatronAuction.Auction;
+﻿namespace Nubimancy.PatronAuction.Auction;
 
 using Nubimancy.PatronAuction.Provenance;
 
-table 57021 "Auction Lot"
+table 57021 AuctionLot
 {
     Caption = 'Auction Lot';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Lot No."; Code[20])
+        field(1; LotNo.; Code[20])
         {
             Caption = 'Lot No.';
             ToolTip = 'Specifies the unique lot number.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(2; "Auction Event No."; Code[20])
+        field(2; AuctionEventNo.; Code[20])
         {
             Caption = 'Auction Event No.';
             ToolTip = 'Specifies the auction event this lot belongs to.';
@@ -31,14 +31,14 @@ table 57021 "Auction Lot"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(4; "Species Code"; Code[20])
+        field(4; SpeciesCode; Code[20])
         {
             Caption = 'Species Code';
             ToolTip = 'Specifies the species of the component in this lot.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(5; "Component Type"; Text[50])
+        field(5; ComponentType; Text[50])
         {
             Caption = 'Component Type';
             ToolTip = 'Specifies the type of component in this lot.';
@@ -53,7 +53,7 @@ table 57021 "Auction Lot"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(7; "Reserve Price"; Decimal)
+        field(7; ReservePrice; Decimal)
         {
             Caption = 'Reserve Price';
             ToolTip = 'Specifies the minimum acceptable price for this lot.';
@@ -61,7 +61,7 @@ table 57021 "Auction Lot"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(8; "Opening Bid"; Decimal)
+        field(8; OpeningBid; Decimal)
         {
             Caption = 'Opening Bid';
             ToolTip = 'Specifies the starting bid amount.';
@@ -69,14 +69,14 @@ table 57021 "Auction Lot"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(9; "Current High Bid"; Decimal)
+        field(9; CurrentHighBid; Decimal)
         {
             Caption = 'Current High Bid';
             ToolTip = 'Specifies the current highest bid amount.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; "Winning Bidder No."; Code[20])
+        field(10; WinningBidderNo.; Code[20])
         {
             Caption = 'Winning Bidder No.';
             ToolTip = 'Specifies the contact number of the winning bidder.';
@@ -84,7 +84,7 @@ table 57021 "Auction Lot"
             DataClassification = CustomerContent;
             TableRelation = Contact."No.";
         }
-        field(11; "Bid Increment"; Decimal)
+        field(11; BidIncrement; Decimal)
         {
             Caption = 'Bid Increment';
             ToolTip = 'Specifies the minimum bid increment for this lot.';
@@ -92,28 +92,28 @@ table 57021 "Auction Lot"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(12; "Lot Status"; Enum "Auction Status")
+        field(12; LotStatus; Enum "Auction Status")
         {
             Caption = 'Lot Status';
             ToolTip = 'Specifies the current status of this lot.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(13; "Provenance Status"; Enum "Provenance Status")
+        field(13; ProvenanceStatus; Enum "Provenance Status")
         {
             Caption = 'Provenance Status';
             ToolTip = 'Specifies the provenance documentation status.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(14; "Sustainability Certification"; Text[100])
+        field(14; SustainabilityCertification; Text[100])
         {
             Caption = 'Sustainability Certification';
             ToolTip = 'Specifies the sustainability certification reference.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(15; "Settlement Amount"; Decimal)
+        field(15; SettlementAmount; Decimal)
         {
             Caption = 'Settlement Amount';
             ToolTip = 'Specifies the final settlement amount for the lot.';

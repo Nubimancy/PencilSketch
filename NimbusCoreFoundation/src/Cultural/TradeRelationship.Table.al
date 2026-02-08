@@ -1,21 +1,21 @@
-namespace Nubimancy.CoreFoundation.Cultural;
+﻿namespace Nubimancy.CoreFoundation.Cultural;
 
 using Nubimancy.CoreFoundation.Geographic;
 
-table 80050 "Trade Relationship"
+table 80050 TradeRelationship
 {
     Caption = 'Trade Relationship';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "From City Code"; Code[20])
+        field(1; FromCityCode; Code[20])
         {
             Caption = 'From City Code';
             TableRelation = City.Code;
             ToolTip = 'Specifies the origin city in this trade relationship.';
         }
-        field(2; "To City Code"; Code[20])
+        field(2; ToCityCode; Code[20])
         {
             Caption = 'To City Code';
             TableRelation = City.Code;
@@ -26,25 +26,25 @@ table 80050 "Trade Relationship"
             Caption = 'Status';
             ToolTip = 'Specifies the current status of this trade relationship.';
         }
-        field(20; "Trade Volume"; Decimal)
+        field(20; TradeVolume; Decimal)
         {
             Caption = 'Trade Volume';
             MinValue = 0;
             ToolTip = 'Specifies the estimated annual trade volume between these cities.';
         }
-        field(30; "Primary Goods"; Text[250])
+        field(30; PrimaryGoods; Text[250])
         {
             Caption = 'Primary Goods';
             ToolTip = 'Specifies the primary goods traded between these cities.';
         }
-        field(40; "Distance (km)"; Decimal)
+        field(40; Distance(km); Decimal)
         {
             Caption = 'Distance (km)';
             MinValue = 0;
             DecimalPlaces = 1;
             ToolTip = 'Specifies the distance between the cities in kilometers.';
         }
-        field(50; "Risk Level"; Option)
+        field(50; RiskLevel; Option)
         {
             Caption = 'Risk Level';
             OptionMembers = " ",Low,Medium,High,Extreme;

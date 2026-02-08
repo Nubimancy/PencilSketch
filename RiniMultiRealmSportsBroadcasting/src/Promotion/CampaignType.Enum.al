@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Promotion;
+﻿namespace Nubimancy.SportsBroadcasting.Promotion;
 
-enum 55010 "Campaign Type"
+enum 55010 CampaignType
 {
     Extensible = true;
     Caption = 'Campaign Type';

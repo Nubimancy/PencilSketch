@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Scrying;
 
-enum 51002 "Scrying Accuracy"
+enum 51002 ScryingAccuracy
 {
     Extensible = true;
     Caption = 'Scrying Accuracy';

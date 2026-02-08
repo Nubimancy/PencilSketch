@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.ScrollOrder;
 
-codeunit 51004 "Scroll Authenticator"
+codeunit 51004 ScrollAuthenticator
 {
     Caption = 'Scroll Authenticator';
 

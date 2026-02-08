@@ -1,6 +1,6 @@
 namespace Nubimancy.Manufacturing.Production;
 
-enum 83000 "Production Order Status"
+enum 83000 ProductionOrderStatus
 {
     Caption = 'Production Order Status';
     Extensible = true;

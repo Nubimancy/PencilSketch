@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Habitat;
+﻿namespace Nubimancy.MultiHabitat.Habitat;
 
-page 58003 "Habitat Condition Log"
+page 58003 HabitatConditionLog
 {
     ApplicationArea = All;
     Caption = 'Habitat Condition Log';

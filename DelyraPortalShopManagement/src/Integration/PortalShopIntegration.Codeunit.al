@@ -1,10 +1,10 @@
-namespace Nubimancy.PortalShop.Integration;
+﻿namespace Nubimancy.PortalShop.Integration;
 
 using Nubimancy.PortalShop.Transfer;
 using Nubimancy.PortalShop.Gateway;
 using Nubimancy.PortalShop.Optimization;
 
-codeunit 61004 "Portal Shop Integration"
+codeunit 61004 PortalShopIntegration
 {
     Caption = 'Portal Shop Integration';
 

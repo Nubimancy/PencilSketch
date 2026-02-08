@@ -1,6 +1,6 @@
-namespace Nubimancy.Exhibition.Setup;
+﻿namespace Nubimancy.Exhibition.Setup;
 
-page 82000 "Exhibition Setup"
+page 82000 ExhibitionSetup
 {
     Caption = 'Exhibition Setup';
     PageType = Card;

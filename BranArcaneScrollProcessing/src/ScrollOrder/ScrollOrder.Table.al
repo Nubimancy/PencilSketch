@@ -1,6 +1,6 @@
-namespace Nubimancy.ArcaneScroll.ScrollOrder;
+﻿namespace Nubimancy.ArcaneScroll.ScrollOrder;
 
-table 51006 "Scroll Order"
+table 51006 ScrollOrder
 {
     Caption = 'Scroll Order';
     DataClassification = CustomerContent;
@@ -9,112 +9,112 @@ table 51006 "Scroll Order"
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the entry number for this scroll order.';
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Scroll Received Date"; Date)
+        field(2; ScrollReceivedDate; Date)
         {
             Caption = 'Scroll Received Date';
             ToolTip = 'Specifies the date the scroll was received.';
             DataClassification = CustomerContent;
         }
-        field(3; "Scroll Received Time"; Time)
+        field(3; ScrollReceivedTime; Time)
         {
             Caption = 'Scroll Received Time';
             ToolTip = 'Specifies the time the scroll was received.';
             DataClassification = CustomerContent;
         }
-        field(4; "Sender Code"; Code[20])
+        field(4; SenderCode; Code[20])
         {
             Caption = 'Sender Code';
             ToolTip = 'Specifies the scroll sender code.';
             DataClassification = CustomerContent;
             TableRelation = "Scroll Sender".Code;
         }
-        field(5; "Sender Signature"; Text[250])
+        field(5; SenderSignature; Text[250])
         {
             Caption = 'Sender Signature';
             ToolTip = 'Specifies the sender signature found on the scroll for authentication.';
             DataClassification = CustomerContent;
         }
-        field(6; "Auth. Status"; Enum "Scroll Auth. Status")
+        field(6; Auth.Status; Enum "Scroll Auth. Status")
         {
             Caption = 'Authentication Status';
             ToolTip = 'Specifies the authentication status of this scroll order.';
             DataClassification = CustomerContent;
         }
-        field(7; "Order Status"; Enum "Scroll Order Status")
+        field(7; OrderStatus; Enum "Scroll Order Status")
         {
             Caption = 'Order Status';
             ToolTip = 'Specifies the processing status of this scroll order.';
             DataClassification = CustomerContent;
         }
-        field(8; "Item No."; Code[20])
+        field(8; ItemNo.; Code[20])
         {
             Caption = 'Item No.';
             ToolTip = 'Specifies the item requested in the scroll order.';
             DataClassification = CustomerContent;
             TableRelation = Item."No.";
         }
-        field(9; "Item Description"; Text[100])
+        field(9; ItemDescription; Text[100])
         {
             Caption = 'Item Description';
             ToolTip = 'Specifies the description of the item requested.';
             DataClassification = CustomerContent;
         }
-        field(10; "Requested Quantity"; Decimal)
+        field(10; RequestedQuantity; Decimal)
         {
             Caption = 'Requested Quantity';
             ToolTip = 'Specifies the quantity requested in the scroll order.';
             DataClassification = CustomerContent;
         }
-        field(11; "Available Quantity"; Decimal)
+        field(11; AvailableQuantity; Decimal)
         {
             Caption = 'Available Quantity';
             ToolTip = 'Specifies the currently available quantity for fulfillment.';
             DataClassification = CustomerContent;
         }
-        field(12; "Scroll Content"; Text[2048])
+        field(12; ScrollContent; Text[2048])
         {
             Caption = 'Scroll Content';
             ToolTip = 'Specifies the raw content of the received scroll.';
             DataClassification = CustomerContent;
         }
-        field(13; "Sales Order No."; Code[20])
+        field(13; SalesOrderNo.; Code[20])
         {
             Caption = 'Sales Order No.';
             ToolTip = 'Specifies the sales order created from this scroll order.';
             DataClassification = CustomerContent;
         }
-        field(14; "Response Sent"; Boolean)
+        field(14; ResponseSent; Boolean)
         {
             Caption = 'Response Sent';
             ToolTip = 'Specifies whether a response scroll has been sent back to the sender.';
             DataClassification = CustomerContent;
         }
-        field(15; "Response Content"; Text[2048])
+        field(15; ResponseContent; Text[2048])
         {
             Caption = 'Response Content';
             ToolTip = 'Specifies the content of the response scroll sent to the sender.';
             DataClassification = CustomerContent;
         }
-        field(16; "Processed By"; Code[50])
+        field(16; ProcessedBy; Code[50])
         {
             Caption = 'Processed By';
             ToolTip = 'Specifies the user who processed this scroll order.';
             DataClassification = CustomerContent;
         }
-        field(17; "Processed Date"; Date)
+        field(17; ProcessedDate; Date)
         {
             Caption = 'Processed Date';
             ToolTip = 'Specifies the date this scroll order was processed.';
             DataClassification = CustomerContent;
         }
-        field(18; "Source Realm"; Text[100])
+        field(18; SourceRealm; Text[100])
         {
             Caption = 'Source Realm';
             ToolTip = 'Specifies the realm the scroll was sent from.';
@@ -132,7 +132,7 @@ table 51006 "Scroll Order"
 
     keys
     {
-        key(PK; "Entry No.")
+        key(PK; EntryNo)
         {
             Clustered = true;
         }

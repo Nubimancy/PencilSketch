@@ -1,8 +1,8 @@
-namespace Nubimancy.CommunityEvent.Event;
+﻿namespace Nubimancy.CommunityEvent.Event;
 
 using Nubimancy.CommunityEvent.Event;
 
-codeunit 64010 "Event Supply Planner"
+codeunit 64010 EventSupplyPlanner
 {
     /// <summary>
     /// Generates delivery schedule from event contract requirements.

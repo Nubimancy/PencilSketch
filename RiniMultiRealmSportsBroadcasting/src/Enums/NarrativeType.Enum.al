@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Enums;
+﻿namespace Nubimancy.SportsBroadcasting.Enums;
 
-enum 55056 "Narrative Type"
+enum 55056 NarrativeType
 {
     Extensible = true;
     Caption = 'Narrative Type';

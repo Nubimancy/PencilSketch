@@ -1,6 +1,6 @@
-namespace Nubimancy.Exhibition.Event;
+﻿namespace Nubimancy.Exhibition.Event;
 
-codeunit 82010 "Event Management"
+codeunit 82010 EventManagement
 {
     var
         CapacityExceededErr: Label 'Event %1 has reached its capacity of %2 participants.';

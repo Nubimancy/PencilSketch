@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.Profitability;
 
-page 52020 "Route Profitability Workspace"
+page 52020 RouteProfitabilityWorkspace
 {
     ApplicationArea = All;
     Caption = 'Route Profitability Workspace';

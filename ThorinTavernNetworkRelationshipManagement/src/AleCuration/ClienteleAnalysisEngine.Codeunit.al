@@ -1,8 +1,8 @@
-namespace Nubimancy.TavernNetwork.AleCuration;
+﻿namespace Nubimancy.TavernNetwork.AleCuration;
 
 using Nubimancy.TavernNetwork.TavernProfile;
 
-codeunit 63001 "Clientele Analysis Engine"
+codeunit 63001 ClienteleAnalysisEngine
 {
     /// Generates ale curation recommendations for all taverns in the network.
     procedure AnalyzeAllTaverns()

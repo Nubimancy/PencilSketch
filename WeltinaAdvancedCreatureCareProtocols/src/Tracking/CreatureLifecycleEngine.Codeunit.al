@@ -1,9 +1,9 @@
-namespace Nubimancy.CreatureCare.Tracking;
+﻿namespace Nubimancy.CreatureCare.Tracking;
 
 using Microsoft.Projects.Resources;
 using Nubimancy.CreatureCare.Species;
 
-codeunit 56000 "Creature Lifecycle Engine"
+codeunit 56000 CreatureLifecycleEngine
 {
     /// <summary>
     /// Manages lifecycle stage transitions for creatures based on species-specific timelines.

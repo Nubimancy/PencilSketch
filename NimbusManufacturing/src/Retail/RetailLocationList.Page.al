@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Retail;
+﻿namespace Nubimancy.Manufacturing.Retail;
 
-page 83060 "Retail Location List"
+page 83060 RetailLocationList
 {
     Caption = 'Retail Location Profiles';
     PageType = List;

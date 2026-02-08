@@ -1,6 +1,6 @@
-namespace Nubimancy.CoreFoundation.Communication;
+﻿namespace Nubimancy.CoreFoundation.Communication;
 
-table 80052 "Communication Protocol"
+table 80052 CommunicationProtocol
 {
     Caption = 'Communication Protocol';
     DataClassification = CustomerContent;
@@ -17,27 +17,27 @@ table 80052 "Communication Protocol"
             Caption = 'Description';
             ToolTip = 'Specifies a description of this communication protocol.';
         }
-        field(10; "Protocol Type"; Option)
+        field(10; ProtocolType; Option)
         {
             Caption = 'Protocol Type';
             OptionMembers = " ",Magical,Physical,Scrying,Portal;
             OptionCaption = ' ,Magical,Physical,Scrying,Portal';
             ToolTip = 'Specifies the type of communication channel.';
         }
-        field(20; "Max Distance (km)"; Decimal)
+        field(20; MaxDistance(km); Decimal)
         {
             Caption = 'Max Distance (km)';
             MinValue = 0;
             ToolTip = 'Specifies the maximum effective range of this protocol.';
         }
-        field(30; "Reliability Pct"; Decimal)
+        field(30; ReliabilityPct; Decimal)
         {
             Caption = 'Reliability %';
             MinValue = 0;
             MaxValue = 100;
             ToolTip = 'Specifies the reliability percentage of message delivery.';
         }
-        field(40; "Cost Per Message"; Decimal)
+        field(40; CostPerMessage; Decimal)
         {
             Caption = 'Cost Per Message';
             MinValue = 0;

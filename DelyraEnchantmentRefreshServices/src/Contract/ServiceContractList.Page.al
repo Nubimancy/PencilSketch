@@ -1,8 +1,8 @@
-namespace Nubimancy.EnchantRefresh.Contract;
+﻿namespace Nubimancy.EnchantRefresh.Contract;
 
 using Nubimancy.EnchantRefresh.CoreModel;
 
-page 60041 "Service Contract Enchant List"
+page 60041 ServiceContractEnchantList
 {
     ApplicationArea = All;
     Caption = 'Enchantment Service Contracts';

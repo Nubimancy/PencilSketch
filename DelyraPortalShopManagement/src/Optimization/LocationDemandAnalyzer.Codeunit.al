@@ -1,6 +1,6 @@
-namespace Nubimancy.PortalShop.Optimization;
+﻿namespace Nubimancy.PortalShop.Optimization;
 
-codeunit 61003 "Location Demand Analyzer"
+codeunit 61003 LocationDemandAnalyzer
 {
     Caption = 'Location Demand Analyzer';
 

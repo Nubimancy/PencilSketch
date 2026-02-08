@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.Preservation;
+﻿namespace Nubimancy.AleQuality.Preservation;
 
-enum 62003 "Preservation Level"
+enum 62003 PreservationLevel
 {
     Extensible = true;
     Caption = 'Preservation Level';

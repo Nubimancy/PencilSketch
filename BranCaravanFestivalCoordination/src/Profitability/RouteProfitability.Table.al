@@ -1,32 +1,32 @@
-namespace Nubimancy.CaravanFestival.Profitability;
+﻿namespace Nubimancy.CaravanFestival.Profitability;
 
-table 52020 "Route Profitability"
+table 52020 RouteProfitability
 {
     Caption = 'Route Profitability';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for this profitability record.';
             AutoIncrement = true;
             DataClassification = CustomerContent;
         }
-        field(10; "Route Code"; Code[20])
+        field(10; RouteCode; Code[20])
         {
             Caption = 'Route Code';
             ToolTip = 'Specifies the route this profitability analysis applies to.';
             DataClassification = CustomerContent;
         }
-        field(20; "Period Start Date"; Date)
+        field(20; PeriodStartDate; Date)
         {
             Caption = 'Period Start Date';
             ToolTip = 'Specifies the start date of the analysis period.';
             DataClassification = CustomerContent;
         }
-        field(21; "Period End Date"; Date)
+        field(21; PeriodEndDate; Date)
         {
             Caption = 'Period End Date';
             ToolTip = 'Specifies the end date of the analysis period.';
@@ -39,7 +39,7 @@ table 52020 "Route Profitability"
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 5;
         }
-        field(31; "Total Cost"; Decimal)
+        field(31; TotalCost; Decimal)
         {
             Caption = 'Total Cost';
             ToolTip = 'Specifies the total cost for this route during the period.';
@@ -53,21 +53,21 @@ table 52020 "Route Profitability"
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 5;
         }
-        field(33; "Profitability Pct"; Decimal)
+        field(33; ProfitabilityPct; Decimal)
         {
             Caption = 'Profitability %';
             ToolTip = 'Specifies the profitability percentage (Profit / Revenue * 100).';
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
-        field(40; "Base Cost"; Decimal)
+        field(40; BaseCost; Decimal)
         {
             Caption = 'Base Cost';
             ToolTip = 'Specifies the base shipping cost before multipliers.';
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 5;
         }
-        field(41; "Difficulty Multiplier"; Decimal)
+        field(41; DifficultyMultiplier; Decimal)
         {
             Caption = 'Difficulty Multiplier';
             ToolTip = 'Specifies the route difficulty multiplier applied to base cost.';
@@ -75,47 +75,47 @@ table 52020 "Route Profitability"
             DecimalPlaces = 2 : 4;
             InitValue = 1;
         }
-        field(42; "Portal Fee"; Decimal)
+        field(42; PortalFee; Decimal)
         {
             Caption = 'Portal Fee';
             ToolTip = 'Specifies portal transportation fees if applicable.';
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 5;
         }
-        field(43; "Preservation Cost"; Decimal)
+        field(43; PreservationCost; Decimal)
         {
             Caption = 'Preservation Cost';
             ToolTip = 'Specifies the cost of preserving goods during transit.';
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 5;
         }
-        field(44; "Hazard Premium"; Decimal)
+        field(44; HazardPremium; Decimal)
         {
             Caption = 'Hazard Premium';
             ToolTip = 'Specifies the captain hazard premium for dangerous routes.';
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 5;
         }
-        field(45; "Customs Fees"; Decimal)
+        field(45; CustomsFees; Decimal)
         {
             Caption = 'Customs Fees';
             ToolTip = 'Specifies customs fees for border crossings on this route.';
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 5;
         }
-        field(50; "Calculation Date"; Date)
+        field(50; CalculationDate; Date)
         {
             Caption = 'Calculation Date';
             ToolTip = 'Specifies when this profitability was last calculated.';
             DataClassification = CustomerContent;
         }
-        field(60; "Is Portal Route"; Boolean)
+        field(60; IsPortalRoute; Boolean)
         {
             Caption = 'Is Portal Route';
             ToolTip = 'Specifies whether this route uses portal transportation.';
             DataClassification = CustomerContent;
         }
-        field(70; "Trend Direction"; Option)
+        field(70; TrendDirection; Option)
         {
             Caption = 'Trend Direction';
             ToolTip = 'Specifies the profitability trend direction over the rolling window.';
@@ -123,7 +123,7 @@ table 52020 "Route Profitability"
             OptionMembers = " ",Improving,Stable,Declining;
             OptionCaption = ' ,Improving,Stable,Declining';
         }
-        field(71; "Previous Period Pct"; Decimal)
+        field(71; PreviousPeriodPct; Decimal)
         {
             Caption = 'Previous Period %';
             ToolTip = 'Specifies the profitability percentage from the previous period.';

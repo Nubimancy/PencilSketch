@@ -1,6 +1,6 @@
-namespace Nubimancy.Exhibition.Facility;
+﻿namespace Nubimancy.Exhibition.Facility;
 
-page 82020 "Facility List"
+page 82020 FacilityList
 {
     Caption = 'Facility List';
     PageType = List;

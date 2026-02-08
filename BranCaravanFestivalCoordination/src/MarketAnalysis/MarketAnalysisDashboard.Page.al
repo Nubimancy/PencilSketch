@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.MarketAnalysis;
 
-page 52000 "Market Analysis Dashboard"
+page 52000 MarketAnalysisDashboard
 {
     ApplicationArea = All;
     Caption = 'Market Analysis Dashboard';

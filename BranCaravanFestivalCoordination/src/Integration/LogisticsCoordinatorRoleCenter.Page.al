@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.Integration;
 
-page 52041 "Logistics Coordinator Role Center"
+page 52041 LogisticsCoordinatorRoleCenter
 {
     ApplicationArea = All;
     Caption = 'Logistics Coordinator';

@@ -1,6 +1,6 @@
-namespace Nubimancy.AleQuality.Quality;
+﻿namespace Nubimancy.AleQuality.Quality;
 
-page 62046 "Quality Checkpoint List"
+page 62046 QualityCheckpointList
 {
     ApplicationArea = All;
     Caption = 'Quality Checkpoint List';

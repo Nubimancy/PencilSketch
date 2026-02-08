@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.Integration;
 
-profile "Bran Logistics Coordinator"
+profile BranLogisticsCoordinator
 {
     Caption = 'Bran Logistics Coordinator';
     Description = 'Profile for logistics coordinators managing route profitability and cultural compliance.';

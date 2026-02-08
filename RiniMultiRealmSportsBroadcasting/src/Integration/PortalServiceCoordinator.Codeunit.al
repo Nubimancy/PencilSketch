@@ -1,8 +1,8 @@
-namespace Nubimancy.SportsBroadcasting.Integration;
+﻿namespace Nubimancy.SportsBroadcasting.Integration;
 
 using Nubimancy.SportsBroadcasting.Portal;
 
-codeunit 55042 "Portal Service Coordinator"
+codeunit 55042 PortalServiceCoordinator
 {
     /// <summary>
     /// Coordinates with Delyra's Portal Travel Services for Peak championship logistics.

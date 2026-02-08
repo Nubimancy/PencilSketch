@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Sustainability;
+﻿namespace Nubimancy.PatronAuction.Sustainability;
 
-page 57010 "Sustainability Quota Management"
+page 57010 SustainabilityQuotaManagement
 {
     Caption = 'Sustainability Quota Management';
     PageType = List;

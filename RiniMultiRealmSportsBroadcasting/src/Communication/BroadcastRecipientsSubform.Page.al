@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Communication;
+﻿namespace Nubimancy.SportsBroadcasting.Communication;
 
-page 55001 "Broadcast Recipients Subform"
+page 55001 BroadcastRecipientsSubform
 {
     Caption = 'Recipients';
     PageType = ListPart;

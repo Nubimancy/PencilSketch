@@ -1,8 +1,8 @@
-namespace Nubimancy.CommunityEvent.Transport;
+﻿namespace Nubimancy.CommunityEvent.Transport;
 
 using Nubimancy.CommunityEvent.Transport;
 
-page 64001 "Multi-Modal Route Planner"
+page 64001 Multi-ModalRoutePlanner
 {
     Caption = 'Multi-Modal Route Planner';
     PageType = Document;

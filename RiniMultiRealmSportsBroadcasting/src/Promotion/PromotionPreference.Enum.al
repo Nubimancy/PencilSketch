@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Promotion;
+﻿namespace Nubimancy.SportsBroadcasting.Promotion;
 
-enum 55015 "Promotion Preference"
+enum 55015 PromotionPreference
 {
     Extensible = true;
     Caption = 'Promotion Preference';

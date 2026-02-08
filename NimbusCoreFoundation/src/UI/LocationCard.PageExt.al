@@ -2,7 +2,7 @@ namespace Nubimancy.CoreFoundation.UI;
 
 using Nubimancy.CoreFoundation.Geographic;
 
-pageextension 80002 "Location Card Ext" extends "Location Card"
+pageextension 80002 LocationCardExt extends "Location Card"
 {
     layout
     {

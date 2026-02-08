@@ -1,8 +1,8 @@
-namespace Nubimancy.CommunityEvent.Event;
+﻿namespace Nubimancy.CommunityEvent.Event;
 
 using Nubimancy.CommunityEvent.Event;
 
-page 64021 "Event Supply List"
+page 64021 EventSupplyList
 {
     Caption = 'Event Supply Contracts';
     PageType = List;

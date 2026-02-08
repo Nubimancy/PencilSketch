@@ -1,6 +1,6 @@
 namespace Nubimancy.Tournament.Arena;
 
-enum 53000 "Arena Type"
+enum 53000 ArenaType
 {
     Extensible = true;
     Caption = 'Arena Type';

@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Lunar;
 
-codeunit 80042 "Ingredient Availability Mgt"
+codeunit 80042 IngredientAvailabilityMgt
 {
     /// Updates availability status for all lunar-dependent ingredients based on current moon phases.
     procedure UpdateAvailabilityStatus()

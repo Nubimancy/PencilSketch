@@ -8,7 +8,7 @@ using Nubimancy.Supply.Setup;
 /// Scores route segments by geographic challenge including elevation, climate, and magical barriers.
 /// Integrates with Nimbus Core Lunar Cycle for dual dark moon route danger adjustments.
 /// </summary>
-codeunit 50000 "Geographic Difficulty Engine"
+codeunit 50000 GeographicDifficultyEngine
 {
     /// <summary>
     /// Calculates the total difficulty score for a set of geographic challenges.

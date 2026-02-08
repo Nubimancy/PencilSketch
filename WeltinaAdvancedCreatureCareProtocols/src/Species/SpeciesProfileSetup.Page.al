@@ -1,6 +1,6 @@
-namespace Nubimancy.CreatureCare.Species;
+﻿namespace Nubimancy.CreatureCare.Species;
 
-page 56000 "Species Profile Setup"
+page 56000 SpeciesProfileSetup
 {
     ApplicationArea = All;
     Caption = 'Species Profile Setup';

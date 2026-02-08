@@ -1,8 +1,8 @@
-namespace Nubimancy.MultiPlanar.Quality;
+﻿namespace Nubimancy.MultiPlanar.Quality;
 
 using Nubimancy.MultiPlanar.Foundation;
 
-codeunit 59003 "Dimensional Quality Validator"
+codeunit 59003 DimensionalQualityValidator
 {
     /// <summary>
     /// Executes cross-reality quality checks including dimension function tests,

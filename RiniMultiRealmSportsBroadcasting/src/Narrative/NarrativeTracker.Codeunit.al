@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Narrative;
+﻿namespace Nubimancy.SportsBroadcasting.Narrative;
 
-codeunit 55030 "Narrative Tracker"
+codeunit 55030 NarrativeTracker
 {
     /// <summary>
     /// Detects and surfaces emerging rivalries from match data.

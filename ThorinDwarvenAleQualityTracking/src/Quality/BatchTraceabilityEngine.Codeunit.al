@@ -1,9 +1,9 @@
-namespace Nubimancy.AleQuality.Quality;
+﻿namespace Nubimancy.AleQuality.Quality;
 
 /// Traces batch quality issues back through the distribution chain.
 /// Follows Item Ledger Entry chain from tavern delivery back to brewery seal,
 /// identifying quality degradation points across multi-leg routes.
-codeunit 62062 "Batch Traceability Engine"
+codeunit 62062 BatchTraceabilityEngine
 {
     /// Returns all quality records for a given batch, ordered by checkpoint sequence.
     procedure GetBatchQualityChain(BatchNo: Code[20]; var TempBatchQualityRecord: Record "Batch Quality Record" temporary)

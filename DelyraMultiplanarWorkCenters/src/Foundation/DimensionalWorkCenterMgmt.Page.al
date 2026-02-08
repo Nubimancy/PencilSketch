@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiPlanar.Foundation;
+﻿namespace Nubimancy.MultiPlanar.Foundation;
 
-page 59000 "Dimensional Work Center Mgmt."
+page 59000 DimensionalWorkCenterMgmt.
 {
     Caption = 'Dimensional Work Center Management';
     PageType = List;

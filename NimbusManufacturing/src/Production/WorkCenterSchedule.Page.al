@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Production;
+﻿namespace Nubimancy.Manufacturing.Production;
 
-page 83020 "Work Center Schedule"
+page 83020 WorkCenterSchedule
 {
     PageType = Card;
     ApplicationArea = All;

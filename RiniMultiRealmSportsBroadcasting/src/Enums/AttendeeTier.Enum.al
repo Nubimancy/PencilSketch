@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Enums;
+﻿namespace Nubimancy.SportsBroadcasting.Enums;
 
-enum 55055 "Attendee Tier"
+enum 55055 AttendeeTier
 {
     Extensible = true;
     Caption = 'Attendee Tier';

@@ -1,8 +1,8 @@
-namespace Nubimancy.Exhibition.Project;
+﻿namespace Nubimancy.Exhibition.Project;
 
 using Microsoft.Projects.Project.Job;
 
-pageextension 82031 "Service Project Card" extends "Job Card"
+pageextension 82031 ServiceProjectCard extends "Job Card"
 {
     layout
     {

@@ -1,6 +1,6 @@
-namespace Nubimancy.FighterProgression.HealthInjury;
+﻿namespace Nubimancy.FighterProgression.HealthInjury;
 
-page 54003 "Injury Medical Management"
+page 54003 InjuryMedicalManagement
 {
     ApplicationArea = All;
     Caption = 'Injury & Medical Management';

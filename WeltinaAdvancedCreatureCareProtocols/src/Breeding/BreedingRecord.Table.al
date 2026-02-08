@@ -1,81 +1,81 @@
-namespace Nubimancy.CreatureCare.Breeding;
+﻿namespace Nubimancy.CreatureCare.Breeding;
 
 using Microsoft.Projects.Resources;
 using Nubimancy.CreatureCare.Species;
 
-table 56007 "Breeding Record"
+table 56007 BreedingRecord
 {
     Caption = 'Breeding Record';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for this breeding record.';
             AutoIncrement = true;
         }
-        field(2; "Species Code"; Code[20])
+        field(2; SpeciesCode; Code[20])
         {
             Caption = 'Species Code';
             ToolTip = 'Specifies the species involved in this breeding event.';
             TableRelation = "Species Profile"."Species Code";
         }
-        field(10; "Parent A Resource No."; Code[20])
+        field(10; ParentAResourceNo.; Code[20])
         {
             Caption = 'Parent A Resource No.';
             ToolTip = 'Specifies the first parent creature resource number.';
             TableRelation = Resource."No.";
         }
-        field(11; "Parent B Resource No."; Code[20])
+        field(11; ParentBResourceNo.; Code[20])
         {
             Caption = 'Parent B Resource No.';
             ToolTip = 'Specifies the second parent creature resource number.';
             TableRelation = Resource."No.";
         }
-        field(20; "Mating Date"; Date)
+        field(20; MatingDate; Date)
         {
             Caption = 'Mating Date';
             ToolTip = 'Specifies the date of the mating event.';
         }
-        field(21; "Expected Hatch Date"; Date)
+        field(21; ExpectedHatchDate; Date)
         {
             Caption = 'Expected Hatch Date';
             ToolTip = 'Specifies the expected hatch or birth date based on species gestation period.';
         }
-        field(22; "Actual Hatch Date"; Date)
+        field(22; ActualHatchDate; Date)
         {
             Caption = 'Actual Hatch Date';
             ToolTip = 'Specifies the actual hatch or birth date.';
         }
-        field(30; "Genetic Diversity Score"; Decimal)
+        field(30; GeneticDiversityScore; Decimal)
         {
             Caption = 'Genetic Diversity Score';
             ToolTip = 'Specifies the calculated genetic diversity score for this pairing.';
         }
-        field(31; "Breeding Status"; Text[50])
+        field(31; BreedingStatus; Text[50])
         {
             Caption = 'Breeding Status';
             ToolTip = 'Specifies the current status (planned, mated, gestating, hatched, failed).';
         }
-        field(32; "Offspring Count"; Integer)
+        field(32; OffspringCount; Integer)
         {
             Caption = 'Offspring Count';
             ToolTip = 'Specifies the number of offspring produced.';
         }
-        field(33; "Offspring Resource No."; Code[20])
+        field(33; OffspringResourceNo.; Code[20])
         {
             Caption = 'Offspring Resource No.';
             ToolTip = 'Specifies the resource number of the offspring (if single).';
             TableRelation = Resource."No.";
         }
-        field(40; "Medical Clearance A"; Boolean)
+        field(40; MedicalClearanceA; Boolean)
         {
             Caption = 'Medical Clearance A';
             ToolTip = 'Specifies whether Parent A has medical clearance for breeding.';
         }
-        field(41; "Medical Clearance B"; Boolean)
+        field(41; MedicalClearanceB; Boolean)
         {
             Caption = 'Medical Clearance B';
             ToolTip = 'Specifies whether Parent B has medical clearance for breeding.';

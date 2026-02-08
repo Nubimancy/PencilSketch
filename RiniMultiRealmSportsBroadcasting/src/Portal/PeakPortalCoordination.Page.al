@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Portal;
+﻿namespace Nubimancy.SportsBroadcasting.Portal;
 
-page 55020 "Peak Portal Coordination"
+page 55020 PeakPortalCoordination
 {
     Caption = 'Peak Portal Coordination';
     PageType = Document;

@@ -1,8 +1,8 @@
-namespace Nubimancy.Tournament.Structure;
+﻿namespace Nubimancy.Tournament.Structure;
 
 using Nubimancy.Tournament.Arena;
 
-page 53010 "Tournament Planning Workspace"
+page 53010 TournamentPlanningWorkspace
 {
     Caption = 'Tournament Planning Workspace';
     PageType = List;

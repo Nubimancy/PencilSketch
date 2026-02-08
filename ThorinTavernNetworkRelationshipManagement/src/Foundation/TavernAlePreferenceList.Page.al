@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.Foundation;
+﻿namespace Nubimancy.TavernNetwork.Foundation;
 
-page 63003 "Tavern Ale Preference List"
+page 63003 TavernAlePreferenceList
 {
     Caption = 'Tavern Ale Preferences';
     PageType = List;

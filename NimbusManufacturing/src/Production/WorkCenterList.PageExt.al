@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Production;
+﻿namespace Nubimancy.Manufacturing.Production;
 
-pageextension 83020 "Nubimancy Work Center List" extends "Work Center List"
+pageextension 83020 NubimancyWorkCenterList extends "Work Center List"
 {
     layout
     {

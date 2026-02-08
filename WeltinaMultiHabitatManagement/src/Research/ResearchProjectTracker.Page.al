@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Research;
+﻿namespace Nubimancy.MultiHabitat.Research;
 
-page 58009 "Research Project Tracker"
+page 58009 ResearchProjectTracker
 {
     ApplicationArea = All;
     Caption = 'Research Project Tracker';

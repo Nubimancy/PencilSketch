@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Communication;
+﻿namespace Nubimancy.SportsBroadcasting.Communication;
 
-page 55000 "Broadcast Management Console"
+page 55000 BroadcastManagementConsole
 {
     Caption = 'Broadcast Management Console';
     PageType = Document;

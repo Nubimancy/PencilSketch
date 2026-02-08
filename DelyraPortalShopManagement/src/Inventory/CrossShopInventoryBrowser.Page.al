@@ -1,8 +1,8 @@
-namespace Nubimancy.PortalShop.Inventory;
+﻿namespace Nubimancy.PortalShop.Inventory;
 
 using Microsoft.Inventory.Item;
 
-page 61003 "Cross-Shop Inventory Browser"
+page 61003 Cross-ShopInventoryBrowser
 {
     Caption = 'Cross-Shop Inventory Browser';
     PageType = List;

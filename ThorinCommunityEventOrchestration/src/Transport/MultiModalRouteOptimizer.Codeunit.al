@@ -1,8 +1,8 @@
-namespace Nubimancy.CommunityEvent.Transport;
+﻿namespace Nubimancy.CommunityEvent.Transport;
 
 using Nubimancy.CommunityEvent.Transport;
 
-codeunit 64000 "Multi-Modal Route Optimizer"
+codeunit 64000 Multi-ModalRouteOptimizer
 {
     /// <summary>
     /// Optimizes a multi-modal route based on cost, speed, preservation requirements, and destination access.

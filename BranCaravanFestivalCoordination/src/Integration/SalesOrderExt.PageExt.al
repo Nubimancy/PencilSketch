@@ -4,7 +4,7 @@ using Microsoft.Sales.Document;
 using Nubimancy.CaravanFestival.MarketAnalysis;
 using Nubimancy.CaravanFestival.Compliance;
 
-pageextension 52040 "Sales Order Festival Ext" extends "Sales Order"
+pageextension 52040 SalesOrderFestivalExt extends "Sales Order"
 {
     layout
     {

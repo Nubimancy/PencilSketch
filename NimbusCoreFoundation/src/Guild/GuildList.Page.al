@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Guild;
 
-page 80010 "Guild List"
+page 80010 GuildList
 {
     ApplicationArea = All;
     Caption = 'Guilds';

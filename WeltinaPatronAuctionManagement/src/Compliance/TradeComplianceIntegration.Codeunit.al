@@ -1,9 +1,9 @@
-namespace Nubimancy.PatronAuction.Compliance;
+﻿namespace Nubimancy.PatronAuction.Compliance;
 
 using Nubimancy.PatronAuction.Auction;
 using Nubimancy.PatronAuction.Sustainability;
 
-codeunit 57040 "Trade Compliance Integration"
+codeunit 57040 TradeComplianceIntegration
 {
     /// <summary>
     /// Integrates with Nimbus Core Trade Compliance Engine for ethical restriction enforcement.

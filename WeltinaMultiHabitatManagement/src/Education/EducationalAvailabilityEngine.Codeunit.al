@@ -1,8 +1,8 @@
-namespace Nubimancy.MultiHabitat.Education;
+﻿namespace Nubimancy.MultiHabitat.Education;
 
 using Nubimancy.MultiHabitat.Habitat;
 
-codeunit 58001 "Educ. Availability Engine"
+codeunit 58001 Educ.AvailabilityEngine
 {
     /// Determines whether a creature is available for educational interaction.
     /// Checks health status, behavioral state, and breeding status.

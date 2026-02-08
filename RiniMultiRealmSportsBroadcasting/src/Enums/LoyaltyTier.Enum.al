@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Enums;
+﻿namespace Nubimancy.SportsBroadcasting.Enums;
 
-enum 55053 "Loyalty Tier"
+enum 55053 LoyaltyTier
 {
     Extensible = true;
     Caption = 'Loyalty Tier';

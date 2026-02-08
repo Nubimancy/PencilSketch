@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.AleCuration;
+﻿namespace Nubimancy.TavernNetwork.AleCuration;
 
-enum 63005 "Recommendation Status"
+enum 63005 RecommendationStatus
 {
     Extensible = true;
     Caption = 'Recommendation Status';

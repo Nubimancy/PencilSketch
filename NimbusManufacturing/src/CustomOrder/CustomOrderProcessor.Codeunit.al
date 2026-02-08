@@ -1,8 +1,8 @@
-namespace Nubimancy.Manufacturing.CustomOrder;
+﻿namespace Nubimancy.Manufacturing.CustomOrder;
 
 using Nubimancy.Manufacturing.Production;
 
-codeunit 83040 "Custom Order Processor"
+codeunit 83040 CustomOrderProcessor
 {
     TableNo = "Custom Order";
 

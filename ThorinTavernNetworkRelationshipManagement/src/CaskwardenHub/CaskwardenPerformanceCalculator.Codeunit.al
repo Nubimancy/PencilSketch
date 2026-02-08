@@ -1,8 +1,8 @@
-namespace Nubimancy.TavernNetwork.CaskwardenHub;
+﻿namespace Nubimancy.TavernNetwork.CaskwardenHub;
 
 using Nubimancy.TavernNetwork.TavernProfile;
 
-codeunit 63002 "Caskwarden Perf. Calculator"
+codeunit 63002 CaskwardenPerf.Calculator
 {
     /// Calculates performance scores for all Caskwardens for the given period.
     procedure CalculateAllCaskwardens(PeriodStartDate: Date; PeriodEndDate: Date)

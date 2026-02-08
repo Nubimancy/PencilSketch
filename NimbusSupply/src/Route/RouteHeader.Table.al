@@ -1,4 +1,4 @@
-namespace Nubimancy.Supply.Route;
+﻿namespace Nubimancy.Supply.Route;
 
 using Nubimancy.Supply.Setup;
 using Nubimancy.Supply.Logistics;
@@ -28,35 +28,35 @@ table 81010 RouteHeader
             ToolTip = 'Specifies a description of the route.';
             DataClassification = CustomerContent;
         }
-        field(10; "Origin Location Code"; Code[10])
+        field(10; OriginLocationCode; Code[10])
         {
             Caption = 'Origin Location Code';
             ToolTip = 'Specifies the origin location for the route.';
             DataClassification = CustomerContent;
             TableRelation = Location.Code;
         }
-        field(11; "Destination Location Code"; Code[10])
+        field(11; DestinationLocationCode; Code[10])
         {
             Caption = 'Destination Location Code';
             ToolTip = 'Specifies the destination location for the route.';
             DataClassification = CustomerContent;
             TableRelation = Location.Code;
         }
-        field(12; "Origin City Code"; Code[20])
+        field(12; OriginCityCode; Code[20])
         {
             Caption = 'Origin City Code';
             ToolTip = 'Specifies the origin city for the route.';
             DataClassification = CustomerContent;
             TableRelation = City.Code;
         }
-        field(13; "Destination City Code"; Code[20])
+        field(13; DestinationCityCode; Code[20])
         {
             Caption = 'Destination City Code';
             ToolTip = 'Specifies the destination city for the route.';
             DataClassification = CustomerContent;
             TableRelation = City.Code;
         }
-        field(20; "Distance (km)"; Decimal)
+        field(20; Distance(km); Decimal)
         {
             Caption = 'Distance (km)';
             ToolTip = 'Specifies the total distance of the route in kilometers.';
@@ -64,7 +64,7 @@ table 81010 RouteHeader
             DecimalPlaces = 2 : 2;
             MinValue = 0;
         }
-        field(21; "Estimated Transit Time (Hours)"; Decimal)
+        field(21; EstimatedTransitTime(Hours); Decimal)
         {
             Caption = 'Estimated Transit Time (Hours)';
             ToolTip = 'Specifies the estimated transit time in hours.';
@@ -72,19 +72,19 @@ table 81010 RouteHeader
             DecimalPlaces = 2 : 2;
             MinValue = 0;
         }
-        field(30; "Difficulty Level"; Enum RouteDifficultyLevel)
+        field(30; DifficultyLevel; Enum RouteDifficultyLevel)
         {
             Caption = 'Difficulty Level';
             ToolTip = 'Specifies the difficulty level of the route, affecting cost and transit time.';
             DataClassification = CustomerContent;
         }
-        field(31; "Transport Mode"; Enum TransportMode)
+        field(31; TransportMode; Enum TransportMode)
         {
             Caption = 'Transport Mode';
             ToolTip = 'Specifies the primary transport mode for the route.';
             DataClassification = CustomerContent;
         }
-        field(40; "Seasonal Availability"; Boolean)
+        field(40; SeasonalAvailability; Boolean)
         {
             Caption = 'Seasonal Availability';
             ToolTip = 'Specifies whether the route is only available seasonally.';
@@ -97,7 +97,7 @@ table 81010 RouteHeader
             DataClassification = CustomerContent;
             InitValue = true;
         }
-        field(50; "No. of Segments"; Integer)
+        field(50; No.ofSegments; Integer)
         {
             Caption = 'No. of Segments';
             ToolTip = 'Specifies the number of segments in the route.';

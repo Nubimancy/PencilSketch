@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.TavernProfile;
+﻿namespace Nubimancy.TavernNetwork.TavernProfile;
 
-enum 63004 "Feedback Type"
+enum 63004 FeedbackType
 {
     Extensible = true;
     Caption = 'Feedback Type';

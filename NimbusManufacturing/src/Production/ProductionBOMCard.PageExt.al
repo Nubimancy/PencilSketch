@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Production;
+﻿namespace Nubimancy.Manufacturing.Production;
 
-pageextension 83011 "Production BOM Card" extends "Production BOM"
+pageextension 83011 ProductionBOMCard extends "Production BOM"
 {
     layout
     {

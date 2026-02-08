@@ -1,8 +1,8 @@
-namespace Nubimancy.EnchantRefresh.Degradation;
+﻿namespace Nubimancy.EnchantRefresh.Degradation;
 
 using Nubimancy.EnchantRefresh.CoreModel;
 
-page 60020 "Enchantment Degradation Monitor"
+page 60020 EnchantmentDegradationMonitor
 {
     ApplicationArea = All;
     Caption = 'Enchantment Degradation Monitor';

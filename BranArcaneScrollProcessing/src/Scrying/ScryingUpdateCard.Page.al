@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Scrying;
 
-page 51003 "Scrying Update Card"
+page 51003 ScryingUpdateCard
 {
     Caption = 'Scrying Update Card';
     PageType = Card;

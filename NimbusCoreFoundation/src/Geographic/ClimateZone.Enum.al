@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Geographic;
 
-enum 80000 "Climate Zone"
+enum 80000 ClimateZone
 {
     Extensible = true;
     Caption = 'Climate Zone';

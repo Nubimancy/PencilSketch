@@ -1,6 +1,6 @@
 namespace Nubimancy.Tournament.Arena;
 
-enum 53003 "Environmental Severity"
+enum 53003 EnvironmentalSeverity
 {
     Extensible = true;
     Caption = 'Environmental Severity';

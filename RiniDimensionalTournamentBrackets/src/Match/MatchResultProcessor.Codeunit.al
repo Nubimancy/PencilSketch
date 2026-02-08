@@ -1,10 +1,10 @@
-namespace Nubimancy.Tournament.Match;
+﻿namespace Nubimancy.Tournament.Match;
 
 using Nubimancy.Tournament.Arena;
 using Nubimancy.Tournament.Qualification;
 using Nubimancy.Exhibition.Event;
 
-codeunit 53020 "Match Result Processor"
+codeunit 53020 MatchResultProcessor
 {
     Caption = 'Match Result Processor';
 

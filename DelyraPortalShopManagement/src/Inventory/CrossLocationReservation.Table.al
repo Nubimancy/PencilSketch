@@ -1,15 +1,15 @@
-namespace Nubimancy.PortalShop.Inventory;
+﻿namespace Nubimancy.PortalShop.Inventory;
 
 using Nubimancy.PortalShop.Gateway;
 
-table 61002 "Cross-Location Reservation"
+table 61002 Cross-LocationReservation
 {
     Caption = 'Cross-Location Reservation';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for this reservation.';
@@ -17,7 +17,7 @@ table 61002 "Cross-Location Reservation"
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Item No."; Code[20])
+        field(2; ItemNo.; Code[20])
         {
             Caption = 'Item No.';
             ToolTip = 'Specifies the item being reserved.';
@@ -25,14 +25,14 @@ table 61002 "Cross-Location Reservation"
             DataClassification = CustomerContent;
             TableRelation = Item;
         }
-        field(3; "Variant Code"; Code[10])
+        field(3; VariantCode; Code[10])
         {
             Caption = 'Variant Code';
             ToolTip = 'Specifies the variant of the item being reserved.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(4; "Source Location Code"; Code[10])
+        field(4; SourceLocationCode; Code[10])
         {
             Caption = 'Source Location Code';
             ToolTip = 'Specifies the location where the item is physically held.';
@@ -40,7 +40,7 @@ table 61002 "Cross-Location Reservation"
             DataClassification = CustomerContent;
             TableRelation = Location;
         }
-        field(5; "Destination Location Code"; Code[10])
+        field(5; DestinationLocationCode; Code[10])
         {
             Caption = 'Destination Location Code';
             ToolTip = 'Specifies the location where the item will be picked up.';
@@ -48,7 +48,7 @@ table 61002 "Cross-Location Reservation"
             DataClassification = CustomerContent;
             TableRelation = Location;
         }
-        field(6; "Customer No."; Code[20])
+        field(6; CustomerNo.; Code[20])
         {
             Caption = 'Customer No.';
             ToolTip = 'Specifies the customer for whom this reservation is made.';
@@ -64,14 +64,14 @@ table 61002 "Cross-Location Reservation"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(8; "Reservation Date"; Date)
+        field(8; ReservationDate; Date)
         {
             Caption = 'Reservation Date';
             ToolTip = 'Specifies the date the reservation was created.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(9; "Expiry Date"; Date)
+        field(9; ExpiryDate; Date)
         {
             Caption = 'Expiry Date';
             ToolTip = 'Specifies the date the reservation expires if not fulfilled.';
@@ -85,7 +85,7 @@ table 61002 "Cross-Location Reservation"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(11; "Transfer Order No."; Code[20])
+        field(11; TransferOrderNo.; Code[20])
         {
             Caption = 'Transfer Order No.';
             ToolTip = 'Specifies the portal transfer order associated with this reservation.';

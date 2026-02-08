@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Auction;
+﻿namespace Nubimancy.PatronAuction.Auction;
 
-enum 57002 "Bid Status"
+enum 57002 BidStatus
 {
     Extensible = true;
 

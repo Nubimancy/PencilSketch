@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.UI;
 
-pageextension 80003 "Countries/Regions Ext" extends "Countries/Regions"
+pageextension 80003 CountriesRegionsExt extends "Countries/Regions"
 {
     layout
     {

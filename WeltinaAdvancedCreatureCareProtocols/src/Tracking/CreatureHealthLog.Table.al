@@ -1,89 +1,89 @@
-namespace Nubimancy.CreatureCare.Tracking;
+﻿namespace Nubimancy.CreatureCare.Tracking;
 
 using Microsoft.Projects.Resources;
 using Nubimancy.CreatureCare.Species;
 
-table 56003 "Creature Health Log"
+table 56003 CreatureHealthLog
 {
     Caption = 'Creature Health Log';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for this health log record.';
             AutoIncrement = true;
         }
-        field(2; "Resource No."; Code[20])
+        field(2; ResourceNo.; Code[20])
         {
             Caption = 'Resource No.';
             ToolTip = 'Specifies the resource number of the creature.';
             TableRelation = Resource."No.";
         }
-        field(3; "Species Code"; Code[20])
+        field(3; SpeciesCode; Code[20])
         {
             Caption = 'Species Code';
             ToolTip = 'Specifies the species of the creature.';
             TableRelation = "Species Profile"."Species Code";
         }
-        field(10; "Observation Date"; Date)
+        field(10; ObservationDate; Date)
         {
             Caption = 'Observation Date';
             ToolTip = 'Specifies the date of the health observation.';
         }
-        field(11; "Observation Time"; Time)
+        field(11; ObservationTime; Time)
         {
             Caption = 'Observation Time';
             ToolTip = 'Specifies the time of the health observation.';
         }
-        field(12; "Health Status"; Enum "Health Status")
+        field(12; HealthStatus; Enum "Health Status")
         {
             Caption = 'Health Status';
             ToolTip = 'Specifies the health status observed.';
         }
-        field(20; "Observation Notes"; Text[250])
+        field(20; ObservationNotes; Text[250])
         {
             Caption = 'Observation Notes';
             ToolTip = 'Specifies detailed notes about the health observation.';
         }
-        field(21; "Temperature (C)"; Decimal)
+        field(21; Temperature(C); Decimal)
         {
             Caption = 'Temperature (C)';
             ToolTip = 'Specifies the measured body temperature in Celsius.';
         }
-        field(22; "Weight (kg)"; Decimal)
+        field(22; Weight(kg); Decimal)
         {
             Caption = 'Weight (kg)';
             ToolTip = 'Specifies the measured weight in kilograms.';
         }
-        field(23; "Heart Rate"; Integer)
+        field(23; HeartRate; Integer)
         {
             Caption = 'Heart Rate';
             ToolTip = 'Specifies the measured heart rate.';
         }
-        field(30; "Condition Observed"; Text[100])
+        field(30; ConditionObserved; Text[100])
         {
             Caption = 'Condition Observed';
             ToolTip = 'Specifies any specific condition observed during this check.';
         }
-        field(31; "Is Chronic"; Boolean)
+        field(31; IsChronic; Boolean)
         {
             Caption = 'Is Chronic';
             ToolTip = 'Specifies whether the observed condition is chronic.';
         }
-        field(32; "Injury Reported"; Boolean)
+        field(32; InjuryReported; Boolean)
         {
             Caption = 'Injury Reported';
             ToolTip = 'Specifies whether an injury was reported.';
         }
-        field(40; "Lunar Phase"; Text[50])
+        field(40; LunarPhase; Text[50])
         {
             Caption = 'Lunar Phase';
             ToolTip = 'Specifies the lunar phase at the time of observation.';
         }
-        field(41; "Moon Name"; Text[50])
+        field(41; MoonName; Text[50])
         {
             Caption = 'Moon Name';
             ToolTip = 'Specifies the relevant moon name during observation.';

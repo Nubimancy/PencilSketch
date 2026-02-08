@@ -1,8 +1,8 @@
-namespace Nubimancy.Manufacturing.Quality;
+﻿namespace Nubimancy.Manufacturing.Quality;
 
 using Nubimancy.Manufacturing.Enums;
 
-table 83031 "Quality Measurement"
+table 83031 QualityMeasurement
 {
     Caption = 'Quality Measurement';
     DataClassification = CustomerContent;
@@ -11,45 +11,45 @@ table 83031 "Quality Measurement"
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for the quality measurement.';
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Production Order No."; Code[20])
+        field(2; ProductionOrderNo.; Code[20])
         {
             Caption = 'Production Order No.';
             ToolTip = 'Specifies the production order number being measured.';
             DataClassification = CustomerContent;
         }
-        field(3; "Checkpoint Code"; Code[20])
+        field(3; CheckpointCode; Code[20])
         {
             Caption = 'Checkpoint Code';
             ToolTip = 'Specifies the quality checkpoint being measured.';
             DataClassification = CustomerContent;
             TableRelation = "Quality Checkpoint".Code;
         }
-        field(4; "Measurement Value"; Decimal)
+        field(4; MeasurementValue; Decimal)
         {
             Caption = 'Measurement Value';
             ToolTip = 'Specifies the measured value for this checkpoint.';
             DataClassification = CustomerContent;
         }
-        field(5; "Quality Result"; Enum "Quality Result")
+        field(5; QualityResult; Enum "Quality Result")
         {
             Caption = 'Quality Result';
             ToolTip = 'Specifies the result of the quality measurement.';
             DataClassification = CustomerContent;
         }
-        field(6; "Measured Date"; Date)
+        field(6; MeasuredDate; Date)
         {
             Caption = 'Measured Date';
             ToolTip = 'Specifies the date when the measurement was taken.';
             DataClassification = CustomerContent;
         }
-        field(7; "Measured By"; Code[50])
+        field(7; MeasuredBy; Code[50])
         {
             Caption = 'Measured By';
             ToolTip = 'Specifies who performed the measurement.';

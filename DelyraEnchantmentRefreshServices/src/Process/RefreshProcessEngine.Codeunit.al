@@ -2,7 +2,7 @@ namespace Nubimancy.EnchantRefresh.Process;
 
 using Nubimancy.EnchantRefresh.CoreModel;
 
-codeunit 60010 "Refresh Process Engine"
+codeunit 60010 RefreshProcessEngine
 {
     var
         StepExceededMaxDurationErr: Label 'Step "%1" has exceeded its maximum duration. Please review before proceeding.', Comment = '%1 = Step Name';
@@ -11,10 +11,10 @@ codeunit 60010 "Refresh Process Engine"
         NotificationOrderMsg: Label 'Notification: Order %1 - %2', Comment = '%1 = Order No., %2 = Notification Message';
 
     /// Initializes a refresh order from the specified template.
-    procedure InitializeFromTemplate(var RefreshOrder: Record "Refresh Order"; TemplateCode: Code[20])
+    procedure InitializeFromTemplate(var RefreshOrder: Record RefreshOrder; TemplateCode: Code[20])
     var
-        Template: Record "Refresh Process Template";
-        Step: Record "Refresh Process Step";
+        Template: Record RefreshProcessTemplate;
+        Step: Record RefreshProcessStep;
     begin
         Template.Get(TemplateCode);
         RefreshOrder."Template Code" := TemplateCode;
@@ -38,10 +38,10 @@ codeunit 60010 "Refresh Process Engine"
 
     /// Advances the refresh order to the next step in the process template.
     /// Returns true if the order was advanced, false if already at the last step.
-    procedure AdvanceToNextStep(var RefreshOrder: Record "Refresh Order"): Boolean
+    procedure AdvanceToNextStep(var RefreshOrder: Record RefreshOrder): Boolean
     var
-        CurrentStep: Record "Refresh Process Step";
-        NextStep: Record "Refresh Process Step";
+        CurrentStep: Record RefreshProcessStep;
+        NextStep: Record RefreshProcessStep;
     begin
         if RefreshOrder.Status = RefreshOrder.Status::Completed then
             exit(false);
@@ -94,9 +94,9 @@ codeunit 60010 "Refresh Process Engine"
     end;
 
     /// Validates that the current step has not exceeded its maximum duration.
-    procedure ValidateStepTiming(RefreshOrder: Record "Refresh Order"): Boolean
+    procedure ValidateStepTiming(RefreshOrder: Record RefreshOrder): Boolean
     var
-        Step: Record "Refresh Process Step";
+        Step: Record RefreshProcessStep;
         ErrorInfo: ErrorInfo;
     begin
         if not Step.Get(RefreshOrder."Template Code", RefreshOrder."Current Step No.") then
@@ -120,7 +120,7 @@ codeunit 60010 "Refresh Process Engine"
     end;
 
     /// Completes the refresh order and updates related records.
-    procedure CompleteOrder(var RefreshOrder: Record "Refresh Order")
+    procedure CompleteOrder(var RefreshOrder: Record RefreshOrder)
     begin
         RefreshOrder.Status := RefreshOrder.Status::Completed;
         RefreshOrder."Actual Completion Date" := Today();
@@ -132,9 +132,9 @@ codeunit 60010 "Refresh Process Engine"
     end;
 
     /// Calculates the total price including rush premium if applicable.
-    procedure CalculatePrice(var RefreshOrder: Record "Refresh Order")
+    procedure CalculatePrice(var RefreshOrder: Record RefreshOrder)
     var
-        Template: Record "Refresh Process Template";
+        Template: Record RefreshProcessTemplate;
     begin
         RefreshOrder."Rush Premium Amount" := 0;
         RefreshOrder."Total Price" := RefreshOrder."Standard Price";
@@ -151,10 +151,10 @@ codeunit 60010 "Refresh Process Engine"
     end;
 
     /// Validates whether rush processing is feasible for the given order.
-    procedure ValidateRushFeasibility(RefreshOrder: Record "Refresh Order"): Boolean
+    procedure ValidateRushFeasibility(RefreshOrder: Record RefreshOrder): Boolean
     var
-        Template: Record "Refresh Process Template";
-        Step: Record "Refresh Process Step";
+        Template: Record RefreshProcessTemplate;
+        Step: Record RefreshProcessStep;
     begin
         if not Template.Get(RefreshOrder."Template Code") then
             exit(false);
@@ -200,7 +200,7 @@ codeunit 60010 "Refresh Process Engine"
         end;
     end;
 
-    local procedure UpdateServiceItemAfterRefresh(RefreshOrder: Record "Refresh Order")
+    local procedure UpdateServiceItemAfterRefresh(RefreshOrder: Record RefreshOrder)
     var
         ServiceItem: Record "Service Item";
     begin
@@ -216,7 +216,7 @@ codeunit 60010 "Refresh Process Engine"
         ServiceItem.Modify(true);
     end;
 
-    local procedure UpdateContractAfterRefresh(RefreshOrder: Record "Refresh Order")
+    local procedure UpdateContractAfterRefresh(RefreshOrder: Record RefreshOrder)
     var
         ContractHeader: Record "Service Contract Header";
     begin
@@ -232,7 +232,7 @@ codeunit 60010 "Refresh Process Engine"
         ContractHeader.Modify(true);
     end;
 
-    local procedure SendStepNotification(RefreshOrder: Record "Refresh Order"; Step: Record "Refresh Process Step")
+    local procedure SendStepNotification(RefreshOrder: Record RefreshOrder; Step: Record RefreshProcessStep)
     begin
         // Integration point: Uses Nimbus Core Communication Hub
         // Sends milestone notification to client

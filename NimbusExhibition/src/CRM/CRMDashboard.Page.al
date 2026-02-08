@@ -1,10 +1,10 @@
-namespace Nubimancy.Exhibition.CRM;
+﻿namespace Nubimancy.Exhibition.CRM;
 
 using Nubimancy.Exhibition.Setup;
 using Nubimancy.Exhibition.Event;
 using Microsoft.CRM.Contact;
 
-page 82060 "CRM Dashboard"
+page 82060 CRMDashboard
 {
     ApplicationArea = All;
     Caption = 'CRM Dashboard';

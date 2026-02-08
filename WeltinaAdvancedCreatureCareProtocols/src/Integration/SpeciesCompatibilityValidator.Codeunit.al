@@ -1,9 +1,9 @@
-namespace Nubimancy.CreatureCare.Integration;
+﻿namespace Nubimancy.CreatureCare.Integration;
 
 using Microsoft.Projects.Resources;
 using Nubimancy.CreatureCare.Species;
 
-codeunit 56003 "Species Compat. Validator"
+codeunit 56003 SpeciesCompat.Validator
 {
     /// <summary>
     /// Validates enclosure assignments for species safety. Checks the species compatibility

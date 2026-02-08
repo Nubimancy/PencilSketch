@@ -1,10 +1,10 @@
-namespace Nubimancy.SportsBroadcasting.Integration;
+﻿namespace Nubimancy.SportsBroadcasting.Integration;
 
 using Nubimancy.Exhibition.Events;
 using Nubimancy.SportsBroadcasting.Communication;
 using Nubimancy.SportsBroadcasting.Narrative;
 
-codeunit 55040 "Event Feed Manager"
+codeunit 55040 EventFeedManager
 {
     /// <summary>
     /// Manages real-time event feed integration for broadcasting.

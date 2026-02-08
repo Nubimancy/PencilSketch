@@ -1,6 +1,6 @@
-namespace Nubimancy.PortalShop.Gateway;
+﻿namespace Nubimancy.PortalShop.Gateway;
 
-page 61002 "Gateway Maint. Log Subpage"
+page 61002 GatewayMaint.LogSubpage
 {
     Caption = 'Gateway Maintenance Log';
     PageType = ListPart;

@@ -1,9 +1,9 @@
-namespace Nubimancy.MultiPlanar.Integration;
+﻿namespace Nubimancy.MultiPlanar.Integration;
 
 using Nubimancy.MultiPlanar.Foundation;
 using Nubimancy.MultiPlanar.Scheduling;
 
-page 59007 "Production Demand Planner"
+page 59007 ProductionDemandPlanner
 {
     Caption = 'Production Demand Planner';
     PageType = List;

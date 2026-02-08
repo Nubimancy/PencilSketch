@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Habitat;
+﻿namespace Nubimancy.MultiHabitat.Habitat;
 
-page 58000 "Habitat Management Dashboard"
+page 58000 HabitatManagementDashboard
 {
     ApplicationArea = All;
     Caption = 'Habitat Management Dashboard';

@@ -2,14 +2,14 @@ namespace Nubimancy.EnchantRefresh.Process;
 
 using Nubimancy.EnchantRefresh.CoreModel;
 
-page 60010 "Refresh Order Workspace"
+page 60010 RefreshOrderWorkspace
 {
     ApplicationArea = All;
     Caption = 'Refresh Order Workspace';
     PageType = Card;
     AboutTitle = 'Execute enchantment refresh processes';
     AboutText = 'Workspace for executing enchantment refresh orders. Manage process steps, track degradation levels, calculate pricing, and monitor effectiveness restoration from initial assessment through completion.';
-    SourceTable = "Refresh Order";
+    SourceTable = RefreshOrder;
 
     layout
     {
@@ -19,7 +19,7 @@ page 60010 "Refresh Order Workspace"
             {
                 Caption = 'General';
 
-                field("No."; Rec."No.")
+                field("No."; Rec.No)
                 {
                     ApplicationArea = All;
                 }
@@ -27,23 +27,23 @@ page 60010 "Refresh Order Workspace"
                 {
                     ApplicationArea = All;
                 }
-                field("Customer No."; Rec."Customer No.")
+                field("Customer No."; Rec.CustomerNo)
                 {
                     ApplicationArea = All;
                 }
-                field("Customer Name"; Rec."Customer Name")
+                field("Customer Name"; Rec.CustomerName)
                 {
                     ApplicationArea = All;
                 }
-                field("Service Item No."; Rec."Service Item No.")
+                field("Service Item No."; Rec.ServiceItemNo)
                 {
                     ApplicationArea = All;
                 }
-                field("Item No."; Rec."Item No.")
+                field("Item No."; Rec.ItemNo)
                 {
                     ApplicationArea = All;
                 }
-                field("Service Contract No."; Rec."Service Contract No.")
+                field("Service Contract No."; Rec.ServiceContractNo)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the linked service contract.';
@@ -53,32 +53,32 @@ page 60010 "Refresh Order Workspace"
             {
                 Caption = 'Enchantment Details';
 
-                field("Enchantment Type Code"; Rec."Enchantment Type Code")
+                field("Enchantment Type Code"; Rec.EnchantmentTypeCode)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the enchantment type on the item.';
                 }
-                field("Refresh Method"; Rec."Refresh Method")
+                field("Refresh Method"; Rec.RefreshMethod)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the refresh method selected.';
                 }
-                field("Template Code"; Rec."Template Code")
+                field("Template Code"; Rec.TemplateCode)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the process template being followed.';
                 }
-                field("Degradation Level"; Rec."Degradation Level")
+                field("Degradation Level"; Rec.DegradationLevel)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the degradation level at intake.';
                 }
-                field("Initial Effectiveness Pct"; Rec."Initial Effectiveness Pct")
+                field("Initial Effectiveness Pct"; Rec.InitialEffectivenessPct)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the effectiveness at intake.';
                 }
-                field("Final Effectiveness Pct"; Rec."Final Effectiveness Pct")
+                field("Final Effectiveness Pct"; Rec.FinalEffectivenessPct)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the effectiveness after refresh.';
@@ -93,28 +93,28 @@ page 60010 "Refresh Order Workspace"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the current status.';
                 }
-                field("Current Step No."; Rec."Current Step No.")
+                field("Current Step No."; Rec.CurrentStepNo)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the current step number.';
                 }
-                field("Current Step Name"; Rec."Current Step Name")
+                field("Current Step Name"; Rec.CurrentStepName)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the current step name.';
                     Style = Strong;
                 }
-                field("Step Started DateTime"; Rec."Step Started DateTime")
+                field("Step Started DateTime"; Rec.StepStartedDateTime)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies when the current step started.';
                 }
-                field("Step Due DateTime"; Rec."Step Due DateTime")
+                field("Step Due DateTime"; Rec.StepDueDateTime)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies when the current step is due.';
                 }
-                field("Assigned Resource"; Rec."Assigned Resource")
+                field("Assigned Resource"; Rec.AssignedResource)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the assigned resource.';
@@ -124,22 +124,22 @@ page 60010 "Refresh Order Workspace"
             {
                 Caption = 'Scheduling';
 
-                field("Order Date"; Rec."Order Date")
+                field("Order Date"; Rec.OrderDate)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the order date.';
                 }
-                field("Requested Completion Date"; Rec."Requested Completion Date")
+                field("Requested Completion Date"; Rec.RequestedCompletionDate)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the requested completion date.';
                 }
-                field("Estimated Completion Date"; Rec."Estimated Completion Date")
+                field("Estimated Completion Date"; Rec.EstimatedCompletionDate)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the estimated completion date.';
                 }
-                field("Actual Completion Date"; Rec."Actual Completion Date")
+                field("Actual Completion Date"; Rec.ActualCompletionDate)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the actual completion date.';
@@ -149,22 +149,22 @@ page 60010 "Refresh Order Workspace"
             {
                 Caption = 'Pricing';
 
-                field("Rush Processing"; Rec."Rush Processing")
+                field("Rush Processing"; Rec.RushProcessing)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies whether rush processing is applied.';
                 }
-                field("Standard Price"; Rec."Standard Price")
+                field("Standard Price"; Rec.StandardPrice)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the standard price.';
                 }
-                field("Rush Premium Amount"; Rec."Rush Premium Amount")
+                field("Rush Premium Amount"; Rec.RushPremiumAmount)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the rush premium amount.';
                 }
-                field("Total Price"; Rec."Total Price")
+                field("Total Price"; Rec.TotalPrice)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the total price.';
@@ -197,7 +197,7 @@ page 60010 "Refresh Order Workspace"
 
                 trigger OnAction()
                 var
-                    Engine: Codeunit "Refresh Process Engine";
+                    Engine: Codeunit "RefreshProcessEngine";
                 begin
                     Engine.AdvanceToNextStep(Rec);
                     CurrPage.Update(false);
@@ -214,7 +214,7 @@ page 60010 "Refresh Order Workspace"
 
                 trigger OnAction()
                 var
-                    Engine: Codeunit "Refresh Process Engine";
+                    Engine: Codeunit "RefreshProcessEngine";
                 begin
                     Engine.CalculatePrice(Rec);
                     CurrPage.Update(false);
@@ -231,10 +231,10 @@ page 60010 "Refresh Order Workspace"
 
                 trigger OnAction()
                 var
-                    Engine: Codeunit "Refresh Process Engine";
+                    Engine: Codeunit "RefreshProcessEngine";
                 begin
                     Rec.TestField("Template Code");
-                    Engine.InitializeFromTemplate(Rec, Rec."Template Code");
+                    Engine.InitializeFromTemplate(Rec, Rec.TemplateCode);
                     CurrPage.Update(false);
                 end;
             }

@@ -1,6 +1,6 @@
-namespace Nubimancy.CoreFoundation.Setup;
+﻿namespace Nubimancy.CoreFoundation.Setup;
 
-table 80000 "General Setup"
+table 80000 GeneralSetup
 {
     Caption = 'Nubimancy General Setup';
     DataClassification = CustomerContent;
@@ -9,32 +9,32 @@ table 80000 "General Setup"
 
     fields
     {
-        field(1; "Primary Key"; Code[10])
+        field(1; PrimaryKey; Code[10])
         {
             Caption = 'Primary Key';
             DataClassification = SystemMetadata;
         }
-        field(10; "Default Climate Zone"; Enum "Climate Zone")
+        field(10; DefaultClimateZone; Enum "Climate Zone")
         {
             Caption = 'Default Climate Zone';
             ToolTip = 'Specifies the default climate zone used when no realm or city override exists.';
         }
-        field(20; "Enable Lunar Cycle Alerts"; Boolean)
+        field(20; EnableLunarCycleAlerts; Boolean)
         {
             Caption = 'Enable Lunar Cycle Alerts';
             ToolTip = 'Specifies whether lunar cycle business impact alerts are generated automatically.';
         }
-        field(30; "Enable Trade Compliance"; Boolean)
+        field(30; EnableTradeCompliance; Boolean)
         {
             Caption = 'Enable Trade Compliance';
             ToolTip = 'Specifies whether real-time trade compliance validation is active on sales orders.';
         }
-        field(40; "City Code Mandatory"; Boolean)
+        field(40; CityCodeMandatory; Boolean)
         {
             Caption = 'City Code Mandatory';
             ToolTip = 'Specifies whether a City Code is required on Customer, Vendor, and Location records.';
         }
-        field(50; "Default Guild Type"; Enum "Guild Type")
+        field(50; DefaultGuildType; Enum "Guild Type")
         {
             Caption = 'Default Guild Type';
             ToolTip = 'Specifies the default guild type assigned to new guilds.';

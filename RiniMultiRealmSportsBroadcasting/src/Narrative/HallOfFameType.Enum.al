@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Narrative;
+﻿namespace Nubimancy.SportsBroadcasting.Narrative;
 
-enum 55033 "Hall of Fame Type"
+enum 55033 HallofFameType
 {
     Extensible = true;
     Caption = 'Hall of Fame Type';

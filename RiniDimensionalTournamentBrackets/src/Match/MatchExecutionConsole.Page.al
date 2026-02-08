@@ -1,8 +1,8 @@
-namespace Nubimancy.Tournament.Match;
+﻿namespace Nubimancy.Tournament.Match;
 
 using Nubimancy.Tournament.Arena;
 
-page 53020 "Match Execution Console"
+page 53020 MatchExecutionConsole
 {
     Caption = 'Match Execution Console';
     PageType = Document;

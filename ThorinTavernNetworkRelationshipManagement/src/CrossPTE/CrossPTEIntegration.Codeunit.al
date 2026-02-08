@@ -1,8 +1,8 @@
-namespace Nubimancy.TavernNetwork.CrossPTE;
+﻿namespace Nubimancy.TavernNetwork.CrossPTE;
 
 using Nubimancy.TavernNetwork.TavernProfile;
 
-codeunit 63004 "Cross-PTE Integration"
+codeunit 63004 Cross-PTEIntegration
 {
     /// Creates a quality feedback loop from tavern feedback to the Ale Quality Tracking PTE.
     /// This is a placeholder for cross-PTE event integration.

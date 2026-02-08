@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.AleboundCourier;
+﻿namespace Nubimancy.TavernNetwork.AleboundCourier;
 
-page 63043 "Courier Perf. Subpage"
+page 63043 CourierPerf.Subpage
 {
     ApplicationArea = All;
     Caption = 'Courier Performance History';

@@ -1,8 +1,8 @@
-namespace Nubimancy.PatronAuction.Sustainability;
+﻿namespace Nubimancy.PatronAuction.Sustainability;
 
 using Nubimancy.PatronAuction.Patronage;
 
-codeunit 57010 "Sustainability Quota Enforcer"
+codeunit 57010 SustainabilityQuotaEnforcer
 {
     /// <summary>
     /// Validates whether a proposed harvesting operation is within quota limits.

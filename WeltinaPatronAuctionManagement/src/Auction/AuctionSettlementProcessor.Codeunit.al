@@ -1,8 +1,8 @@
-namespace Nubimancy.PatronAuction.Auction;
+﻿namespace Nubimancy.PatronAuction.Auction;
 
 using Nubimancy.PatronAuction.Provenance;
 
-codeunit 57021 "Auction Settlement Processor"
+codeunit 57021 AuctionSettlementProcessor
 {
     /// <summary>
     /// Handles auction settlement: payment processing, component transfer,

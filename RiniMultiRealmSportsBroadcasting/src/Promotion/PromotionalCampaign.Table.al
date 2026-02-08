@@ -1,21 +1,21 @@
-namespace Nubimancy.SportsBroadcasting.Promotion;
+﻿namespace Nubimancy.SportsBroadcasting.Promotion;
 
 using Nubimancy.Core.Geography;
 
-table 55010 "Promotional Campaign"
+table 55010 PromotionalCampaign
 {
     Caption = 'Promotional Campaign';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Campaign No."; Code[20])
+        field(1; CampaignNo.; Code[20])
         {
             Caption = 'Campaign No.';
             ToolTip = 'Specifies the unique identifier for this promotional campaign.';
             ApplicationArea = All;
         }
-        field(10; "Campaign Name"; Text[100])
+        field(10; CampaignName; Text[100])
         {
             Caption = 'Campaign Name';
             ToolTip = 'Specifies the name of this promotional campaign.';
@@ -27,32 +27,32 @@ table 55010 "Promotional Campaign"
             ToolTip = 'Specifies a description of this promotional campaign.';
             ApplicationArea = All;
         }
-        field(12; "Campaign Type"; Enum "Campaign Type")
+        field(12; CampaignType; Enum "Campaign Type")
         {
             Caption = 'Campaign Type';
             ToolTip = 'Specifies the type of promotional campaign.';
             ApplicationArea = All;
         }
-        field(20; "Target City Code"; Code[20])
+        field(20; TargetCityCode; Code[20])
         {
             Caption = 'Target City Code';
             ToolTip = 'Specifies the city this campaign targets. Blank for multi-city campaigns.';
             ApplicationArea = All;
             TableRelation = City."City Code";
         }
-        field(21; "Multi-City Campaign"; Boolean)
+        field(21; Multi-CityCampaign; Boolean)
         {
             Caption = 'Multi-City Campaign';
             ToolTip = 'Specifies whether this campaign targets multiple cities.';
             ApplicationArea = All;
         }
-        field(30; "Start Date"; Date)
+        field(30; StartDate; Date)
         {
             Caption = 'Start Date';
             ToolTip = 'Specifies the start date for this campaign.';
             ApplicationArea = All;
         }
-        field(31; "End Date"; Date)
+        field(31; EndDate; Date)
         {
             Caption = 'End Date';
             ToolTip = 'Specifies the end date for this campaign.';
@@ -64,56 +64,56 @@ table 55010 "Promotional Campaign"
             ToolTip = 'Specifies the current status of this campaign.';
             ApplicationArea = All;
         }
-        field(40; "Related Event No."; Code[20])
+        field(40; RelatedEventNo.; Code[20])
         {
             Caption = 'Related Event No.';
             ToolTip = 'Specifies the event this campaign promotes.';
             ApplicationArea = All;
         }
-        field(41; "Related Tournament Code"; Code[20])
+        field(41; RelatedTournamentCode; Code[20])
         {
             Caption = 'Related Tournament Code';
             ToolTip = 'Specifies the tournament this campaign promotes.';
             ApplicationArea = All;
         }
-        field(50; "Promotion Content"; Blob)
+        field(50; PromotionContent; Blob)
         {
             Caption = 'Promotion Content';
             ToolTip = 'Specifies the content for this promotional campaign.';
             ApplicationArea = All;
         }
-        field(51; "Cultural Validation Status"; Enum "Cultural Validation Status")
+        field(51; CulturalValidationStatus; Enum "Cultural Validation Status")
         {
             Caption = 'Cultural Validation Status';
             ToolTip = 'Specifies whether this campaign passed cultural validation.';
             ApplicationArea = All;
         }
-        field(52; "Validation Notes"; Text[250])
+        field(52; ValidationNotes; Text[250])
         {
             Caption = 'Validation Notes';
             ToolTip = 'Specifies notes from cultural validation.';
             ApplicationArea = All;
         }
-        field(60; "Include Tavern Network"; Boolean)
+        field(60; IncludeTavernNetwork; Boolean)
         {
             Caption = 'Include Tavern Network';
             ToolTip = 'Specifies whether to distribute via tavern network.';
             ApplicationArea = All;
         }
-        field(61; "Tavern Watch Party"; Boolean)
+        field(61; TavernWatchParty; Boolean)
         {
             Caption = 'Tavern Watch Party';
             ToolTip = 'Specifies whether this campaign includes tavern watch parties.';
             ApplicationArea = All;
         }
-        field(70; "Created Date Time"; DateTime)
+        field(70; CreatedDateTime; DateTime)
         {
             Caption = 'Created Date Time';
             ToolTip = 'Specifies when this campaign was created.';
             ApplicationArea = All;
             Editable = false;
         }
-        field(71; "Created By"; Code[50])
+        field(71; CreatedBy; Code[50])
         {
             Caption = 'Created By';
             ToolTip = 'Specifies the user who created this campaign.';

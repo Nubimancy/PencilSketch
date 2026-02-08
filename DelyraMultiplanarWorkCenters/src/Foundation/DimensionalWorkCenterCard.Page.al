@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiPlanar.Foundation;
+﻿namespace Nubimancy.MultiPlanar.Foundation;
 
-page 59001 "Dimensional Work Center Card"
+page 59001 DimensionalWorkCenterCard
 {
     Caption = 'Dimensional Work Center Card';
     PageType = Card;

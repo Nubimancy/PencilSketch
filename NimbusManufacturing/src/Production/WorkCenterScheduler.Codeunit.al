@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Production;
+﻿namespace Nubimancy.Manufacturing.Production;
 
-codeunit 83020 "Work Center Scheduler"
+codeunit 83020 WorkCenterScheduler
 {
     /// <summary>
     /// Checks if a work center is available for production on a specific date.

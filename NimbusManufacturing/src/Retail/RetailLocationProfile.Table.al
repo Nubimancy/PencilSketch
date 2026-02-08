@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Retail;
+﻿namespace Nubimancy.Manufacturing.Retail;
 
-table 83060 "Retail Location Profile"
+table 83060 RetailLocationProfile
 {
     Caption = 'Retail Location Profile';
     DataClassification = CustomerContent;
@@ -9,7 +9,7 @@ table 83060 "Retail Location Profile"
 
     fields
     {
-        field(1; "Location Code"; Code[10])
+        field(1; LocationCode; Code[10])
         {
             Caption = 'Location Code';
             ToolTip = 'Specifies the location code that this retail profile is associated with.';
@@ -17,13 +17,13 @@ table 83060 "Retail Location Profile"
             TableRelation = Location.Code;
             NotBlank = true;
         }
-        field(2; "Profile Name"; Text[100])
+        field(2; ProfileName; Text[100])
         {
             Caption = 'Profile Name';
             ToolTip = 'Specifies the name of this retail location profile.';
             DataClassification = CustomerContent;
         }
-        field(10; "Demand Pattern"; Option)
+        field(10; DemandPattern; Option)
         {
             Caption = 'Demand Pattern';
             ToolTip = 'Specifies the typical demand pattern for this retail location.';
@@ -31,28 +31,28 @@ table 83060 "Retail Location Profile"
             OptionMembers = Low,Medium,High,Seasonal;
             OptionCaption = 'Low,Medium,High,Seasonal';
         }
-        field(11; "Reorder Point"; Integer)
+        field(11; ReorderPoint; Integer)
         {
             Caption = 'Reorder Point';
             ToolTip = 'Specifies the inventory level at which a reorder should be triggered for this location.';
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(12; "Safety Stock"; Integer)
+        field(12; SafetyStock; Integer)
         {
             Caption = 'Safety Stock';
             ToolTip = 'Specifies the minimum safety stock level to maintain at this location.';
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(20; "Display Capacity"; Integer)
+        field(20; DisplayCapacity; Integer)
         {
             Caption = 'Display Capacity';
             ToolTip = 'Specifies the maximum number of items that can be displayed at this retail location.';
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(21; "Foot Traffic Rating"; Decimal)
+        field(21; FootTrafficRating; Decimal)
         {
             Caption = 'Foot Traffic Rating';
             ToolTip = 'Specifies the average foot traffic rating for this retail location.';
@@ -60,7 +60,7 @@ table 83060 "Retail Location Profile"
             DecimalPlaces = 2 : 5;
             MinValue = 0;
         }
-        field(30; "City Code"; Code[20])
+        field(30; CityCode; Code[20])
         {
             Caption = 'City Code';
             ToolTip = 'Specifies the city code where this retail location is situated.';

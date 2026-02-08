@@ -8,7 +8,7 @@ using Nubimancy.MysticalRoute.Tracking;
 /// Extends the Transfer Order page with Route Planning FastTab.
 /// Shows route segments, difficulty visualization, portal comparison, and lunar warnings.
 /// </summary>
-pageextension 50000 "Transfer Order Ext" extends "Transfer Order"
+pageextension 50000 TransferOrderExt extends "Transfer Order"
 {
     layout
     {

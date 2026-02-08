@@ -1,4 +1,4 @@
-namespace Nubimancy.CommunityEvent.Transport;
+﻿namespace Nubimancy.CommunityEvent.Transport;
 
 using Microsoft.Inventory.Transfer;
 using Nubimancy.CommunityEvent.Transport;
@@ -8,7 +8,7 @@ tableextension 64000 TransferHeaderExt extends "Transfer Header"
 {
     fields
     {
-        field(64000; "Multi-Modal Route No."; Code[20])
+        field(64000; Multi-ModalRouteNo.; Code[20])
         {
             Caption = 'Multi-Modal Route No.';
             ToolTip = 'Specifies the multi-modal route plan for this transfer.';
@@ -16,7 +16,7 @@ tableextension 64000 TransferHeaderExt extends "Transfer Header"
             DataClassification = CustomerContent;
             TableRelation = "Multi-Modal Route Plan"."Route No.";
         }
-        field(64001; "Shared Convoy No."; Code[20])
+        field(64001; SharedConvoyNo.; Code[20])
         {
             Caption = 'Shared Convoy No.';
             ToolTip = 'Specifies the shared convoy schedule for this transfer.';
@@ -24,7 +24,7 @@ tableextension 64000 TransferHeaderExt extends "Transfer Header"
             DataClassification = CustomerContent;
             TableRelation = "Shared Convoy Schedule"."Convoy No.";
         }
-        field(64002; "Preservation Requirement %"; Decimal)
+        field(64002; PreservationRequirement%; Decimal)
         {
             Caption = 'Preservation Requirement %';
             ToolTip = 'Specifies the minimum preservation effectiveness required at destination.';
@@ -34,7 +34,7 @@ tableextension 64000 TransferHeaderExt extends "Transfer Header"
             MinValue = 0;
             MaxValue = 100;
         }
-        field(64003; "Backup Route No."; Code[20])
+        field(64003; BackupRouteNo.; Code[20])
         {
             Caption = 'Backup Route No.';
             ToolTip = 'Specifies the backup route to use if the primary route fails.';

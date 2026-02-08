@@ -5,7 +5,7 @@ using Nubimancy.MysticalRoute.Geographic;
 /// <summary>
 /// Manage portal bookings and reservation status.
 /// </summary>
-page 50003 "Portal Reservation List"
+page 50003 PortalReservationList
 {
     ApplicationArea = All;
     Caption = 'Portal Reservations';

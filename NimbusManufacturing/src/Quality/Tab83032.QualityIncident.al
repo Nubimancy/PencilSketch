@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Quality;
+﻿namespace Nubimancy.Manufacturing.Quality;
 
-table 83032 "Quality Incident"
+table 83032 QualityIncident
 {
     Caption = 'Quality Incident';
     DataClassification = CustomerContent;
@@ -9,27 +9,27 @@ table 83032 "Quality Incident"
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for the quality incident.';
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Production Order No."; Code[20])
+        field(2; ProductionOrderNo.; Code[20])
         {
             Caption = 'Production Order No.';
             ToolTip = 'Specifies the production order number where the incident occurred.';
             DataClassification = CustomerContent;
         }
-        field(3; "Checkpoint Code"; Code[20])
+        field(3; CheckpointCode; Code[20])
         {
             Caption = 'Checkpoint Code';
             ToolTip = 'Specifies the quality checkpoint where the incident was identified.';
             DataClassification = CustomerContent;
             TableRelation = "Quality Checkpoint".Code;
         }
-        field(4; "Incident Date"; Date)
+        field(4; IncidentDate; Date)
         {
             Caption = 'Incident Date';
             ToolTip = 'Specifies the date when the incident occurred.';
@@ -61,7 +61,7 @@ table 83032 "Quality Incident"
             ToolTip = 'Specifies whether the quality incident has been resolved.';
             DataClassification = CustomerContent;
         }
-        field(9; "Resolved Date"; Date)
+        field(9; ResolvedDate; Date)
         {
             Caption = 'Resolved Date';
             ToolTip = 'Specifies the date when the incident was resolved.';

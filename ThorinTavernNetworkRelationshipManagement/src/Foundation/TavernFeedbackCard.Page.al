@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.Foundation;
+﻿namespace Nubimancy.TavernNetwork.Foundation;
 
-page 63005 "Tavern Feedback Card"
+page 63005 TavernFeedbackCard
 {
     Caption = 'Tavern Feedback';
     PageType = Card;

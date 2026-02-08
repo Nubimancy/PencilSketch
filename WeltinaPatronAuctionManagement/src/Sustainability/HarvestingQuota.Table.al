@@ -1,13 +1,13 @@
-namespace Nubimancy.PatronAuction.Sustainability;
+﻿namespace Nubimancy.PatronAuction.Sustainability;
 
-table 57010 "Harvesting Quota"
+table 57010 HarvestingQuota
 {
     Caption = 'Harvesting Quota';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for the quota.';
@@ -15,42 +15,42 @@ table 57010 "Harvesting Quota"
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Species Code"; Code[20])
+        field(2; SpeciesCode; Code[20])
         {
             Caption = 'Species Code';
             ToolTip = 'Specifies the species for which the quota applies.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(3; "Species Name"; Text[100])
+        field(3; SpeciesName; Text[100])
         {
             Caption = 'Species Name';
             ToolTip = 'Specifies the name of the species.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(4; "Component Type"; Text[50])
+        field(4; ComponentType; Text[50])
         {
             Caption = 'Component Type';
             ToolTip = 'Specifies the type of component harvested (e.g., feathers, talons).';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(5; "Period Start Date"; Date)
+        field(5; PeriodStartDate; Date)
         {
             Caption = 'Period Start Date';
             ToolTip = 'Specifies the start date of the quota period.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(6; "Period End Date"; Date)
+        field(6; PeriodEndDate; Date)
         {
             Caption = 'Period End Date';
             ToolTip = 'Specifies the end date of the quota period.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(7; "Quota Limit"; Decimal)
+        field(7; QuotaLimit; Decimal)
         {
             Caption = 'Quota Limit';
             ToolTip = 'Specifies the maximum quantity allowed for harvesting in this period.';
@@ -58,7 +58,7 @@ table 57010 "Harvesting Quota"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(8; "Quantity Harvested"; Decimal)
+        field(8; QuantityHarvested; Decimal)
         {
             Caption = 'Quantity Harvested';
             ToolTip = 'Specifies the total quantity harvested in this period.';
@@ -66,28 +66,28 @@ table 57010 "Harvesting Quota"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(9; "Quota Status"; Enum "Quota Status")
+        field(9; QuotaStatus; Enum "Quota Status")
         {
             Caption = 'Quota Status';
             ToolTip = 'Specifies the current quota usage status.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; "Adjustment Reason"; Text[250])
+        field(10; AdjustmentReason; Text[250])
         {
             Caption = 'Adjustment Reason';
             ToolTip = 'Specifies the reason for any quota adjustment.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(11; "Original Limit"; Decimal)
+        field(11; OriginalLimit; Decimal)
         {
             Caption = 'Original Limit';
             ToolTip = 'Specifies the original quota limit before any adjustments.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(12; "Conservation Priority"; Option)
+        field(12; ConservationPriority; Option)
         {
             Caption = 'Conservation Priority';
             ToolTip = 'Specifies the conservation priority level of this species.';

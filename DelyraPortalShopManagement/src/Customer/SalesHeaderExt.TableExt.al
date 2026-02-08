@@ -1,19 +1,19 @@
-namespace Nubimancy.PortalShop.Customer;
+﻿namespace Nubimancy.PortalShop.Customer;
 
 using Microsoft.Sales.Document;
 
-tableextension 61002 "Sales Header Portal Ext" extends "Sales Header"
+tableextension 61002 SalesHeaderPortalExt extends "Sales Header"
 {
     fields
     {
-        field(61000; "Portal Fulfillment Method"; Text[50])
+        field(61000; PortalFulfillmentMethod; Text[50])
         {
             Caption = 'Portal Fulfillment Method';
             ToolTip = 'Specifies the portal fulfillment method for this order (e.g., Portal Transfer, Workshop Direct, Standard).';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(61001; "Originating Location Code"; Code[10])
+        field(61001; OriginatingLocationCode; Code[10])
         {
             Caption = 'Originating Location Code';
             ToolTip = 'Specifies the shop location where this order was placed.';
@@ -21,7 +21,7 @@ tableextension 61002 "Sales Header Portal Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             TableRelation = Location;
         }
-        field(61002; "Fulfillment Location Code"; Code[10])
+        field(61002; FulfillmentLocationCode; Code[10])
         {
             Caption = 'Fulfillment Location Code';
             ToolTip = 'Specifies the location where this order will be fulfilled or picked up.';

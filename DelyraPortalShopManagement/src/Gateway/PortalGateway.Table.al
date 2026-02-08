@@ -1,6 +1,6 @@
-namespace Nubimancy.PortalShop.Gateway;
+﻿namespace Nubimancy.PortalShop.Gateway;
 
-table 61000 "Portal Gateway"
+table 61000 PortalGateway
 {
     Caption = 'Portal Gateway';
     DataClassification = CustomerContent;
@@ -23,7 +23,7 @@ table 61000 "Portal Gateway"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(3; "Location Code"; Code[10])
+        field(3; LocationCode; Code[10])
         {
             Caption = 'Location Code';
             ToolTip = 'Specifies the location where this portal gateway is installed.';
@@ -38,7 +38,7 @@ table 61000 "Portal Gateway"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(5; "Max Transfers Per Hour"; Integer)
+        field(5; MaxTransfersPerHour; Integer)
         {
             Caption = 'Max Transfers Per Hour';
             ToolTip = 'Specifies the maximum number of transfers this gateway can handle per hour.';
@@ -46,7 +46,7 @@ table 61000 "Portal Gateway"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(6; "Current Hour Transfers"; Integer)
+        field(6; CurrentHourTransfers; Integer)
         {
             Caption = 'Current Hour Transfers';
             ToolTip = 'Specifies the number of transfers scheduled in the current hour.';
@@ -54,28 +54,28 @@ table 61000 "Portal Gateway"
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(7; "Last Maintenance Date"; Date)
+        field(7; LastMaintenanceDate; Date)
         {
             Caption = 'Last Maintenance Date';
             ToolTip = 'Specifies the date of the last maintenance performed on this gateway.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(8; "Next Maintenance Date"; Date)
+        field(8; NextMaintenanceDate; Date)
         {
             Caption = 'Next Maintenance Date';
             ToolTip = 'Specifies the scheduled date for the next maintenance.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(9; "Portal Mage Code"; Code[20])
+        field(9; PortalMageCode; Code[20])
         {
             Caption = 'Portal Mage Code';
             ToolTip = 'Specifies the portal mage assigned to this gateway.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; "Base Transfer Cost"; Decimal)
+        field(10; BaseTransferCost; Decimal)
         {
             Caption = 'Base Transfer Cost';
             ToolTip = 'Specifies the base cost for a single transfer through this gateway.';
@@ -83,7 +83,7 @@ table 61000 "Portal Gateway"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(11; "Emergency Cost Multiplier"; Decimal)
+        field(11; EmergencyCostMultiplier; Decimal)
         {
             Caption = 'Emergency Cost Multiplier';
             ToolTip = 'Specifies the cost multiplier applied for emergency transfers.';
@@ -92,7 +92,7 @@ table 61000 "Portal Gateway"
             InitValue = 2;
             MinValue = 1;
         }
-        field(12; "Connected Gateway Code"; Code[20])
+        field(12; ConnectedGatewayCode; Code[20])
         {
             Caption = 'Connected Gateway Code';
             ToolTip = 'Specifies the default connected gateway for direct transfers.';
@@ -100,14 +100,14 @@ table 61000 "Portal Gateway"
             DataClassification = CustomerContent;
             TableRelation = "Portal Gateway";
         }
-        field(13; "Operational Since"; Date)
+        field(13; OperationalSince; Date)
         {
             Caption = 'Operational Since';
             ToolTip = 'Specifies the date this gateway became operational.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(14; "Total Transfers"; Integer)
+        field(14; TotalTransfers; Integer)
         {
             Caption = 'Total Transfers';
             ToolTip = 'Specifies the total number of transfers processed by this gateway.';

@@ -1,6 +1,6 @@
-namespace Nubimancy.PortalShop.Optimization;
+﻿namespace Nubimancy.PortalShop.Optimization;
 
-page 61008 "Shop Profile Card"
+page 61008 ShopProfileCard
 {
     Caption = 'Shop Profile Card';
     PageType = Card;

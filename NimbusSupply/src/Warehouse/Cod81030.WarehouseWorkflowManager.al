@@ -1,6 +1,6 @@
-namespace Nubimancy.Supply.Warehouse;
+﻿namespace Nubimancy.Supply.Warehouse;
 
-codeunit 81030 "Warehouse Workflow Manager"
+codeunit 81030 WarehouseWorkflowManager
 {
     /// <summary>
     /// Gets the current utilization percentage for a specific warehouse zone.

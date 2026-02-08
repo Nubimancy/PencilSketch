@@ -1,6 +1,6 @@
-namespace Nubimancy.Supply.Warehouse;
+﻿namespace Nubimancy.Supply.Warehouse;
 
-page 81031 "Warehouse Zone Card"
+page 81031 WarehouseZoneCard
 {
     Caption = 'Warehouse Zone Card';
     PageType = Card;

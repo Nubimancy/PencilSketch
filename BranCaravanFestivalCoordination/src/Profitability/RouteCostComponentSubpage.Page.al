@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.Profitability;
 
-page 52021 "Route Cost Component Subpage"
+page 52021 RouteCostComponentSubpage
 {
     ApplicationArea = All;
     Caption = 'Route Cost Components';

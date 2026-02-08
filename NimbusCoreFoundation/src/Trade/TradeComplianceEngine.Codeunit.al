@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Trade;
 
-codeunit 80030 "Trade Compliance Engine"
+codeunit 80030 TradeComplianceEngine
 {
     /// Validates a sales line against trade restrictions for the destination realm.
     /// Returns the validation result and logs the check in the audit trail.

@@ -1,13 +1,13 @@
-namespace Nubimancy.PatronAuction.Provenance;
+﻿namespace Nubimancy.PatronAuction.Provenance;
 
-table 57023 "Component Provenance"
+table 57023 ComponentProvenance
 {
     Caption = 'Component Provenance';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for the provenance record.';
@@ -15,84 +15,84 @@ table 57023 "Component Provenance"
             DataClassification = CustomerContent;
             AutoIncrement = true;
         }
-        field(2; "Lot No."; Code[20])
+        field(2; LotNo.; Code[20])
         {
             Caption = 'Lot No.';
             ToolTip = 'Specifies the auction lot associated with this provenance record.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(3; "Harvesting Log Entry No."; Integer)
+        field(3; HarvestingLogEntryNo.; Integer)
         {
             Caption = 'Harvesting Log Entry No.';
             ToolTip = 'Specifies the related harvesting log entry.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(4; "Species Code"; Code[20])
+        field(4; SpeciesCode; Code[20])
         {
             Caption = 'Species Code';
             ToolTip = 'Specifies the species of the component.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(5; "Creature Code"; Code[20])
+        field(5; CreatureCode; Code[20])
         {
             Caption = 'Creature Code';
             ToolTip = 'Specifies the individual creature source.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(6; "Component Type"; Text[50])
+        field(6; ComponentType; Text[50])
         {
             Caption = 'Component Type';
             ToolTip = 'Specifies the type of component.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(7; "Collection Date"; Date)
+        field(7; CollectionDate; Date)
         {
             Caption = 'Collection Date';
             ToolTip = 'Specifies the date the component was collected.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(8; "Collection Method"; Text[100])
+        field(8; CollectionMethod; Text[100])
         {
             Caption = 'Collection Method';
             ToolTip = 'Specifies the method used for collection.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(9; "Origin Region"; Text[100])
+        field(9; OriginRegion; Text[100])
         {
             Caption = 'Origin Region';
             ToolTip = 'Specifies the origin region of the component.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; "Conservation Status"; Text[50])
+        field(10; ConservationStatus; Text[50])
         {
             Caption = 'Conservation Status';
             ToolTip = 'Specifies the conservation status of the source species.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(11; "Sustainability Certified"; Boolean)
+        field(11; SustainabilityCertified; Boolean)
         {
             Caption = 'Sustainability Certified';
             ToolTip = 'Specifies whether this component is sustainability certified.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(12; "Provenance Status"; Enum "Provenance Status")
+        field(12; ProvenanceStatus; Enum "Provenance Status")
         {
             Caption = 'Provenance Status';
             ToolTip = 'Specifies the current provenance documentation status.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(13; "Buyer No."; Code[20])
+        field(13; BuyerNo.; Code[20])
         {
             Caption = 'Buyer No.';
             ToolTip = 'Specifies the customer number of the buyer after transfer.';
@@ -100,14 +100,14 @@ table 57023 "Component Provenance"
             DataClassification = CustomerContent;
             TableRelation = Customer."No.";
         }
-        field(14; "Transfer Date"; Date)
+        field(14; TransferDate; Date)
         {
             Caption = 'Transfer Date';
             ToolTip = 'Specifies the date of ownership transfer.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(15; "Transfer Price"; Decimal)
+        field(15; TransferPrice; Decimal)
         {
             Caption = 'Transfer Price';
             ToolTip = 'Specifies the price at transfer.';
@@ -121,14 +121,14 @@ table 57023 "Component Provenance"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(17; "Source Percentage"; Decimal)
+        field(17; SourcePercentage; Decimal)
         {
             Caption = 'Source Percentage';
             ToolTip = 'Specifies the percentage contribution from this source creature.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(18; "Authentication Reference"; Text[100])
+        field(18; AuthenticationReference; Text[100])
         {
             Caption = 'Authentication Reference';
             ToolTip = 'Specifies the authentication reference from Delyra Art of Facts.';

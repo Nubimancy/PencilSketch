@@ -3,7 +3,7 @@ namespace Nubimancy.CaravanFestival.Integration;
 using Nubimancy.CoreFoundation.Geographic;
 using Nubimancy.CaravanFestival.MarketAnalysis;
 
-pageextension 52041 "City Card Festival Ext" extends "City Card"
+pageextension 52041 CityCardFestivalExt extends "City Card"
 {
     layout
     {

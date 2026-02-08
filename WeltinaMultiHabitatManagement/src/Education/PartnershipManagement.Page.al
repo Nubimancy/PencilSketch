@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Education;
+﻿namespace Nubimancy.MultiHabitat.Education;
 
-page 58006 "Partnership Management"
+page 58006 PartnershipManagement
 {
     ApplicationArea = All;
     Caption = 'Partnership Management';

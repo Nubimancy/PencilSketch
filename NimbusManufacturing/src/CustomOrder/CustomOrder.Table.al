@@ -1,8 +1,8 @@
-namespace Nubimancy.Manufacturing.CustomOrder;
+﻿namespace Nubimancy.Manufacturing.CustomOrder;
 
 using Nubimancy.Manufacturing.Production;
 
-table 83040 "Custom Order"
+table 83040 CustomOrder
 {
     Caption = 'Custom Order';
     DataClassification = CustomerContent;
@@ -23,7 +23,7 @@ table 83040 "Custom Order"
             ToolTip = 'Specifies a description of the custom order.';
             DataClassification = CustomerContent;
         }
-        field(10; "Customer No."; Code[20])
+        field(10; CustomerNo.; Code[20])
         {
             Caption = 'Customer No.';
             ToolTip = 'Specifies the customer number for this custom order.';
@@ -35,7 +35,7 @@ table 83040 "Custom Order"
                 CalcFields("Customer Name");
             end;
         }
-        field(11; "Customer Name"; Text[100])
+        field(11; CustomerName; Text[100])
         {
             Caption = 'Customer Name';
             ToolTip = 'Specifies the name of the customer.';
@@ -43,25 +43,25 @@ table 83040 "Custom Order"
             FieldClass = FlowField;
             CalcFormula = lookup(Customer.Name where("No." = field("Customer No.")));
         }
-        field(20; "Order Status"; Enum "Custom Order Status")
+        field(20; OrderStatus; Enum "Custom Order Status")
         {
             Caption = 'Order Status';
             ToolTip = 'Specifies the current status of the custom order.';
             DataClassification = CustomerContent;
         }
-        field(30; "Order Date"; Date)
+        field(30; OrderDate; Date)
         {
             Caption = 'Order Date';
             ToolTip = 'Specifies the date when the order was placed.';
             DataClassification = CustomerContent;
         }
-        field(31; "Requested Delivery Date"; Date)
+        field(31; RequestedDeliveryDate; Date)
         {
             Caption = 'Requested Delivery Date';
             ToolTip = 'Specifies the delivery date requested by the customer.';
             DataClassification = CustomerContent;
         }
-        field(40; "Estimated Cost"; Decimal)
+        field(40; EstimatedCost; Decimal)
         {
             Caption = 'Estimated Cost';
             ToolTip = 'Specifies the estimated cost to produce this custom order.';
@@ -69,7 +69,7 @@ table 83040 "Custom Order"
             DecimalPlaces = 2 : 5;
             MinValue = 0;
         }
-        field(41; "Quoted Price"; Decimal)
+        field(41; QuotedPrice; Decimal)
         {
             Caption = 'Quoted Price';
             ToolTip = 'Specifies the price quoted to the customer for this order.';
@@ -77,7 +77,7 @@ table 83040 "Custom Order"
             DecimalPlaces = 2 : 5;
             MinValue = 0;
         }
-        field(50; "Deposit Amount"; Decimal)
+        field(50; DepositAmount; Decimal)
         {
             Caption = 'Deposit Amount';
             ToolTip = 'Specifies the deposit amount required for this order.';
@@ -85,20 +85,20 @@ table 83040 "Custom Order"
             DecimalPlaces = 2 : 5;
             MinValue = 0;
         }
-        field(51; "Deposit Received"; Boolean)
+        field(51; DepositReceived; Boolean)
         {
             Caption = 'Deposit Received';
             ToolTip = 'Specifies whether the deposit has been received from the customer.';
             DataClassification = CustomerContent;
         }
-        field(60; "Production Order No."; Code[20])
+        field(60; ProductionOrderNo.; Code[20])
         {
             Caption = 'Production Order No.';
             ToolTip = 'Specifies the production order number linked to this custom order.';
             DataClassification = CustomerContent;
             TableRelation = "Production Order"."No." where(Status = const(Released));
         }
-        field(70; "Approval Status"; Option)
+        field(70; ApprovalStatus; Option)
         {
             Caption = 'Approval Status';
             ToolTip = 'Specifies the approval status of the custom order.';

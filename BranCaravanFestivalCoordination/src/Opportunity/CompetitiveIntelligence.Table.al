@@ -1,41 +1,41 @@
-namespace Nubimancy.CaravanFestival.Opportunity;
+﻿namespace Nubimancy.CaravanFestival.Opportunity;
 
 using Nubimancy.CaravanFestival.MarketAnalysis;
 
-table 52031 "Competitive Intelligence"
+table 52031 CompetitiveIntelligence
 {
     Caption = 'Competitive Intelligence';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number.';
             AutoIncrement = true;
             DataClassification = CustomerContent;
         }
-        field(10; "City Code"; Code[20])
+        field(10; CityCode; Code[20])
         {
             Caption = 'City Code';
             ToolTip = 'Specifies the city for this competitive intelligence.';
             DataClassification = CustomerContent;
         }
-        field(11; "Item Category Code"; Code[20])
+        field(11; ItemCategoryCode; Code[20])
         {
             Caption = 'Item Category Code';
             ToolTip = 'Specifies the item category.';
             DataClassification = CustomerContent;
             TableRelation = "Item Category".Code;
         }
-        field(20; "Competitor Name"; Text[100])
+        field(20; CompetitorName; Text[100])
         {
             Caption = 'Competitor Name';
             ToolTip = 'Specifies the name of the competitor.';
             DataClassification = CustomerContent;
         }
-        field(30; "Estimated Market Share Pct"; Decimal)
+        field(30; EstimatedMarketSharePct; Decimal)
         {
             Caption = 'Estimated Market Share %';
             ToolTip = 'Specifies the estimated market share of this competitor.';
@@ -44,7 +44,7 @@ table 52031 "Competitive Intelligence"
             MinValue = 0;
             MaxValue = 100;
         }
-        field(31; "Our Market Share Pct"; Decimal)
+        field(31; OurMarketSharePct; Decimal)
         {
             Caption = 'Our Market Share %';
             ToolTip = 'Specifies our estimated market share in this city for this category.';
@@ -53,7 +53,7 @@ table 52031 "Competitive Intelligence"
             MinValue = 0;
             MaxValue = 100;
         }
-        field(40; "Competitor Price Level"; Option)
+        field(40; CompetitorPriceLevel; Option)
         {
             Caption = 'Competitor Price Level';
             ToolTip = 'Specifies the competitor pricing level relative to market average.';
@@ -73,7 +73,7 @@ table 52031 "Competitive Intelligence"
             ToolTip = 'Specifies the competitor known weaknesses.';
             DataClassification = CustomerContent;
         }
-        field(60; "Last Updated"; Date)
+        field(60; LastUpdated; Date)
         {
             Caption = 'Last Updated';
             ToolTip = 'Specifies when this intelligence was last updated.';

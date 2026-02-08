@@ -1,8 +1,8 @@
-namespace Nubimancy.CreatureCare.Veterinary;
+﻿namespace Nubimancy.CreatureCare.Veterinary;
 
 using Nubimancy.CreatureCare.Species;
 
-page 56005 "Veterinary Workspace"
+page 56005 VeterinaryWorkspace
 {
     ApplicationArea = All;
     Caption = 'Veterinary Workspace';

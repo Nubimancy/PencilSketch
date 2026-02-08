@@ -3,7 +3,7 @@ namespace Nubimancy.MysticalRoute.Portal;
 /// <summary>
 /// Card page to view and edit portal service details.
 /// </summary>
-page 50007 "Portal Service Card"
+page 50007 PortalServiceCard
 {
     ApplicationArea = All;
     Caption = 'Portal Service Card';

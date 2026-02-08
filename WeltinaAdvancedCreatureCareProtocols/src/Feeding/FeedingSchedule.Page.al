@@ -1,8 +1,8 @@
-namespace Nubimancy.CreatureCare.Feeding;
+﻿namespace Nubimancy.CreatureCare.Feeding;
 
 using Nubimancy.CreatureCare.Species;
 
-page 56008 "Feeding Schedule"
+page 56008 FeedingSchedule
 {
     ApplicationArea = All;
     Caption = 'Feeding Schedule';

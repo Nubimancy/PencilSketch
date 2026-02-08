@@ -1,6 +1,6 @@
-namespace Nubimancy.Supply.Integration;
+﻿namespace Nubimancy.Supply.Integration;
 
-pageextension 81061 "Sales Order Subform Supply Ext" extends "Sales Order Subform"
+pageextension 81061 SalesOrderSubformSupplyExt extends "Sales Order Subform"
 {
     layout
     {

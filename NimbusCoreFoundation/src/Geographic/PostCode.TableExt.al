@@ -1,10 +1,10 @@
-namespace Nubimancy.CoreFoundation.Geographic;
+﻿namespace Nubimancy.CoreFoundation.Geographic;
 
-tableextension 80001 "Post Code Ext" extends "Post Code"
+tableextension 80001 PostCodeExt extends "Post Code"
 {
     fields
     {
-        field(80000; "City Code"; Code[20])
+        field(80000; CityCode; Code[20])
         {
             Caption = 'City Code';
             DataClassification = CustomerContent;

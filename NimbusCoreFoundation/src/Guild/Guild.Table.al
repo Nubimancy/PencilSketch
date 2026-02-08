@@ -1,4 +1,4 @@
-namespace Nubimancy.CoreFoundation.Guild;
+﻿namespace Nubimancy.CoreFoundation.Guild;
 
 using Nubimancy.CoreFoundation.Geographic;
 
@@ -21,24 +21,24 @@ table 80010 Guild
             Caption = 'Name';
             ToolTip = 'Specifies the name of the guild.';
         }
-        field(3; "Guild Type"; Enum "Guild Type")
+        field(3; GuildType; Enum "Guild Type")
         {
             Caption = 'Guild Type';
             ToolTip = 'Specifies the type of guild (Professional, Craft, Service, Military).';
         }
-        field(10; "City Code"; Code[20])
+        field(10; CityCode; Code[20])
         {
             Caption = 'City Code';
             TableRelation = City.Code;
             ToolTip = 'Specifies the city where this guild is headquartered.';
         }
-        field(11; "Country/Region Code"; Code[10])
+        field(11; Country/RegionCode; Code[10])
         {
             Caption = 'Country/Region Code';
             TableRelation = "Country/Region".Code;
             ToolTip = 'Specifies the realm this guild operates in.';
         }
-        field(20; "Established Date"; Date)
+        field(20; EstablishedDate; Date)
         {
             Caption = 'Established Date';
             ToolTip = 'Specifies when this guild was officially established.';
@@ -48,7 +48,7 @@ table 80010 Guild
             Caption = 'Description';
             ToolTip = 'Specifies a description of the guild and its purpose.';
         }
-        field(40; "Active Members"; Integer)
+        field(40; ActiveMembers; Integer)
         {
             Caption = 'Active Members';
             Editable = false;

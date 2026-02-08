@@ -2,7 +2,7 @@ namespace Nubimancy.CoreFoundation.UI;
 
 using Nubimancy.CoreFoundation.Setup;
 
-codeunit 80060 "Installation Management"
+codeunit 80060 InstallationManagement
 {
     Subtype = Install;
 

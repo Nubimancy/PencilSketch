@@ -1,12 +1,12 @@
-namespace Nubimancy.PortalShop.Customer;
+﻿namespace Nubimancy.PortalShop.Customer;
 
 using Microsoft.Sales.Customer;
 
-tableextension 61001 "Customer Portal Ext" extends Customer
+tableextension 61001 CustomerPortalExt extends Customer
 {
     fields
     {
-        field(61000; "Preferred Location Code"; Code[10])
+        field(61000; PreferredLocationCode; Code[10])
         {
             Caption = 'Preferred Location Code';
             ToolTip = 'Specifies the customer preferred shop location for pickups and orders.';
@@ -14,7 +14,7 @@ tableextension 61001 "Customer Portal Ext" extends Customer
             DataClassification = CustomerContent;
             TableRelation = Location;
         }
-        field(61001; "Cross-Location Purchases"; Integer)
+        field(61001; Cross-LocationPurchases; Integer)
         {
             Caption = 'Cross-Location Purchases';
             ToolTip = 'Specifies the number of cross-location purchases made by this customer.';
@@ -22,7 +22,7 @@ tableextension 61001 "Customer Portal Ext" extends Customer
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(61002; "Last Portal Pickup Date"; Date)
+        field(61002; LastPortalPickupDate; Date)
         {
             Caption = 'Last Portal Pickup Date';
             ToolTip = 'Specifies the date of the last portal pickup by this customer.';

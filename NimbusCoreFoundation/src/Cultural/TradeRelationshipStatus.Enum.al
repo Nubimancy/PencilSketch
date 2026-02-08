@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Cultural;
 
-enum 80004 "Trade Relationship Status"
+enum 80004 TradeRelationshipStatus
 {
     Extensible = true;
     Caption = 'Trade Relationship Status';

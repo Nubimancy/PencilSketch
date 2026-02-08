@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Communication;
+﻿namespace Nubimancy.SportsBroadcasting.Communication;
 
-enum 55004 "Broadcast Recipient Type"
+enum 55004 BroadcastRecipientType
 {
     Extensible = true;
     Caption = 'Broadcast Recipient Type';

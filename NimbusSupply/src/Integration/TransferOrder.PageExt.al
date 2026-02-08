@@ -1,9 +1,9 @@
-namespace Nubimancy.Supply.Integration;
+﻿namespace Nubimancy.Supply.Integration;
 
 using Nubimancy.Supply.Route;
 using Nubimancy.Supply.Setup;
 
-pageextension 81062 "Transfer Order Supply Ext" extends "Transfer Order"
+pageextension 81062 TransferOrderSupplyExt extends "Transfer Order"
 {
     layout
     {

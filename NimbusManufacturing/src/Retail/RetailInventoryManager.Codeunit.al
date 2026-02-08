@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Retail;
+﻿namespace Nubimancy.Manufacturing.Retail;
 
-codeunit 83060 "Retail Inventory Manager"
+codeunit 83060 RetailInventoryManager
 {
     /// <summary>
     /// Analyzes demand for a given location by comparing current stock levels against reorder points.

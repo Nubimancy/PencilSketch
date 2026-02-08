@@ -1,74 +1,74 @@
-namespace Nubimancy.MultiHabitat.Habitat;
+﻿namespace Nubimancy.MultiHabitat.Habitat;
 
-table 58001 "Habitat Condition Log"
+table 58001 HabitatConditionLog
 {
     Caption = 'Habitat Condition Log';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             AutoIncrement = true;
             ToolTip = 'Specifies the unique entry number for this condition log record.';
         }
-        field(2; "Habitat Code"; Code[20])
+        field(2; HabitatCode; Code[20])
         {
             Caption = 'Habitat Code';
             TableRelation = "Habitat Profile".Code;
             ToolTip = 'Specifies the habitat being monitored.';
         }
-        field(10; "Log Date"; Date)
+        field(10; LogDate; Date)
         {
             Caption = 'Log Date';
             ToolTip = 'Specifies the date of the environmental reading.';
         }
-        field(11; "Log Time"; Time)
+        field(11; LogTime; Time)
         {
             Caption = 'Log Time';
             ToolTip = 'Specifies the time of the environmental reading.';
         }
-        field(20; "Actual Temperature (C)"; Decimal)
+        field(20; ActualTemperature(C); Decimal)
         {
             Caption = 'Actual Temperature (C)';
             DecimalPlaces = 1;
             ToolTip = 'Specifies the measured temperature in Celsius.';
         }
-        field(21; "Actual Humidity (%)"; Decimal)
+        field(21; ActualHumidity(%); Decimal)
         {
             Caption = 'Actual Humidity (%)';
             DecimalPlaces = 1;
             ToolTip = 'Specifies the measured humidity percentage.';
         }
-        field(22; "Actual Lighting"; Text[50])
+        field(22; ActualLighting; Text[50])
         {
             Caption = 'Actual Lighting';
             ToolTip = 'Specifies the measured lighting conditions.';
         }
-        field(30; "Temperature Deviation"; Boolean)
+        field(30; TemperatureDeviation; Boolean)
         {
             Caption = 'Temperature Deviation';
             Editable = false;
             ToolTip = 'Specifies whether the temperature is outside the required range.';
         }
-        field(31; "Humidity Deviation"; Boolean)
+        field(31; HumidityDeviation; Boolean)
         {
             Caption = 'Humidity Deviation';
             Editable = false;
             ToolTip = 'Specifies whether the humidity is outside the required range.';
         }
-        field(40; "Alert Created"; Boolean)
+        field(40; AlertCreated; Boolean)
         {
             Caption = 'Alert Created';
             ToolTip = 'Specifies whether an environmental deviation alert was generated.';
         }
-        field(41; "Alert Description"; Text[250])
+        field(41; AlertDescription; Text[250])
         {
             Caption = 'Alert Description';
             ToolTip = 'Specifies details of the environmental deviation alert.';
         }
-        field(50; "Recorded By"; Code[50])
+        field(50; RecordedBy; Code[50])
         {
             Caption = 'Recorded By';
             ToolTip = 'Specifies the user who recorded this condition log entry.';

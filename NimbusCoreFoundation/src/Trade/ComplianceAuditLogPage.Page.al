@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Trade;
 
-page 80033 "Compliance Audit Log Page"
+page 80033 ComplianceAuditLogPage
 {
     ApplicationArea = All;
     Caption = 'Compliance Audit Log';

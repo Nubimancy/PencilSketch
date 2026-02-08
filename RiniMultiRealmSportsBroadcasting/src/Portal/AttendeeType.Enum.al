@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Portal;
+﻿namespace Nubimancy.SportsBroadcasting.Portal;
 
-enum 55022 "Attendee Type"
+enum 55022 AttendeeType
 {
     Extensible = true;
     Caption = 'Attendee Type';

@@ -1,6 +1,6 @@
-namespace Nubimancy.CoreFoundation.Trade;
+﻿namespace Nubimancy.CoreFoundation.Trade;
 
-table 80033 "Hero Ethical Restriction"
+table 80033 HeroEthicalRestriction
 {
     Caption = 'Hero Ethical Restriction';
     DataClassification = CustomerContent;
@@ -9,24 +9,24 @@ table 80033 "Hero Ethical Restriction"
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             AutoIncrement = true;
         }
-        field(10; "Hero Code"; Code[20])
+        field(10; HeroCode; Code[20])
         {
             Caption = 'Hero Code';
             NotBlank = true;
             ToolTip = 'Specifies the hero whose ethical standards impose this restriction.';
         }
-        field(20; "Item Category Code"; Code[20])
+        field(20; ItemCategoryCode; Code[20])
         {
             Caption = 'Item Category Code';
             TableRelation = "Item Category".Code;
             ToolTip = 'Specifies the item category subject to this ethical restriction.';
         }
-        field(30; "Restriction Type"; Enum "Restriction Type")
+        field(30; RestrictionType; Enum "Restriction Type")
         {
             Caption = 'Restriction Type';
             ToolTip = 'Specifies the type of ethical restriction.';

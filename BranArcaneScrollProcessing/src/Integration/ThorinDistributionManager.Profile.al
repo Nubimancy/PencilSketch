@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.Integration;
 
-profile "Thorin Distribution Manager"
+profile ThorinDistributionManager
 {
     Caption = 'Thorin Distribution Manager';
     Description = 'Profile for Thorin emphasizing ale preservation, barrel climate tracking, and warehouse climate control.';

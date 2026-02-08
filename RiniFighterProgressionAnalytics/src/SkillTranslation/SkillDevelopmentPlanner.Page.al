@@ -1,6 +1,6 @@
-namespace Nubimancy.FighterProgression.SkillTranslation;
+﻿namespace Nubimancy.FighterProgression.SkillTranslation;
 
-page 54002 "Skill Development Planner"
+page 54002 SkillDevelopmentPlanner
 {
     ApplicationArea = All;
     Caption = 'Skill Development Planner';

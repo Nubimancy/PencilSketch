@@ -1,38 +1,38 @@
-namespace Nubimancy.AleQuality.Preservation;
+﻿namespace Nubimancy.AleQuality.Preservation;
 
 using Nubimancy.AleQuality.BarrelTracking;
 
-table 62012 "Preservation Measurement"
+table 62012 PreservationMeasurement
 {
     Caption = 'Preservation Measurement';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             ToolTip = 'Specifies the unique entry number for this measurement.';
             AutoIncrement = true;
         }
-        field(2; "Barrel No."; Code[20])
+        field(2; BarrelNo.; Code[20])
         {
             Caption = 'Barrel No.';
             DataClassification = CustomerContent;
             TableRelation = "Barrel Asset"."No.";
             ToolTip = 'Specifies the barrel that was measured.';
         }
-        field(10; "Measurement Date"; Date)
+        field(10; MeasurementDate; Date)
         {
             Caption = 'Measurement Date';
             ToolTip = 'Specifies the date the measurement was taken.';
         }
-        field(11; "Measurement Time"; Time)
+        field(11; MeasurementTime; Time)
         {
             Caption = 'Measurement Time';
             ToolTip = 'Specifies the time the measurement was taken.';
         }
-        field(20; "Effectiveness %"; Decimal)
+        field(20; Effectiveness%; Decimal)
         {
             Caption = 'Effectiveness %';
             ToolTip = 'Specifies the measured preservation effectiveness percentage.';
@@ -40,30 +40,30 @@ table 62012 "Preservation Measurement"
             MaxValue = 100;
             DecimalPlaces = 1;
         }
-        field(21; "Preservation Level"; Enum "Preservation Level")
+        field(21; PreservationLevel; Enum "Preservation Level")
         {
             Caption = 'Preservation Level';
             ToolTip = 'Specifies the preservation level category for this measurement.';
         }
-        field(30; "Location Code"; Code[10])
+        field(30; LocationCode; Code[10])
         {
             Caption = 'Location Code';
             DataClassification = CustomerContent;
             TableRelation = Location.Code;
             ToolTip = 'Specifies the location where the measurement was taken.';
         }
-        field(31; "Climate Zone"; Text[30])
+        field(31; ClimateZone; Text[30])
         {
             Caption = 'Climate Zone';
             ToolTip = 'Specifies the climate zone at the measurement location.';
         }
-        field(32; "Temperature (C)"; Decimal)
+        field(32; Temperature(C); Decimal)
         {
             Caption = 'Temperature (C)';
             ToolTip = 'Specifies the ambient temperature in Celsius at time of measurement.';
             DecimalPlaces = 1;
         }
-        field(40; "Measured By"; Text[100])
+        field(40; MeasuredBy; Text[100])
         {
             Caption = 'Measured By';
             ToolTip = 'Specifies who performed the measurement (e.g., Caskwarden name).';
@@ -73,7 +73,7 @@ table 62012 "Preservation Measurement"
             Caption = 'Notes';
             ToolTip = 'Specifies any observations about the measurement.';
         }
-        field(50; "Degradation Rate (% per Day)"; Decimal)
+        field(50; DegradationRate(%perDay); Decimal)
         {
             Caption = 'Degradation Rate (% per Day)';
             ToolTip = 'Specifies the calculated degradation rate at this measurement point.';

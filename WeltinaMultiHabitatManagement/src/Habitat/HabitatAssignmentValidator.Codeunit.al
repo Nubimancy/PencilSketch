@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Habitat;
+﻿namespace Nubimancy.MultiHabitat.Habitat;
 
-codeunit 58000 "Habitat Assignment Validator"
+codeunit 58000 HabitatAssignmentValidator
 {
     /// Validates species compatibility and capacity before assigning a creature to a habitat.
     /// Returns true if assignment is allowed.

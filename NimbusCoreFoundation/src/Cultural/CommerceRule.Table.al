@@ -1,32 +1,32 @@
-namespace Nubimancy.CoreFoundation.Cultural;
+﻿namespace Nubimancy.CoreFoundation.Cultural;
 
 using Nubimancy.CoreFoundation.Geographic;
 
-table 80021 "Commerce Rule"
+table 80021 CommerceRule
 {
     Caption = 'Commerce Rule';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Entry No."; Integer)
+        field(1; EntryNo.; Integer)
         {
             Caption = 'Entry No.';
             AutoIncrement = true;
         }
-        field(10; "Country/Region Code"; Code[10])
+        field(10; Country/RegionCode; Code[10])
         {
             Caption = 'Country/Region Code';
             TableRelation = "Country/Region".Code;
             ToolTip = 'Specifies the realm this commerce rule applies to.';
         }
-        field(11; "City Code"; Code[20])
+        field(11; CityCode; Code[20])
         {
             Caption = 'City Code';
             TableRelation = City.Code;
             ToolTip = 'Specifies the city this rule applies to. If blank, applies to the entire realm.';
         }
-        field(20; "Rule Type"; Option)
+        field(20; RuleType; Option)
         {
             Caption = 'Rule Type';
             OptionMembers = " ",TradeRestriction,CustomsRequirement,EtiquetteRequirement,LegalFramework;
@@ -38,18 +38,18 @@ table 80021 "Commerce Rule"
             Caption = 'Description';
             ToolTip = 'Specifies a description of the commerce rule and its requirements.';
         }
-        field(40; "Item Category Code"; Code[20])
+        field(40; ItemCategoryCode; Code[20])
         {
             Caption = 'Item Category Code';
             TableRelation = "Item Category".Code;
             ToolTip = 'Specifies the item category this rule applies to. If blank, applies to all items.';
         }
-        field(50; "Effective Date"; Date)
+        field(50; EffectiveDate; Date)
         {
             Caption = 'Effective Date';
             ToolTip = 'Specifies the date from which this rule becomes effective.';
         }
-        field(51; "Expiry Date"; Date)
+        field(51; ExpiryDate; Date)
         {
             Caption = 'Expiry Date';
             ToolTip = 'Specifies the date after which this rule is no longer in effect.';

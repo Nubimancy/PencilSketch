@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Education;
+﻿namespace Nubimancy.MultiHabitat.Education;
 
-table 58003 "Educational Program Template"
+table 58003 EducationalProgramTemplate
 {
     Caption = 'Educational Program Template';
     DataClassification = CustomerContent;
@@ -23,63 +23,63 @@ table 58003 "Educational Program Template"
             Caption = 'Description';
             ToolTip = 'Specifies a description of the educational program.';
         }
-        field(10; "Curriculum Focus"; Text[100])
+        field(10; CurriculumFocus; Text[100])
         {
             Caption = 'Curriculum Focus';
             ToolTip = 'Specifies the primary curriculum focus area.';
         }
-        field(11; "Min. Age"; Integer)
+        field(11; Min.Age; Integer)
         {
             Caption = 'Min. Age';
             MinValue = 0;
             ToolTip = 'Specifies the minimum participant age for this program.';
         }
-        field(12; "Max. Age"; Integer)
+        field(12; Max.Age; Integer)
         {
             Caption = 'Max. Age';
             MinValue = 0;
             ToolTip = 'Specifies the maximum participant age for this program.';
         }
-        field(13; "Age Group Tag"; Text[50])
+        field(13; AgeGroupTag; Text[50])
         {
             Caption = 'Age Group Tag';
             ToolTip = 'Specifies the age-appropriate content tag for this program.';
         }
-        field(20; "Duration (Hours)"; Decimal)
+        field(20; Duration(Hours); Decimal)
         {
             Caption = 'Duration (Hours)';
             DecimalPlaces = 1;
             MinValue = 0;
             ToolTip = 'Specifies the program duration in hours.';
         }
-        field(21; "Max. Participants"; Integer)
+        field(21; Max.Participants; Integer)
         {
             Caption = 'Max. Participants';
             MinValue = 0;
             ToolTip = 'Specifies the maximum number of participants per session.';
         }
-        field(30; "Habitat Code"; Code[20])
+        field(30; HabitatCode; Code[20])
         {
             Caption = 'Habitat Code';
             TableRelation = "Habitat Profile".Code;
             ToolTip = 'Specifies the habitat used for this program.';
         }
-        field(31; "Requires Creature Interaction"; Boolean)
+        field(31; RequiresCreatureInteraction; Boolean)
         {
             Caption = 'Requires Creature Interaction';
             ToolTip = 'Specifies whether this program requires creature interaction.';
         }
-        field(40; "Safety Protocol"; Text[250])
+        field(40; SafetyProtocol; Text[250])
         {
             Caption = 'Safety Protocol';
             ToolTip = 'Specifies the visitor safety protocol for this program.';
         }
-        field(50; "Pre-Assessment Required"; Boolean)
+        field(50; Pre-AssessmentRequired; Boolean)
         {
             Caption = 'Pre-Assessment Required';
             ToolTip = 'Specifies whether a pre-session assessment is required.';
         }
-        field(51; "Post-Assessment Required"; Boolean)
+        field(51; Post-AssessmentRequired; Boolean)
         {
             Caption = 'Post-Assessment Required';
             ToolTip = 'Specifies whether a post-session assessment is required.';

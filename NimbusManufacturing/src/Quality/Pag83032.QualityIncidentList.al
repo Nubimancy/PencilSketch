@@ -1,6 +1,6 @@
-namespace Nubimancy.Manufacturing.Quality;
+﻿namespace Nubimancy.Manufacturing.Quality;
 
-page 83032 "Quality Incident List"
+page 83032 QualityIncidentList
 {
     Caption = 'Quality Incident List';
     PageType = List;

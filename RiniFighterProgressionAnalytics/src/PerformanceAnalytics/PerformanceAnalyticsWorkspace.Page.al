@@ -1,6 +1,6 @@
-namespace Nubimancy.FighterProgression.PerformanceAnalytics;
+﻿namespace Nubimancy.FighterProgression.PerformanceAnalytics;
 
-page 54001 "Perf. Analytics Workspace"
+page 54001 Perf.AnalyticsWorkspace
 {
     ApplicationArea = All;
     Caption = 'Performance Analytics Workspace';

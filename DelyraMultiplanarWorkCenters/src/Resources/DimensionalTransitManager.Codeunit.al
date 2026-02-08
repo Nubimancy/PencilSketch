@@ -1,8 +1,8 @@
-namespace Nubimancy.MultiPlanar.Resources;
+﻿namespace Nubimancy.MultiPlanar.Resources;
 
 using Nubimancy.MultiPlanar.Foundation;
 
-codeunit 59002 "Dimensional Transit Manager"
+codeunit 59002 DimensionalTransitManager
 {
     /// <summary>
     /// Processes and logs cross-dimensional movements of materials, staff, and equipment.

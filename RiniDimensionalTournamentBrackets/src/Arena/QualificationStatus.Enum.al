@@ -1,6 +1,6 @@
 namespace Nubimancy.Tournament.Arena;
 
-enum 53002 "Qualification Status"
+enum 53002 QualificationStatus
 {
     Extensible = true;
     Caption = 'Qualification Status';

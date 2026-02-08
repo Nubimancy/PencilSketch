@@ -1,26 +1,26 @@
-namespace Nubimancy.Manufacturing.CustomOrder;
+﻿namespace Nubimancy.Manufacturing.CustomOrder;
 
-table 83041 "Custom Order Specification"
+table 83041 CustomOrderSpecification
 {
     Caption = 'Custom Order Specification';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Order No."; Code[20])
+        field(1; OrderNo.; Code[20])
         {
             Caption = 'Order No.';
             ToolTip = 'Specifies the custom order number this specification belongs to.';
             DataClassification = CustomerContent;
             TableRelation = "Custom Order"."No.";
         }
-        field(2; "Line No."; Integer)
+        field(2; LineNo.; Integer)
         {
             Caption = 'Line No.';
             ToolTip = 'Specifies the line number for this specification.';
             DataClassification = CustomerContent;
         }
-        field(10; "Specification Type"; Option)
+        field(10; SpecificationType; Option)
         {
             Caption = 'Specification Type';
             ToolTip = 'Specifies the type of specification for this line.';
@@ -61,7 +61,7 @@ table 83041 "Custom Order Specification"
                     "Verified Date" := 0D;
             end;
         }
-        field(41; "Verified Date"; Date)
+        field(41; VerifiedDate; Date)
         {
             Caption = 'Verified Date';
             ToolTip = 'Specifies the date when this specification was verified.';

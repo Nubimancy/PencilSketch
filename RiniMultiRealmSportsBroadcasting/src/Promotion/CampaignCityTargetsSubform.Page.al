@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Promotion;
+﻿namespace Nubimancy.SportsBroadcasting.Promotion;
 
-page 55011 "Campaign City Targets Subform"
+page 55011 CampaignCityTargetsSubform
 {
     Caption = 'City Targets';
     PageType = ListPart;

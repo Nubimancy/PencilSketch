@@ -1,6 +1,6 @@
-namespace Nubimancy.MultiHabitat.Warden;
+﻿namespace Nubimancy.MultiHabitat.Warden;
 
-page 58008 "Warden Mission Management"
+page 58008 WardenMissionManagement
 {
     ApplicationArea = All;
     Caption = 'Warden Mission Management';

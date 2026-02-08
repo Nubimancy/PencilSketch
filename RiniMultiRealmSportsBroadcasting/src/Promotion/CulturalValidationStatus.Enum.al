@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Promotion;
+﻿namespace Nubimancy.SportsBroadcasting.Promotion;
 
-enum 55012 "Cultural Validation Status"
+enum 55012 CulturalValidationStatus
 {
     Extensible = true;
     Caption = 'Cultural Validation Status';

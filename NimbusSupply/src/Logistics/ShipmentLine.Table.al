@@ -1,26 +1,26 @@
-namespace Nubimancy.Supply.Logistics;
+﻿namespace Nubimancy.Supply.Logistics;
 
-table 81021 "Shipment Line"
+table 81021 ShipmentLine
 {
     Caption = 'Shipment Line';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Shipment No."; Code[20])
+        field(1; ShipmentNo.; Code[20])
         {
             Caption = 'Shipment No.';
             ToolTip = 'Specifies the shipment number that this line belongs to.';
             DataClassification = CustomerContent;
             TableRelation = "Shipment Header"."No.";
         }
-        field(2; "Line No."; Integer)
+        field(2; LineNo.; Integer)
         {
             Caption = 'Line No.';
             ToolTip = 'Specifies the line number for this shipment line.';
             DataClassification = CustomerContent;
         }
-        field(10; "Item No."; Code[20])
+        field(10; ItemNo.; Code[20])
         {
             Caption = 'Item No.';
             ToolTip = 'Specifies the item number being shipped on this line.';
@@ -48,7 +48,7 @@ table 81021 "Shipment Line"
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
-        field(21; "Unit of Measure Code"; Code[10])
+        field(21; UnitofMeasureCode; Code[10])
         {
             Caption = 'Unit of Measure Code';
             ToolTip = 'Specifies the unit of measure for the item being shipped.';
@@ -62,7 +62,7 @@ table 81021 "Shipment Line"
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
-        field(31; "Line Cost"; Decimal)
+        field(31; LineCost; Decimal)
         {
             Caption = 'Line Cost';
             ToolTip = 'Specifies the cost for this shipment line.';

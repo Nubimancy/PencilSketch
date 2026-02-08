@@ -1,6 +1,6 @@
-namespace Nubimancy.SportsBroadcasting.Enums;
+﻿namespace Nubimancy.SportsBroadcasting.Enums;
 
-enum 55057 "Engagement Source"
+enum 55057 EngagementSource
 {
     Extensible = true;
     Caption = 'Engagement Source';

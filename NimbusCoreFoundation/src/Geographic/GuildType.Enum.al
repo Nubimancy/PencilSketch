@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Geographic;
 
-enum 80002 "Guild Type"
+enum 80002 GuildType
 {
     Extensible = true;
     Caption = 'Guild Type';

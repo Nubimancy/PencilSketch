@@ -3,7 +3,7 @@ namespace Nubimancy.MysticalRoute.Geographic;
 /// <summary>
 /// Configure difficulty ratings and modifiers per geographic challenge type.
 /// </summary>
-page 50000 "Geographic Challenge Setup"
+page 50000 GeographicChallengeSetup
 {
     ApplicationArea = All;
     Caption = 'Geographic Challenge Setup';

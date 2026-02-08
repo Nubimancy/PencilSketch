@@ -1,6 +1,6 @@
 namespace Nubimancy.CaravanFestival.Integration;
 
-page 52040 "Market Analyst Role Center"
+page 52040 MarketAnalystRoleCenter
 {
     ApplicationArea = All;
     Caption = 'Market Analyst';

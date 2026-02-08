@@ -1,8 +1,8 @@
-namespace Nubimancy.CommunityEvent.Collaboration;
+﻿namespace Nubimancy.CommunityEvent.Collaboration;
 
 using Nubimancy.CommunityEvent.Collaboration;
 
-page 64012 "Shared Cost Allocation List"
+page 64012 SharedCostAllocationList
 {
     Caption = 'Shared Cost Allocations';
     PageType = List;

@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Patronage;
+﻿namespace Nubimancy.PatronAuction.Patronage;
 
-page 57001 "Patron Profile Card"
+page 57001 PatronProfileCard
 {
     Caption = 'Patron Profile Card';
     PageType = Card;

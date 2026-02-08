@@ -1,6 +1,6 @@
-namespace Nubimancy.PatronAuction.Patronage;
+﻿namespace Nubimancy.PatronAuction.Patronage;
 
-enum 57000 "Patronage Level"
+enum 57000 PatronageLevel
 {
     Extensible = true;
 

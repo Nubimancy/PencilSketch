@@ -3,7 +3,7 @@ namespace Nubimancy.MysticalRoute.Geographic;
 /// <summary>
 /// Tracking event types for multi-dimensional delivery tracking.
 /// </summary>
-enum 50000 "Tracking Event Type"
+enum 50000 TrackingEventType
 {
     Extensible = true;
     Caption = 'Tracking Event Type';
@@ -16,15 +16,15 @@ enum 50000 "Tracking Event Type"
     {
         Caption = 'Departed';
     }
-    value(2; "Portal Transition")
+    value(2; PortalTransition)
     {
         Caption = 'Portal Transition';
     }
-    value(3; "Customs Clearance")
+    value(3; CustomsClearance)
     {
         Caption = 'Customs Clearance';
     }
-    value(4; "Route Change")
+    value(4; RouteChange)
     {
         Caption = 'Route Change';
     }
@@ -36,7 +36,7 @@ enum 50000 "Tracking Event Type"
     {
         Caption = 'Delayed';
     }
-    value(7; "Delivery Confirmed")
+    value(7; DeliveryConfirmed)
     {
         Caption = 'Delivery Confirmed';
     }

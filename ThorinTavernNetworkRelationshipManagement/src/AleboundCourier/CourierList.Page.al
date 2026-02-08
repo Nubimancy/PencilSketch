@@ -1,6 +1,6 @@
-namespace Nubimancy.TavernNetwork.AleboundCourier;
+﻿namespace Nubimancy.TavernNetwork.AleboundCourier;
 
-page 63041 "Courier List"
+page 63041 CourierList
 {
     ApplicationArea = All;
     Caption = 'Courier List';

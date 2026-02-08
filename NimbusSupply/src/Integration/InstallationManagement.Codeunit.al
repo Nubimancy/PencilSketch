@@ -1,11 +1,11 @@
-namespace Nubimancy.Supply.Integration;
+﻿namespace Nubimancy.Supply.Integration;
 
 using Nubimancy.Supply.Setup;
 
 /// <summary>
 /// Handles installation logic for the Nimbus Supply extension.
 /// </summary>
-codeunit 81060 "Installation Management"
+codeunit 81060 InstallationManagement
 {
     Subtype = Install;
 

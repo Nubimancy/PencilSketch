@@ -1,6 +1,6 @@
-namespace Nubimancy.Supply.Logistics;
+﻿namespace Nubimancy.Supply.Logistics;
 
-page 81023 "Shipment Tracking Entries"
+page 81023 ShipmentTrackingEntries
 {
     Caption = 'Shipment Tracking Entries';
     PageType = ListPart;

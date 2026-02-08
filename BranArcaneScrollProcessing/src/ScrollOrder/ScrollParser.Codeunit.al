@@ -1,6 +1,6 @@
 namespace Nubimancy.ArcaneScroll.ScrollOrder;
 
-codeunit 51003 "Scroll Parser"
+codeunit 51003 ScrollParser
 {
     Caption = 'Scroll Parser';
 
