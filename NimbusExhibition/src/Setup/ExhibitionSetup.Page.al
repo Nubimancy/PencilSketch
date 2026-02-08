@@ -81,6 +81,35 @@ page 82000 ExhibitionSetup
                     ApplicationArea = All;
                 }
             }
+            group(PatronTiers)
+            {
+                Caption = 'Patron Tier Thresholds';
+
+                field("Platinum Event Threshold"; Rec."Platinum Event Threshold")
+                {
+                    ApplicationArea = All;
+                }
+                field("Gold Event Threshold"; Rec."Gold Event Threshold")
+                {
+                    ApplicationArea = All;
+                }
+                field("Silver Event Threshold"; Rec."Silver Event Threshold")
+                {
+                    ApplicationArea = All;
+                }
+                field("Platinum Donation Threshold"; Rec."Platinum Donation Threshold")
+                {
+                    ApplicationArea = All;
+                }
+                field("Gold Donation Threshold"; Rec."Gold Donation Threshold")
+                {
+                    ApplicationArea = All;
+                }
+                field("Silver Donation Threshold"; Rec."Silver Donation Threshold")
+                {
+                    ApplicationArea = All;
+                }
+            }
         }
     }
 

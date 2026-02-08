@@ -45,6 +45,10 @@ page 83000 ManufacturingSetup
                 {
                     ApplicationArea = All;
                 }
+                field("Default Deposit Percentage"; Rec."Default Deposit Percentage")
+                {
+                    ApplicationArea = All;
+                }
             }
             group(Options)
             {

@@ -2,6 +2,7 @@
 
 using Nubimancy.Exhibition.Event;
 using Nubimancy.Tournament.Arena;
+using Nubimancy.Tournament.Fighter;
 
 tableextension 53030 RegEntryQualificationExt extends "Registration Entry"
 {
@@ -36,14 +37,14 @@ tableextension 53030 RegEntryQualificationExt extends "Registration Entry"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(53034; PTECombatStyle; Text[100])
+        field(53034; PTECombatStyle; Enum CombatStyle)
         {
             Caption = 'Combat Style';
             ToolTip = 'Specifies the fighter primary combat style.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(53035; PTEWeightClass; Text[50])
+        field(53035; PTEWeightClass; Enum WeightClass)
         {
             Caption = 'Weight Class';
             ToolTip = 'Specifies the fighter weight class.';

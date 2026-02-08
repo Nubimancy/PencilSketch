@@ -25,10 +25,10 @@ table 54007 PlacementOpportunity
             Caption = 'Description';
             ToolTip = 'Specifies the description of the placement opportunity.';
         }
-        field(4; RoleType; Text[50])
+        field(4; RoleType; Enum RoleType)
         {
             Caption = 'Role Type';
-            ToolTip = 'Specifies the role type (Guard, Trainer, Arena Staff).';
+            ToolTip = 'Specifies the role type (Guard, Trainer, Scout, Administrator).';
         }
         field(10; EmployerName; Text[100])
         {

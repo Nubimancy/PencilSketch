@@ -67,5 +67,13 @@ table 80050 TradeRelationship
         key(StatusKey; Status)
         {
         }
+        key(ByFromCity; "From City Code")
+        {
+            SumIndexFields = "Trade Volume";
+        }
+        key(ByToCity; "To City Code")
+        {
+            SumIndexFields = "Trade Volume";
+        }
     }
 }

@@ -116,9 +116,11 @@ table 55031 FanEngagementMetric
         }
         key(EventKey; "Event No.", "Measurement Date")
         {
+            SumIndexFields = "Attendance Count", "Broadcast Views", "Social Mentions";
         }
         key(NarrativeKey; "Narrative Code", "Measurement Date")
         {
+            SumIndexFields = "Trending Score", "Attendance Count", "Broadcast Views", "Social Mentions";
         }
         key(TrendingKey; "Trending Score")
         {

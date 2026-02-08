@@ -71,7 +71,7 @@ table 57023 ComponentProvenance
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; ConservationStatus; Text[50])
+        field(10; ConservationStatus; Enum "Conservation Status")
         {
             Caption = 'Conservation Status';
             ToolTip = 'Specifies the conservation status of the source species.';

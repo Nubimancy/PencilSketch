@@ -90,6 +90,16 @@ table 83000 ManufacturingSetup
             DataClassification = CustomerContent;
             ToolTip = 'Specifies whether quality approval is required before completing production orders.';
         }
+        field(40; DefaultDepositPercentage; Decimal)
+        {
+            Caption = 'Default Deposit Percentage';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the default deposit percentage required for custom orders.';
+            InitValue = 0.30;
+            DecimalPlaces = 2 : 5;
+            MinValue = 0;
+            MaxValue = 1;
+        }
     }
 
     keys

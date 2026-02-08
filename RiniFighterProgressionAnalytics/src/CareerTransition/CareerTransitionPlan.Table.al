@@ -99,10 +99,10 @@ table 54006 CareerTransitionPlan
             Caption = 'Retirement Date';
             ToolTip = 'Specifies the planned or actual retirement date.';
         }
-        field(42; Post-CareerStatus; Text[100])
+        field(42; Post-CareerStatus; Enum CareerStatus)
         {
             Caption = 'Post-Career Status';
-            ToolTip = 'Specifies the post-arena career status (e.g., Active in Guard Service).';
+            ToolTip = 'Specifies the post-arena career status (Active, Retired, Transitioning).';
         }
     }
 

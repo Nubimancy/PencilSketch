@@ -31,15 +31,15 @@ table 54003 InjuryRecord
             Caption = 'Injury Description';
             ToolTip = 'Specifies a description of the injury.';
         }
-        field(5; InjuryType; Text[50])
+        field(5; InjuryType; Enum InjuryType)
         {
             Caption = 'Injury Type';
-            ToolTip = 'Specifies the type of injury (e.g., Concussion, Fracture, Laceration).';
+            ToolTip = 'Specifies the classification of the injury (Acute, Chronic, Overuse).';
         }
-        field(6; BodyRegion; Text[50])
+        field(6; BodyRegion; Enum BodyRegion)
         {
             Caption = 'Body Region';
-            ToolTip = 'Specifies the body region affected (e.g., Head, Torso, Limb).';
+            ToolTip = 'Specifies the body region affected (Head, Torso, Upper Limb, Lower Limb).';
         }
         field(10; Severity; Enum "Injury Severity")
         {
@@ -149,7 +149,7 @@ table 54003 InjuryRecord
         InjuryRecord: Record "Injury Record";
         PatternCount: Integer;
     begin
-        if "Body Region" = '' then
+        if "Body Region" = "Body Region"::" " then
             exit;
 
         InjuryRecord.SetRange("Fighter Resource No.", "Fighter Resource No.");

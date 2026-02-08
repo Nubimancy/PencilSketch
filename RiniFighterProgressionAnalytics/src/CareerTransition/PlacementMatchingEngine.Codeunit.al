@@ -22,9 +22,9 @@ codeunit 54004 PlacementMatchingEngine
             exit(MatchScore);
 
         case PlacementOpportunity."Role Type" of
-            'Guard':
+            PlacementOpportunity."Role Type"::Guard:
                 Score := CalculateGuardMatchScore(FighterResourceNo, PlacementOpportunity);
-            'Trainer':
+            PlacementOpportunity."Role Type"::Trainer:
                 Score := CalculateTrainerMatchScore(FighterResourceNo, PlacementOpportunity);
             else
                 Score := CalculateGeneralMatchScore(FighterResourceNo, PlacementOpportunity);

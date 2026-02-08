@@ -83,6 +83,57 @@ table 82000 ExhibitionSetup
             ToolTip = 'Specifies the default classification for new patrons.';
             DataClassification = CustomerContent;
         }
+        field(50; PlatinumEventThreshold; Integer)
+        {
+            Caption = 'Platinum Event Threshold';
+            ToolTip = 'Specifies the number of events required to achieve Platinum patron tier.';
+            DataClassification = CustomerContent;
+            InitValue = 10;
+            MinValue = 0;
+        }
+        field(51; GoldEventThreshold; Integer)
+        {
+            Caption = 'Gold Event Threshold';
+            ToolTip = 'Specifies the number of events required to achieve Gold patron tier.';
+            DataClassification = CustomerContent;
+            InitValue = 5;
+            MinValue = 0;
+        }
+        field(52; SilverEventThreshold; Integer)
+        {
+            Caption = 'Silver Event Threshold';
+            ToolTip = 'Specifies the number of events required to achieve Silver patron tier.';
+            DataClassification = CustomerContent;
+            InitValue = 3;
+            MinValue = 0;
+        }
+        field(53; PlatinumDonationThreshold; Decimal)
+        {
+            Caption = 'Platinum Donation Threshold';
+            ToolTip = 'Specifies the total donation amount required to achieve Platinum patron tier.';
+            DataClassification = CustomerContent;
+            InitValue = 10000;
+            DecimalPlaces = 2 : 5;
+            MinValue = 0;
+        }
+        field(54; GoldDonationThreshold; Decimal)
+        {
+            Caption = 'Gold Donation Threshold';
+            ToolTip = 'Specifies the total donation amount required to achieve Gold patron tier.';
+            DataClassification = CustomerContent;
+            InitValue = 5000;
+            DecimalPlaces = 2 : 5;
+            MinValue = 0;
+        }
+        field(55; SilverDonationThreshold; Decimal)
+        {
+            Caption = 'Silver Donation Threshold';
+            ToolTip = 'Specifies the total donation amount required to achieve Silver patron tier.';
+            DataClassification = CustomerContent;
+            InitValue = 1000;
+            DecimalPlaces = 2 : 5;
+            MinValue = 0;
+        }
     }
 
     keys
