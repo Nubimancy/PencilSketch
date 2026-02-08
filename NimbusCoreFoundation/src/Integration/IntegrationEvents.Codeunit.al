@@ -24,7 +24,7 @@ codeunit 80799 IntegrationEvents
     /// Use this event to modify or override validation results.
     /// </summary>
     [IntegrationEvent(false, false)]
-    procedure OnAfterCheckTradeRestrictions(CountryRegionCode: Code[10]; ItemCategoryCode: Code[20]; Quantity: Decimal; var ValidationResult: Integer)
+    procedure OnAfterCheckTradeRestrictions(CountryRegionCode: Code[10]; ItemCategoryCode: Code[20]; Quantity: Decimal; var ValidationResult: Enum "Nubimancy.CoreFoundation.Trade".ValidationResult)
     begin
     end;
 
@@ -33,7 +33,7 @@ codeunit 80799 IntegrationEvents
     /// Use this event to add custom hero-specific ethical rules.
     /// </summary>
     [IntegrationEvent(false, false)]
-    procedure OnAfterCheckEthicalRestrictions(HeroCode: Code[20]; ItemCategoryCode: Code[20]; var ValidationResult: Integer)
+    procedure OnAfterCheckEthicalRestrictions(HeroCode: Code[20]; ItemCategoryCode: Code[20]; var ValidationResult: Enum "Nubimancy.CoreFoundation.Trade".ValidationResult)
     begin
     end;
 
@@ -42,7 +42,7 @@ codeunit 80799 IntegrationEvents
     /// Use this event to customize audit trail or integrate with external systems.
     /// </summary>
     [IntegrationEvent(false, false)]
-    procedure OnBeforeLogComplianceCheck(DocumentType: Integer; DocumentNo: Code[20]; CountryRegionCode: Code[10]; ItemCategoryCode: Code[20]; RestrictionType: Enum "Restriction Type"; ValidationResult: Integer; var IsHandled: Boolean)
+    procedure OnBeforeLogComplianceCheck(DocumentType: Integer; DocumentNo: Code[20]; CountryRegionCode: Code[10]; ItemCategoryCode: Code[20]; RestrictionType: Enum "Restriction Type"; ValidationResult: Enum "Nubimancy.CoreFoundation.Trade".ValidationResult; var IsHandled: Boolean)
     begin
     end;
 

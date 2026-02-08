@@ -4,36 +4,35 @@ codeunit 80030 TradeComplianceEngine
 {
     /// Validates a sales line against trade restrictions for the destination realm.
     /// Returns the validation result and logs the check in the audit trail.
-    procedure ValidateSalesLine(DocumentNo: Code[20]; CountryRegionCode: Code[10]; ItemCategoryCode: Code[20]; Quantity: Decimal; HeroCode: Code[20]): Integer
+    procedure ValidateSalesLine(DocumentNo: Code[20]; CountryRegionCode: Code[10]; ItemCategoryCode: Code[20]; Quantity: Decimal; HeroCode: Code[20]): Enum ValidationResult
     var
         IntEvents: Codeunit IntegrationEvents;
-        ValidationResult: Integer;
+        Result: Enum ValidationResult;
         IsHandled: Boolean;
     begin
         IntEvents.OnBeforeValidateSalesLine(DocumentNo, CountryRegionCode, ItemCategoryCode, Quantity, HeroCode, IsHandled);
         if IsHandled then
-            exit(0);
+            exit(ValidationResult::Passed);
 
         // Check hero ethical restrictions first (stricter overlay)
-        ValidationResult := CheckEthicalRestrictions(HeroCode, ItemCategoryCode);
-        IntEvents.OnAfterCheckEthicalRestrictions(HeroCode, ItemCategoryCode, ValidationResult);
-        if ValidationResult <> 0 then begin
-            LogComplianceCheck(1, DocumentNo, CountryRegionCode, ItemCategoryCode, "Restriction Type"::EthicalBlock, ValidationResult);
-            exit(ValidationResult);
+        Result := CheckEthicalRestrictions(HeroCode, ItemCategoryCode);
+        IntEvents.OnAfterCheckEthicalRestrictions(HeroCode, ItemCategoryCode, Result);
+        if Result <> ValidationResult::Passed then begin
+            LogComplianceCheck(1, DocumentNo, CountryRegionCode, ItemCategoryCode, "Restriction Type"::EthicalBlock, Result);
+            exit(Result);
         end;
 
         // Check legal trade restrictions
-        ValidationResult := CheckTradeRestrictions(CountryRegionCode, ItemCategoryCode, Quantity);
-        IntEvents.OnAfterCheckTradeRestrictions(CountryRegionCode, ItemCategoryCode, Quantity, ValidationResult);
-        LogComplianceCheck(1, DocumentNo, CountryRegionCode, ItemCategoryCode, GetMatchedRestrictionType(CountryRegionCode, ItemCategoryCode), ValidationResult);
-        exit(ValidationResult);
+        Result := CheckTradeRestrictions(CountryRegionCode, ItemCategoryCode, Quantity);
+        IntEvents.OnAfterCheckTradeRestrictions(CountryRegionCode, ItemCategoryCode, Quantity, Result);
+        LogComplianceCheck(1, DocumentNo, CountryRegionCode, ItemCategoryCode, GetMatchedRestrictionType(CountryRegionCode, ItemCategoryCode), Result);
+        exit(Result);
     end;
 
-    local procedure CheckTradeRestrictions(CountryRegionCode: Code[10]; ItemCategoryCode: Code[20]; Quantity: Decimal): Integer
+    local procedure CheckTradeRestrictions(CountryRegionCode: Code[10]; ItemCategoryCode: Code[20]; Quantity: Decimal): Enum ValidationResult
     var
         TradeRestriction: Record "Trade Restriction";
     begin
-        // 0 = Passed, 1 = Blocked, 2 = Warning, 3 = PendingApproval
         TradeRestriction.SetRange("Country/Region Code", CountryRegionCode);
         TradeRestriction.SetRange("Item Category Code", ItemCategoryCode);
         TradeRestriction.SetRange(Active, true);
@@ -42,31 +41,31 @@ codeunit 80030 TradeComplianceEngine
         TradeRestriction.SetLoadFields("Restriction Type", "Quantity Limit");
 
         if not TradeRestriction.FindSet() then
-            exit(0); // No restrictions, passed
+            exit(ValidationResult::Passed); // No restrictions, passed
 
         repeat
             case TradeRestriction."Restriction Type" of
                 TradeRestriction."Restriction Type"::Prohibited:
-                    exit(1); // Blocked
+                    exit(ValidationResult::Blocked);
                 TradeRestriction."Restriction Type"::PermitRequired:
-                    exit(3); // Pending Approval
+                    exit(ValidationResult::PendingApproval);
                 TradeRestriction."Restriction Type"::QuantityLimited:
                     if (TradeRestriction."Quantity Limit" > 0) and (Quantity > TradeRestriction."Quantity Limit") then
-                        exit(1); // Blocked - exceeds limit
+                        exit(ValidationResult::Blocked); // Exceeds limit
                 TradeRestriction."Restriction Type"::WarningOnly:
-                    exit(2); // Warning
+                    exit(ValidationResult::Warning);
             end;
         until TradeRestriction.Next() = 0;
 
-        exit(0);
+        exit(ValidationResult::Passed);
     end;
 
-    local procedure CheckEthicalRestrictions(HeroCode: Code[20]; ItemCategoryCode: Code[20]): Integer
+    local procedure CheckEthicalRestrictions(HeroCode: Code[20]; ItemCategoryCode: Code[20]): Enum ValidationResult
     var
         HeroEthicalRestriction: Record "Hero Ethical Restriction";
     begin
         if HeroCode = '' then
-            exit(0);
+            exit(ValidationResult::Passed);
 
         HeroEthicalRestriction.SetRange("Hero Code", HeroCode);
         HeroEthicalRestriction.SetRange("Item Category Code", ItemCategoryCode);
@@ -77,12 +76,12 @@ codeunit 80030 TradeComplianceEngine
             case HeroEthicalRestriction."Restriction Type" of
                 HeroEthicalRestriction."Restriction Type"::Prohibited,
                 HeroEthicalRestriction."Restriction Type"::EthicalBlock:
-                    exit(1); // Blocked
+                    exit(ValidationResult::Blocked);
                 HeroEthicalRestriction."Restriction Type"::WarningOnly:
-                    exit(2); // Warning
+                    exit(ValidationResult::Warning);
             end;
 
-        exit(0);
+        exit(ValidationResult::Passed);
     end;
 
     local procedure GetMatchedRestrictionType(CountryRegionCode: Code[10]; ItemCategoryCode: Code[20]): Enum "Restriction Type"
@@ -98,13 +97,13 @@ codeunit 80030 TradeComplianceEngine
         exit(TradeRestriction."Restriction Type"::" ");
     end;
 
-    local procedure LogComplianceCheck(DocumentType: Integer; DocumentNo: Code[20]; CountryRegionCode: Code[10]; ItemCategoryCode: Code[20]; RestrictionType: Enum "Restriction Type"; ValidationResult: Integer)
+    local procedure LogComplianceCheck(DocumentType: Integer; DocumentNo: Code[20]; CountryRegionCode: Code[10]; ItemCategoryCode: Code[20]; RestrictionType: Enum "Restriction Type"; Result: Enum ValidationResult)
     var
         ComplianceAuditLog: Record "Compliance Audit Log";
         IntEvents: Codeunit IntegrationEvents;
         IsHandled: Boolean;
     begin
-        IntEvents.OnBeforeLogComplianceCheck(DocumentType, DocumentNo, CountryRegionCode, ItemCategoryCode, RestrictionType, ValidationResult, IsHandled);
+        IntEvents.OnBeforeLogComplianceCheck(DocumentType, DocumentNo, CountryRegionCode, ItemCategoryCode, RestrictionType, Result, IsHandled);
         if IsHandled then
             exit;
 
@@ -114,7 +113,7 @@ codeunit 80030 TradeComplianceEngine
         ComplianceAuditLog."Country/Region Code" := CountryRegionCode;
         ComplianceAuditLog."Item Category Code" := ItemCategoryCode;
         ComplianceAuditLog."Restriction Type" := RestrictionType;
-        ComplianceAuditLog."Validation Result" := ValidationResult;
+        ComplianceAuditLog."Validation Result" := Result.AsInteger();
         ComplianceAuditLog."Validation Date" := CurrentDateTime();
         ComplianceAuditLog."User ID" := CopyStr(UserId(), 1, 50);
         ComplianceAuditLog.Insert(true);
