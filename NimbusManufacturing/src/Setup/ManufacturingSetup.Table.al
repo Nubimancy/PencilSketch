@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.Manufacturing.Setup;
 
+using Nubimancy.Manufacturing;
+
 table 83000 ManufacturingSetup
 {
     Caption = 'Manufacturing Setup';
@@ -19,6 +21,18 @@ table 83000 ManufacturingSetup
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the number series to use for production orders.';
             TableRelation = "No. Series";
+
+            trigger OnValidate()
+            var
+                IntEvents: Codeunit IntegrationEvents;
+                IsHandled: Boolean;
+            begin
+                IntEvents.OnBeforeValidateProductionOrderNos(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
+                IntEvents.OnAfterValidateProductionOrderNos(Rec);
+            end;
         }
         field(11; CustomOrderNos.; Code[20])
         {
@@ -51,6 +65,18 @@ table 83000 ManufacturingSetup
             Caption = 'Enable Retail Integration';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies whether retail integration features are enabled.';
+
+            trigger OnValidate()
+            var
+                IntEvents: Codeunit IntegrationEvents;
+                IsHandled: Boolean;
+            begin
+                IntEvents.OnBeforeValidateEnableRetailIntegration(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
+                IntEvents.OnAfterValidateEnableRetailIntegration(Rec);
+            end;
         }
         field(31; Auto-PostProductionOutput; Boolean)
         {

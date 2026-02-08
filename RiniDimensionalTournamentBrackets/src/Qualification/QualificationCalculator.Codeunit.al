@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.Tournament.Qualification;
 
 using Nubimancy.Tournament.Arena;
+using Rini.Tournament.Integration;
 
 codeunit 53030 QualificationCalculator
 {
@@ -67,12 +68,22 @@ codeunit 53030 QualificationCalculator
     procedure CalculateTotalPoints(FighterContactNo: Code[20]; SeasonCode: Code[20]): Decimal
     var
         QualPointLedger: Record "Qualification Point Ledger";
+        IntEvents: Codeunit IntegrationEvents;
         TotalPoints: Decimal;
+        Points: Decimal;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCalculateQualificationPoints(FighterContactNo, '', Points, IsHandled);
+        if IsHandled then
+            exit(Points);
+
         QualPointLedger.SetRange("Fighter Contact No.", FighterContactNo);
         QualPointLedger.SetRange("Season Code", SeasonCode);
         QualPointLedger.CalcSums("Weighted Points");
-        exit(QualPointLedger."Weighted Points");
+        Points := QualPointLedger."Weighted Points";
+
+        IntEvents.OnAfterCalculateQualificationPoints(FighterContactNo, '', Points);
+        exit(Points);
     end;
 
     procedure CalculatePointsByArena(FighterContactNo: Code[20]; SeasonCode: Code[20]; ArenaType: Enum "Arena Type"): Decimal
@@ -88,18 +99,27 @@ codeunit 53030 QualificationCalculator
 
     procedure DetermineQualificationStatus(FighterContactNo: Code[20]; SeasonCode: Code[20]): Enum "Qualification Status"
     var
+        IntEvents: Codeunit IntegrationEvents;
         TotalPoints: Decimal;
+        Status: Enum "Qualification Status";
+        IsHandled: Boolean;
     begin
         InitializeConstants();
         TotalPoints := CalculateTotalPoints(FighterContactNo, SeasonCode);
 
+        IntEvents.OnBeforeDetermineQualificationStatus(FighterContactNo, TotalPoints, Status, IsHandled);
+        if IsHandled then
+            exit(Status);
+
         if TotalPoints = 0 then
-            exit("Qualification Status"::Unranked);
+            Status := "Qualification Status"::Unranked
+        else if TotalPoints >= PeakQualificationThreshold then
+            Status := "Qualification Status"::Qualified
+        else
+            Status := "Qualification Status"::Qualifying;
 
-        if TotalPoints >= PeakQualificationThreshold then
-            exit("Qualification Status"::Qualified);
-
-        exit("Qualification Status"::Qualifying);
+        IntEvents.OnAfterDetermineQualificationStatus(FighterContactNo, TotalPoints, Status);
+        exit(Status);
     end;
 
     procedure GetPointsNeededForQualification(FighterContactNo: Code[20]; SeasonCode: Code[20]): Decimal

@@ -108,4 +108,11 @@ table 56003 CreatureHealthLog
         {
         }
     }
+
+    trigger OnInsert()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+    begin
+        IntEvents.OnAfterInsertHealthLog(Rec);
+    end;
 }

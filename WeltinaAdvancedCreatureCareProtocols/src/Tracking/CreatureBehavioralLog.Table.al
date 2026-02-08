@@ -105,4 +105,11 @@ table 56004 CreatureBehavioralLog
         {
         }
     }
+
+    trigger OnInsert()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+    begin
+        IntEvents.OnAfterInsertBehavioralLog(Rec);
+    end;
 }

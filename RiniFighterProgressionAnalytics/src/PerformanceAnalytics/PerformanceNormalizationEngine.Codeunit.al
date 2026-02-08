@@ -1,17 +1,30 @@
 ﻿namespace Nubimancy.FighterProgression.PerformanceAnalytics;
 
 using Nubimancy.FighterProgression.FighterProfile;
+using Rini.FighterProgression.Integration;
 
 codeunit 54000 Perf.NormalizationEngine
 {
     /// Calculates the normalized score for a performance metric entry.
     /// Formula: Normalized = Raw Score x Arena Difficulty Factor x Opponent Strength Factor
     procedure CalculateNormalizedScore(var PerformanceMetric: Record "Performance Metric")
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        NormalizedScore: Decimal;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCalculateNormalizedScore(PerformanceMetric."Match No.", PerformanceMetric."Raw Score", NormalizedScore, IsHandled);
+        if IsHandled then begin
+            PerformanceMetric."Normalized Score" := NormalizedScore;
+            exit;
+        end;
+
         PerformanceMetric."Normalized Score" :=
             PerformanceMetric."Raw Score" *
             PerformanceMetric."Arena Difficulty Factor" *
             PerformanceMetric."Opponent Strength Factor";
+
+        IntEvents.OnAfterCalculateNormalizedScore(PerformanceMetric."Match No.", PerformanceMetric."Raw Score", PerformanceMetric."Normalized Score");
     end;
 
     /// Returns the standard arena difficulty factor based on arena type name.
@@ -54,7 +67,13 @@ codeunit 54000 Perf.NormalizationEngine
     procedure NormalizeFighterPerformance(FighterResourceNo: Code[20])
     var
         PerformanceMetric: Record "Performance Metric";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeNormalizeFighterPerformance(FighterResourceNo, IsHandled);
+        if IsHandled then
+            exit;
+
         PerformanceMetric.SetRange("Fighter Resource No.", FighterResourceNo);
         if PerformanceMetric.FindSet(true) then
             repeat
@@ -63,6 +82,8 @@ codeunit 54000 Perf.NormalizationEngine
             until PerformanceMetric.Next() = 0;
 
         UpdateFighterOverallScore(FighterResourceNo);
+
+        IntEvents.OnAfterNormalizeFighterPerformance(FighterResourceNo, 0);
     end;
 
     /// Updates the overall normalized performance score on the Resource (fighter) record.
@@ -117,8 +138,15 @@ codeunit 54000 Perf.NormalizationEngine
     var
         Metric1: Record "Performance Metric";
         Metric2: Record "Performance Metric";
+        IntEvents: Codeunit IntegrationEvents;
         TotalDiff: Decimal;
+        RivalryDetected: Boolean;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeDetectRivalry(Fighter1No, Fighter2No, IsHandled);
+        if IsHandled then
+            exit(true);
+
         MatchCount := 0;
         AvgScoreDiff := 0;
 
@@ -138,9 +166,11 @@ codeunit 54000 Perf.NormalizationEngine
 
         if MatchCount >= 3 then begin
             AvgScoreDiff := TotalDiff / MatchCount;
-            exit(true);
-        end;
+            RivalryDetected := true;
+        end else
+            RivalryDetected := false;
 
-        exit(false);
+        IntEvents.OnAfterDetectRivalry(Fighter1No, Fighter2No, RivalryDetected);
+        exit(RivalryDetected);
     end;
 }

@@ -14,12 +14,19 @@ codeunit 57040 TradeComplianceIntegration
     procedure ValidateAuctionLotCompliance(AuctionLot: Record "Auction Lot"): Boolean
     var
         HarvestingQuota: Record "Harvesting Quota";
+        IntEvents: Codeunit IntegrationEvents;
+        IsCompliant: Boolean;
+        IsHandled: Boolean;
         EthicalStandardsProhibitTradeErr: Label 'Weltina''s ethical standards prohibit trade in %1 components (%2: %3 status).', Comment = '%1 = Species Code, %2 = Species Code, %3 = Conservation Priority';
         EthicalStandardsProhibitEndangeredErr: Label 'Weltina''s ethical standards prohibit trade in Endangered Creature Parts (%1: Endangered status).', Comment = '%1 = Species Code';
         ViewLotDetailsLbl: Label 'View Lot Details';
         CheckConservationStatusLbl: Label 'Check Conservation Status';
         ErrInfo: ErrorInfo;
     begin
+        IntEvents.OnBeforeValidateAuctionCompliance(AuctionLot."Auction Event No.", IsCompliant, IsHandled);
+        if IsHandled then
+            exit(IsCompliant);
+
         // Check ethical restrictions on species
         HarvestingQuota.SetRange("Species Code", AuctionLot."Species Code");
         HarvestingQuota.SetRange("Component Type", AuctionLot."Component Type");
@@ -45,7 +52,9 @@ codeunit 57040 TradeComplianceIntegration
             end;
         end;
 
-        exit(true);
+        IsCompliant := true;
+        IntEvents.OnAfterValidateAuctionCompliance(AuctionLot."Auction Event No.", IsCompliant);
+        exit(IsCompliant);
     end;
 
     procedure ValidateStandingOrderCompliance(StandingOrder: Record "Standing Order"): Boolean

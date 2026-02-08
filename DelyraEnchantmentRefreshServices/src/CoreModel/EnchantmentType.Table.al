@@ -1,5 +1,7 @@
 namespace Nubimancy.EnchantRefresh.CoreModel;
 
+using Delyra.EnchantmentRefresh;
+
 table 60000 EnchantmentType
 {
     Caption = 'Enchantment Type';
@@ -119,15 +121,54 @@ table 60000 EnchantmentType
 
     /// Returns the degradation level based on the given effectiveness percentage.
     procedure GetDegradationLevel(EffectivenessPct: Decimal): Enum DegradationLevel
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        FullStrength: Decimal;
+        Diminished: Decimal;
+        CriticallyLow: Decimal;
+        IsHandled: Boolean;
     begin
-        if EffectivenessPct >= FullThresholdPct then
+        FullStrength := Rec.FullThresholdPct;
+        Diminished := Rec.ModerateThresholdPct;
+        CriticallyLow := Rec.CriticalThresholdPct;
+
+        IntEvents.OnBeforeGetPotencyThresholds(Rec.Code, FullStrength, Diminished, CriticallyLow, IsHandled);
+
+        if EffectivenessPct >= FullStrength then
             exit(DegradationLevel::Full);
-        if EffectivenessPct >= ModerateThresholdPct then
+        if EffectivenessPct >= Diminished then
             exit(DegradationLevel::Moderate);
-        if EffectivenessPct >= LowThresholdPct then
+        if EffectivenessPct >= Rec.LowThresholdPct then
             exit(DegradationLevel::Low);
-        if EffectivenessPct >= CriticalThresholdPct then
+        if EffectivenessPct >= CriticallyLow then
             exit(DegradationLevel::Critical);
         exit(DegradationLevel::Failed);
+    end;
+
+    /// Validates potency percentage and sets status.
+    procedure ValidatePotency(ItemNo: Code[20]; var PotencyPct: Decimal; var Status: Enum "Enchantment Potency Status")
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+    begin
+        IntEvents.OnBeforeValidatePotency(ItemNo, PotencyPct, Status, IsHandled);
+        if IsHandled then
+            exit;
+
+        // Default validation: ensure 0-100 range
+        if PotencyPct < 0 then
+            PotencyPct := 0;
+        if PotencyPct > 100 then
+            PotencyPct := 100;
+
+        // Set status based on thresholds
+        if PotencyPct >= Rec.FullThresholdPct then
+            Status := Status::FullStrength
+        else if PotencyPct >= Rec.ModerateThresholdPct then
+            Status := Status::Diminished
+        else
+            Status := Status::CriticallyLow;
+
+        IntEvents.OnAfterValidatePotency(ItemNo, PotencyPct, Status);
     end;
 }

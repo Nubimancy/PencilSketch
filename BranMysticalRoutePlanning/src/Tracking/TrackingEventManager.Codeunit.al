@@ -2,6 +2,7 @@ namespace Nubimancy.MysticalRoute.Tracking;
 
 using Nubimancy.MysticalRoute.Geographic;
 using Nubimancy.MysticalRoute.Route;
+using Bran.RoutePlanning;
 
 /// <summary>
 /// Creates, updates, and distributes tracking events for shipment progress.
@@ -16,7 +17,13 @@ codeunit 50003 TrackingEventManager
     procedure CreateTrackingEvent(TransferOrderNo: Code[20]; TrackingRef: Code[30]; EventType: Enum "Tracking Event Type"; EventDateTime: DateTime; LocationCode: Code[10]; LocationName: Text[100]; Description: Text[250]): Integer
     var
         TrackingEvent: Record "Tracking Event";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeLogTrackingEvent(TransferOrderNo, EventType, Description, IsHandled);
+        if IsHandled then
+            exit(0);
+
         TrackingEvent.Init();
         TrackingEvent."Transfer Order No." := TransferOrderNo;
         TrackingEvent."Tracking Reference" := TrackingRef;
@@ -30,6 +37,8 @@ codeunit 50003 TrackingEventManager
         TrackingEvent.Insert(true);
 
         UpdateTransferHeaderTracking(TransferOrderNo, TrackingEvent);
+
+        IntEvents.OnAfterLogTrackingEvent(TrackingEvent);
 
         exit(TrackingEvent."Entry No.");
     end;

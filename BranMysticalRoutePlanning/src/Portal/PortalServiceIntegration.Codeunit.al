@@ -1,6 +1,7 @@
 namespace Nubimancy.MysticalRoute.Portal;
 
 using Nubimancy.MysticalRoute.Geographic;
+using Bran.RoutePlanning;
 
 /// <summary>
 /// Manages portal reservations and availability checking.
@@ -16,7 +17,14 @@ codeunit 50002 PortalServiceIntegration
         PortalService: Record "Portal Service";
         PortalReservation: Record "Portal Reservation";
         BookedCount: Integer;
+        IntEvents: Codeunit IntegrationEvents;
+        IsAvailable: Boolean;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCheckAvailability(PortalServiceCode, ReservationDate, IsAvailable, IsHandled);
+        if IsHandled then
+            exit(IsAvailable);
+
         if not PortalService.Get(PortalServiceCode) then
             exit(false);
 
@@ -30,7 +38,10 @@ codeunit 50002 PortalServiceIntegration
             "Reservation Status"::Pending, "Reservation Status"::Confirmed);
         BookedCount := PortalReservation.Count();
 
-        exit(BookedCount < PortalService."Daily Capacity");
+        IsAvailable := BookedCount < PortalService."Daily Capacity";
+        IntEvents.OnAfterCheckAvailability(PortalServiceCode, ReservationDate, IsAvailable);
+
+        exit(IsAvailable);
     end;
 
     /// <summary>
@@ -91,7 +102,13 @@ codeunit 50002 PortalServiceIntegration
         PortalFullyBookedErr: Label 'Portal service %1 is fully booked for %2. Next available: %3.', Comment = '%1 = Portal Service Code, %2 = Reservation Date, %3 = Next Available Date';
         WeightExceedsCapacityErr: Label 'Shipment weight %1 kg exceeds portal capacity (%2 kg > %3 kg limit).', Comment = '%1 = Weight, %2 = Weight, %3 = Max Weight';
         VolumeExceedsCapacityErr: Label 'Shipment volume %1 cbm exceeds portal capacity (%2 cbm limit).', Comment = '%1 = Volume, %2 = Max Volume';
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCreateReservation(PortalServiceCode, ReservationDate, Weight, Volume, IsHandled);
+        if IsHandled then
+            exit(0);
+
         if not PortalService.Get(PortalServiceCode) then begin
             ErrorInfo.Title := PortalServiceNotFoundErr;
             ErrorInfo.Message := StrSubstNo('Portal service code %1 does not exist in the system.', PortalServiceCode);
@@ -152,6 +169,8 @@ codeunit 50002 PortalServiceIntegration
         PortalReservation."Created DateTime" := CurrentDateTime();
         PortalReservation.Insert(true);
 
+        IntEvents.OnAfterCreateReservation(PortalReservation);
+
         exit(PortalReservation."Entry No.");
     end;
 
@@ -163,8 +182,15 @@ codeunit 50002 PortalServiceIntegration
         PortalReservation: Record "Portal Reservation";
         ErrorInfo: ErrorInfo;
         CannotConfirmErr: Label 'Reservation %1 cannot be confirmed (current status: %2).', Comment = '%1 = Entry No., %2 = Status';
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
         PortalReservation.Get(EntryNo);
+
+        IntEvents.OnBeforeConfirmReservation(PortalReservation, IsHandled);
+        if IsHandled then
+            exit;
+
         if PortalReservation.Status <> "Reservation Status"::Pending then begin
             ErrorInfo.Title := CannotConfirmErr;
             ErrorInfo.Message := StrSubstNo('Reservation %1 has status %2 and can only be confirmed when status is Pending.',
@@ -177,6 +203,8 @@ codeunit 50002 PortalServiceIntegration
         PortalReservation.Status := "Reservation Status"::Confirmed;
         PortalReservation."Confirmed DateTime" := CurrentDateTime();
         PortalReservation.Modify(true);
+
+        IntEvents.OnAfterConfirmReservation(PortalReservation);
     end;
 
     /// <summary>
@@ -187,8 +215,15 @@ codeunit 50002 PortalServiceIntegration
         PortalReservation: Record "Portal Reservation";
         ErrorInfo: ErrorInfo;
         CannotCancelErr: Label 'Reservation %1 cannot be cancelled (current status: %2).', Comment = '%1 = Entry No., %2 = Status';
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
         PortalReservation.Get(EntryNo);
+
+        IntEvents.OnBeforeCancelReservation(PortalReservation, IsHandled);
+        if IsHandled then
+            exit;
+
         if PortalReservation.Status in ["Reservation Status"::Completed, "Reservation Status"::Cancelled] then begin
             ErrorInfo.Title := CannotCancelErr;
             ErrorInfo.Message := StrSubstNo('Reservation %1 has status %2 and cannot be cancelled. Completed and cancelled reservations are final.',
@@ -201,6 +236,8 @@ codeunit 50002 PortalServiceIntegration
         PortalReservation."Cancelled DateTime" := CurrentDateTime();
         PortalReservation."Cancellation Reason" := CopyStr(Reason, 1, 250);
         PortalReservation.Modify(true);
+
+        IntEvents.OnAfterCancelReservation(PortalReservation);
     end;
 
     /// <summary>
@@ -245,9 +282,18 @@ codeunit 50002 PortalServiceIntegration
     procedure CompleteReservation(EntryNo: Integer)
     var
         PortalReservation: Record "Portal Reservation";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
         PortalReservation.Get(EntryNo);
+
+        IntEvents.OnBeforeCompleteReservation(PortalReservation, IsHandled);
+        if IsHandled then
+            exit;
+
         PortalReservation.Status := "Reservation Status"::Completed;
         PortalReservation.Modify(true);
+
+        IntEvents.OnAfterCompleteReservation(PortalReservation);
     end;
 }

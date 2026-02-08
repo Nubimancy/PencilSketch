@@ -56,4 +56,18 @@ table 81000 SupplySetup
             Clustered = true;
         }
     }
+
+    trigger OnInsert()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+    begin
+        IntEvents.OnBeforeInsertSupplySetup(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
+        // Standard insert logic would be here (currently empty for this table)
+
+        IntEvents.OnAfterInsertSupplySetup(Rec);
+    end;
 }

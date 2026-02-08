@@ -19,9 +19,15 @@ codeunit 56003 SpeciesCompat.Validator
         ExistingSpecies: Text[250];
         Pos: Integer;
         ErrInfo: ErrorInfo;
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
         CreatureNotFoundErr: Label 'Creature %1 not found.', Comment = '%1 = Resource No.';
         OpenCreatureListLbl: Label 'Open Creature List';
     begin
+        IntEvents.OnBeforeValidateEnclosureAssignment(ResourceNo, EnclosureSpeciesCodes, IsHandled);
+        if IsHandled then
+            exit(true);
+
         if not Resource.Get(ResourceNo) then begin
             ErrInfo.Title := 'Creature Not Found';
             ErrInfo.Message := StrSubstNo(CreatureNotFoundErr, ResourceNo);
@@ -45,6 +51,7 @@ codeunit 56003 SpeciesCompat.Validator
             end;
         end;
 
+        IntEvents.OnAfterValidateEnclosureAssignment(ResourceNo, EnclosureSpeciesCodes, true);
         exit(true);
     end;
 
@@ -52,6 +59,9 @@ codeunit 56003 SpeciesCompat.Validator
     var
         CompatMatrix: Record "Species Compatibility Matrix";
         ErrInfo: ErrorInfo;
+        IntEvents: Codeunit IntegrationEvents;
+        IsCompatible: Boolean;
+        IsHandled: Boolean;
         NoCompatibilityDataErr: Label 'No compatibility data found for species %1 and %2. Cannot validate enclosure safety.', Comment = '%1 = Species A Code, %2 = Species B Code';
         SpeciesIncompatibleErr: Label '%1 incompatible with %2 (rating: Dangerous). Assign to separate enclosure.', Comment = '%1 = Species A Code, %2 = Species B Code';
         SpeciesMustBeSeparatedErr: Label '%1 must be separated from %2. Assign to separate enclosure.', Comment = '%1 = Species A Code, %2 = Species B Code';
@@ -59,6 +69,10 @@ codeunit 56003 SpeciesCompat.Validator
         DefineCompatibilityLbl: Label 'Define Compatibility';
         CheckRequirementsLbl: Label 'Check Requirements';
     begin
+        IntEvents.OnBeforeCheckCompatibility(SpeciesA, SpeciesB, IsCompatible, IsHandled);
+        if IsHandled then
+            exit;
+
         if SpeciesA = SpeciesB then
             exit; // Same species is always compatible
 
@@ -90,6 +104,9 @@ codeunit 56003 SpeciesCompat.Validator
             ErrInfo.AddAction(CheckRequirementsLbl, Codeunit::"Species Compat. Validator", 'CheckEnclosureRequirements');
             Error(ErrInfo);
         end;
+
+        IsCompatible := true;
+        IntEvents.OnAfterCheckCompatibility(SpeciesA, SpeciesB, IsCompatible);
     end;
 
     procedure GetCompatibilityRating(SpeciesA: Code[20]; SpeciesB: Code[20]): Enum "Compatibility Rating"
@@ -111,7 +128,14 @@ codeunit 56003 SpeciesCompat.Validator
     procedure IsHarvestingAllowed(SpeciesCode: Code[20]): Boolean
     var
         SpeciesProfile: Record "Species Profile";
+        IntEvents: Codeunit IntegrationEvents;
+        IsAllowed: Boolean;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeIsHarvestingAllowed(SpeciesCode, IsAllowed, IsHandled);
+        if IsHandled then
+            exit(IsAllowed);
+
         if not SpeciesProfile.Get(SpeciesCode) then
             exit(false);
 
@@ -120,13 +144,21 @@ codeunit 56003 SpeciesCompat.Validator
             ["Conservation Priority"::Endangered, "Conservation Priority"::Critical] then
             exit(false);
 
-        exit(true);
+        IsAllowed := true;
+        IntEvents.OnAfterIsHarvestingAllowed(SpeciesCode, IsAllowed);
+        exit(IsAllowed);
     end;
 
     procedure GetSpeciesHealthSummary(SpeciesCode: Code[20]; var HealthyCount: Integer; var UnhealthyCount: Integer)
     var
         Resource: Record Resource;
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeGetSpeciesHealthSummary(SpeciesCode, IsHandled);
+        if IsHandled then
+            exit;
+
         HealthyCount := 0;
         UnhealthyCount := 0;
 
@@ -140,6 +172,8 @@ codeunit 56003 SpeciesCompat.Validator
                     if Resource."Health Status" <> "Health Status"::" " then
                         UnhealthyCount += 1;
             until Resource.Next() = 0;
+
+        IntEvents.OnAfterGetSpeciesHealthSummary(SpeciesCode, HealthyCount, UnhealthyCount, 0);
     end;
 
     [IntegrationEvent(false, false)]

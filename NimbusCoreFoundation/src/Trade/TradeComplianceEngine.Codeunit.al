@@ -6,10 +6,17 @@ codeunit 80030 TradeComplianceEngine
     /// Returns the validation result and logs the check in the audit trail.
     procedure ValidateSalesLine(DocumentNo: Code[20]; CountryRegionCode: Code[10]; ItemCategoryCode: Code[20]; Quantity: Decimal; HeroCode: Code[20]): Integer
     var
+        IntEvents: Codeunit IntegrationEvents;
         ValidationResult: Integer;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeValidateSalesLine(DocumentNo, CountryRegionCode, ItemCategoryCode, Quantity, HeroCode, IsHandled);
+        if IsHandled then
+            exit(0);
+
         // Check hero ethical restrictions first (stricter overlay)
         ValidationResult := CheckEthicalRestrictions(HeroCode, ItemCategoryCode);
+        IntEvents.OnAfterCheckEthicalRestrictions(HeroCode, ItemCategoryCode, ValidationResult);
         if ValidationResult <> 0 then begin
             LogComplianceCheck(1, DocumentNo, CountryRegionCode, ItemCategoryCode, "Restriction Type"::EthicalBlock, ValidationResult);
             exit(ValidationResult);
@@ -17,6 +24,7 @@ codeunit 80030 TradeComplianceEngine
 
         // Check legal trade restrictions
         ValidationResult := CheckTradeRestrictions(CountryRegionCode, ItemCategoryCode, Quantity);
+        IntEvents.OnAfterCheckTradeRestrictions(CountryRegionCode, ItemCategoryCode, Quantity, ValidationResult);
         LogComplianceCheck(1, DocumentNo, CountryRegionCode, ItemCategoryCode, GetMatchedRestrictionType(CountryRegionCode, ItemCategoryCode), ValidationResult);
         exit(ValidationResult);
     end;
@@ -93,7 +101,13 @@ codeunit 80030 TradeComplianceEngine
     local procedure LogComplianceCheck(DocumentType: Integer; DocumentNo: Code[20]; CountryRegionCode: Code[10]; ItemCategoryCode: Code[20]; RestrictionType: Enum "Restriction Type"; ValidationResult: Integer)
     var
         ComplianceAuditLog: Record "Compliance Audit Log";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeLogComplianceCheck(DocumentType, DocumentNo, CountryRegionCode, ItemCategoryCode, RestrictionType, ValidationResult, IsHandled);
+        if IsHandled then
+            exit;
+
         ComplianceAuditLog.Init();
         ComplianceAuditLog."Document Type" := DocumentType;
         ComplianceAuditLog."Document No." := DocumentNo;

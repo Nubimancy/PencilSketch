@@ -10,13 +10,19 @@ codeunit 58002 WardenDeploymentOptimizer
         WardenMission: Record "Warden Mission";
         WardenTerritory: Record "Warden Territory";
         GuildMember: Record "Guild Member";
+        IntEvents: Codeunit IntegrationEvents;
         BestWardenCode: Code[20];
         BestScore: Decimal;
         CurrentScore: Decimal;
+        IsHandled: Boolean;
         MissionNotExistErr: Label 'Mission %1 does not exist.', Comment = '%1 = Mission No.';
         TerritoryNotExistErr: Label 'Territory %1 does not exist.', Comment = '%1 = Territory Code';
         ErrorInfo: ErrorInfo;
     begin
+        IntEvents.OnBeforeAssignWardenToZone('', '', IsHandled);
+        if IsHandled then
+            exit('');
+
         if not WardenMission.Get(MissionNo) then begin
             ErrorInfo.Title := 'Mission Not Found';
             ErrorInfo.Message := StrSubstNo(MissionNotExistErr, MissionNo);
@@ -45,6 +51,9 @@ codeunit 58002 WardenDeploymentOptimizer
                     BestWardenCode := GuildMember."Member No.";
                 end;
             until GuildMember.Next() = 0;
+
+        if BestWardenCode <> '' then
+            IntEvents.OnAfterAssignWardenToZone(BestWardenCode, WardenMission."Territory Code");
 
         exit(BestWardenCode);
     end;

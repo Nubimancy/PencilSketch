@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.MultiPlanar.Foundation;
 
+using Delyra.MultiplanarWork;
+
 table 59000 DimensionalWorkCenter
 {
     Caption = 'Dimensional Work Center';
@@ -39,6 +41,20 @@ table 59000 DimensionalWorkCenter
             DataClassification = CustomerContent;
             MinValue = 1;
             DecimalPlaces = 1 : 2;
+
+            trigger OnValidate()
+            var
+                IntEvents: Codeunit IntegrationEvents;
+                IsValid: Boolean;
+                IsHandled: Boolean;
+            begin
+                IsValid := true;
+                IntEvents.OnBeforeValidateTimeAcceleration(Rec.Code, Rec.TimeAccelerationRatio, IsValid, IsHandled);
+                if IsHandled and not IsValid then
+                    Error('Invalid time acceleration ratio.');
+
+                IntEvents.OnAfterChangeTimeAcceleration(Rec.Code, Rec.TimeAccelerationRatio);
+            end;
         }
         field(11; DimensionalStatus; Enum "Dimensional Status")
         {
@@ -46,6 +62,22 @@ table 59000 DimensionalWorkCenter
             ToolTip = 'Specifies the current operational status of the dimensional work center.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            var
+                IntEvents: Codeunit IntegrationEvents;
+                NewStatus: Enum "Dimensional Status";
+                IsAllowed: Boolean;
+                IsHandled: Boolean;
+            begin
+                NewStatus := Rec.DimensionalStatus;
+                IsAllowed := true;
+                IntEvents.OnBeforeChangeStatus(Rec.Code, NewStatus, IsAllowed, IsHandled);
+                if IsHandled and not IsAllowed then
+                    Error('Status change not allowed.');
+
+                IntEvents.OnAfterChangeStatus(Rec.Code, NewStatus);
+            end;
         }
         field(12; LastSafetyCheckDate; Date)
         {
@@ -62,6 +94,22 @@ table 59000 DimensionalWorkCenter
             DataClassification = CustomerContent;
             MinValue = 1;
             InitValue = 30;
+
+            trigger OnValidate()
+            var
+                IntEvents: Codeunit IntegrationEvents;
+                IntervalDays: Integer;
+                IsValid: Boolean;
+                IsHandled: Boolean;
+            begin
+                IntervalDays := Rec."SafetyCheckInterval(Days)";
+                IsValid := true;
+                IntEvents.OnBeforeValidateSafetyInterval(Rec.Code, IntervalDays, IsValid, IsHandled);
+                if IsHandled and not IsValid then
+                    Error('Invalid safety check interval.');
+
+                IntEvents.OnAfterChangeSafetyInterval(Rec.Code, IntervalDays);
+            end;
         }
         field(14; NextSafetyCheckDate; Date)
         {

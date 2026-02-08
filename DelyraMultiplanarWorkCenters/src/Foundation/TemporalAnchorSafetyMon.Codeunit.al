@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.MultiPlanar.Foundation;
 
+using Delyra.MultiplanarWork;
+
 codeunit 59000 TemporalAnchorSafetyMon.
 {
     /// <summary>
@@ -10,7 +12,14 @@ codeunit 59000 TemporalAnchorSafetyMon.
     var
         DimWorkCenter: Record "Dimensional Work Center";
         AnchorStatus: Record "Temporal Anchor Status";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+        TestResult: Enum "Temporal Test Result";
     begin
+        IntEvents.OnBeforeRunSafetyCheck(WorkCenterCode, IsHandled);
+        if IsHandled then
+            exit;
+
         DimWorkCenter.Get(WorkCenterCode);
 
         AnchorStatus.Init();
@@ -30,6 +39,9 @@ codeunit 59000 TemporalAnchorSafetyMon.
         DimWorkCenter."Dimensional Status" := DimWorkCenter."Dimensional Status"::Operational;
         DimWorkCenter.Modify(true);
 
+        TestResult := TestResult::Stable;
+        IntEvents.OnAfterRunSafetyCheck(WorkCenterCode, TestResult, 0);
+
         Message(SafetyCheckCompleteLbl, WorkCenterCode);
     end;
 
@@ -37,7 +49,13 @@ codeunit 59000 TemporalAnchorSafetyMon.
     var
         DimWorkCenter: Record "Dimensional Work Center";
         AnchorStatus: Record "Temporal Anchor Status";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeRecordUnstableCheck(WorkCenterCode, DriftMagnitude, IsHandled);
+        if IsHandled then
+            exit;
+
         DimWorkCenter.Get(WorkCenterCode);
 
         AnchorStatus.Init();
@@ -61,6 +79,8 @@ codeunit 59000 TemporalAnchorSafetyMon.
         DimWorkCenter."Last Safety Check Date" := Today();
         DimWorkCenter."Dimensional Status" := AnchorStatus."Status After Check";
         DimWorkCenter.Modify(true);
+
+        IntEvents.OnAfterDetectUnstableAnchor(WorkCenterCode, DriftMagnitude);
 
         Message(InstabilityDetectedLbl, WorkCenterCode, DriftMagnitude);
     end;

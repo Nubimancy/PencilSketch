@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.TavernNetwork.CaskwardenHub;
 
 using Nubimancy.TavernNetwork.TavernProfile;
+using Thorin.TavernNetwork;
 
 codeunit 63002 CaskwardenPerf.Calculator
 {
@@ -21,8 +22,20 @@ codeunit 63002 CaskwardenPerf.Calculator
     procedure CalculateCaskwardenPerformance(Resource: Record Resource; PeriodStartDate: Date; PeriodEndDate: Date)
     var
         PerfRecord: Record "Caskwarden Performance Record";
+        IntEvents: Codeunit IntegrationEvents;
         OverallScore: Decimal;
+        PerformanceScore: Decimal;
+        IsHandled: Boolean;
     begin
+        PerformanceScore := 0;
+        IntEvents.OnBeforeCalculateCaskwardenPerformance(Resource."No.", PerformanceScore, IsHandled);
+        if IsHandled then begin
+            Resource."Overall Performance Score" := PerformanceScore;
+            Resource."Last Review Date" := Today();
+            Resource.Modify(true);
+            exit;
+        end;
+
         PerfRecord.Init();
         PerfRecord."Resource No." := Resource."No.";
         PerfRecord."Period Start Date" := PeriodStartDate;
@@ -50,6 +63,9 @@ codeunit 63002 CaskwardenPerf.Calculator
         Resource."Current Rating" := PerfRecord.Rating;
         Resource."Last Review Date" := Today();
         Resource.Modify(true);
+
+        PerformanceScore := OverallScore;
+        IntEvents.OnAfterCalculateCaskwardenPerformance(Resource."No.", PerformanceScore);
     end;
 
     local procedure CalculateOverallScore(PerfRecord: Record "Caskwarden Performance Record"): Decimal

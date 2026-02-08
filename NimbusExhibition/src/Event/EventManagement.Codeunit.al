@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.Exhibition.Event;
 
+using Nubimancy.Exhibition;
+
 codeunit 82010 EventManagement
 {
     var
@@ -10,8 +12,14 @@ codeunit 82010 EventManagement
 
     procedure ConfirmRegistration(var RegistrationEntry: Record "Registration Entry")
     var
+        IntEvents: Codeunit IntegrationEvents;
         EventHeader: Record "Event Header";
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeConfirmRegistration(RegistrationEntry."Entry No.", IsHandled);
+        if IsHandled then
+            exit;
+
         if RegistrationEntry."Registration Status" = RegistrationEntry."Registration Status"::Confirmed then
             exit;
 
@@ -28,14 +36,22 @@ codeunit 82010 EventManagement
             RegistrationEntry.Modify(true);
             Message(RegistrationConfirmedMsg);
         end;
+
+        IntEvents.OnAfterConfirmRegistration(RegistrationEntry);
     end;
 
     procedure UpdateEventStatus(var EventHeader: Record "Event Header"; NewStatus: Enum EventStatus)
     var
+        IntEvents: Codeunit IntegrationEvents;
         OldStatus: Enum EventStatus;
         ErrInfo: ErrorInfo;
+        IsHandled: Boolean;
     begin
         OldStatus := EventHeader."Event Status";
+
+        IntEvents.OnBeforeUpdateEventStatus(EventHeader."Event No.", OldStatus, NewStatus, IsHandled);
+        if IsHandled then
+            exit;
 
         // Validate status transitions
         case OldStatus of
@@ -101,6 +117,8 @@ codeunit 82010 EventManagement
 
         EventHeader."Event Status" := NewStatus;
         EventHeader.Modify(true);
+
+        IntEvents.OnAfterUpdateEventStatus(EventHeader, OldStatus);
     end;
 
     procedure IsEventAtCapacity(EventNo: Code[20]): Boolean

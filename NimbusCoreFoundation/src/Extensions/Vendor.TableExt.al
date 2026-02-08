@@ -16,11 +16,21 @@ tableextension 80003 VendorExt extends Vendor
             trigger OnValidate()
             var
                 City: Record City;
+                IntEvents: Codeunit IntegrationEvents;
+                RecRef: RecordRef;
+                IsHandled: Boolean;
             begin
-                if "City Code" <> '' then begin
-                    City.Get("City Code");
+                RecRef.GetTable(Rec);
+                IntEvents.OnBeforeCityCodeValidate(RecRef, NIMCityCode, IsHandled);
+                if IsHandled then
+                    exit;
+
+                if NIMCityCode <> '' then begin
+                    City.Get(NIMCityCode);
                     City := City;
                 end;
+
+                IntEvents.OnAfterCityCodeValidate(RecRef, NIMCityCode);
             end;
         }
     }

@@ -2,6 +2,7 @@
 
 using Nubimancy.AleQuality.BarrelTracking;
 using Nubimancy.AleQuality.AleType;
+using Thorin.AleQuality;
 
 /// Forecasts preservation degradation based on barrel contents,
 /// route climate exposure, and ale type degradation curves.
@@ -13,9 +14,15 @@ codeunit 62060 PreservationDegradationPred.
     procedure PredictEffectiveness(BarrelNo: Code[20]; DaysAhead: Integer): Decimal
     var
         BarrelAsset: Record "Barrel Asset";
+        IntEvents: Codeunit IntegrationEvents;
         DegradationRate: Decimal;
         PredictedPct: Decimal;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforePredictEffectiveness(BarrelNo, '', '', PredictedPct, IsHandled);
+        if IsHandled then
+            exit(PredictedPct);
+
         if not BarrelAsset.Get(BarrelNo) then
             exit(0);
 
@@ -24,6 +31,8 @@ codeunit 62060 PreservationDegradationPred.
 
         if PredictedPct < 0 then
             PredictedPct := 0;
+
+        IntEvents.OnAfterPredictEffectiveness(BarrelNo, '', '', PredictedPct);
         exit(PredictedPct);
     end;
 
@@ -79,25 +88,36 @@ codeunit 62060 PreservationDegradationPred.
     /// Returns the classification-based degradation factor for a given ale category.
     /// Hoppy/herbal ales degrade faster in warm climates; stouts are more resilient.
     procedure GetAleCategoryDegradationFactor(AleCategory: Enum "Ale Category"): Decimal
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        DegradationFactor: Decimal;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCalculateDegradationRate(AleCategory, DegradationFactor, IsHandled);
+        if IsHandled then
+            exit(DegradationFactor);
+
         case AleCategory of
             AleCategory::Herbal:
-                exit(1.3);
+                DegradationFactor := 1.3;
             AleCategory::FireBrewed:
-                exit(0.8);
+                DegradationFactor := 0.8;
             AleCategory::IceAle:
-                exit(1.1);
+                DegradationFactor := 1.1;
             AleCategory::Alchemical:
-                exit(1.5);
+                DegradationFactor := 1.5;
             AleCategory::Traditional:
-                exit(1.0);
+                DegradationFactor := 1.0;
             AleCategory::Seasonal:
-                exit(1.2);
+                DegradationFactor := 1.2;
             AleCategory::LimitedEdition:
-                exit(1.2);
+                DegradationFactor := 1.2;
             else
-                exit(1.0);
+                DegradationFactor := 1.0;
         end;
+
+        IntEvents.OnAfterCalculateDegradationRate(AleCategory, DegradationFactor);
+        exit(DegradationFactor);
     end;
 
     /// Calculates the number of days until a barrel reaches a given preservation threshold.

@@ -2,6 +2,7 @@
 
 using Nubimancy.FighterProgression.FighterProfile;
 using Nubimancy.FighterProgression.SkillTranslation;
+using Rini.FighterProgression.Integration;
 
 codeunit 54004 PlacementMatchingEngine
 {
@@ -11,8 +12,15 @@ codeunit 54004 PlacementMatchingEngine
     /// Returns a percentage score (0-100).
     procedure CalculateMatchScore(FighterResourceNo: Code[20]; var PlacementOpportunity: Record "Placement Opportunity"): Decimal
     var
+        IntEvents: Codeunit IntegrationEvents;
         Score: Decimal;
+        MatchScore: Decimal;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCalculatePlacementMatch(FighterResourceNo, PlacementOpportunity."Entry No.", MatchScore, IsHandled);
+        if IsHandled then
+            exit(MatchScore);
+
         case PlacementOpportunity."Role Type" of
             'Guard':
                 Score := CalculateGuardMatchScore(FighterResourceNo, PlacementOpportunity);
@@ -24,6 +32,8 @@ codeunit 54004 PlacementMatchingEngine
 
         if Score > 100 then
             Score := 100;
+
+        IntEvents.OnAfterCalculatePlacementMatch(FighterResourceNo, PlacementOpportunity."Entry No.", Score);
         exit(Score);
     end;
 

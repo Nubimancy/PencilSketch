@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.TavernNetwork.PartnershipTier;
 
 using Nubimancy.TavernNetwork.TavernProfile;
+using Thorin.TavernNetwork;
 
 codeunit 63000 TierEvaluationEngine
 {
@@ -20,8 +21,16 @@ codeunit 63000 TierEvaluationEngine
     procedure EvaluateTavern(var Customer: Record Customer)
     var
         PartnershipTier: Record "Partnership Tier";
+        IntEvents: Codeunit IntegrationEvents;
         RecommendedLevel: Enum "Partnership Level";
+        CurrentTier: Enum "Partnership Level";
+        IsHandled: Boolean;
     begin
+        CurrentTier := Customer."Partnership Level";
+        IntEvents.OnBeforeEvaluateTavern(Customer."No.", CurrentTier, IsHandled);
+        if IsHandled then
+            exit;
+
         RecommendedLevel := DetermineRecommendedLevel(Customer);
 
         if RecommendedLevel = Customer."Partnership Level" then
@@ -31,14 +40,31 @@ codeunit 63000 TierEvaluationEngine
             RecommendAdvancement(Customer, RecommendedLevel)
         else
             RecommendDemotion(Customer, RecommendedLevel);
+
+        IntEvents.OnAfterEvaluateTavern(Customer."No.", CurrentTier, RecommendedLevel);
     end;
 
     /// Determines the recommended partnership level based on volume, payment, and satisfaction criteria.
     local procedure DetermineRecommendedLevel(Customer: Record Customer): Enum "Partnership Level"
     var
         PartnershipTier: Record "Partnership Tier";
+        IntEvents: Codeunit IntegrationEvents;
         BestMatch: Enum "Partnership Level";
+        QualificationScore: Decimal;
+        IsHandled: Boolean;
     begin
+        QualificationScore := 0;
+        IntEvents.OnBeforeCalculateTierScore(Customer."No.", QualificationScore, IsHandled);
+        if IsHandled then begin
+            // Event handler calculated custom score - determine level from it
+            BestMatch := "Partnership Level"::Basic;
+            if QualificationScore >= 80 then
+                BestMatch := "Partnership Level"::Premium
+            else if QualificationScore >= 60 then
+                BestMatch := "Partnership Level"::Select;
+            exit(BestMatch);
+        end;
+
         BestMatch := "Partnership Level"::" ";
         PartnershipTier.SetCurrentKey("Partnership Level");
         PartnershipTier.SetLoadFields("Partnership Level", "Min. Annual Barrels", "Max. Annual Barrels", "Min. Satisfaction Rating");
@@ -51,6 +77,10 @@ codeunit 63000 TierEvaluationEngine
 
         if BestMatch = "Partnership Level"::" " then
             BestMatch := "Partnership Level"::Basic;
+
+        // Calculate qualification score for after event
+        QualificationScore := Customer."Annual Barrel Volume" / 10 + Customer."Tavern Satisfaction Rating" * 10;
+        IntEvents.OnAfterCalculateTierScore(Customer."No.", QualificationScore);
 
         exit(BestMatch);
     end;
@@ -88,9 +118,20 @@ codeunit 63000 TierEvaluationEngine
 
     /// Applies a tier change to the customer record.
     procedure ApplyTierChange(var Customer: Record Customer; NewLevel: Enum "Partnership Level")
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        OldTier: Enum "Partnership Level";
+        IsHandled: Boolean;
     begin
+        OldTier := Customer."Partnership Level";
+        IntEvents.OnBeforeTierChange(Customer, OldTier, NewLevel, IsHandled);
+        if IsHandled then
+            exit;
+
         Customer.Validate("Partnership Level", NewLevel);
         Customer.Modify(true);
+
+        IntEvents.OnAfterTierChange(Customer, OldTier, NewLevel);
     end;
 
     var

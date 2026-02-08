@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.Exhibition.Event;
 
+using Nubimancy.Exhibition;
+
 codeunit 82011 RegistrationProcessor
 {
     var
@@ -8,11 +10,17 @@ codeunit 82011 RegistrationProcessor
 
     procedure ProcessRegistration(EventNo: Code[20]; ContactNo: Code[20]; ParticipantName: Text[100]): Integer
     var
+        IntEvents: Codeunit IntegrationEvents;
         EventHeader: Record "Event Header";
         RegistrationEntry: Record "Registration Entry";
         EventManagement: Codeunit "Event Management";
         ErrInfo: ErrorInfo;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeProcessRegistration(EventNo, ContactNo, IsHandled);
+        if IsHandled then
+            exit(0);
+
         // Validate event exists
         if not EventHeader.Get(EventNo) then begin
             ErrInfo.Title := 'Event Not Found';
@@ -44,6 +52,8 @@ codeunit 82011 RegistrationProcessor
         end;
 
         Message(RegistrationCreatedMsg, RegistrationEntry."Entry No.");
+
+        IntEvents.OnAfterProcessRegistration(RegistrationEntry);
         exit(RegistrationEntry."Entry No.");
     end;
 }

@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.Manufacturing.CustomOrder;
 
 using Nubimancy.Manufacturing.Production;
+using Nubimancy.Manufacturing;
 
 codeunit 83040 CustomOrderProcessor
 {
@@ -12,8 +13,14 @@ codeunit 83040 CustomOrderProcessor
 
     procedure SubmitForApproval(var CustomOrder: Record "Custom Order")
     var
+        IntEvents: Codeunit IntegrationEvents;
         ErrorInfo: ErrorInfo;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeSubmitForApproval(CustomOrder."No.", IsHandled);
+        if IsHandled then
+            exit;
+
         with CustomOrder do begin
             TestField("No.");
             TestField("Customer No.");
@@ -34,12 +41,20 @@ codeunit 83040 CustomOrderProcessor
             Modify(true);
             Message(OrderSubmittedMsg, "No.");
         end;
+
+        IntEvents.OnAfterSubmitForApproval(CustomOrder);
     end;
 
     procedure ApproveOrder(var CustomOrder: Record "Custom Order")
     var
+        IntEvents: Codeunit IntegrationEvents;
         ErrorInfo: ErrorInfo;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeApproveOrder(CustomOrder."No.", IsHandled);
+        if IsHandled then
+            exit;
+
         with CustomOrder do begin
             TestField("No.");
             TestField("Approval Status", "Approval Status"::Pending);
@@ -59,15 +74,23 @@ codeunit 83040 CustomOrderProcessor
             Modify(true);
             Message(OrderApprovedMsg, "No.");
         end;
+
+        IntEvents.OnAfterApproveOrder(CustomOrder);
     end;
 
     procedure CreateProductionOrder(OrderNo: Code[20]): Code[20]
     var
+        IntEvents: Codeunit IntegrationEvents;
         CustomOrder: Record "Custom Order";
         ProductionOrder: Record "Production Order";
         ProductionOrderHeader: Record "Production Order";
         ErrorInfo: ErrorInfo;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCreateProductionOrder(OrderNo, IsHandled);
+        if IsHandled then
+            exit;
+
         CustomOrder.Get(OrderNo);
         CustomOrder.TestField("Approval Status", CustomOrder."Approval Status"::Approved);
         CustomOrder.TestField("Customer No.");
@@ -93,20 +116,34 @@ codeunit 83040 CustomOrderProcessor
             CustomOrder.Modify(true);
 
             Message(ProductionOrderCreatedMsg, ProductionOrderHeader."No.", OrderNo);
+
+            IntEvents.OnAfterCreateProductionOrder(CustomOrder, ProductionOrderHeader);
+
             exit(ProductionOrderHeader."No.");
         end;
     end;
 
     procedure CalculateDeposit(OrderNo: Code[20]): Decimal
     var
+        IntEvents: Codeunit IntegrationEvents;
         CustomOrder: Record "Custom Order";
         DepositPercentage: Decimal;
+        DepositAmount: Decimal;
+        IsHandled: Boolean;
     begin
         CustomOrder.Get(OrderNo);
         CustomOrder.TestField("Quoted Price");
 
         DepositPercentage := 0.30; // 30% deposit
-        exit(Round(CustomOrder."Quoted Price" * DepositPercentage, 0.01));
+        DepositAmount := Round(CustomOrder."Quoted Price" * DepositPercentage, 0.01);
+
+        IntEvents.OnBeforeCalculateDeposit(OrderNo, CustomOrder."Quoted Price", DepositAmount, IsHandled);
+        if IsHandled then
+            exit(DepositAmount);
+
+        IntEvents.OnAfterCalculateDeposit(OrderNo, CustomOrder."Quoted Price", DepositAmount);
+
+        exit(DepositAmount);
     end;
 
     procedure SetDepositAmount(var CustomOrder: Record "Custom Order")

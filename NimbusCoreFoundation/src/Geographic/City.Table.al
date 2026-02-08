@@ -105,15 +105,23 @@ table 80001 City
     procedure GetEffectiveClimateZone(): Enum "Climate Zone"
     var
         CountryRegion: Record "Country/Region";
+        IntEvents: Codeunit IntegrationEvents;
+        ClimateZone: Enum "Climate Zone";
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeGetEffectiveClimateZone(Rec, ClimateZone, IsHandled);
+        if IsHandled then
+            exit(ClimateZone);
+
         if "Climate Zone" <> "Climate Zone"::" " then
-            exit("Climate Zone");
-
-        if CountryRegion.Get("Country/Region Code") then begin
+            ClimateZone := "Climate Zone"
+        else if CountryRegion.Get("Country/Region Code") then begin
             CountryRegion.SetLoadFields("Climate Zone");
-            exit(CountryRegion."Climate Zone");
-        end;
+            ClimateZone := CountryRegion."Climate Zone";
+        end else
+            ClimateZone := "Climate Zone"::" ";
 
-        exit("Climate Zone"::" ");
+        IntEvents.OnAfterGetEffectiveClimateZone(Rec, ClimateZone);
+        exit(ClimateZone);
     end;
 }

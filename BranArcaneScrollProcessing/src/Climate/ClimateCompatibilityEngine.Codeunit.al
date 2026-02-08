@@ -1,5 +1,7 @@
 namespace Nubimancy.ArcaneScroll.Climate;
 
+using Bran.ScrollProcessing;
+
 codeunit 51002 ClimateCompatibilityEngine
 {
     Caption = 'Climate Compatibility Engine';
@@ -12,14 +14,31 @@ codeunit 51002 ClimateCompatibilityEngine
     procedure ValidateItemClimateCompatibility(ItemNo: Code[20]; ClimateZoneCode: Code[20]): Boolean
     var
         PreservationReq: Record "Preservation Requirement";
+        IntEvents: Codeunit IntegrationEvents;
+        IsCompatible: Boolean;
+        IsHandled: Boolean;
+        IncompatibilityReason: Text;
     begin
+        IsCompatible := true;
+        IncompatibilityReason := '';
+        IntEvents.OnBeforeValidateClimateCompatibility(ItemNo, ClimateZoneCode, IsCompatible, IsHandled);
+        if IsHandled then
+            exit(IsCompatible);
+
         PreservationReq.SetRange("Item No.", ItemNo);
         PreservationReq.SetRange("Climate Zone Code", ClimateZoneCode);
         if PreservationReq.FindFirst() then
-            exit(PreservationReq."Is Compatible");
+            IsCompatible := PreservationReq."Is Compatible"
+        else
+            // No specific requirement found - assume compatible
+            IsCompatible := true;
 
-        // No specific requirement found - assume compatible
-        exit(true);
+        if not IsCompatible then
+            IncompatibilityReason := 'Preservation requirement not compatible with climate zone';
+
+        IntEvents.OnAfterValidateClimateCompatibility(ItemNo, ClimateZoneCode, IsCompatible, IncompatibilityReason);
+
+        exit(IsCompatible);
     end;
 
     procedure ValidateTransfer(ItemNo: Code[20]; ToLocationCode: Code[10])

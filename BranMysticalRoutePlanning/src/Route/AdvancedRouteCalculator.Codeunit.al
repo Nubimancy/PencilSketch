@@ -6,6 +6,7 @@ using Nubimancy.CoreFoundation.Lunar;
 using Nubimancy.Supply.Setup;
 using Nubimancy.Supply.Route;
 using Nubimancy.Supply.Logistics;
+using Bran.RoutePlanning;
 
 /// <summary>
 /// Calculates optimal routes with geographic challenges and portal options.
@@ -21,7 +22,16 @@ codeunit 50001 AdvancedRouteCalculator
         SegmentDetail: Record "Route Segment Detail";
         DifficultyEngine: Codeunit "Geographic Difficulty Engine";
         DifficultyScore: Integer;
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+        TotalDifficulty: Decimal;
+        TotalDistance: Decimal;
+        TotalTransitTime: Decimal;
     begin
+        IntEvents.OnBeforeCalculateRouteSegments(RouteCode, IsHandled);
+        if IsHandled then
+            exit;
+
         SegmentDetail.SetRange("Route Code", RouteCode);
         if SegmentDetail.FindSet(true) then
             repeat
@@ -47,6 +57,11 @@ codeunit 50001 AdvancedRouteCalculator
 
                 SegmentDetail.Modify(true);
             until SegmentDetail.Next() = 0;
+
+        TotalDifficulty := GetOverallDifficulty(RouteCode).AsInteger();
+        TotalDistance := GetTotalDistance(RouteCode);
+        TotalTransitTime := GetTotalTransitTime(RouteCode);
+        IntEvents.OnAfterCalculateRouteSegments(RouteCode, TotalDifficulty, TotalDistance, TotalTransitTime);
     end;
 
     /// <summary>
@@ -167,7 +182,17 @@ codeunit 50001 AdvancedRouteCalculator
         SegmentDetail: Record "Route Segment Detail";
         PortalService: Record "Portal Service";
         HasPortalOption: Boolean;
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+        PortalServiceCode: Code[20];
+        RecommendPortal: Boolean;
+        PortalDifficulty: Decimal;
+        LandDifficulty: Decimal;
     begin
+        IntEvents.OnBeforeCompareRoutes(RouteCode, '', IsHandled);
+        if IsHandled then
+            exit(false);
+
         // Calculate land route totals
         LandCost := GetTotalEstimatedCost(RouteCode);
         LandTime := GetTotalTransitTime(RouteCode);
@@ -180,10 +205,17 @@ codeunit 50001 AdvancedRouteCalculator
             HasPortalOption := true;
             PortalCost := PortalService."Base Cost";
             PortalTime := 0; // Portal transit is instant
+            PortalServiceCode := PortalService.Code;
         end;
 
         // Recommend portal if available, cheaper or faster
-        exit(HasPortalOption and ((PortalCost <= LandCost) or (PortalTime < LandTime)));
+        RecommendPortal := HasPortalOption and ((PortalCost <= LandCost) or (PortalTime < LandTime));
+
+        PortalDifficulty := 0; // Portal has no difficulty
+        LandDifficulty := GetOverallDifficulty(RouteCode).AsInteger();
+        IntEvents.OnAfterCompareRoutes(RouteCode, PortalServiceCode, PortalDifficulty, LandDifficulty, RecommendPortal);
+
+        exit(RecommendPortal);
     end;
 
     /// <summary>

@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.PortalShop.Transfer;
 
 using Nubimancy.PortalShop.Gateway;
+using Delyra.PortalShop;
 
 codeunit 61002 PortalTransferProcessor
 {
@@ -11,10 +12,16 @@ codeunit 61002 PortalTransferProcessor
         PortalTransferOrder: Record "Portal Transfer Order";
         PortalGateway: Record "Portal Gateway";
         GatewayMonitor: Codeunit "Gateway Status Monitor";
+        IntEvents: Codeunit IntegrationEvents;
         NewNo: Code[20];
         ErrorInfo: ErrorInfo;
+        IsHandled: Boolean;
     begin
         NewNo := GetNextTransferNo();
+
+        IntEvents.OnBeforeCreateTransfer(OriginLocation, DestinationLocation, '', IsHandled);
+        if IsHandled then
+            exit(NewNo);
 
         PortalTransferOrder.Init();
         PortalTransferOrder."No." := NewNo;
@@ -47,6 +54,8 @@ codeunit 61002 PortalTransferProcessor
 
         PortalTransferOrder."Transfer Cost" := CalculateTransferCost(PortalTransferOrder);
         PortalTransferOrder.Insert(true);
+
+        IntEvents.OnAfterCreateTransfer(NewNo, OriginLocation, DestinationLocation);
 
         exit(NewNo);
     end;

@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.Manufacturing.Production;
 
+using Nubimancy.Manufacturing;
+
 codeunit 83010 ProductionOrderManager
 {
     /// <summary>
@@ -9,12 +11,20 @@ codeunit 83010 ProductionOrderManager
     /// <returns>True if all components are available, false otherwise.</returns>
     procedure ValidateComponentAvailability(ProductionOrderNo: Code[20]): Boolean
     var
+        IntEvents: Codeunit IntegrationEvents;
         ProductionOrder: Record "Production Order";
         ProdOrderLine: Record "Prod. Order Line";
         ProdOrderComponent: Record "Prod. Order Component";
         Item: Record Item;
         AvailableQuantity: Decimal;
+        IsAvailable: Boolean;
+        IsHandled: Boolean;
     begin
+        IsAvailable := true;
+        IntEvents.OnBeforeValidateComponentAvailability(ProductionOrderNo, IsAvailable, IsHandled);
+        if IsHandled then
+            exit(IsAvailable);
+
         if not ProductionOrder.Get(ProductionOrder.Status::Released, ProductionOrderNo) then
             exit(false);
 
@@ -34,12 +44,16 @@ codeunit 83010 ProductionOrderManager
                         if Item.Get(ProdOrderComponent."Item No.") then begin
                             Item.CalcFields(Inventory);
                             AvailableQuantity := Item.Inventory;
-                            if AvailableQuantity < ProdOrderComponent."Expected Quantity" then
+                            if AvailableQuantity < ProdOrderComponent."Expected Quantity" then begin
+                                IsAvailable := false;
+                                IntEvents.OnAfterValidateComponentAvailability(ProductionOrderNo, IsAvailable);
                                 exit(false);
+                            end;
                         end;
                     until ProdOrderComponent.Next() = 0;
             until ProdOrderLine.Next() = 0;
 
+        IntEvents.OnAfterValidateComponentAvailability(ProductionOrderNo, IsAvailable);
         exit(true);
     end;
 

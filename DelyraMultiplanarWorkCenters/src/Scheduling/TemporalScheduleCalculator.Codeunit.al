@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.MultiPlanar.Scheduling;
 
 using Nubimancy.MultiPlanar.Foundation;
+using Delyra.MultiplanarWork;
 
 codeunit 59001 TemporalScheduleCalculator
 {
@@ -12,7 +13,10 @@ codeunit 59001 TemporalScheduleCalculator
 
     procedure CalculateRealWorldDays(DimensionDays: Decimal; AccelerationRatio: Decimal): Decimal
     var
+        IntEvents: Codeunit IntegrationEvents;
         ErrorInfo: ErrorInfo;
+        RealWorldDays: Decimal;
+        IsHandled: Boolean;
     begin
         if AccelerationRatio <= 0 then begin
             ErrorInfo.Title := 'Invalid Acceleration Ratio';
@@ -20,7 +24,10 @@ codeunit 59001 TemporalScheduleCalculator
             ErrorInfo.AddAction('Edit Work Center', Codeunit::"Temporal Schedule Calculator", 'EditWorkCenter');
             Error(ErrorInfo);
         end;
-        exit(DimensionDays / AccelerationRatio);
+
+        RealWorldDays := DimensionDays / AccelerationRatio;
+        IntEvents.OnBeforeCalculateRealWorldDays(Round(DimensionDays, 1), AccelerationRatio, RealWorldDays, IsHandled);
+        exit(RealWorldDays);
     end;
 
     procedure CalculateDimensionDays(RealWorldDays: Decimal; AccelerationRatio: Decimal): Decimal

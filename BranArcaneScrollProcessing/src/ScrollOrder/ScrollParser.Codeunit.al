@@ -1,5 +1,7 @@
 namespace Nubimancy.ArcaneScroll.ScrollOrder;
 
+using Bran.ScrollProcessing;
+
 codeunit 51003 ScrollParser
 {
     Caption = 'Scroll Parser';
@@ -14,7 +16,17 @@ codeunit 51003 ScrollParser
     var
         ScrollOrder: Record "Scroll Order";
         ScrollAuthenticator: Codeunit "Scroll Authenticator";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        ScrollOrder.Init();
+        ScrollOrder."Scroll Content" := ScrollContent;
+        ScrollOrder."Sender Signature" := SenderSignature;
+
+        IntEvents.OnBeforeProcessIncomingScroll(ScrollOrder, IsHandled);
+        if IsHandled then
+            exit;
+
         ScrollOrder.Init();
         ScrollOrder."Scroll Received Date" := Today();
         ScrollOrder."Scroll Received Time" := Time();
@@ -27,12 +39,28 @@ codeunit 51003 ScrollParser
 
         ScrollOrder.Insert(true);
 
+        IntEvents.OnAfterProcessIncomingScroll(ScrollOrder);
+
         if ScrollOrder."Auth. Status" = ScrollOrder."Auth. Status"::Authenticated then
             ProcessAuthenticatedOrder(ScrollOrder);
     end;
 
     local procedure ParseScrollContent(var ScrollOrder: Record "Scroll Order")
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        SenderCode: Code[20];
+        ItemNo: Code[20];
+        Quantity: Decimal;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeParseScrollContent(ScrollOrder."Scroll Content", SenderCode, ItemNo, Quantity, IsHandled);
+        if IsHandled then begin
+            ScrollOrder."Sender Code" := SenderCode;
+            ScrollOrder."Item No." := ItemNo;
+            ScrollOrder."Requested Quantity" := Quantity;
+            exit;
+        end;
+
         // Parse the scroll content to extract order details
         // In production this would parse structured scroll format
         // Graceful error recovery for malformed content
@@ -46,6 +74,14 @@ codeunit 51003 ScrollParser
         ExtractSenderFromContent(ScrollOrder);
         ExtractItemFromContent(ScrollOrder);
         ExtractQuantityFromContent(ScrollOrder);
+
+        SenderCode := ScrollOrder."Sender Code";
+        ItemNo := ScrollOrder."Item No.";
+        Quantity := ScrollOrder."Requested Quantity";
+        IntEvents.OnAfterParseScrollContent(ScrollOrder."Scroll Content", SenderCode, ItemNo, Quantity);
+        ScrollOrder."Sender Code" := SenderCode;
+        ScrollOrder."Item No." := ItemNo;
+        ScrollOrder."Requested Quantity" := Quantity;
     end;
 
     local procedure ExtractSenderFromContent(var ScrollOrder: Record "Scroll Order")
@@ -69,7 +105,14 @@ codeunit 51003 ScrollParser
     procedure ProcessAuthenticatedOrder(var ScrollOrder: Record "Scroll Order")
     var
         AvailableQty: Decimal;
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+        SalesOrderNo: Code[20];
     begin
+        IntEvents.OnBeforeCreateSalesOrder(ScrollOrder, IsHandled);
+        if IsHandled then
+            exit;
+
         ScrollOrder."Order Status" := ScrollOrder."Order Status"::Processing;
         ScrollOrder.Modify();
 
@@ -93,6 +136,9 @@ codeunit 51003 ScrollParser
         ScrollOrder.Modify();
 
         SendScrollResponse(ScrollOrder);
+
+        SalesOrderNo := '';  // Would be populated if sales order creation is implemented
+        IntEvents.OnAfterCreateSalesOrder(ScrollOrder, SalesOrderNo);
     end;
 
     local procedure GetAvailableQuantity(ItemNo: Code[20]): Decimal

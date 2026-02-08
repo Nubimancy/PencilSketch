@@ -2,6 +2,7 @@
 
 using Nubimancy.AleQuality.BarrelTracking;
 using Nubimancy.AleQuality.Preservation;
+using Thorin.AleQuality;
 
 /// Optimizes re-enchantment timing for enchanted barrels and coordinates
 /// with Delyra's Enchantment Refresh Services for barrel maintenance.
@@ -34,7 +35,14 @@ codeunit 62063 BarrelReenchant.Scheduler
 
     /// Schedules re-enchantment for a single barrel.
     procedure ScheduleReenchantment(var BarrelAsset: Record "Barrel Asset"; DaysUntilCritical: Integer)
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeScheduleReenchantment(BarrelAsset, IsHandled);
+        if IsHandled then
+            exit;
+
         if BarrelAsset."Next Re-enchantment Date" <> 0D then
             exit; // Already scheduled
 
@@ -43,22 +51,37 @@ codeunit 62063 BarrelReenchant.Scheduler
         if BarrelAsset."Next Re-enchantment Date" < Today() then
             BarrelAsset."Next Re-enchantment Date" := Today();
         BarrelAsset.Modify(true);
+
+        IntEvents.OnAfterScheduleReenchantment(BarrelAsset);
     end;
 
     /// Determines if a barrel should be retired rather than re-enchanted,
     /// based on cost-effectiveness: age, re-enchantment count, and usage history.
     procedure ShouldRetireBarrel(BarrelAsset: Record "Barrel Asset"): Boolean
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        ShouldRetire: Boolean;
+        IsHandled: Boolean;
+        TempBarrelAsset: Record "Barrel Asset";
     begin
+        TempBarrelAsset := BarrelAsset;
+        IntEvents.OnBeforeEvaluateRetirement(TempBarrelAsset, ShouldRetire, IsHandled);
+        if IsHandled then
+            exit(ShouldRetire);
+
         // Retire if re-enchanted too many times (diminishing returns)
         if BarrelAsset."Re-enchantment Count" >= MaxReenchantmentCount() then
-            exit(true);
-
+            ShouldRetire := true
         // Retire if commissioned too long ago
-        if (BarrelAsset."Commissioned Date" <> 0D) and
+        else if (BarrelAsset."Commissioned Date" <> 0D) and
            (Today() - BarrelAsset."Commissioned Date" > MaxBarrelAgeDays()) then
-            exit(true);
+            ShouldRetire := true
+        else
+            ShouldRetire := false;
 
-        exit(false);
+        TempBarrelAsset := BarrelAsset;
+        IntEvents.OnAfterEvaluateRetirement(TempBarrelAsset, ShouldRetire);
+        exit(ShouldRetire);
     end;
 
     /// Records the completion of a re-enchantment for a barrel.
@@ -66,7 +89,13 @@ codeunit 62063 BarrelReenchant.Scheduler
     var
         BarrelEnchantmentRecord: Record "Barrel Enchantment Record";
         QualityThresholdMonitor: Codeunit "Quality Threshold Monitor";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCompleteReenchantment(BarrelAsset, Today(), IsHandled);
+        if IsHandled then
+            exit;
+
         // Create enchantment record
         BarrelEnchantmentRecord.Init();
         BarrelEnchantmentRecord."Barrel No." := BarrelAsset."No.";
@@ -88,6 +117,8 @@ codeunit 62063 BarrelReenchant.Scheduler
         BarrelAsset."Next Re-enchantment Date" := 0D;
         BarrelAsset."Barrel Status" := BarrelAsset."Barrel Status"::InService;
         BarrelAsset.Modify(true);
+
+        IntEvents.OnAfterCompleteReenchantment(BarrelAsset);
     end;
 
     /// Returns barrels that are due for re-enchantment within the specified number of days.

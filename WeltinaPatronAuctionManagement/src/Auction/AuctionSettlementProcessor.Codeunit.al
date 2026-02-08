@@ -15,7 +15,9 @@ codeunit 57021 AuctionSettlementProcessor
         ProvenanceChainBuilder: Codeunit "Provenance Chain Builder";
         SalesHeader: Record "Sales Header";
         Contact: Record Contact;
+        IntEvents: Codeunit IntegrationEvents;
         BuyerCustomerNo: Code[20];
+        IsHandled: Boolean;
         LotMustBeClosedErr: Label 'Lot %1 must be in Closed status before settlement. Current status: %2.', Comment = '%1 = Lot No., %2 = Lot Status';
         LotHasNoWinningBidderErr: Label 'Lot %1 has no winning bidder. Cannot process settlement.', Comment = '%1 = Lot No.';
         LotDidNotMeetReservePriceErr: Label 'Lot %1 did not meet reserve price. High bid: %2, Reserve: %3.', Comment = '%1 = Lot No., %2 = Current High Bid, %3 = Reserve Price';
@@ -24,6 +26,10 @@ codeunit 57021 AuctionSettlementProcessor
         ReviewBidsLbl: Label 'Review Bids';
         ErrInfo: ErrorInfo;
     begin
+        IntEvents.OnBeforeProcessSettlement(AuctionLot."Auction Event No.", AuctionLot."Lot No.", IsHandled);
+        if IsHandled then
+            exit;
+
         // Validate lot is ready for settlement
         if AuctionLot."Lot Status" <> AuctionLot."Lot Status"::Closed then begin
             ErrInfo.Message := StrSubstNo(LotMustBeClosedErr,
@@ -81,6 +87,8 @@ codeunit 57021 AuctionSettlementProcessor
 
         // Update auction event totals
         UpdateAuctionEventTotals(AuctionLot."Auction Event No.");
+
+        IntEvents.OnAfterProcessSettlement(AuctionLot."Auction Event No.", AuctionLot."Lot No.", AuctionLot."Settlement Amount", SalesHeader."No.");
     end;
 
     local procedure GetCustomerFromContact(ContactNo: Code[20]): Code[20]
@@ -104,7 +112,13 @@ codeunit 57021 AuctionSettlementProcessor
     local procedure CreateSettlementSalesOrder(AuctionLot: Record "Auction Lot"; CustomerNo: Code[20])
     var
         SalesHeader: Record "Sales Header";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCreateSalesDocument(AuctionLot."Lot No.", AuctionLot."Winning Bidder No.", IsHandled);
+        if IsHandled then
+            exit;
+
         SalesHeader.Init();
         SalesHeader."Document Type" := SalesHeader."Document Type"::Order;
         SalesHeader.Insert(true);
@@ -114,6 +128,8 @@ codeunit 57021 AuctionSettlementProcessor
         SalesHeader."Provenance Documented" := true;
         SalesHeader."Settlement Reference" := StrSubstNo('SETTLE-%1', AuctionLot."Lot No.");
         SalesHeader.Modify(true);
+
+        IntEvents.OnAfterCreateSalesDocument(AuctionLot."Lot No.", SalesHeader);
     end;
 
     local procedure UpdateAuctionEventTotals(AuctionEventNo: Code[20])

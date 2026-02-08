@@ -18,7 +18,13 @@ codeunit 56002 BreedingCompat.Calculator
         BreedingRecord: Record "Breeding Record";
         SharedAncestorCount: Integer;
         DiversityScore: Decimal;
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCalculateGeneticDiversity(ParentANo, ParentBNo, DiversityScore, IsHandled);
+        if IsHandled then
+            exit(DiversityScore);
+
         // Check how many times these parents or their ancestors have been paired
         BreedingRecord.SetRange("Species Code", SpeciesCode);
         BreedingRecord.SetRange("Parent A Resource No.", ParentANo);
@@ -44,6 +50,7 @@ codeunit 56002 BreedingCompat.Calculator
         if DiversityScore < 0 then
             DiversityScore := 0;
 
+        IntEvents.OnAfterCalculateGeneticDiversity(ParentANo, ParentBNo, DiversityScore);
         exit(DiversityScore);
     end;
 
@@ -55,6 +62,8 @@ codeunit 56002 BreedingCompat.Calculator
         ResourceA: Record Resource;
         ResourceB: Record Resource;
         DiversityScore: Decimal;
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
         ErrInfo: ErrorInfo;
         SpeciesNotFoundErr: Label 'Species %1 not found.', Comment = '%1 = Species Code';
         CreatureNotFoundErr: Label 'Creature %1 not found.', Comment = '%1 = Creature No.';
@@ -69,6 +78,10 @@ codeunit 56002 BreedingCompat.Calculator
         ViewCompatibilityMatrixLbl: Label 'View Compatibility Matrix';
         CheckRequirementsLbl: Label 'Check Requirements';
     begin
+        IntEvents.OnBeforeValidateBreedingPair(ParentANo, ParentBNo, SpeciesCode, IsHandled);
+        if IsHandled then
+            exit(true);
+
         if not SpeciesProfile.Get(SpeciesCode) then begin
             ErrInfo.Title := 'Species Not Found';
             ErrInfo.Message := StrSubstNo(SpeciesNotFoundErr, SpeciesCode);
@@ -138,6 +151,7 @@ codeunit 56002 BreedingCompat.Calculator
             Error(ErrInfo);
         end;
 
+        IntEvents.OnAfterValidateBreedingPair(ParentANo, ParentBNo, SpeciesCode, true);
         exit(true);
     end;
 

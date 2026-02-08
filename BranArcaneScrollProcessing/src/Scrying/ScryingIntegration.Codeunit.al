@@ -1,5 +1,7 @@
 namespace Nubimancy.ArcaneScroll.Scrying;
 
+using Bran.ScrollProcessing;
+
 codeunit 51000 ScryingIntegration
 {
     Caption = 'Scrying Integration';
@@ -16,7 +18,13 @@ codeunit 51000 ScryingIntegration
         ScryingUpdateLog: Record "Scrying Update Log";
         ScryingProvider: Record "Scrying Service Provider";
         SystemQty: Decimal;
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCallScryingService(ServiceProviderCode, ItemNo, LocationCode, IsHandled);
+        if IsHandled then
+            exit;
+
         ScryingProvider.Get(ServiceProviderCode);
 
         SystemQty := GetSystemQuantity(ItemNo, LocationCode);
@@ -35,6 +43,8 @@ codeunit 51000 ScryingIntegration
         DetermineUpdateStatus(ScryingUpdateLog, ScryingProvider);
 
         ScryingUpdateLog.Insert(true);
+
+        IntEvents.OnAfterCallScryingService(ServiceProviderCode, ItemNo, LocationCode, ScriedQty, ScryingProvider."Accuracy Rating");
 
         if ScryingUpdateLog."Update Status" = ScryingUpdateLog."Update Status"::"Auto-Approved" then
             ApplyInventoryAdjustment(ScryingUpdateLog);
@@ -60,12 +70,30 @@ codeunit 51000 ScryingIntegration
     end;
 
     local procedure ApplyInventoryAdjustment(var ScryingUpdateLog: Record "Scrying Update Log")
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+        OldQuantity: Decimal;
+        NewQuantity: Decimal;
     begin
+        OldQuantity := ScryingUpdateLog."System Quantity";
+        NewQuantity := ScryingUpdateLog."Scried Quantity";
+
+        IntEvents.OnBeforeUpdateInventoryFromScrying(ScryingUpdateLog."Item No.", ScryingUpdateLog."Location Code", NewQuantity, ScryingUpdateLog."Accuracy Rating", IsHandled);
+        if IsHandled then begin
+            ScryingUpdateLog."Adjustment Posted" := true;
+            ScryingUpdateLog."Update Status" := ScryingUpdateLog."Update Status"::Applied;
+            ScryingUpdateLog.Modify();
+            exit;
+        end;
+
         // Post inventory adjustment based on scrying discrepancy
         // Integration point with Nimbus Supply inventory adjustments
         ScryingUpdateLog."Adjustment Posted" := true;
         ScryingUpdateLog."Update Status" := ScryingUpdateLog."Update Status"::Applied;
         ScryingUpdateLog.Modify();
+
+        IntEvents.OnAfterUpdateInventoryFromScrying(ScryingUpdateLog."Item No.", ScryingUpdateLog."Location Code", OldQuantity, NewQuantity);
     end;
 
     procedure ApproveAndApplyUpdate(var ScryingUpdateLog: Record "Scrying Update Log")

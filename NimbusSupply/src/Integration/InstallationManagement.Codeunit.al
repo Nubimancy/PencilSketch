@@ -12,10 +12,18 @@ codeunit 81060 InstallationManagement
     trigger OnInstallAppPerCompany()
     var
         SupplySetup: Record SupplySetup;
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeInstallPerCompany(IsHandled);
+        if IsHandled then
+            exit;
+
         if not SupplySetup.Get() then begin
             SupplySetup.Init();
             SupplySetup.Insert(true);
         end;
+
+        IntEvents.OnAfterInstallPerCompany();
     end;
 }

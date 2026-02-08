@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.EnchantRefresh.Degradation;
 
 using Nubimancy.EnchantRefresh.CoreModel;
+using Delyra.EnchantmentRefresh;
 
 codeunit 60021 ServiceContractScheduler
 {
@@ -26,9 +27,16 @@ codeunit 60021 ServiceContractScheduler
     procedure GenerateEntriesForContract(ContractHeader: Record "Service Contract Header")
     var
         ScheduleEntry: Record "Refresh Schedule Entry";
+        IntEvents: Codeunit IntegrationEvents;
         NextRefreshDate: Date;
         NotificationLeadDays: Integer;
+        IsHandled: Boolean;
+        ScheduleEntries: Integer;
     begin
+        IntEvents.OnBeforeGenerateSchedule(ContractHeader."Contract No.", IsHandled);
+        if IsHandled then
+            exit;
+
         NotificationLeadDays := 10;
 
         if ContractHeader."Refresh Frequency (Days)" <= 0 then
@@ -58,9 +66,13 @@ codeunit 60021 ServiceContractScheduler
         ScheduleEntry."Priority Level" := ContractHeader."Enchant Priority Level";
         ScheduleEntry.Insert(true);
 
+        ScheduleEntries := 1;
+
         // Send advance notification
         if (NextRefreshDate - Today()) <= NotificationLeadDays then
             SendScheduleNotification(ScheduleEntry, ContractHeader);
+
+        IntEvents.OnAfterGenerateSchedule(ContractHeader."Contract No.", ScheduleEntries);
     end;
 
     /// Checks for contracts approaching renewal and generates reminders.

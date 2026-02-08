@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.EnchantRefresh.Degradation;
 
 using Nubimancy.EnchantRefresh.CoreModel;
+using Delyra.EnchantmentRefresh;
 
 codeunit 60020 DegradationPredictor
 {
@@ -9,7 +10,10 @@ codeunit 60020 DegradationPredictor
     procedure CalculateEffectiveness(EnchantTypeCode: Code[20]; DaysSinceEnchantment: Integer): Decimal
     var
         EnchantType: Record "Enchantment Type";
+        IntEvents: Codeunit IntegrationEvents;
         Effectiveness: Decimal;
+        DegradationRatePctPerDay: Decimal;
+        IsHandled: Boolean;
     begin
         if not EnchantType.Get(EnchantTypeCode) then
             exit(0);
@@ -17,15 +21,22 @@ codeunit 60020 DegradationPredictor
         if EnchantType."Expected Lifespan (Days)" = 0 then
             exit(100);
 
-        case UpperCase(EnchantType."Decay Rate Formula") of
-            'LINEAR':
-                Effectiveness := CalculateLinearDecay(DaysSinceEnchantment, EnchantType."Expected Lifespan (Days)");
-            'EXPONENTIAL':
-                Effectiveness := CalculateExponentialDecay(DaysSinceEnchantment, EnchantType."Decay Rate Pct");
-            'STEPPED':
-                Effectiveness := CalculateSteppedDecay(DaysSinceEnchantment, EnchantType."Expected Lifespan (Days)");
-            else
-                Effectiveness := CalculateLinearDecay(DaysSinceEnchantment, EnchantType."Expected Lifespan (Days)");
+        // Allow custom degradation prediction via events
+        DegradationRatePctPerDay := 0;
+        IntEvents.OnBeforePredictDegradationRate('', EnchantTypeCode, 100, DegradationRatePctPerDay, IsHandled);
+        if IsHandled and (DegradationRatePctPerDay > 0) then begin
+            Effectiveness := 100 - (DaysSinceEnchantment * DegradationRatePctPerDay);
+        end else begin
+            case UpperCase(EnchantType."Decay Rate Formula") of
+                'LINEAR':
+                    Effectiveness := CalculateLinearDecay(DaysSinceEnchantment, EnchantType."Expected Lifespan (Days)");
+                'EXPONENTIAL':
+                    Effectiveness := CalculateExponentialDecay(DaysSinceEnchantment, EnchantType."Decay Rate Pct");
+                'STEPPED':
+                    Effectiveness := CalculateSteppedDecay(DaysSinceEnchantment, EnchantType."Expected Lifespan (Days)");
+                else
+                    Effectiveness := CalculateLinearDecay(DaysSinceEnchantment, EnchantType."Expected Lifespan (Days)");
+            end;
         end;
 
         if Effectiveness < 0 then
@@ -33,7 +44,12 @@ codeunit 60020 DegradationPredictor
         if Effectiveness > 100 then
             Effectiveness := 100;
 
-        exit(Round(Effectiveness, 0.01));
+        Effectiveness := Round(Effectiveness, 0.01);
+
+        if IsHandled then
+            IntEvents.OnAfterPredictDegradationRate('', EnchantTypeCode, 100, DegradationRatePctPerDay);
+
+        exit(Effectiveness);
     end;
 
     /// Predicts the number of days remaining before the enchantment reaches the critical threshold.

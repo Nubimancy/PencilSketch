@@ -1,5 +1,7 @@
 namespace Nubimancy.ArcaneScroll.Climate;
 
+using Bran.ScrollProcessing;
+
 codeunit 51001 PreservationManager
 {
     Caption = 'Preservation Manager';
@@ -18,7 +20,21 @@ codeunit 51001 PreservationManager
         MonthsElapsed: Decimal;
         DegradationRate: Decimal;
         NewEffectiveness: Decimal;
+        IntEvents: Codeunit IntegrationEvents;
+        CurrentEffectiveness: Decimal;
+        IsHandled: Boolean;
     begin
+        CurrentEffectiveness := PreservationEffectiveness."Current Effectiveness Pct";
+        IntEvents.OnBeforeCalculateEffectiveness(PreservationEffectiveness, CurrentEffectiveness, IsHandled);
+        if IsHandled then begin
+            PreservationEffectiveness."Current Effectiveness Pct" := CurrentEffectiveness;
+            PreservationEffectiveness."Last Calculated Date" := Today();
+            PreservationEffectiveness."Preservation Status" := DetermineStatus(CurrentEffectiveness);
+            CalculateNextRenewalDate(PreservationEffectiveness);
+            PreservationEffectiveness.Modify();
+            exit;
+        end;
+
         if PreservationEffectiveness."Spell Applied Date" = 0D then
             exit;
 
@@ -37,6 +53,9 @@ codeunit 51001 PreservationManager
 
         CalculateNextRenewalDate(PreservationEffectiveness);
         PreservationEffectiveness.Modify();
+
+        CurrentEffectiveness := NewEffectiveness;
+        IntEvents.OnAfterCalculateEffectiveness(PreservationEffectiveness, CurrentEffectiveness);
     end;
 
     procedure CalculateAllEffectiveness()
@@ -50,7 +69,16 @@ codeunit 51001 PreservationManager
     end;
 
     local procedure DetermineStatus(EffectivenessPct: Decimal): Enum "Preservation Status"
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        Status: Enum "Preservation Status";
+        IsHandled: Boolean;
     begin
+        Status := "Preservation Status"::Full;
+        IntEvents.OnBeforeDeterminePreservationStatus(EffectivenessPct, Status, IsHandled);
+        if IsHandled then
+            exit(Status);
+
         if EffectivenessPct >= 95 then
             exit("Preservation Status"::Full);
         if EffectivenessPct >= 90 then
@@ -58,8 +86,12 @@ codeunit 51001 PreservationManager
         if EffectivenessPct >= 50 then
             exit("Preservation Status"::Degraded);
         if EffectivenessPct > 0 then
-            exit("Preservation Status"::Critical);
-        exit("Preservation Status"::Expired);
+            Status := "Preservation Status"::Critical
+        else
+            Status := "Preservation Status"::Expired;
+
+        IntEvents.OnAfterDeterminePreservationStatus(EffectivenessPct, Status);
+        exit(Status);
     end;
 
     local procedure CalculateNextRenewalDate(var PreservationEffectiveness: Record "Preservation Effectiveness")
@@ -67,7 +99,17 @@ codeunit 51001 PreservationManager
         PreservationReq: Record "Preservation Requirement";
         RemainingPct: Decimal;
         MonthsToThreshold: Decimal;
+        IntEvents: Codeunit IntegrationEvents;
+        RenewalDate: Date;
+        IsHandled: Boolean;
     begin
+        RenewalDate := 0D;
+        IntEvents.OnBeforeCalculateNextRenewalDate(PreservationEffectiveness."Item No.", PreservationEffectiveness."Location Code", RenewalDate, IsHandled);
+        if IsHandled then begin
+            PreservationEffectiveness."Next Renewal Date" := RenewalDate;
+            exit;
+        end;
+
         PreservationReq.SetRange("Item No.", PreservationEffectiveness."Item No.");
         PreservationReq.SetRange("Climate Zone Code", PreservationEffectiveness."Climate Zone Code");
         if not PreservationReq.FindFirst() then
@@ -84,28 +126,45 @@ codeunit 51001 PreservationManager
 
         MonthsToThreshold := RemainingPct / PreservationEffectiveness."Degradation Rate Applied";
         PreservationEffectiveness."Next Renewal Date" := CalcDate('<' + Format(Round(MonthsToThreshold * 30, 1)) + 'D>', Today());
+
+        RenewalDate := PreservationEffectiveness."Next Renewal Date";
+        IntEvents.OnAfterCalculateNextRenewalDate(PreservationEffectiveness."Item No.", PreservationEffectiveness."Location Code", RenewalDate);
+        PreservationEffectiveness."Next Renewal Date" := RenewalDate;
     end;
 
     procedure CheckPreservationAlerts()
     var
         PreservationEffectiveness: Record "Preservation Effectiveness";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+        AlertCount: Integer;
     begin
+        IntEvents.OnBeforeCheckPreservationAlerts(IsHandled);
+        if IsHandled then
+            exit;
+
+        AlertCount := 0;
         PreservationEffectiveness.SetFilter("Current Effectiveness Pct", '<%1', 95);
         PreservationEffectiveness.SetLoadFields("Current Effectiveness Pct", "Item No.", "Location Code", "Is Climate Compatible");
         if PreservationEffectiveness.FindSet() then
             repeat
-                if not PreservationEffectiveness."Is Climate Compatible" then
+                if not PreservationEffectiveness."Is Climate Compatible" then begin
                     Message(CriticalAlertMsg,
                         PreservationEffectiveness."Item No.",
                         PreservationEffectiveness."Location Code",
-                        PreservationEffectiveness."Current Effectiveness Pct")
-                else
-                    if PreservationEffectiveness."Current Effectiveness Pct" < 90 then
+                        PreservationEffectiveness."Current Effectiveness Pct");
+                    AlertCount += 1;
+                end else
+                    if PreservationEffectiveness."Current Effectiveness Pct" < 90 then begin
                         Message(RenewalAlertMsg,
                             PreservationEffectiveness."Item No.",
                             PreservationEffectiveness."Location Code",
                             PreservationEffectiveness."Current Effectiveness Pct");
+                        AlertCount += 1;
+                    end;
             until PreservationEffectiveness.Next() = 0;
+
+        IntEvents.OnAfterCheckPreservationAlerts(AlertCount);
     end;
 
     procedure CalculateMonthlyPreservationCost(ItemNo: Code[20]): Decimal

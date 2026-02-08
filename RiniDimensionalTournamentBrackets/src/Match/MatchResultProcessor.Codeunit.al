@@ -3,6 +3,7 @@
 using Nubimancy.Tournament.Arena;
 using Nubimancy.Tournament.Qualification;
 using Nubimancy.Exhibition.Event;
+using Rini.Tournament.Integration;
 
 codeunit 53020 MatchResultProcessor
 {
@@ -15,7 +16,13 @@ codeunit 53020 MatchResultProcessor
     procedure RecordMatchResult(var MatchRecord: Record "Match Record")
     var
         EventHeader: Record "Event Header";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeRecordMatchResult(MatchRecord."Match No.", MatchRecord."Fighter A Contact No.", MatchRecord."Fighter B Contact No.", IsHandled);
+        if IsHandled then
+            exit;
+
         EventHeader.Get(MatchRecord."Event No.");
 
         MatchRecord."Arena Type" := EventHeader."Arena Type";
@@ -29,6 +36,8 @@ codeunit 53020 MatchResultProcessor
 
         UpdateBracketAdvancement(MatchRecord);
         UpdateQualificationPoints(MatchRecord);
+
+        IntEvents.OnAfterRecordMatchResult(MatchRecord, MatchRecord."Result for Fighter A", MatchRecord."Result for Fighter B");
     end;
 
     local procedure DetermineWinner(var MatchRecord: Record "Match Record")
@@ -52,10 +61,12 @@ codeunit 53020 MatchResultProcessor
     local procedure CalculateMatchPoints(var MatchRecord: Record "Match Record")
     var
         ArenaProfile: Record "Arena Profile";
+        IntEvents: Codeunit IntegrationEvents;
         WinBasePoints: Decimal;
         LossBasePoints: Decimal;
         DrawBasePoints: Decimal;
         Weighting: Decimal;
+        IsHandled: Boolean;
     begin
         WinBasePoints := 15;
         LossBasePoints := 5;
@@ -68,31 +79,39 @@ codeunit 53020 MatchResultProcessor
         if Weighting = 0 then
             Weighting := 1.0;
 
-        case MatchRecord."Result for Fighter A" of
-            "Match Result"::Win:
-                MatchRecord."Points Awarded A" := WinBasePoints * Weighting;
-            "Match Result"::Loss:
-                MatchRecord."Points Awarded A" := LossBasePoints * Weighting;
-            "Match Result"::Draw:
-                MatchRecord."Points Awarded A" := DrawBasePoints * Weighting;
-            "Match Result"::Disqualification:
-                MatchRecord."Points Awarded A" := 0;
-            else
-                MatchRecord."Points Awarded A" := LossBasePoints * Weighting;
+        IntEvents.OnBeforeCalculateMatchPoints(MatchRecord."Match No.", MatchRecord."Result for Fighter A", MatchRecord."Points Awarded A", IsHandled);
+        if not IsHandled then begin
+            case MatchRecord."Result for Fighter A" of
+                "Match Result"::Win:
+                    MatchRecord."Points Awarded A" := WinBasePoints * Weighting;
+                "Match Result"::Loss:
+                    MatchRecord."Points Awarded A" := LossBasePoints * Weighting;
+                "Match Result"::Draw:
+                    MatchRecord."Points Awarded A" := DrawBasePoints * Weighting;
+                "Match Result"::Disqualification:
+                    MatchRecord."Points Awarded A" := 0;
+                else
+                    MatchRecord."Points Awarded A" := LossBasePoints * Weighting;
+            end;
         end;
+        IntEvents.OnAfterCalculateMatchPoints(MatchRecord."Match No.", MatchRecord."Result for Fighter A", MatchRecord."Points Awarded A");
 
-        case MatchRecord."Result for Fighter B" of
-            "Match Result"::Win:
-                MatchRecord."Points Awarded B" := WinBasePoints * Weighting;
-            "Match Result"::Loss:
-                MatchRecord."Points Awarded B" := LossBasePoints * Weighting;
-            "Match Result"::Draw:
-                MatchRecord."Points Awarded B" := DrawBasePoints * Weighting;
-            "Match Result"::Disqualification:
-                MatchRecord."Points Awarded B" := 0;
-            else
-                MatchRecord."Points Awarded B" := LossBasePoints * Weighting;
+        IntEvents.OnBeforeCalculateMatchPoints(MatchRecord."Match No.", MatchRecord."Result for Fighter B", MatchRecord."Points Awarded B", IsHandled);
+        if not IsHandled then begin
+            case MatchRecord."Result for Fighter B" of
+                "Match Result"::Win:
+                    MatchRecord."Points Awarded B" := WinBasePoints * Weighting;
+                "Match Result"::Loss:
+                    MatchRecord."Points Awarded B" := LossBasePoints * Weighting;
+                "Match Result"::Draw:
+                    MatchRecord."Points Awarded B" := DrawBasePoints * Weighting;
+                "Match Result"::Disqualification:
+                    MatchRecord."Points Awarded B" := 0;
+                else
+                    MatchRecord."Points Awarded B" := LossBasePoints * Weighting;
+            end;
         end;
+        IntEvents.OnAfterCalculateMatchPoints(MatchRecord."Match No.", MatchRecord."Result for Fighter B", MatchRecord."Points Awarded B");
     end;
 
     local procedure ValidateCulturalCompliance(var MatchRecord: Record "Match Record")
@@ -117,6 +136,8 @@ codeunit 53020 MatchResultProcessor
     var
         WinnerBracket: Record "Tournament Bracket";
         LoserBracket: Record "Tournament Bracket";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
         if MatchRecord."Winner Contact No." = '' then
             exit;
@@ -126,12 +147,16 @@ codeunit 53020 MatchResultProcessor
         WinnerBracket.SetRange("Participant Contact No.", MatchRecord."Winner Contact No.");
         WinnerBracket.SetRange("Slot Status", WinnerBracket."Slot Status"::"In Progress");
         if WinnerBracket.FindFirst() then begin
-            WinnerBracket."Slot Status" := WinnerBracket."Slot Status"::Completed;
-            WinnerBracket.Modify(true);
+            IntEvents.OnBeforeUpdateBracketAdvancement(WinnerBracket, MatchRecord."Winner Contact No.", IsHandled);
+            if not IsHandled then begin
+                WinnerBracket."Slot Status" := WinnerBracket."Slot Status"::Completed;
+                WinnerBracket.Modify(true);
 
-            // Create next round slot for winner if defined
-            if WinnerBracket."Next Slot No." <> 0 then
-                AdvanceToSlot(MatchRecord."Event No.", WinnerBracket."Next Slot No.", MatchRecord."Winner Contact No.");
+                // Create next round slot for winner if defined
+                if WinnerBracket."Next Slot No." <> 0 then
+                    AdvanceToSlot(MatchRecord."Event No.", WinnerBracket."Next Slot No.", MatchRecord."Winner Contact No.");
+            end;
+            IntEvents.OnAfterUpdateBracketAdvancement(WinnerBracket, MatchRecord."Winner Contact No.");
         end;
 
         // Route loser to losers bracket if double elimination

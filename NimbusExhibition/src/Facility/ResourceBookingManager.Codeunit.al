@@ -1,14 +1,22 @@
 ﻿namespace Nubimancy.Exhibition.Facility;
 
+using Nubimancy.Exhibition;
 using Nubimancy.Exhibition.Event;
 
 codeunit 82020 ResourceBookingManager
 {
     procedure CheckBookingConflict(ResourceNo: Code[20]; StartDate: Date; EndDate: Date): Boolean
     var
+        IntEvents: Codeunit IntegrationEvents;
         EventScheduleEntry: Record "Event Schedule Entry";
         Resource: Record Resource;
+        HasConflict: Boolean;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCheckBookingConflict(ResourceNo, StartDate, EndDate, HasConflict, IsHandled);
+        if IsHandled then
+            exit(HasConflict);
+
         // If resource doesn't exist or conflict check is disabled, no conflict
         if not Resource.Get(ResourceNo) then
             exit(false);
@@ -19,14 +27,23 @@ codeunit 82020 ResourceBookingManager
         // Check for any overlapping schedule entries for this resource
         EventScheduleEntry.SetRange("Resource No.", ResourceNo);
         EventScheduleEntry.SetFilter("Schedule Date", '%1..%2', StartDate, EndDate);
-        exit(not EventScheduleEntry.IsEmpty());
+        HasConflict := not EventScheduleEntry.IsEmpty();
+
+        IntEvents.OnAfterCheckBookingConflict(ResourceNo, StartDate, EndDate, HasConflict);
+        exit(HasConflict);
     end;
 
     procedure BookResource(ResourceNo: Code[20]; EventNo: Code[20]; StartDate: Date; EndDate: Date): Boolean
     var
+        IntEvents: Codeunit IntegrationEvents;
         EventScheduleEntry: Record "Event Schedule Entry";
         CurrentDate: Date;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeBookResource(EventNo, ResourceNo, StartDate, EndDate, IsHandled);
+        if IsHandled then
+            exit(true);
+
         // Check for conflicts first
         if CheckBookingConflict(ResourceNo, StartDate, EndDate) then
             exit(false);
@@ -43,6 +60,7 @@ codeunit 82020 ResourceBookingManager
             CurrentDate := CalcDate('<+1D>', CurrentDate);
         end;
 
+        IntEvents.OnAfterBookResource(EventScheduleEntry);
         exit(true);
     end;
 

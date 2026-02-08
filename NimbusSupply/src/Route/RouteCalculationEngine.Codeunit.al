@@ -16,11 +16,17 @@ codeunit 81010 RouteCalculationEngine
     var
         RouteHeader: Record RouteHeader;
         RouteSegment: Record RouteSegment;
+        IntEvents: Codeunit IntegrationEvents;
         TotalDistance: Decimal;
         TotalTransitTime: Decimal;
         MaxDifficulty: Enum RouteDifficultyLevel;
         MaxDifficultyValue: Integer;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCalculateRouteTotals(RouteCode, IsHandled);
+        if IsHandled then
+            exit;
+
         if not RouteHeader.Get(RouteCode) then
             exit;
 
@@ -45,6 +51,8 @@ codeunit 81010 RouteCalculationEngine
         RouteHeader."Estimated Transit Time (Hours)" := TotalTransitTime;
         RouteHeader."Difficulty Level" := MaxDifficulty;
         RouteHeader.Modify();
+
+        IntEvents.OnAfterCalculateRouteTotals(RouteHeader);
     end;
 
     /// <summary>
@@ -77,13 +85,24 @@ codeunit 81010 RouteCalculationEngine
     procedure CalculateRouteCost(RouteCode: Code[20]; BaseCost: Decimal): Decimal
     var
         RouteHeader: Record RouteHeader;
+        IntEvents: Codeunit IntegrationEvents;
         CostMultiplier: Decimal;
+        CalculatedCost: Decimal;
+        IsHandled: Boolean;
     begin
+        CalculatedCost := BaseCost;
+        IntEvents.OnBeforeCalculateRouteCost(RouteCode, CalculatedCost, IsHandled);
+        if IsHandled then
+            exit(CalculatedCost);
+
         if not RouteHeader.Get(RouteCode) then
             exit(BaseCost);
 
         RouteHeader.SetLoadFields("Difficulty Level");
         CostMultiplier := GetCostMultiplier(RouteHeader."Difficulty Level");
-        exit(BaseCost * CostMultiplier);
+        CalculatedCost := BaseCost * CostMultiplier;
+
+        IntEvents.OnAfterCalculateRouteCost(RouteCode, CalculatedCost);
+        exit(CalculatedCost);
     end;
 }

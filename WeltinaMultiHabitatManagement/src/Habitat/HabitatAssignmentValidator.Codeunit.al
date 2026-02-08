@@ -7,9 +7,16 @@ codeunit 58000 HabitatAssignmentValidator
     procedure ValidateAssignment(HabitatCode: Code[20]; CreatureNo: Code[20]; SpeciesCode: Code[20]; SpaceRequired: Decimal): Boolean
     var
         HabitatProfile: Record "Habitat Profile";
+        IntEvents: Codeunit IntegrationEvents;
+        IsValid: Boolean;
+        IsHandled: Boolean;
         HabitatNotExistErr: Label 'Habitat %1 does not exist.', Comment = '%1 = Habitat Code';
         ErrorInfo: ErrorInfo;
     begin
+        IntEvents.OnBeforeValidateHabitatAssignment(HabitatCode, CreatureNo, IsValid, IsHandled);
+        if IsHandled then
+            exit(IsValid);
+
         if not HabitatProfile.Get(HabitatCode) then begin
             ErrorInfo.Title := 'Habitat Not Found';
             ErrorInfo.Message := StrSubstNo(HabitatNotExistErr, HabitatCode);
@@ -20,7 +27,9 @@ codeunit 58000 HabitatAssignmentValidator
         CheckCapacity(HabitatProfile, SpaceRequired);
         CheckSpeciesCompatibility(HabitatProfile, SpeciesCode);
 
-        exit(true);
+        IsValid := true;
+        IntEvents.OnAfterValidateHabitatAssignment(HabitatCode, CreatureNo, IsValid);
+        exit(IsValid);
     end;
 
     /// Checks whether the habitat has sufficient capacity for the creature.
@@ -75,7 +84,13 @@ codeunit 58000 HabitatAssignmentValidator
     procedure AssignCreature(HabitatCode: Code[20]; CreatureNo: Code[20]; CreatureName: Text[100]; SpeciesCode: Code[20]; SpeciesName: Text[100]; SpaceRequired: Decimal)
     var
         HabitatCreatureAssignment: Record "Habitat Creature Assignment";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeAssignCreatureToHabitat(HabitatCreatureAssignment, IsHandled);
+        if IsHandled then
+            exit;
+
         ValidateAssignment(HabitatCode, CreatureNo, SpeciesCode, SpaceRequired);
 
         HabitatCreatureAssignment.Init();
@@ -88,5 +103,7 @@ codeunit 58000 HabitatAssignmentValidator
         HabitatCreatureAssignment."Compatibility Validated" := true;
         HabitatCreatureAssignment.Active := true;
         HabitatCreatureAssignment.Insert(true);
+
+        IntEvents.OnAfterAssignCreatureToHabitat(HabitatCreatureAssignment);
     end;
 }

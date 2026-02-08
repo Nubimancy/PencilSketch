@@ -3,6 +3,7 @@ namespace Nubimancy.MysticalRoute.Geographic;
 using Nubimancy.CoreFoundation.Geographic;
 using Nubimancy.CoreFoundation.Lunar;
 using Nubimancy.Supply.Setup;
+using Bran.RoutePlanning;
 
 /// <summary>
 /// Scores route segments by geographic challenge including elevation, climate, and magical barriers.
@@ -18,7 +19,17 @@ codeunit 50000 GeographicDifficultyEngine
     var
         GeoChallengeSetup: Record "Geographic Challenge Setup";
         TotalScore: Integer;
+        IntEvents: Codeunit IntegrationEvents;
+        DifficultyScore: Decimal;
+        IsHandled: Boolean;
+        RouteCode: Code[20];
     begin
+        RouteCode := '';
+        DifficultyScore := 0;
+        IntEvents.OnBeforeCalculateDifficultyScore(ChallengeType, RouteCode, DifficultyScore, IsHandled);
+        if IsHandled then
+            exit(Round(DifficultyScore, 1));
+
         TotalScore := 0;
 
         GeoChallengeSetup.SetRange("Challenge Type", ChallengeType);
@@ -37,7 +48,10 @@ codeunit 50000 GeographicDifficultyEngine
                 TotalScore += Round(GeoChallengeSetup."Magical Barrier Modifier", 1);
         end;
 
-        exit(TotalScore);
+        DifficultyScore := TotalScore;
+        IntEvents.OnAfterCalculateDifficultyScore(ChallengeType, RouteCode, DifficultyScore);
+
+        exit(Round(DifficultyScore, 1));
     end;
 
     /// <summary>
@@ -45,15 +59,42 @@ codeunit 50000 GeographicDifficultyEngine
     /// Score thresholds: 0-25 = Green, 26-50 = Yellow, 51-75 = Orange, 76+ = Red.
     /// </summary>
     procedure ScoreToDifficultyLevel(DifficultyScore: Integer): Enum RouteDifficultyLevel
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        DifficultyLevel: Enum "Difficulty Level";
+        IsHandled: Boolean;
     begin
+        DifficultyLevel := "Difficulty Level"::Low;
+        IntEvents.OnBeforeScoreToDifficultyLevel(DifficultyScore, DifficultyLevel, IsHandled);
+        if IsHandled then
+            exit(ConvertToRouteDifficultyLevel(DifficultyLevel));
+
         case true of
             DifficultyScore <= 25:
-                exit(RouteDifficultyLevel::Green);
+                DifficultyLevel := "Difficulty Level"::Low;
             DifficultyScore <= 50:
-                exit(RouteDifficultyLevel::Yellow);
+                DifficultyLevel := "Difficulty Level"::Moderate;
             DifficultyScore <= 75:
-                exit(RouteDifficultyLevel::Orange);
+                DifficultyLevel := "Difficulty Level"::High;
             else
+                DifficultyLevel := "Difficulty Level"::Extreme;
+        end;
+
+        IntEvents.OnAfterScoreToDifficultyLevel(DifficultyScore, DifficultyLevel);
+
+        exit(ConvertToRouteDifficultyLevel(DifficultyLevel));
+    end;
+
+    local procedure ConvertToRouteDifficultyLevel(DifficultyLevel: Enum "Difficulty Level"): Enum RouteDifficultyLevel
+    begin
+        case DifficultyLevel of
+            "Difficulty Level"::Low:
+                exit(RouteDifficultyLevel::Green);
+            "Difficulty Level"::Moderate:
+                exit(RouteDifficultyLevel::Yellow);
+            "Difficulty Level"::High:
+                exit(RouteDifficultyLevel::Orange);
+            "Difficulty Level"::Extreme:
                 exit(RouteDifficultyLevel::Red);
         end;
     end;
@@ -64,22 +105,52 @@ codeunit 50000 GeographicDifficultyEngine
     procedure GetCostMultiplier(DifficultyScore: Integer): Decimal
     var
         GeoChallengeSetup: Record "Geographic Challenge Setup";
+        IntEvents: Codeunit IntegrationEvents;
+        Multiplier: Decimal;
+        IsHandled: Boolean;
+        DifficultyLevel: Enum "Difficulty Level";
     begin
+        DifficultyLevel := ConvertScoreToDifficultyLevel(DifficultyScore);
+        Multiplier := 1.0;
+        IntEvents.OnBeforeGetCostMultiplier(DifficultyLevel, Multiplier, IsHandled);
+        if IsHandled then
+            exit(Multiplier);
+
         GeoChallengeSetup.SetFilter("Min Score Threshold", '<=%1', DifficultyScore);
         GeoChallengeSetup.SetFilter("Max Score Threshold", '>=%1', DifficultyScore);
-        if GeoChallengeSetup.FindFirst() then
-            exit(GeoChallengeSetup."Cost Multiplier");
+        if GeoChallengeSetup.FindFirst() then begin
+            Multiplier := GeoChallengeSetup."Cost Multiplier";
+            IntEvents.OnAfterGetCostMultiplier(DifficultyLevel, Multiplier);
+            exit(Multiplier);
+        end;
 
         // Default multipliers based on score ranges
         case true of
             DifficultyScore <= 25:
-                exit(1.0);
+                Multiplier := 1.0;
             DifficultyScore <= 50:
-                exit(1.3);
+                Multiplier := 1.3;
             DifficultyScore <= 75:
-                exit(1.6);
+                Multiplier := 1.6;
             else
-                exit(2.0);
+                Multiplier := 2.0;
+        end;
+
+        IntEvents.OnAfterGetCostMultiplier(DifficultyLevel, Multiplier);
+        exit(Multiplier);
+    end;
+
+    local procedure ConvertScoreToDifficultyLevel(DifficultyScore: Integer): Enum "Difficulty Level"
+    begin
+        case true of
+            DifficultyScore <= 25:
+                exit("Difficulty Level"::Low);
+            DifficultyScore <= 50:
+                exit("Difficulty Level"::Moderate);
+            DifficultyScore <= 75:
+                exit("Difficulty Level"::High);
+            else
+                exit("Difficulty Level"::Extreme);
         end;
     end;
 
@@ -89,22 +160,38 @@ codeunit 50000 GeographicDifficultyEngine
     procedure GetTransitTimeFactor(DifficultyScore: Integer): Decimal
     var
         GeoChallengeSetup: Record "Geographic Challenge Setup";
+        IntEvents: Codeunit IntegrationEvents;
+        Factor: Decimal;
+        IsHandled: Boolean;
+        DifficultyLevel: Enum "Difficulty Level";
     begin
+        DifficultyLevel := ConvertScoreToDifficultyLevel(DifficultyScore);
+        Factor := 1.0;
+        IntEvents.OnBeforeGetTransitTimeFactor(DifficultyLevel, Factor, IsHandled);
+        if IsHandled then
+            exit(Factor);
+
         GeoChallengeSetup.SetFilter("Min Score Threshold", '<=%1', DifficultyScore);
         GeoChallengeSetup.SetFilter("Max Score Threshold", '>=%1', DifficultyScore);
-        if GeoChallengeSetup.FindFirst() then
-            exit(GeoChallengeSetup."Transit Time Factor");
+        if GeoChallengeSetup.FindFirst() then begin
+            Factor := GeoChallengeSetup."Transit Time Factor";
+            IntEvents.OnAfterGetTransitTimeFactor(DifficultyLevel, Factor);
+            exit(Factor);
+        end;
 
         case true of
             DifficultyScore <= 25:
-                exit(1.0);
+                Factor := 1.0;
             DifficultyScore <= 50:
-                exit(1.15);
+                Factor := 1.15;
             DifficultyScore <= 75:
-                exit(1.3);
+                Factor := 1.3;
             else
-                exit(1.5);
+                Factor := 1.5;
         end;
+
+        IntEvents.OnAfterGetTransitTimeFactor(DifficultyLevel, Factor);
+        exit(Factor);
     end;
 
     /// <summary>
@@ -117,24 +204,37 @@ codeunit 50000 GeographicDifficultyEngine
         LunarEngine: Codeunit "Lunar Cycle Engine";
         SilvaraPhase: Enum "Cycle Phase";
         CoprusPhase: Enum "Cycle Phase";
+        IntEvents: Codeunit IntegrationEvents;
+        DangerMultiplier: Decimal;
+        IsHandled: Boolean;
     begin
+        DangerMultiplier := 1.0;
+        IntEvents.OnBeforeGetLunarDangerMultiplier(RouteDate, DangerMultiplier, IsHandled);
+        if IsHandled then
+            exit(DangerMultiplier);
+
         SilvaraPhase := LunarEngine.CalculatePhase(RouteDate, "Moon Type"::Silvara);
         CoprusPhase := LunarEngine.CalculatePhase(RouteDate, "Moon Type"::Coprus);
 
         // Dual dark moon: both moons in New phase
         if (SilvaraPhase = "Cycle Phase"::New) and (CoprusPhase = "Cycle Phase"::New) then
-            exit(2.0);
+            DangerMultiplier := 2.0
+        else
+            // Near conjunction: one New, other Waning Crescent or Waxing Crescent
+            if (SilvaraPhase = "Cycle Phase"::New) or (CoprusPhase = "Cycle Phase"::New) then begin
+                if (SilvaraPhase = "Cycle Phase"::"Waning Crescent") or
+                   (CoprusPhase = "Cycle Phase"::"Waning Crescent") or
+                   (SilvaraPhase = "Cycle Phase"::"Waxing Crescent") or
+                   (CoprusPhase = "Cycle Phase"::"Waxing Crescent") then
+                    DangerMultiplier := 1.5
+                else
+                    DangerMultiplier := 1.0;
+            end else
+                DangerMultiplier := 1.0;
 
-        // Near conjunction: one New, other Waning Crescent or Waxing Crescent
-        if (SilvaraPhase = "Cycle Phase"::New) or (CoprusPhase = "Cycle Phase"::New) then begin
-            if (SilvaraPhase = "Cycle Phase"::"Waning Crescent") or
-               (CoprusPhase = "Cycle Phase"::"Waning Crescent") or
-               (SilvaraPhase = "Cycle Phase"::"Waxing Crescent") or
-               (CoprusPhase = "Cycle Phase"::"Waxing Crescent") then
-                exit(1.5);
-        end;
+        IntEvents.OnAfterGetLunarDangerMultiplier(RouteDate, DangerMultiplier);
 
-        exit(1.0);
+        exit(DangerMultiplier);
     end;
 
     /// <summary>

@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.Tournament.Match;
 
 using Nubimancy.Tournament.Arena;
+using Rini.Tournament.Integration;
 
 codeunit 53021 EnvironmentalSafetyValidator
 {
@@ -19,9 +20,17 @@ codeunit 53021 EnvironmentalSafetyValidator
     var
         ArenaProfile: Record "Arena Profile";
         ConditionLog: Record "Environmental Condition Log";
+        IntEvents: Codeunit IntegrationEvents;
         CurrentRisk: Decimal;
         ErrorInfo: ErrorInfo;
+        IsHandled: Boolean;
+        MatchDate: Date;
     begin
+        MatchDate := Today;
+        IntEvents.OnBeforeValidateEnvironmentalConditions(ArenaProfileCode, MatchDate, IsHandled);
+        if IsHandled then
+            exit(true);
+
         if not ArenaProfile.Get(ArenaProfileCode) then
             exit(true);
 
@@ -41,6 +50,7 @@ codeunit 53021 EnvironmentalSafetyValidator
         end;
 
         LogCondition(ArenaProfileCode, EventNo, CurrentRisk, false);
+        IntEvents.OnAfterValidateEnvironmentalConditions(ArenaProfileCode, MatchDate, true);
         exit(true);
     end;
 

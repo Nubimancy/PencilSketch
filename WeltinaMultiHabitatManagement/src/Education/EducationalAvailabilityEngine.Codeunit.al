@@ -8,7 +8,15 @@ codeunit 58001 Educ.AvailabilityEngine
     /// Checks health status, behavioral state, and breeding status.
     /// Returns true if the creature is available.
     procedure CheckCreatureAvailability(CreatureNo: Code[20]; SessionDate: Date; var ReasonText: Text[250]): Boolean
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsAllowed: Boolean;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeAllowVisitorInteraction('', 0, IsAllowed, IsHandled);
+        if IsHandled then
+            exit(IsAllowed);
+
         // Check health status
         if not CheckHealthStatus(CreatureNo, ReasonText) then
             exit(false);

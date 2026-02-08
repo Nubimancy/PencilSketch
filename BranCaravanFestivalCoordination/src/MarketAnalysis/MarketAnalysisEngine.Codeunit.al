@@ -1,5 +1,7 @@
 namespace Nubimancy.CaravanFestival.MarketAnalysis;
 
+using Bran.FestivalCoordination;
+
 codeunit 52000 MarketAnalysisEngine
 {
     /// <summary>

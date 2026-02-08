@@ -1,5 +1,7 @@
 namespace Nubimancy.EnchantRefresh.Process;
 
+using Delyra.EnchantmentRefresh;
+
 table 60011 RefreshProcessStep
 {
     Caption = 'Refresh Process Step';
@@ -93,4 +95,41 @@ table 60011 RefreshProcessStep
             Clustered = true;
         }
     }
+
+    /// Executes this process step.
+    /// Placeholder for actual execution logic - extend via integration events.
+    procedure Execute()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+    begin
+        IntEvents.OnBeforeExecuteProcessStep(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
+        // Placeholder execution logic
+        // Actual implementation should be provided via event subscribers
+
+        IntEvents.OnAfterExecuteProcessStep(Rec);
+    end;
+
+    /// Validates quality gate for this step.
+    procedure ValidateQualityGate(OrderNo: Code[20]): Boolean
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        QualityPassed: Boolean;
+        IsHandled: Boolean;
+    begin
+        QualityPassed := true;
+        IntEvents.OnBeforeValidateQualityGate(OrderNo, Rec.StepNo, QualityPassed, IsHandled);
+        if IsHandled then
+            exit(QualityPassed);
+
+        // Default: quality check passes if QualityCheckRequired is false
+        if not Rec.QualityCheckRequired then
+            exit(true);
+
+        // Placeholder: implement actual quality check logic via events
+        exit(QualityPassed);
+    end;
 }

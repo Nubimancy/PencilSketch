@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.CommunityEvent.Transport;
 
 using Nubimancy.CommunityEvent.Transport;
+using Thorin.EventOrchestration;
 
 codeunit 64000 Multi-ModalRouteOptimizer
 {
@@ -14,9 +15,11 @@ codeunit 64000 Multi-ModalRouteOptimizer
         TransportMode: Record TransportMode;
         OriginLocation: Record Location;
         DestLocation: Record Location;
+        IntEvents: Codeunit IntegrationEvents;
         OptimalCost: Decimal;
         OptimalDuration: Decimal;
         OptimalPreservation: Decimal;
+        IsHandled: Boolean;
         RouteErrInfo: ErrorInfo;
         RouteNoMustBeSpecifiedErr: Label 'Route number must be specified.';
         OriginMustBeSpecifiedErr: Label 'Origin location must be specified.';
@@ -25,6 +28,9 @@ codeunit 64000 Multi-ModalRouteOptimizer
         DestinationLocationNotFoundErr: Label 'Destination location %1 not found.', Comment = '%1 = Destination Location Code';
         RouteOptimizedMsg: Label 'Route %1 optimized: Cost=%2, Duration=%3 days, Preservation=%4%%', Comment = '%1 = Route No., %2 = Cost, %3 = Duration, %4 = Preservation';
     begin
+        IntEvents.OnBeforeOptimizeMultiModalRoute(RoutePlan."Origin Location Code", RoutePlan."Destination Location Code", IsHandled);
+        if IsHandled then
+            exit;
         // Validate route plan
         if RoutePlan."Route No." = '' then begin
             RouteErrInfo.Title := 'Route Number Required';
@@ -82,6 +88,8 @@ codeunit 64000 Multi-ModalRouteOptimizer
 
         Message(RouteOptimizedMsg,
             RoutePlan."Route No.", OptimalCost, OptimalDuration, OptimalPreservation);
+
+        IntEvents.OnAfterOptimizeMultiModalRoute(RoutePlan, OptimalCost, OptimalDuration);
     end;
 
     /// <summary>
@@ -91,9 +99,17 @@ codeunit 64000 Multi-ModalRouteOptimizer
     procedure CreateBackupRoute(PrimaryRoute: Record "Multi-Modal Route Plan")
     var
         BackupRoute: Record "Multi-Modal Route Plan";
+        IntEvents: Codeunit IntegrationEvents;
         RouteNo: Code[20];
+        EventNo: Code[20];
+        IsHandled: Boolean;
         BackupRouteCreatedMsg: Label 'Backup route %1 created for primary route %2.', Comment = '%1 = Backup Route No., %2 = Primary Route No.';
     begin
+        EventNo := ''; // Would be populated from the route context in production
+        IntEvents.OnBeforeCreateRoutePlan(EventNo, IsHandled);
+        if IsHandled then
+            exit;
+
         // Generate backup route number
         RouteNo := PrimaryRoute."Route No." + '-BACKUP';
 
@@ -111,6 +127,8 @@ codeunit 64000 Multi-ModalRouteOptimizer
         OptimizeRoute(BackupRoute);
 
         Message(BackupRouteCreatedMsg, RouteNo, PrimaryRoute."Route No.");
+
+        IntEvents.OnAfterCreateRoutePlan(BackupRoute, EventNo);
     end;
 
     /// <summary>

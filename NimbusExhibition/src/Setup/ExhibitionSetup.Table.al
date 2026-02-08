@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.Exhibition.Setup;
 
+using Nubimancy.Exhibition;
+
 table 82000 ExhibitionSetup
 {
     Caption = 'Exhibition Setup';
@@ -90,4 +92,21 @@ table 82000 ExhibitionSetup
             Clustered = true;
         }
     }
+
+    trigger OnBeforeModify()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+    begin
+        IntEvents.OnBeforeModifyExhibitionSetup(Rec, IsHandled);
+        if IsHandled then
+            Error('');
+    end;
+
+    trigger OnAfterModify()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+    begin
+        IntEvents.OnAfterModifyExhibitionSetup(Rec);
+    end;
 }

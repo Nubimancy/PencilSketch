@@ -1,6 +1,7 @@
 namespace Nubimancy.EnchantRefresh.Process;
 
 using Nubimancy.EnchantRefresh.CoreModel;
+using Delyra.EnchantmentRefresh;
 
 codeunit 60010 RefreshProcessEngine
 {
@@ -15,7 +16,13 @@ codeunit 60010 RefreshProcessEngine
     var
         Template: Record RefreshProcessTemplate;
         Step: Record RefreshProcessStep;
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCreateOrderFromTemplate(TemplateCode, RefreshOrder."Item No.", IsHandled);
+        if IsHandled then
+            exit;
+
         Template.Get(TemplateCode);
         RefreshOrder."Template Code" := TemplateCode;
         RefreshOrder."Refresh Method" := Template."Refresh Method";
@@ -34,6 +41,8 @@ codeunit 60010 RefreshProcessEngine
             RefreshOrder."Estimated Completion Date" := RefreshOrder."Order Date" + Template."Estimated Duration (Days)";
 
         RefreshOrder.Modify(true);
+
+        IntEvents.OnAfterCreateOrderFromTemplate(RefreshOrder);
     end;
 
     /// Advances the refresh order to the next step in the process template.
@@ -121,6 +130,8 @@ codeunit 60010 RefreshProcessEngine
 
     /// Completes the refresh order and updates related records.
     procedure CompleteOrder(var RefreshOrder: Record RefreshOrder)
+    var
+        IntEvents: Codeunit IntegrationEvents;
     begin
         RefreshOrder.Status := RefreshOrder.Status::Completed;
         RefreshOrder."Actual Completion Date" := Today();
@@ -129,6 +140,8 @@ codeunit 60010 RefreshProcessEngine
 
         UpdateServiceItemAfterRefresh(RefreshOrder);
         UpdateContractAfterRefresh(RefreshOrder);
+
+        IntEvents.OnAfterCompleteOrder(RefreshOrder);
     end;
 
     /// Calculates the total price including rush premium if applicable.

@@ -2,6 +2,7 @@
 
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Ledger;
+using Delyra.PortalShop;
 
 codeunit 61001 Cross-LocationInv.Search
 {
@@ -10,7 +11,15 @@ codeunit 61001 Cross-LocationInv.Search
     procedure SearchItemAcrossLocations(ItemNo: Code[20]; ExcludeLocationCode: Code[10]; var TempItemLedgerEntry: Record "Item Ledger Entry" temporary)
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+        AvailableShops: Text;
     begin
+        AvailableShops := '';
+        IntEvents.OnBeforeSearchAvailableInventory(ItemNo, ExcludeLocationCode, 0, AvailableShops, IsHandled);
+        if IsHandled then
+            exit;
+
         TempItemLedgerEntry.Reset();
         TempItemLedgerEntry.DeleteAll();
 
@@ -22,6 +31,8 @@ codeunit 61001 Cross-LocationInv.Search
                 TempItemLedgerEntry := ItemLedgerEntry;
                 TempItemLedgerEntry.Insert();
             until ItemLedgerEntry.Next() = 0;
+
+        IntEvents.OnAfterSearchAvailableInventory(ItemNo, ExcludeLocationCode, TempItemLedgerEntry.Count);
     end;
 
     procedure GetAvailableQuantityAtLocation(ItemNo: Code[20]; LocationCode: Code[10]): Decimal

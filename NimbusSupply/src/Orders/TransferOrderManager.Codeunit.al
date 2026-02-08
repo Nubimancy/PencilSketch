@@ -85,11 +85,17 @@ codeunit 81040 TransferOrderManager
     var
         TransferHeader: Record "Transfer Header";
         ShipmentHeader: Record "Shipment Header";
+        IntEvents: Codeunit IntegrationEvents;
         NoSeriesManagement: Codeunit NoSeriesManagement;
         TransferNotExistErr: Label 'Transfer Order %1 does not exist.', Comment = '%1 = Transfer No.';
         ShipmentAlreadyExistsErr: Label 'Transfer Order %1 already has a shipment created: %2', Comment = '%1 = Transfer No., %2 = Shipment No.';
         ErrorInfo: ErrorInfo;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCreateShipmentFromTransfer(TransferNo, IsHandled);
+        if IsHandled then
+            exit('');
+
         if not TransferHeader.Get(TransferNo) then begin
             ErrorInfo.Title := 'Transfer Order Not Found';
             ErrorInfo.Message := StrSubstNo(TransferNotExistErr, TransferNo);
@@ -120,6 +126,8 @@ codeunit 81040 TransferOrderManager
         // Update transfer header with shipment reference
         TransferHeader."Shipment No." := ShipmentHeader."No.";
         TransferHeader.Modify(true);
+
+        IntEvents.OnAfterCreateShipmentFromTransfer(ShipmentHeader, TransferHeader);
 
         exit(ShipmentHeader."No.");
     end;

@@ -53,10 +53,49 @@ table 80000 GeneralSetup
         RecordHasBeenRead: Boolean;
 
     procedure GetRecordOnce()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeGetGeneralSetupOnce(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         if RecordHasBeenRead then
             exit;
         Get();
         RecordHasBeenRead := true;
+
+        IntEvents.OnAfterGetGeneralSetupOnce(Rec);
+    end;
+
+    trigger OnBeforeInsert()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+    begin
+        IntEvents.OnBeforeInsertGeneralSetup(Rec, IsHandled);
+    end;
+
+    trigger OnAfterInsert()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+    begin
+        IntEvents.OnAfterInsertGeneralSetup(Rec);
+    end;
+
+    trigger OnBeforeModify()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+    begin
+        IntEvents.OnBeforeModifyGeneralSetup(Rec, IsHandled);
+    end;
+
+    trigger OnAfterModify()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+    begin
+        IntEvents.OnAfterModifyGeneralSetup(Rec);
     end;
 }

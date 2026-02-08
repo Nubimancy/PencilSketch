@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.SportsBroadcasting.Communication;
 
 using Nubimancy.Core.Geography;
+using Nubimancy.SportsBroadcasting.Integration;
 
 codeunit 55000 BroadcastDistributionEngine
 {
@@ -12,9 +13,15 @@ codeunit 55000 BroadcastDistributionEngine
     procedure DistributeBroadcast(var BroadcastMessage: Record "Broadcast Message")
     var
         BroadcastRecipient: Record "Broadcast Recipient";
+        IntEvents: Codeunit IntegrationEvents;
         InvalidStatusErr: Label 'Broadcast message must be in Ready to Send status. Current status: %1', Comment = '%1 = Status';
         ErrorInfo: ErrorInfo;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeDistributeBroadcast(BroadcastMessage, IsHandled);
+        if IsHandled then
+            exit;
+
         if BroadcastMessage.Status <> BroadcastMessage.Status::"Ready to Send" then begin
             ErrorInfo.Title := 'Invalid Broadcast Status';
             ErrorInfo.Message := StrSubstNo(InvalidStatusErr, BroadcastMessage.Status);
@@ -34,12 +41,20 @@ codeunit 55000 BroadcastDistributionEngine
             until BroadcastRecipient.Next() = 0;
 
         UpdateBroadcastStatus(BroadcastMessage);
+
+        IntEvents.OnAfterDistributeBroadcast(BroadcastMessage, true);
     end;
 
     local procedure SendToRecipient(var BroadcastMessage: Record "Broadcast Message"; var BroadcastRecipient: Record "Broadcast Recipient")
     var
         City: Record City;
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeSendToRecipient(BroadcastRecipient, IsHandled);
+        if IsHandled then
+            exit;
+
         BroadcastRecipient."Delivery Status" := BroadcastRecipient."Delivery Status"::"In Transit";
         BroadcastRecipient.Modify();
 
@@ -65,6 +80,8 @@ codeunit 55000 BroadcastDistributionEngine
             BroadcastRecipient."Recipient Type"::"Specific Contact":
                 SendToSpecificContact(BroadcastMessage, BroadcastRecipient);
         end;
+
+        IntEvents.OnAfterSendToRecipient(BroadcastRecipient, BroadcastRecipient."Delivery Status");
     end;
 
     local procedure ValidateDeliveryToCity(City: Record City; BroadcastMessage: Record "Broadcast Message"): Boolean
@@ -146,11 +163,17 @@ codeunit 55000 BroadcastDistributionEngine
     local procedure UpdateBroadcastStatus(var BroadcastMessage: Record "Broadcast Message")
     var
         BroadcastRecipient: Record "Broadcast Recipient";
+        IntEvents: Codeunit IntegrationEvents;
         DeliveredCount: Integer;
         InTransitCount: Integer;
         FailedCount: Integer;
         TotalCount: Integer;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeUpdateBroadcastStatus(BroadcastMessage, IsHandled);
+        if IsHandled then
+            exit;
+
         BroadcastRecipient.SetRange("Message No.", BroadcastMessage."Message No.");
         TotalCount := BroadcastRecipient.Count();
 
@@ -180,13 +203,21 @@ codeunit 55000 BroadcastDistributionEngine
             BroadcastMessage.Status := BroadcastMessage.Status::Sent;
 
         BroadcastMessage.Modify();
+
+        IntEvents.OnAfterUpdateBroadcastStatus(BroadcastMessage);
     end;
 
     procedure AddRecipient(MessageNo: Code[20]; RecipientType: Enum "Broadcast Recipient Type"; RecipientCode: Code[20]; RecipientName: Text[100])
     var
         BroadcastRecipient: Record "Broadcast Recipient";
+        IntEvents: Codeunit IntegrationEvents;
         LineNo: Integer;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeAddRecipient(MessageNo, RecipientType, RecipientCode, IsHandled);
+        if IsHandled then
+            exit;
+
         BroadcastRecipient.SetRange("Message No.", MessageNo);
         if BroadcastRecipient.FindLast() then
             LineNo := BroadcastRecipient."Line No." + 10000
@@ -201,6 +232,8 @@ codeunit 55000 BroadcastDistributionEngine
         BroadcastRecipient."Recipient Name" := RecipientName;
         BroadcastRecipient."Delivery Status" := BroadcastRecipient."Delivery Status"::Pending;
         BroadcastRecipient.Insert();
+
+        IntEvents.OnAfterAddRecipient(BroadcastRecipient);
     end;
 
     procedure AddAllCitiesAsRecipients(MessageNo: Code[20])

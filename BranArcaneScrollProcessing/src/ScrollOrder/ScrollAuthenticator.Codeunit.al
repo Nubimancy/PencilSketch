@@ -1,5 +1,7 @@
 namespace Nubimancy.ArcaneScroll.ScrollOrder;
 
+using Bran.ScrollProcessing;
+
 codeunit 51004 ScrollAuthenticator
 {
     Caption = 'Scroll Authenticator';
@@ -12,7 +14,21 @@ codeunit 51004 ScrollAuthenticator
     var
         ScrollSender: Record "Scroll Sender";
         IsAuthenticated: Boolean;
+        IntEvents: Codeunit IntegrationEvents;
+        AuthStatus: Enum "Scroll Auth Status";
+        IsHandled: Boolean;
     begin
+        AuthStatus := ScrollOrder."Auth. Status";
+        IntEvents.OnBeforeAuthenticateScroll(ScrollOrder."Sender Code", ScrollOrder."Sender Signature", AuthStatus, IsHandled);
+        if IsHandled then begin
+            ScrollOrder."Auth. Status" := AuthStatus;
+            if AuthStatus = ScrollOrder."Auth. Status"::Authenticated then
+                ScrollOrder."Order Status" := ScrollOrder."Order Status"::Authenticated
+            else
+                ScrollOrder."Order Status" := ScrollOrder."Order Status"::"Pending Manual Review";
+            exit;
+        end;
+
         if ScrollOrder."Sender Signature" = '' then begin
             ScrollOrder."Auth. Status" := ScrollOrder."Auth. Status"::Unauthenticated;
             ScrollOrder."Order Status" := ScrollOrder."Order Status"::"Pending Manual Review";
@@ -39,6 +55,10 @@ codeunit 51004 ScrollAuthenticator
             ScrollOrder."Auth. Status" := ScrollOrder."Auth. Status"::Unauthenticated;
             ScrollOrder."Order Status" := ScrollOrder."Order Status"::"Pending Manual Review";
         end;
+
+        AuthStatus := ScrollOrder."Auth. Status";
+        IntEvents.OnAfterAuthenticateScroll(ScrollOrder."Sender Code", ScrollOrder."Sender Signature", AuthStatus);
+        ScrollOrder."Auth. Status" := AuthStatus;
     end;
 
     procedure ManuallyAuthenticate(var ScrollOrder: Record "Scroll Order")

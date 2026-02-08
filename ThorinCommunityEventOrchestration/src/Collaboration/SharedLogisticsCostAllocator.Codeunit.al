@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.CommunityEvent.Collaboration;
 
 using Nubimancy.CommunityEvent.Collaboration;
+using Thorin.EventOrchestration;
 
 codeunit 64001 SharedLogisticsCostAllocator
 {
@@ -11,15 +12,21 @@ codeunit 64001 SharedLogisticsCostAllocator
     procedure AllocateConvoyCosts(var ConvoySchedule: Record "Shared Convoy Schedule")
     var
         CostAllocation: Record "Shared Logistics Cost Allocation";
+        IntEvents: Codeunit IntegrationEvents;
         TotalWeight: Decimal;
         ThorinPercentage: Decimal;
         BranPercentage: Decimal;
+        ParticipantCount: Integer;
+        IsHandled: Boolean;
         CostErrInfo: ErrorInfo;
         ConvoyNoMustBeSpecifiedErr: Label 'Convoy number must be specified.';
         ConvoyCostMustBeSpecifiedErr: Label 'Total convoy cost must be specified for convoy %1.', Comment = '%1 = Convoy No.';
         TotalCargoWeightZeroErr: Label 'Total cargo weight is zero. Cannot allocate costs.';
         ConvoyCostsAllocatedMsg: Label 'Convoy %1 costs allocated: Thorin=%2%% (%3), Bran=%4%% (%5)', Comment = '%1 = Convoy No., %2 = Thorin Percentage, %3 = Thorin Amount, %4 = Bran Percentage, %5 = Bran Amount';
     begin
+        IntEvents.OnBeforeAllocateSharedCosts(ConvoySchedule."Convoy No.", ConvoySchedule."Total Convoy Cost", IsHandled);
+        if IsHandled then
+            exit;
         if ConvoySchedule."Convoy No." = '' then begin
             CostErrInfo.Title := 'Convoy Number Required';
             CostErrInfo.Message := ConvoyNoMustBeSpecifiedErr;
@@ -69,6 +76,9 @@ codeunit 64001 SharedLogisticsCostAllocator
             ConvoySchedule."Thorin Cost Allocation",
             Round(BranPercentage, 0.01),
             ConvoySchedule."Bran Cost Allocation");
+
+        ParticipantCount := 2; // Thorin and Bran
+        IntEvents.OnAfterAllocateSharedCosts(ConvoySchedule."Convoy No.", ConvoySchedule."Total Convoy Cost", ParticipantCount);
     end;
 
     /// <summary>

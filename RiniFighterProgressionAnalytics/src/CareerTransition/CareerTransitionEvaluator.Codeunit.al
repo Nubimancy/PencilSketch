@@ -3,6 +3,7 @@
 using Nubimancy.FighterProgression.FighterProfile;
 using Nubimancy.FighterProgression.HealthInjury;
 using Nubimancy.FighterProgression.PerformanceAnalytics;
+using Rini.FighterProgression.Integration;
 
 codeunit 54003 CareerTransitionEvaluator
 {
@@ -12,7 +13,13 @@ codeunit 54003 CareerTransitionEvaluator
     procedure EvaluateReadiness(FighterResourceNo: Code[20]; var TransitionPlan: Record "Career Transition Plan")
     var
         Resource: Record Resource;
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeEvaluateReadiness(FighterResourceNo, IsHandled);
+        if IsHandled then
+            exit;
+
         if not Resource.Get(FighterResourceNo) then
             exit;
 
@@ -33,6 +40,8 @@ codeunit 54003 CareerTransitionEvaluator
             (TransitionPlan."Skills Factor" * 0.25);
 
         DetermineRecommendation(TransitionPlan);
+
+        IntEvents.OnAfterEvaluateReadiness(TransitionPlan, TransitionPlan."Readiness Score");
     end;
 
     /// Age factor: fighters over 40 have higher transition readiness.
@@ -142,9 +151,18 @@ codeunit 54003 CareerTransitionEvaluator
     local procedure DetermineRecommendation(var TransitionPlan: Record "Career Transition Plan")
     var
         Resource: Record Resource;
+        IntEvents: Codeunit IntegrationEvents;
+        Recommendation: Text;
+        IsHandled: Boolean;
     begin
         if not Resource.Get(TransitionPlan."Fighter Resource No.") then
             exit;
+
+        IntEvents.OnBeforeDetermineRecommendation(TransitionPlan."Fighter Resource No.", TransitionPlan."Readiness Score", Recommendation, IsHandled);
+        if IsHandled then begin
+            TransitionPlan."Transition Recommendation" := Recommendation;
+            exit;
+        end;
 
         if TransitionPlan."Readiness Score" >= 75 then begin
             TransitionPlan."Recommended Career Stage" := "Career Stage"::Transitioning;
@@ -166,5 +184,7 @@ codeunit 54003 CareerTransitionEvaluator
                 TransitionPlan."Recommended Career Stage" := Resource."Career Stage";
                 TransitionPlan."Transition Recommendation" := 'Continue in current career stage. Readiness score below threshold.';
             end;
+
+        IntEvents.OnAfterDetermineRecommendation(TransitionPlan."Fighter Resource No.", TransitionPlan."Readiness Score", TransitionPlan."Transition Recommendation");
     end;
 }

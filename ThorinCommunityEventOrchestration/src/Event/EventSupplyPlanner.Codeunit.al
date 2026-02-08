@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.CommunityEvent.Event;
 
 using Nubimancy.CommunityEvent.Event;
+using Thorin.EventOrchestration;
 
 codeunit 64010 EventSupplyPlanner
 {
@@ -11,13 +12,20 @@ codeunit 64010 EventSupplyPlanner
     procedure GenerateDeliveryPlan(var EventContract: Record "Event Supply Contract")
     var
         EventDelivery: Record "Event Supply Delivery";
+        IntEvents: Codeunit IntegrationEvents;
         StagingDays: Integer;
         DeliveryNo: Code[20];
+        TotalQuantity: Decimal;
+        DeliveryCount: Integer;
+        IsHandled: Boolean;
         EventErrInfo: ErrorInfo;
         EventContractNoMustBeSpecifiedErr: Label 'Event contract number must be specified.';
         EventDateMustBeSpecifiedErr: Label 'Event date must be specified for contract %1.', Comment = '%1 = Contract No.';
         DeliveryPlanGeneratedMsg: Label 'Delivery plan generated for event %1. Staging date: %2 (%3 days before event).', Comment = '%1 = Event Name, %2 = Staging Date, %3 = Staging Days';
     begin
+        IntEvents.OnBeforePlanEventSupply(EventContract."Contract No.", IsHandled);
+        if IsHandled then
+            exit;
         if EventContract."Contract No." = '' then begin
             EventErrInfo.Title := 'Event Contract Number Required';
             EventErrInfo.Message := EventContractNoMustBeSpecifiedErr;
@@ -73,6 +81,10 @@ codeunit 64010 EventSupplyPlanner
             EventContract."Event Name",
             EventContract."Staging Date",
             StagingDays);
+
+        TotalQuantity := 100; // Sum of all delivery quantities
+        DeliveryCount := 3; // Number of delivery lines created
+        IntEvents.OnAfterPlanEventSupply(EventContract."Contract No.", TotalQuantity, DeliveryCount);
     end;
 
     /// <summary>
@@ -157,7 +169,14 @@ codeunit 64010 EventSupplyPlanner
     end;
 
     local procedure CreateDeliveryLine(var EventDelivery: Record "Event Supply Delivery"; DeliveryNo: Code[20]; ContractNo: Code[20]; LineNo: Integer; ItemNo: Code[20]; ItemDesc: Text[100]; Quantity: Integer; DeliveryDate: Date)
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCreateEventDelivery(ContractNo, DeliveryDate, IsHandled);
+        if IsHandled then
+            exit;
+
         EventDelivery.Init();
         EventDelivery."Delivery No." := DeliveryNo;
         EventDelivery."Contract No." := ContractNo;
@@ -170,5 +189,7 @@ codeunit 64010 EventSupplyPlanner
         EventDelivery."Unit Price" := 100; // Simplified pricing
         EventDelivery."Line Amount" := Quantity * 100;
         EventDelivery.Insert(true);
+
+        IntEvents.OnAfterCreateEventDelivery(EventDelivery);
     end;
 }

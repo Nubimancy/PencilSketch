@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.EnchantRefresh.Material;
 
 using Nubimancy.EnchantRefresh.CoreModel;
+using Delyra.EnchantmentRefresh;
 
 codeunit 60030 MaterialPotencyMonitor
 {
@@ -26,13 +27,23 @@ codeunit 60030 MaterialPotencyMonitor
     /// Updates the potency status for a single material record based on current date.
     procedure UpdatePotencyStatus(var PotencyRecord: Record "Material Potency Record")
     var
+        IntEvents: Codeunit IntegrationEvents;
         DaysToExpiry: Integer;
         NewStatus: Enum "Potency Status";
+        PotencyPct: Decimal;
+        IsHandled: Boolean;
+        IsExpired: Boolean;
     begin
         if PotencyRecord."Expiry Date" = 0D then
             exit;
 
         DaysToExpiry := PotencyRecord."Expiry Date" - Today();
+
+        // Check for material potency via events
+        PotencyPct := 0;
+        IntEvents.OnBeforeCheckMaterialPotency(PotencyRecord."Item No.", PotencyRecord."Lot No.", PotencyPct, IsHandled);
+        if IsHandled then
+            PotencyRecord."Current Potency Pct" := PotencyPct;
 
         if DaysToExpiry < 0 then
             NewStatus := "Potency Status"::Expired
@@ -49,16 +60,28 @@ codeunit 60030 MaterialPotencyMonitor
         if PotencyRecord."Daily Decay Rate Pct" > 0 then
             UpdateCurrentPotencyPct(PotencyRecord);
 
+        // Validate expiration via events
+        IsExpired := (DaysToExpiry < 0);
+        IntEvents.OnBeforeValidateExpiration(PotencyRecord."Item No.", PotencyRecord."Expiry Date", IsExpired, IsHandled);
+        if IsHandled and IsExpired then
+            NewStatus := "Potency Status"::Expired;
+
         if PotencyRecord."Potency Status" <> NewStatus then begin
             PotencyRecord."Potency Status" := NewStatus;
             PotencyRecord.Modify(true);
 
             // Generate alerts for critical statuses
-            if NewStatus = "Potency Status"::NearExpiry then
+            if NewStatus = "Potency Status"::NearExpiry then begin
                 GenerateNearExpiryAlert(PotencyRecord);
+                IntEvents.OnMaterialExpirationWarning(PotencyRecord."Item No.", PotencyRecord."Lot No.",
+                    PotencyRecord."Expiry Date", DaysToExpiry);
+            end;
             if NewStatus = "Potency Status"::Expired then
                 GenerateExpiredAlert(PotencyRecord);
         end;
+
+        if IsHandled then
+            IntEvents.OnAfterCheckMaterialPotency(PotencyRecord."Item No.", PotencyRecord."Lot No.", PotencyPct);
     end;
 
     /// Calculates and updates the current potency percentage based on decay rate.
@@ -106,7 +129,17 @@ codeunit 60030 MaterialPotencyMonitor
 
     /// Checks if a substitution is available when the primary material is unavailable.
     procedure CheckSubstitution(PotencyRecord: Record "Material Potency Record"; var SubstitutionItemNo: Code[20]; var QualityImpact: Text[100]): Boolean
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+        RequiredPotencyPct: Decimal;
     begin
+        RequiredPotencyPct := 80; // Default minimum potency requirement
+
+        IntEvents.OnBeforeSuggestSubstitute(PotencyRecord."Item No.", RequiredPotencyPct, SubstitutionItemNo, IsHandled);
+        if IsHandled then
+            exit(SubstitutionItemNo <> '');
+
         if PotencyRecord."Substitution Item No." = '' then
             exit(false);
 

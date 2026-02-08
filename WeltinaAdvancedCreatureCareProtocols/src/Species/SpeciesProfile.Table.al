@@ -142,4 +142,28 @@ table 56000 SpeciesProfile
         {
         }
     }
+
+    trigger OnInsert()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+    begin
+        IntEvents.OnAfterInsertSpeciesProfile(Rec);
+    end;
+
+    trigger OnModify()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+    begin
+        IntEvents.OnAfterModifySpeciesProfile(Rec, xRec);
+    end;
+
+    trigger OnDelete()
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+    begin
+        IntEvents.OnBeforeDeleteSpeciesProfile(Rec, IsHandled);
+        if IsHandled then
+            Error('');
+    end;
 }

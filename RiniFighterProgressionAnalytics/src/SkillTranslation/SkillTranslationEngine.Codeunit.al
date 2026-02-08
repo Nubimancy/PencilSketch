@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.FighterProgression.SkillTranslation;
 
 using Nubimancy.FighterProgression.FighterProfile;
+using Rini.FighterProgression.Integration;
 
 codeunit 54001 SkillTranslationEngine
 {
@@ -10,10 +11,16 @@ codeunit 54001 SkillTranslationEngine
     var
         SkillAssessment: Record "Skill Assessment";
         TranslationRule: Record "Skill Translation Rule";
+        IntEvents: Codeunit IntegrationEvents;
         StrongCount: Integer;
         WeakCount: Integer;
         ResultText: Text[250];
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeAnalyzeArenaCompatibility(FighterResourceNo, TargetArenaType, IsHandled);
+        if IsHandled then
+            exit('');
+
         SkillAssessment.SetRange("Fighter Resource No.", FighterResourceNo);
         SkillAssessment.SetLoadFields("Skill Code");
         if SkillAssessment.FindSet() then
@@ -39,6 +46,8 @@ codeunit 54001 SkillTranslationEngine
                 ResultText := 'Weak fit for ' + TargetArenaType;
 
         ResultText += StrSubstNo(' (%1 strengths, %2 weaknesses)', StrongCount, WeakCount);
+
+        IntEvents.OnAfterAnalyzeArenaCompatibility(FighterResourceNo, TargetArenaType, ResultText);
         exit(ResultText);
     end;
 
@@ -79,16 +88,28 @@ codeunit 54001 SkillTranslationEngine
     /// Determines the recommended skill level based on match count.
     /// Novice < 20 matches, Apprentice 20-50, Journeyman 50-100, Expert 100-200, Master > 200
     procedure GetRecommendedSkillLevel(MatchCount: Integer): Enum "Skill Level"
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        RecommendedLevel: Enum "Skill Level";
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeRecommendSkillLevel('', '', RecommendedLevel, IsHandled);
+        if IsHandled then
+            exit(RecommendedLevel);
+
         if MatchCount > 200 then
-            exit("Skill Level"::Master);
-        if MatchCount > 100 then
-            exit("Skill Level"::Expert);
-        if MatchCount > 50 then
-            exit("Skill Level"::Journeyman);
-        if MatchCount >= 20 then
-            exit("Skill Level"::Apprentice);
-        exit("Skill Level"::Novice);
+            RecommendedLevel := "Skill Level"::Master
+        else if MatchCount > 100 then
+            RecommendedLevel := "Skill Level"::Expert
+        else if MatchCount > 50 then
+            RecommendedLevel := "Skill Level"::Journeyman
+        else if MatchCount >= 20 then
+            RecommendedLevel := "Skill Level"::Apprentice
+        else
+            RecommendedLevel := "Skill Level"::Novice;
+
+        IntEvents.OnAfterRecommendSkillLevel('', '', RecommendedLevel);
+        exit(RecommendedLevel);
     end;
 
     /// Checks if cross-cultural mentorship has a cultural style conflict.

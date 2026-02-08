@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.PortalShop.Gateway;
 
+using Delyra.PortalShop;
+
 codeunit 61000 GatewayStatusMonitor
 {
     Caption = 'Gateway Status Monitor';
@@ -7,11 +9,20 @@ codeunit 61000 GatewayStatusMonitor
     procedure CheckGatewayHealth(GatewayCode: Code[20]): Boolean
     var
         PortalGateway: Record "Portal Gateway";
+        IntEvents: Codeunit IntegrationEvents;
+        IsOperational: Boolean;
+        IsHandled: Boolean;
     begin
         if not PortalGateway.Get(GatewayCode) then
             exit(false);
 
-        exit(PortalGateway.Status = PortalGateway.Status::Operational);
+        IsOperational := (PortalGateway.Status = PortalGateway.Status::Operational);
+        IntEvents.OnBeforeCheckOperationalStatus(GatewayCode, IsOperational, IsHandled);
+        if IsHandled then
+            exit(IsOperational);
+
+        IntEvents.OnAfterCheckOperationalStatus(GatewayCode, IsOperational);
+        exit(IsOperational);
     end;
 
     procedure IsGatewayOperational(GatewayCode: Code[20]): Boolean
@@ -27,10 +38,21 @@ codeunit 61000 GatewayStatusMonitor
     procedure SetGatewayStatus(GatewayCode: Code[20]; NewStatus: Enum "Gateway Status")
     var
         PortalGateway: Record "Portal Gateway";
+        IntEvents: Codeunit IntegrationEvents;
+        IsAllowed: Boolean;
+        IsHandled: Boolean;
     begin
         PortalGateway.Get(GatewayCode);
+
+        IsAllowed := true;
+        IntEvents.OnBeforeChangeGatewayStatus(GatewayCode, NewStatus, IsAllowed, IsHandled);
+        if IsHandled and not IsAllowed then
+            Error('Status change not allowed.');
+
         PortalGateway.Validate(Status, NewStatus);
         PortalGateway.Modify(true);
+
+        IntEvents.OnAfterChangeGatewayStatus(GatewayCode, NewStatus);
     end;
 
     procedure TriggerEmergencyProtocol(GatewayCode: Code[20])

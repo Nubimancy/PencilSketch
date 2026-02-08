@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.TavernNetwork.AleCuration;
 
 using Nubimancy.TavernNetwork.TavernProfile;
+using Thorin.TavernNetwork;
 
 codeunit 63001 ClienteleAnalysisEngine
 {
@@ -22,14 +23,26 @@ codeunit 63001 ClienteleAnalysisEngine
     var
         Recommendation: Record "Ale Curation Recommendation";
         Item: Record Item;
+        IntEvents: Codeunit IntegrationEvents;
+        TempItem: Record Item temporary;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeAnalyzeClientele(Customer."No.", IsHandled);
+        if IsHandled then
+            exit;
+
         Item.SetRange(Blocked, false);
         Item.SetLoadFields("No.", "Blocked", Description);
         if Item.FindSet() then
             repeat
-                if ShouldRecommendAle(Customer, Item) then
+                if ShouldRecommendAle(Customer, Item) then begin
                     CreateRecommendation(Customer, Item);
+                    TempItem.TransferFields(Item);
+                    TempItem.Insert();
+                end;
             until Item.Next() = 0;
+
+        IntEvents.OnAfterAnalyzeClientele(Customer."No.", TempItem);
     end;
 
     /// Evaluates whether an ale should be recommended for a tavern based on clientele demographics, cultural context, and sales patterns.
@@ -57,8 +70,16 @@ codeunit 63001 ClienteleAnalysisEngine
     /// Calculates a cultural alignment score between a tavern's clientele and an ale item.
     procedure CalculateCulturalAlignmentScore(Customer: Record Customer; Item: Record Item): Decimal
     var
+        IntEvents: Codeunit IntegrationEvents;
         Score: Decimal;
+        RecommendationScore: Decimal;
+        IsHandled: Boolean;
     begin
+        RecommendationScore := 0;
+        IntEvents.OnBeforeGenerateRecommendation(Customer."No.", Item."No.", RecommendationScore, IsHandled);
+        if IsHandled then
+            exit(RecommendationScore);
+
         Score := 5.0; // Base score
 
         // Clientele demographic alignment adds to score
@@ -75,7 +96,9 @@ codeunit 63001 ClienteleAnalysisEngine
         if Score > 10.0 then
             Score := 10.0;
 
-        exit(Score);
+        RecommendationScore := Score;
+        IntEvents.OnAfterGenerateRecommendation(Customer."No.", Item."No.", RecommendationScore);
+        exit(RecommendationScore);
     end;
 
     local procedure GetHistoricalSalesBoost(CustomerNo: Code[20]; ItemNo: Code[20]): Decimal
@@ -97,7 +120,14 @@ codeunit 63001 ClienteleAnalysisEngine
     local procedure CreateRecommendation(Customer: Record Customer; Item: Record Item)
     var
         Recommendation: Record "Ale Curation Recommendation";
+        IntEvents: Codeunit IntegrationEvents;
+        SelectionCount: Integer;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCreateCuratedSelection(Customer."No.", IsHandled);
+        if IsHandled then
+            exit;
+
         Recommendation.Init();
         Recommendation."Customer No." := Customer."No.";
         Recommendation."Item No." := Item."No.";
@@ -107,6 +137,9 @@ codeunit 63001 ClienteleAnalysisEngine
         Recommendation."Cultural Alignment Score" := CalculateCulturalAlignmentScore(Customer, Item);
         Recommendation.Rationale := StrSubstNo(RecommendationRationaleMsg, Item.Description, Customer.Name);
         Recommendation.Insert(true);
+
+        SelectionCount := 1;
+        IntEvents.OnAfterCreateCuratedSelection(Customer."No.", SelectionCount);
     end;
 
     local procedure MinCulturalScoreThreshold(): Decimal

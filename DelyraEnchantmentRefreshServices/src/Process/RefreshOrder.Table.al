@@ -1,6 +1,7 @@
 namespace Nubimancy.EnchantRefresh.Process;
 
 using Nubimancy.EnchantRefresh.CoreModel;
+using Delyra.EnchantmentRefresh;
 
 table 60012 RefreshOrder
 {
@@ -195,4 +196,40 @@ table 60012 RefreshOrder
         {
         }
     }
+
+    /// Approves a refresh order (for high-value orders).
+    procedure Approve(): Boolean
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsApproved: Boolean;
+        IsHandled: Boolean;
+    begin
+        IsApproved := true;
+        IntEvents.OnBeforeApproveOrder(Rec, IsApproved, IsHandled);
+        if IsHandled then
+            exit(IsApproved);
+
+        // Default approval logic
+        if IsApproved then begin
+            Rec.Status := Rec.Status::"In Progress";
+            Rec.Modify(true);
+        end;
+
+        exit(IsApproved);
+    end;
+
+    /// Applies step cost to the order.
+    procedure ApplyStepCost(StepNo: Integer; var StepCost: Decimal)
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+    begin
+        IntEvents.OnBeforeApplyStepCost(Rec."No.", StepNo, StepCost, IsHandled);
+        if IsHandled then
+            exit;
+
+        // Default: add step cost to total price
+        Rec."Total Price" += StepCost;
+        Rec.Modify(true);
+    end;
 }

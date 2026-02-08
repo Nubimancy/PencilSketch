@@ -1,14 +1,20 @@
 ﻿namespace Nubimancy.TavernNetwork.AleboundCourier;
 
+using Thorin.TavernNetwork;
+
 codeunit 63003 CourierRouteOptimizer
 {
     /// Analyzes territory balance across all Alebound Couriers and suggests reassignments.
     procedure AnalyzeTerritoryBalance()
     var
         Resource: Record Resource;
+        IntEvents: Codeunit IntegrationEvents;
         AvgTaverns: Decimal;
         TotalCouriers: Integer;
         TotalTaverns: Integer;
+        TotalDistance: Decimal;
+        StopCount: Integer;
+        IsHandled: Boolean;
     begin
         Resource.SetRange("Is Alebound Courier", true);
         Resource.SetLoadFields("Taverns in Territory");
@@ -24,8 +30,14 @@ codeunit 63003 CourierRouteOptimizer
             Resource.SetLoadFields("Taverns in Territory", "Name", "Courier Territory");
             Resource.FindSet();
             repeat
-                if IsOverloaded(Resource, AvgTaverns) then
-                    SuggestRebalance(Resource, AvgTaverns);
+                IntEvents.OnBeforeOptimizeRoute(Resource."No.", IsHandled);
+                if not IsHandled then begin
+                    if IsOverloaded(Resource, AvgTaverns) then
+                        SuggestRebalance(Resource, AvgTaverns);
+                end;
+                TotalDistance := Resource."Taverns in Territory" * 10; // Placeholder
+                StopCount := Resource."Taverns in Territory";
+                IntEvents.OnAfterOptimizeRoute(Resource."No.", TotalDistance, StopCount);
             until Resource.Next() = 0;
         end;
     end;

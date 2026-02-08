@@ -1,5 +1,7 @@
 namespace Nubimancy.EnchantRefresh.Material;
 
+using Delyra.EnchantmentRefresh;
+
 table 60031 MaterialProvenance
 {
     Caption = 'Material Provenance';
@@ -120,4 +122,24 @@ table 60031 MaterialProvenance
         {
         }
     }
+
+    /// Tracks provenance for a material batch.
+    procedure TrackProvenance(pItemNo: Code[20]; pLotNo: Code[50]; pOriginLocation: Code[10]; pHarvestDate: Date; pMoonPhase: Code[20])
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
+    begin
+        IntEvents.OnBeforeTrackProvenance(pItemNo, pLotNo, pOriginLocation, pHarvestDate, pMoonPhase, IsHandled);
+        if IsHandled then
+            exit;
+
+        // Create or update provenance record
+        Rec.Init();
+        Rec.ItemNo := pItemNo;
+        Rec.LotNo := pLotNo;
+        Rec.SourceRegion := pOriginLocation;
+        Rec.HarvestDate := pHarvestDate;
+        Rec.SeasonalAvailability := pMoonPhase;
+        Rec.Insert(true);
+    end;
 }

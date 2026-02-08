@@ -1,12 +1,17 @@
 ﻿namespace Nubimancy.Exhibition.Project;
 
+using Nubimancy.Exhibition;
+
 codeunit 82030 ProjectManagement
 {
     procedure UpdateMilestoneStatus(EntryNo: Integer; NewStatus: Integer)
     var
+        IntEvents: Codeunit IntegrationEvents;
         ProjectMilestone: Record "Project Milestone";
         ErrInfo: ErrorInfo;
         MilestoneNotExistErr: Label 'Milestone %1 does not exist.', Comment = '%1 = Entry No.';
+        OldStatus: Integer;
+        IsHandled: Boolean;
     begin
         if not ProjectMilestone.Get(EntryNo) then begin
             ErrInfo.Title := 'Milestone Not Found';
@@ -17,6 +22,12 @@ codeunit 82030 ProjectManagement
             ErrInfo.AddAction('Edit Event', Codeunit::"Project Management", 'EditEventAction');
             Error(ErrInfo);
         end;
+
+        OldStatus := ProjectMilestone.Status;
+
+        IntEvents.OnBeforeUpdateMilestoneStatus(EntryNo, NewStatus, IsHandled);
+        if IsHandled then
+            exit;
 
         ProjectMilestone.Status := NewStatus;
 
@@ -31,29 +42,47 @@ codeunit 82030 ProjectManagement
         end;
 
         ProjectMilestone.Modify(true);
+
+        IntEvents.OnAfterUpdateMilestoneStatus(ProjectMilestone, OldStatus);
     end;
 
     procedure GetNextMilestone(JobNo: Code[20]): Integer
     var
+        IntEvents: Codeunit IntegrationEvents;
         ProjectMilestone: Record "Project Milestone";
+        MilestoneEntryNo: Integer;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeGetNextMilestone(JobNo, MilestoneEntryNo, IsHandled);
+        if IsHandled then
+            exit(MilestoneEntryNo);
+
         // Find the next pending milestone by sequence order
         ProjectMilestone.SetRange("Job No.", JobNo);
         ProjectMilestone.SetFilter(Status, '%1|%2', ProjectMilestone.Status::" ", ProjectMilestone.Status::Pending);
         ProjectMilestone.SetCurrentKey("Job No.", "Sequence Order");
         ProjectMilestone.SetLoadFields("Entry No.");
         if ProjectMilestone.FindFirst() then
-            exit(ProjectMilestone."Entry No.");
+            MilestoneEntryNo := ProjectMilestone."Entry No."
+        else
+            MilestoneEntryNo := 0;
 
-        // No pending milestones found
-        exit(0);
+        IntEvents.OnAfterGetNextMilestone(JobNo, MilestoneEntryNo);
+        exit(MilestoneEntryNo);
     end;
 
     procedure IsProjectOnTrack(JobNo: Code[20]): Boolean
     var
+        IntEvents: Codeunit IntegrationEvents;
         ProjectMilestone: Record "Project Milestone";
         OverdueMilestones: Integer;
+        IsOnTrack: Boolean;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeIsProjectOnTrack(JobNo, IsOnTrack, IsHandled);
+        if IsHandled then
+            exit(IsOnTrack);
+
         // Check if there are any overdue milestones
         ProjectMilestone.SetRange("Job No.", JobNo);
         ProjectMilestone.SetRange(Status, ProjectMilestone.Status::Overdue);
@@ -69,6 +98,9 @@ codeunit 82030 ProjectManagement
                 OverdueMilestones += 1;
             until ProjectMilestone.Next() = 0;
 
-        exit(OverdueMilestones = 0);
+        IsOnTrack := (OverdueMilestones = 0);
+
+        IntEvents.OnAfterIsProjectOnTrack(JobNo, IsOnTrack);
+        exit(IsOnTrack);
     end;
 }

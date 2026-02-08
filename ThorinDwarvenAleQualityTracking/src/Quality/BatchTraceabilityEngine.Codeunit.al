@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.AleQuality.Quality;
 
+using Thorin.AleQuality;
+
 /// Traces batch quality issues back through the distribution chain.
 /// Follows Item Ledger Entry chain from tavern delivery back to brewery seal,
 /// identifying quality degradation points across multi-leg routes.
@@ -9,7 +11,13 @@ codeunit 62062 BatchTraceabilityEngine
     procedure GetBatchQualityChain(BatchNo: Code[20]; var TempBatchQualityRecord: Record "Batch Quality Record" temporary)
     var
         BatchQualityRecord: Record "Batch Quality Record";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeGetBatchQualityChain(BatchNo, IsHandled);
+        if IsHandled then
+            exit;
+
         TempBatchQualityRecord.Reset();
         TempBatchQualityRecord.DeleteAll();
 
@@ -20,6 +28,8 @@ codeunit 62062 BatchTraceabilityEngine
                 TempBatchQualityRecord.TransferFields(BatchQualityRecord);
                 TempBatchQualityRecord.Insert();
             until BatchQualityRecord.Next() = 0;
+
+        IntEvents.OnAfterGetBatchQualityChain(BatchNo, TempBatchQualityRecord);
     end;
 
     /// Identifies the checkpoint where the greatest quality drop occurred for a batch.
@@ -52,7 +62,15 @@ codeunit 62062 BatchTraceabilityEngine
     procedure CreateIncidentFromBatchRecord(BatchQualityRecord: Record "Batch Quality Record")
     var
         QualityIncident: Record "Quality Incident";
+        IntEvents: Codeunit IntegrationEvents;
+        TempBatchQualityRecord: Record "Batch Quality Record";
+        IsHandled: Boolean;
     begin
+        TempBatchQualityRecord := BatchQualityRecord;
+        IntEvents.OnBeforeCreateIncidentFromBatch(TempBatchQualityRecord, IsHandled);
+        if IsHandled then
+            exit;
+
         QualityIncident.Init();
         QualityIncident."No." := GetNextIncidentNo();
         QualityIncident.Description := StrSubstNo(BatchQualityIssueLbl, BatchQualityRecord."Batch No.", BatchQualityRecord."Checkpoint Code");
@@ -65,6 +83,9 @@ codeunit 62062 BatchTraceabilityEngine
         QualityIncident."Quality Grade at Detection" := BatchQualityRecord."Quality Grade";
         QualityIncident.Status := QualityIncident.Status::Open;
         QualityIncident.Insert(true);
+
+        TempBatchQualityRecord := BatchQualityRecord;
+        IntEvents.OnAfterCreateIncidentFromBatch(QualityIncident, TempBatchQualityRecord);
     end;
 
     local procedure GetNextIncidentNo(): Code[20]

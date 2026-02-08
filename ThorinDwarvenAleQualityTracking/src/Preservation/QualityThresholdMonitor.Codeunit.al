@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.AleQuality.Preservation;
 
 using Nubimancy.AleQuality.BarrelTracking;
+using Thorin.AleQuality;
 
 /// Checks preservation and quality measurements against defined thresholds
 /// and triggers alerts when barrels approach minimum acceptable levels.
@@ -11,8 +12,14 @@ codeunit 62061 QualityThresholdMonitor
     procedure EvaluateFleetPreservation(): Integer
     var
         BarrelAsset: Record "Barrel Asset";
+        IntEvents: Codeunit IntegrationEvents;
         AlertCount: Integer;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeEvaluateFleetPreservation(IsHandled);
+        if IsHandled then
+            exit(0);
+
         BarrelAsset.SetFilter("Barrel Status", '%1|%2|%3',
             BarrelAsset."Barrel Status"::InService,
             BarrelAsset."Barrel Status"::InTransit,
@@ -23,6 +30,8 @@ codeunit 62061 QualityThresholdMonitor
                 if IsPreservationBelowAlertThreshold(BarrelAsset) then
                     AlertCount += 1;
             until BarrelAsset.Next() = 0;
+
+        IntEvents.OnAfterEvaluateFleetPreservation();
         exit(AlertCount);
     end;
 
@@ -34,18 +43,30 @@ codeunit 62061 QualityThresholdMonitor
 
     /// Determines the Preservation Level enum value from a percentage.
     procedure GetPreservationLevel(EffectivenessPct: Decimal): Enum "Preservation Level"
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        PreservationLevel: Enum "Preservation Level";
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeGetPreservationLevel(EffectivenessPct, PreservationLevel, IsHandled);
+        if IsHandled then
+            exit(PreservationLevel);
+
         if EffectivenessPct >= FullThresholdPct() then
-            exit("Preservation Level"::Full);
-        if EffectivenessPct >= GoodThresholdPct() then
-            exit("Preservation Level"::Good);
-        if EffectivenessPct >= AdequateThresholdPct() then
-            exit("Preservation Level"::Adequate);
-        if EffectivenessPct >= LowThresholdPct() then
-            exit("Preservation Level"::Low);
-        if EffectivenessPct > 0 then
-            exit("Preservation Level"::Critical);
-        exit("Preservation Level"::Failed);
+            PreservationLevel := "Preservation Level"::Full
+        else if EffectivenessPct >= GoodThresholdPct() then
+            PreservationLevel := "Preservation Level"::Good
+        else if EffectivenessPct >= AdequateThresholdPct() then
+            PreservationLevel := "Preservation Level"::Adequate
+        else if EffectivenessPct >= LowThresholdPct() then
+            PreservationLevel := "Preservation Level"::Low
+        else if EffectivenessPct > 0 then
+            PreservationLevel := "Preservation Level"::Critical
+        else
+            PreservationLevel := "Preservation Level"::Failed;
+
+        IntEvents.OnAfterGetPreservationLevel(EffectivenessPct, PreservationLevel);
+        exit(PreservationLevel);
     end;
 
     /// Updates the preservation level on a barrel asset record based on its current percentage.

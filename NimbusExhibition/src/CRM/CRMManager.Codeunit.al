@@ -1,5 +1,6 @@
 ﻿namespace Nubimancy.Exhibition.CRM;
 
+using Nubimancy.Exhibition;
 using Nubimancy.Exhibition.Setup;
 using Nubimancy.Exhibition.Event;
 using Microsoft.CRM.Contact;
@@ -13,36 +14,54 @@ codeunit 82060 CRMManager
 
     procedure CalculateRelationshipTier(ContactNo: Code[20]): Text[50]
     var
+        IntEvents: Codeunit IntegrationEvents;
         EventCount: Integer;
         TotalDonations: Decimal;
+        TierResult: Text[50];
+        IsHandled: Boolean;
     begin
         EventCount := GetContactEventCount(ContactNo);
         TotalDonations := GetTotalDonations(ContactNo);
 
+        IntEvents.OnBeforeCalculateRelationshipTier(ContactNo, EventCount, TotalDonations, TierResult, IsHandled);
+        if IsHandled then
+            exit(TierResult);
+
         // Platinum: 10+ events and 10000+ in donations
         if (EventCount >= 10) and (TotalDonations >= 10000) then
-            exit('Platinum');
+            TierResult := 'Platinum'
+        else
+            // Gold: 5+ events and 5000+ in donations
+            if (EventCount >= 5) and (TotalDonations >= 5000) then
+                TierResult := 'Gold'
+            else
+                // Silver: 3+ events or 1000+ in donations
+                if (EventCount >= 3) or (TotalDonations >= 1000) then
+                    TierResult := 'Silver'
+                else
+                    TierResult := 'Standard';
 
-        // Gold: 5+ events and 5000+ in donations
-        if (EventCount >= 5) and (TotalDonations >= 5000) then
-            exit('Gold');
-
-        // Silver: 3+ events or 1000+ in donations
-        if (EventCount >= 3) or (TotalDonations >= 1000) then
-            exit('Silver');
-
-        exit('Standard');
+        IntEvents.OnAfterCalculateRelationshipTier(ContactNo, EventCount, TotalDonations, TierResult);
+        exit(TierResult);
     end;
 
     procedure UpdatePatronClassification(ContactNo: Code[20])
     var
+        IntEvents: Codeunit IntegrationEvents;
         Contact: Record Contact;
         Tier: Text[50];
+        OldClassification: Text[50];
+        IsHandled: Boolean;
     begin
         if not Contact.Get(ContactNo) then
             exit;
 
+        OldClassification := Contact."Patron Classification";
         Tier := CalculateRelationshipTier(ContactNo);
+
+        IntEvents.OnBeforeUpdatePatronClassification(ContactNo, Tier, IsHandled);
+        if IsHandled then
+            exit;
 
         case Tier of
             'Platinum':
@@ -68,6 +87,8 @@ codeunit 82060 CRMManager
 
         Contact.Modify(true);
         Message(TierUpdatedMsg, ContactNo, Tier);
+
+        IntEvents.OnAfterUpdatePatronClassification(Contact, OldClassification);
     end;
 
     procedure GetContactEventCount(ContactNo: Code[20]): Integer

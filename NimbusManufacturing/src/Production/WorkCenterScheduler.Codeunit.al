@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.Manufacturing.Production;
 
+using Nubimancy.Manufacturing;
+
 codeunit 83020 WorkCenterScheduler
 {
     /// <summary>
@@ -35,13 +37,21 @@ codeunit 83020 WorkCenterScheduler
     /// <returns>The load percentage for the work center (0-100+).</returns>
     procedure GetWorkCenterLoad(WorkCenterNo: Code[20]; StartDate: Date; EndDate: Date): Decimal
     var
+        IntEvents: Codeunit IntegrationEvents;
         WorkCenter: Record "Work Center";
         ProdOrderRoutingLine: Record "Prod. Order Routing Line";
         TotalCapacity: Decimal;
         ScheduledLoad: Decimal;
         LoadPercentage: Decimal;
+        TotalLoad: Decimal;
         DayCount: Integer;
+        IsHandled: Boolean;
     begin
+        TotalLoad := 0;
+        IntEvents.OnBeforeCalculateWorkCenterLoad(WorkCenterNo, StartDate, EndDate, TotalLoad, IsHandled);
+        if IsHandled then
+            exit(TotalLoad);
+
         if not WorkCenter.Get(WorkCenterNo) then
             exit(0);
 
@@ -69,6 +79,9 @@ codeunit 83020 WorkCenterScheduler
 
         // Calculate load percentage
         LoadPercentage := (ScheduledLoad / TotalCapacity) * 100;
+        TotalLoad := LoadPercentage;
+
+        IntEvents.OnAfterCalculateWorkCenterLoad(WorkCenterNo, StartDate, EndDate, TotalLoad);
 
         exit(LoadPercentage);
     end;

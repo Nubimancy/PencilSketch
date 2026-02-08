@@ -67,7 +67,13 @@ codeunit 57020 ProvenanceChainBuilder
     procedure TransferProvenance(LotNo: Code[20]; BuyerNo: Code[20]; TransferDate: Date; TransferPrice: Decimal)
     var
         ComponentProvenance: Record "Component Provenance";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeTransferProvenance(LotNo, '', IsHandled);
+        if IsHandled then
+            exit;
+
         ComponentProvenance.SetRange("Lot No.", LotNo);
         if ComponentProvenance.FindSet() then
             repeat
@@ -77,5 +83,7 @@ codeunit 57020 ProvenanceChainBuilder
                 ComponentProvenance."Transfer Price" := TransferPrice;
                 ComponentProvenance.Modify(true);
             until ComponentProvenance.Next() = 0;
+
+        IntEvents.OnAfterTransferProvenance(LotNo, '');
     end;
 }

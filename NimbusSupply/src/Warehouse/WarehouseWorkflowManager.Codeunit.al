@@ -11,8 +11,15 @@ codeunit 81030 WarehouseWorkflowManager
     procedure GetZoneUtilization(LocationCode: Code[10]; ZoneCode: Code[20]): Decimal
     var
         WarehouseZone: Record "Warehouse Zone";
+        IntEvents: Codeunit IntegrationEvents;
         UtilizationPct: Decimal;
+        IsHandled: Boolean;
     begin
+        UtilizationPct := 0;
+        IntEvents.OnBeforeGetZoneUtilization(LocationCode, ZoneCode, UtilizationPct, IsHandled);
+        if IsHandled then
+            exit(UtilizationPct);
+
         if not WarehouseZone.Get(ZoneCode, LocationCode) then
             exit(0);
 
@@ -20,6 +27,8 @@ codeunit 81030 WarehouseWorkflowManager
             exit(0);
 
         UtilizationPct := (WarehouseZone."Current Utilization" / WarehouseZone.Capacity) * 100;
+
+        IntEvents.OnAfterGetZoneUtilization(LocationCode, ZoneCode, UtilizationPct);
         exit(UtilizationPct);
     end;
 
@@ -32,9 +41,15 @@ codeunit 81030 WarehouseWorkflowManager
     procedure AllocateSharedCost(LocationCode: Code[10]; TotalCost: Decimal): Decimal
     var
         WarehouseZone: Record "Warehouse Zone";
+        IntEvents: Codeunit IntegrationEvents;
         AllocatedCost: Decimal;
         TotalAllocationPct: Decimal;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeAllocateSharedCost(LocationCode, TotalCost, IsHandled);
+        if IsHandled then
+            exit(0);
+
         AllocatedCost := 0;
         TotalAllocationPct := 0;
 
@@ -48,6 +63,8 @@ codeunit 81030 WarehouseWorkflowManager
 
         if TotalAllocationPct > 0 then
             AllocatedCost := TotalCost * (TotalAllocationPct / 100);
+
+        IntEvents.OnAfterAllocateSharedCost(LocationCode, TotalCost);
 
         exit(AllocatedCost);
     end;

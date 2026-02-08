@@ -7,7 +7,13 @@ codeunit 80010 GuildCoordination
     procedure FindCertifiedMembers(CertificationCode: Code[20]; var TempGuildMember: Record "Guild Member" temporary)
     var
         GuildMember: Record "Guild Member";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeFindCertifiedMembers(CertificationCode, TempGuildMember, IsHandled);
+        if IsHandled then
+            exit;
+
         TempGuildMember.Reset();
         TempGuildMember.DeleteAll();
 
@@ -17,14 +23,22 @@ codeunit 80010 GuildCoordination
                 TempGuildMember.TransferFields(GuildMember);
                 TempGuildMember.Insert();
             until GuildMember.Next() = 0;
+
+        IntEvents.OnAfterFindCertifiedMembers(CertificationCode, TempGuildMember);
     end;
 
     /// Returns the count of active members across all guilds of a given type.
     procedure GetActiveMemberCount(GuildType: Enum "Guild Type"): Integer
     var
         Guild: Record Guild;
+        IntEvents: Codeunit IntegrationEvents;
         TotalCount: Integer;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeGetActiveMemberCount(GuildType, TotalCount, IsHandled);
+        if IsHandled then
+            exit(TotalCount);
+
         Guild.SetRange("Guild Type", GuildType);
         Guild.SetRange(Status, Guild.Status::Active);
         Guild.SetLoadFields("Active Members");
@@ -33,6 +47,8 @@ codeunit 80010 GuildCoordination
                 Guild.CalcFields("Active Members");
                 TotalCount += Guild."Active Members";
             until Guild.Next() = 0;
+
+        IntEvents.OnAfterGetActiveMemberCount(GuildType, TotalCount);
         exit(TotalCount);
     end;
 
@@ -40,9 +56,19 @@ codeunit 80010 GuildCoordination
     procedure IsCrossGuildMember(MemberNo: Code[20]): Boolean
     var
         GuildMember: Record "Guild Member";
+        IntEvents: Codeunit IntegrationEvents;
+        IsCrossGuild: Boolean;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeIsCrossGuildMember(MemberNo, IsCrossGuild, IsHandled);
+        if IsHandled then
+            exit(IsCrossGuild);
+
         GuildMember.SetRange("Member No.", MemberNo);
         GuildMember.SetRange(Status, GuildMember.Status::Active);
-        exit(GuildMember.Count() > 1);
+        IsCrossGuild := GuildMember.Count() > 1;
+
+        IntEvents.OnAfterIsCrossGuildMember(MemberNo, IsCrossGuild);
+        exit(IsCrossGuild);
     end;
 }

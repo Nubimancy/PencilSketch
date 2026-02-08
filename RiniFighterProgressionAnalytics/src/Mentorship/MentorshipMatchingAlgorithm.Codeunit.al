@@ -2,6 +2,7 @@
 
 using Nubimancy.FighterProgression.FighterProfile;
 using Nubimancy.FighterProgression.SkillTranslation;
+using Rini.FighterProgression.Integration;
 
 codeunit 54002 MentorshipMatchingAlgorithm
 {
@@ -12,8 +13,15 @@ codeunit 54002 MentorshipMatchingAlgorithm
     var
         MentorResource: Record Resource;
         MenteeResource: Record Resource;
+        IntEvents: Codeunit IntegrationEvents;
         Score: Decimal;
+        MatchingScore: Decimal;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCalculateMatchingScore(MentorResourceNo, MenteeResourceNo, MatchingScore, IsHandled);
+        if IsHandled then
+            exit(MatchingScore);
+
         if not MentorResource.Get(MentorResourceNo) then
             exit(0);
         if not MenteeResource.Get(MenteeResourceNo) then
@@ -50,6 +58,7 @@ codeunit 54002 MentorshipMatchingAlgorithm
         if Score > 100 then
             Score := 100;
 
+        IntEvents.OnAfterCalculateMatchingScore(MentorResourceNo, MenteeResourceNo, Score);
         exit(Score);
     end;
 
@@ -75,7 +84,17 @@ codeunit 54002 MentorshipMatchingAlgorithm
     /// Calculates the mentorship effectiveness score.
     /// Formula: (Mentee Advancement Rate / Peer Average Advancement) x 100
     procedure CalculateEffectiveness(var MentorshipAssignment: Record "Mentorship Assignment")
+    var
+        IntEvents: Codeunit IntegrationEvents;
+        Effectiveness: Decimal;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCalculateEffectiveness(MentorshipAssignment."Entry No.", Effectiveness, IsHandled);
+        if IsHandled then begin
+            MentorshipAssignment."Effectiveness Score %" := Effectiveness;
+            exit;
+        end;
+
         if MentorshipAssignment."Mentee Start Rank" > 0 then
             MentorshipAssignment."Advancement Rate" :=
                 MentorshipAssignment."Mentee Start Rank" - MentorshipAssignment."Mentee Current Rank";
@@ -85,6 +104,8 @@ codeunit 54002 MentorshipMatchingAlgorithm
                 (MentorshipAssignment."Advancement Rate" / MentorshipAssignment."Peer Average Advancement") * 100
         else
             MentorshipAssignment."Effectiveness Score %" := 0;
+
+        IntEvents.OnAfterCalculateEffectiveness(MentorshipAssignment, MentorshipAssignment."Effectiveness Score %");
     end;
 
     /// Checks for cultural style conflict between mentor and mentee and returns a warning message.

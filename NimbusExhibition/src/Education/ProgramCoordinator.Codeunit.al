@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.Exhibition.Education;
 
+using Nubimancy.Exhibition;
+
 /// <summary>
 /// Provides coordination functions for educational programs including
 /// participant enrollment, session capacity management, and session completion.
@@ -16,10 +18,16 @@ codeunit 82040 ProgramCoordinator
     /// <returns>The entry number of the created enrollment record.</returns>
     procedure EnrollParticipant(ProgramNo: Code[20]; SessionEntryNo: Integer; ContactNo: Code[20]; ParticipantName: Text[100]): Integer
     var
+        IntEvents: Codeunit IntegrationEvents;
         ProgramEnrollment: Record "Program Enrollment";
         ErrInfo: ErrorInfo;
         SessionFullErr: Label 'Session %1 is full and cannot accept more participants.', Comment = '%1 = Session Entry No.';
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeEnrollParticipant(SessionEntryNo, ContactNo, ParticipantName, IsHandled);
+        if IsHandled then
+            exit(0);
+
         if IsSessionFull(SessionEntryNo) then begin
             ErrInfo.Title := 'Session at Capacity';
             ErrInfo.Message := StrSubstNo(SessionFullErr, SessionEntryNo);
@@ -39,6 +47,7 @@ codeunit 82040 ProgramCoordinator
         ProgramEnrollment.Status := ProgramEnrollment.Status::Enrolled;
         ProgramEnrollment.Insert(true);
 
+        IntEvents.OnAfterEnrollParticipant(ProgramEnrollment);
         exit(ProgramEnrollment."Entry No.");
     end;
 
@@ -73,11 +82,17 @@ codeunit 82040 ProgramCoordinator
     /// <param name="SessionEntryNo">The session entry number to complete.</param>
     procedure CompleteSession(SessionEntryNo: Integer)
     var
+        IntEvents: Codeunit IntegrationEvents;
         ProgramSession: Record "Program Session";
         ProgramEnrollment: Record "Program Enrollment";
         ErrInfo: ErrorInfo;
         SessionNotExistErr: Label 'Program session %1 does not exist.', Comment = '%1 = Session Entry No.';
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCompleteSession(SessionEntryNo, IsHandled);
+        if IsHandled then
+            exit;
+
         if not ProgramSession.Get(SessionEntryNo) then begin
             ErrInfo.Title := 'Session Not Found';
             ErrInfo.Message := StrSubstNo(SessionNotExistErr, SessionEntryNo);
@@ -98,5 +113,7 @@ codeunit 82040 ProgramCoordinator
                 ProgramEnrollment.Status := ProgramEnrollment.Status::Attended;
                 ProgramEnrollment.Modify(true);
             until ProgramEnrollment.Next() = 0;
+
+        IntEvents.OnAfterCompleteSession(ProgramSession);
     end;
 }

@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.Manufacturing.Production;
 
+using Nubimancy.Manufacturing;
+
 codeunit 83011 BOMManagement
 {
     /// <summary>
@@ -9,16 +11,22 @@ codeunit 83011 BOMManagement
     /// <returns>The total calculated cost of the BOM.</returns>
     procedure CalculateBOMCost(BOMNo: Code[20]): Decimal
     var
+        IntEvents: Codeunit IntegrationEvents;
         ProductionBOMHeader: Record "Production BOM Header";
         ProductionBOMLine: Record "Production BOM Line";
         Item: Record Item;
         TotalCost: Decimal;
         ComponentCost: Decimal;
+        IsHandled: Boolean;
     begin
+        TotalCost := 0;
+        IntEvents.OnBeforeCalculateBOMCost(BOMNo, TotalCost, IsHandled);
+        if IsHandled then
+            exit(TotalCost);
+
         if not ProductionBOMHeader.Get(BOMNo) then
             exit(0);
 
-        TotalCost := 0;
         ProductionBOMLine.SetRange("Production BOM No.", BOMNo);
         ProductionBOMLine.SetRange("Version Code", ProductionBOMHeader."Version Nos.");
         ProductionBOMLine.SetLoadFields(Type, "No.", "Quantity per");
@@ -32,6 +40,8 @@ codeunit 83011 BOMManagement
                     end;
                 end;
             until ProductionBOMLine.Next() = 0;
+
+        IntEvents.OnAfterCalculateBOMCost(BOMNo, TotalCost);
 
         exit(TotalCost);
     end;

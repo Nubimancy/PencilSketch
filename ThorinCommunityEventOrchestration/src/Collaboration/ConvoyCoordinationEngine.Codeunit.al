@@ -2,6 +2,7 @@
 
 using Nubimancy.CommunityEvent.Collaboration;
 using Nubimancy.CommunityEvent.Transport;
+using Thorin.EventOrchestration;
 
 codeunit 64002 ConvoyCoordinationEngine
 {
@@ -38,7 +39,12 @@ codeunit 64002 ConvoyCoordinationEngine
     procedure IdentifySharedConvoyOpportunities()
     var
         ConvoySchedule: Record "Shared Convoy Schedule";
+        IntEvents: Codeunit IntegrationEvents;
         OpportunityCount: Integer;
+        HeroBusinessCodes: List of [Code[20]];
+        ConvoyNo: Code[20];
+        ParticipantCount: Integer;
+        IsHandled: Boolean;
         ConvoyOpportunitiesFoundMsg: Label 'Found %1 shared convoy opportunities. Review proposals in Convoy Coordinator.', Comment = '%1 = Opportunity Count';
     begin
         OpportunityCount := 0;
@@ -49,6 +55,16 @@ codeunit 64002 ConvoyCoordinationEngine
         // - Overlapping routes (minimum shared route length requirement)
         // - Compatible timing windows (scheduling alignment)
         // - Safety requirements and threat assessments
+
+        ConvoyNo := 'CONVOY-001';
+        HeroBusinessCodes.Add('THORIN');
+        HeroBusinessCodes.Add('BRAN');
+        IntEvents.OnBeforeCoordinateConvoy(ConvoyNo, HeroBusinessCodes, IsHandled);
+        if not IsHandled then begin
+            // Coordination logic would go here
+            ParticipantCount := HeroBusinessCodes.Count;
+            IntEvents.OnAfterCoordinateConvoy(ConvoyNo, ConvoyNo, ParticipantCount);
+        end;
 
         Message(ConvoyOpportunitiesFoundMsg, OpportunityCount);
     end;

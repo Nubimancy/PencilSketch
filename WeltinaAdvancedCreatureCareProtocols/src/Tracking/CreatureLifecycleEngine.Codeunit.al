@@ -32,6 +32,7 @@ codeunit 56000 CreatureLifecycleEngine
     var
         LifecycleStageDef: Record "Lifecycle Stage Definition";
         NewStage: Enum "Lifecycle Stage";
+        OldStage: Enum "Lifecycle Stage";
         StageChanged: Boolean;
     begin
         LifecycleStageDef.SetRange("Species Code", Resource."Species Code");
@@ -43,9 +44,10 @@ codeunit 56000 CreatureLifecycleEngine
                     NewStage := LifecycleStageDef."Lifecycle Stage";
                     if NewStage <> Resource."Lifecycle Stage" then begin
                         StageChanged := true;
+                        OldStage := Resource."Lifecycle Stage";
                         Resource."Lifecycle Stage" := NewStage;
                         Resource.Modify(true);
-                        OnLifecycleStageTransition(Resource, NewStage);
+                        OnLifecycleStageTransition(Resource, OldStage, NewStage);
                     end;
                 end;
             until LifecycleStageDef.Next() = 0;
@@ -70,7 +72,7 @@ codeunit 56000 CreatureLifecycleEngine
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnLifecycleStageTransition(var Resource: Record Resource; NewStage: Enum "Lifecycle Stage")
+    local procedure OnLifecycleStageTransition(var Resource: Record Resource; OldStage: Enum "Lifecycle Stage"; NewStage: Enum "Lifecycle Stage")
     begin
     end;
 }

@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.MultiPlanar.Quality;
 
 using Nubimancy.MultiPlanar.Foundation;
+using Delyra.MultiplanarWork;
 
 codeunit 59003 DimensionalQualityValidator
 {
@@ -11,13 +12,21 @@ codeunit 59003 DimensionalQualityValidator
 
     procedure RunFullQualityCheck(ProductionOrderNo: Code[20]; ItemNo: Code[20]; WorkCenterCode: Code[20]): Boolean
     var
+        IntEvents: Codeunit IntegrationEvents;
         DimFunctionPassed: Boolean;
         RealWorldPassed: Boolean;
         AgingPassed: Boolean;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeRunFullQualityCheck(ProductionOrderNo, ItemNo, WorkCenterCode, IsHandled);
+        if IsHandled then
+            exit(true);
+
         DimFunctionPassed := RunDimensionFunctionTest(ProductionOrderNo, ItemNo, WorkCenterCode);
         RealWorldPassed := RunRealWorldFunctionTest(ProductionOrderNo, ItemNo, WorkCenterCode);
         AgingPassed := RunTemporalAgingTest(ProductionOrderNo, ItemNo, WorkCenterCode, 30);
+
+        IntEvents.OnAfterRunFullQualityCheck(ProductionOrderNo, ItemNo, (DimFunctionPassed and RealWorldPassed and AgingPassed));
 
         exit(DimFunctionPassed and RealWorldPassed and AgingPassed);
     end;

@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.Manufacturing.Retail;
 
+using Nubimancy.Manufacturing;
+
 codeunit 83060 RetailInventoryManager
 {
     /// <summary>
@@ -7,6 +9,7 @@ codeunit 83060 RetailInventoryManager
     /// </summary>
     procedure AnalyzeDemand(LocationCode: Code[10])
     var
+        IntEvents: Codeunit IntegrationEvents;
         RetailProfile: Record "Retail Location Profile";
         Item: Record Item;
         ItemLedgerEntry: Record "Item Ledger Entry";
@@ -15,7 +18,12 @@ codeunit 83060 RetailInventoryManager
         ProfileNotExistErr: Label 'Retail Location Profile %1 does not exist.', Comment = '%1 = Location Code';
         ItemBelowReorderMsg: Label 'Item %1 (%2) at location %3 is below reorder point. Stock: %4, Reorder Point: %5.', Comment = '%1 = Item No., %2 = Description, %3 = Location Code, %4 = Stock Level, %5 = Reorder Point';
         ErrorInfo: ErrorInfo;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeAnalyzeDemand(LocationCode, IsHandled);
+        if IsHandled then
+            exit;
+
         if not RetailProfile.Get(LocationCode) then begin
             ErrorInfo.Title := 'Retail Location Profile Not Found';
             ErrorInfo.Message := StrSubstNo(ProfileNotExistErr, LocationCode);
@@ -36,6 +44,8 @@ codeunit 83060 RetailInventoryManager
                     Message(ItemBelowReorderMsg,
                         Item."No.", Item.Description, LocationCode, StockLevel, RetailProfile."Reorder Point");
             until Item.Next() = 0;
+
+        IntEvents.OnAfterAnalyzeDemand(LocationCode);
     end;
 
     /// <summary>
@@ -43,12 +53,14 @@ codeunit 83060 RetailInventoryManager
     /// </summary>
     procedure SuggestTransfers()
     var
+        IntEvents: Codeunit IntegrationEvents;
         SourceProfile: Record "Retail Location Profile";
         TargetProfile: Record "Retail Location Profile";
         Item: Record Item;
         SourceStock: Decimal;
         TargetStock: Decimal;
         SuggestionsFound: Boolean;
+        IsHandled: Boolean;
         SuggestTransferMsg: Label 'Suggest transfer of Item %1 from %2 (Stock: %3) to %4 (Stock: %5).', Comment = '%1 = Item No., %2 = Source Location, %3 = Source Stock, %4 = Target Location, %5 = Target Stock';
         NoSuggestionsMsg: Label 'No transfer suggestions found. All locations are adequately stocked.';
     begin
@@ -72,10 +84,15 @@ codeunit 83060 RetailInventoryManager
                                 repeat
                                     SourceStock := GetStockLevel(SourceProfile."Location Code", Item."No.");
                                     if SourceStock > (SourceProfile."Reorder Point" + SourceProfile."Safety Stock") then begin
-                                        Message(SuggestTransferMsg,
-                                            Item."No.", SourceProfile."Location Code", SourceStock,
-                                            TargetProfile."Location Code", TargetStock);
-                                        SuggestionsFound := true;
+                                        IsHandled := false;
+                                        IntEvents.OnBeforeSuggestTransfer(TargetProfile."Location Code", Item."No.", TargetStock, IsHandled);
+                                        if not IsHandled then begin
+                                            Message(SuggestTransferMsg,
+                                                Item."No.", SourceProfile."Location Code", SourceStock,
+                                                TargetProfile."Location Code", TargetStock);
+                                            SuggestionsFound := true;
+                                            IntEvents.OnAfterSuggestTransfer(TargetProfile."Location Code", Item."No.", TargetStock, SourceProfile."Location Code");
+                                        end;
                                     end;
                                 until SourceProfile.Next() = 0;
                         end;

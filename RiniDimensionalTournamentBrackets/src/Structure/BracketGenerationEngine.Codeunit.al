@@ -3,6 +3,7 @@
 using Nubimancy.Tournament.Arena;
 using Nubimancy.Tournament.Match;
 using Nubimancy.Exhibition.Event;
+using Rini.Tournament.Integration;
 
 codeunit 53010 BracketGenerationEngine
 {
@@ -20,9 +21,15 @@ codeunit 53010 BracketGenerationEngine
         TournamentTemplate: Record "Tournament Template";
         TournamentBracket: Record "Tournament Bracket";
         RegistrationEntry: Record "Registration Entry";
+        IntEvents: Codeunit IntegrationEvents;
         SlotNo: Integer;
         ErrorInfo: ErrorInfo;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeGenerateBracket(EventNo, '', IsHandled);
+        if IsHandled then
+            exit;
+
         EventHeader.Get(EventNo);
 
         if EventHeader."Bracket Generated" then begin
@@ -55,12 +62,21 @@ codeunit 53010 BracketGenerationEngine
 
         EventHeader."Bracket Generated" := true;
         EventHeader.Modify(true);
+
+        if TournamentBracket.Get(EventNo, 1) then
+            IntEvents.OnAfterGenerateBracket(EventNo, TournamentBracket);
     end;
 
     local procedure CreateBracketSlot(EventNo: Code[20]; SlotNo: Integer; RoundNo: Integer; ParticipantContactNo: Code[20]; ParticipantName: Text[100])
     var
         TournamentBracket: Record "Tournament Bracket";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeCreateBracketSlot(EventNo, SlotNo, ParticipantContactNo, IsHandled);
+        if IsHandled then
+            exit;
+
         TournamentBracket.Init();
         TournamentBracket."Event No." := EventNo;
         TournamentBracket."Slot No." := SlotNo;
@@ -74,7 +90,13 @@ codeunit 53010 BracketGenerationEngine
     local procedure ValidateArenaRules(EventHeader: Record "Event Header"; TournamentTemplate: Record "Tournament Template")
     var
         ArenaRuleSet: Record "Arena Rule Set";
+        IntEvents: Codeunit IntegrationEvents;
+        IsHandled: Boolean;
     begin
+        IntEvents.OnBeforeValidateArenaRules(EventHeader."Arena Profile Code", '', IsHandled);
+        if IsHandled then
+            exit;
+
         ArenaRuleSet.SetRange("Arena Type", EventHeader."Arena Type");
         ArenaRuleSet.SetRange(Active, true);
         ArenaRuleSet.SetRange("Enforcement Level", ArenaRuleSet."Enforcement Level"::Disqualifying);
@@ -82,6 +104,8 @@ codeunit 53010 BracketGenerationEngine
             repeat
                 // Rule validation logic - arena-specific rules checked at bracket generation
             until ArenaRuleSet.Next() = 0;
+
+        IntEvents.OnAfterValidateArenaRules(EventHeader."Arena Profile Code", '', true);
     end;
 
     procedure RelocateBracketToArena(EventNo: Code[20]; NewArenaProfileCode: Code[20])
