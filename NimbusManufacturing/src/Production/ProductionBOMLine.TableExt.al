@@ -4,14 +4,14 @@ tableextension 83013 ProductionBOMLine extends "Production BOM Line"
 {
     fields
     {
-        field(83010; SubstituteItemNo.; Code[20])
+        field(83010; NIMSubstituteItemNo.; Code[20])
         {
             Caption = 'Substitute Item No.';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies an alternative item that can be substituted for this BOM component.';
             TableRelation = Item."No.";
         }
-        field(83011; SubstituteEffectivenessPct; Decimal)
+        field(83011; NIMSubstituteEffectivenessPct; Decimal)
         {
             Caption = 'Substitute Effectiveness %';
             DataClassification = CustomerContent;
@@ -20,7 +20,7 @@ tableextension 83013 ProductionBOMLine extends "Production BOM Line"
             MaxValue = 100;
             DecimalPlaces = 0 : 2;
         }
-        field(83012; MagicalPropertyInheritance; Boolean)
+        field(83012; NIMMagicalPropertyInheritance; Boolean)
         {
             Caption = 'Magical Property Inheritance';
             DataClassification = CustomerContent;

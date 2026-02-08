@@ -7,7 +7,7 @@ tableextension 59002 ItemExt. extends Item
 {
     fields
     {
-        field(59000; DimensionalStabilityRating; Enum "Stability Rating")
+        field(59000; PTEDimensionalStabilityRating; Enum "Stability Rating")
         {
             Caption = 'Dimensional Stability Rating';
             ToolTip = 'Specifies how this item behaves in pocket dimension accelerated time.';
@@ -21,7 +21,7 @@ tableextension 59002 ItemExt. extends Item
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(59002; DimensionalAgingRate; Decimal)
+        field(59002; PTEDimensionalAgingRate; Decimal)
         {
             Caption = 'Dimensional Aging Rate';
             ToolTip = 'Specifies the aging rate factor in pocket dimension (1.0 = normal, <1.0 = slower, >1.0 = faster).';

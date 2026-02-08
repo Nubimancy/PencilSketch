@@ -1,37 +1,37 @@
-namespace Nubimancy.FighterProgression.FighterProfile;
+﻿namespace Nubimancy.FighterProgression.FighterProfile;
 
 tableextension 54000 ResourceFighterExt extends Resource
 {
     fields
     {
-        field(54000; CareerStage; Enum CareerStage)
+        field(54000; PTECareerStage; Enum CareerStage)
         {
             Caption = 'Career Stage';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the current career stage of the fighter.';
         }
-        field(54001; TotalMatches; Integer)
+        field(54001; PTETotalMatches; Integer)
         {
             Caption = 'Total Matches';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the total number of matches fought.';
             MinValue = 0;
         }
-        field(54002; TotalWins; Integer)
+        field(54002; PTETotalWins; Integer)
         {
             Caption = 'Total Wins';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the total number of wins.';
             MinValue = 0;
         }
-        field(54003; TotalLosses; Integer)
+        field(54003; PTETotalLosses; Integer)
         {
             Caption = 'Total Losses';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the total number of losses.';
             MinValue = 0;
         }
-        field(54004; WinRatePct; Decimal)
+        field(54004; PTEWinRatePct; Decimal)
         {
             Caption = 'Win Rate %';
             DataClassification = CustomerContent;
@@ -41,25 +41,25 @@ tableextension 54000 ResourceFighterExt extends Resource
             MaxValue = 100;
             Editable = false;
         }
-        field(54005; OverallSkillLevel; Enum SkillLevel)
+        field(54005; PTEOverallSkillLevel; Enum SkillLevel)
         {
             Caption = 'Overall Skill Level';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the overall assessed skill level of the fighter.';
         }
-        field(54006; FightingStyle; Text[100])
+        field(54006; PTEFightingStyle; Text[100])
         {
             Caption = 'Fighting Style';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the primary cultural fighting style of the fighter.';
         }
-        field(54007; CulturalTradition; Text[100])
+        field(54007; PTECulturalTradition; Text[100])
         {
             Caption = 'Cultural Tradition';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the cultural fighting tradition (e.g., Dwarven, Elven, Nomadic).';
         }
-        field(54008; ActiveInjuries; Integer)
+        field(54008; PTEActiveInjuries; Integer)
         {
             Caption = 'Active Injuries';
             DataClassification = CustomerContent;
@@ -67,45 +67,45 @@ tableextension 54000 ResourceFighterExt extends Resource
             MinValue = 0;
             Editable = false;
         }
-        field(54009; ClearanceStatus; Enum ClearanceStatus)
+        field(54009; PTEClearanceStatus; Enum ClearanceStatus)
         {
             Caption = 'Clearance Status';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the current medical clearance status.';
         }
-        field(54010; HasMentor; Boolean)
+        field(54010; PTEHasMentor; Boolean)
         {
             Caption = 'Has Mentor';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies whether the fighter currently has an assigned mentor.';
         }
-        field(54011; IsMentor; Boolean)
+        field(54011; PTEIsMentor; Boolean)
         {
             Caption = 'Is Mentor';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies whether this fighter serves as a mentor.';
         }
-        field(54012; MentorResourceNo; Code[20])
+        field(54012; PTEMentorResourceNo; Code[20])
         {
             Caption = 'Mentor Resource No.';
             DataClassification = CustomerContent;
             TableRelation = Resource."No.";
             ToolTip = 'Specifies the resource number of the assigned mentor.';
         }
-        field(54013; CareerStartDate; Date)
+        field(54013; PTECareerStartDate; Date)
         {
             Caption = 'Career Start Date';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the date the fighter began their arena career.';
         }
-        field(54014; QualificationRank; Integer)
+        field(54014; PTEQualificationRank; Integer)
         {
             Caption = 'Qualification Rank';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the current qualification ranking.';
             MinValue = 0;
         }
-        field(54015; NormalizedPerformanceScore; Decimal)
+        field(54015; PTENormalizedPerformanceScore; Decimal)
         {
             Caption = 'Normalized Performance Score';
             DataClassification = CustomerContent;

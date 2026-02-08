@@ -16,7 +16,7 @@ tableextension 64000 TransferHeaderExt extends "Transfer Header"
             DataClassification = CustomerContent;
             TableRelation = "Multi-Modal Route Plan"."Route No.";
         }
-        field(64001; SharedConvoyNo.; Code[20])
+        field(64001; PTESharedConvoyNo.; Code[20])
         {
             Caption = 'Shared Convoy No.';
             ToolTip = 'Specifies the shared convoy schedule for this transfer.';
@@ -34,7 +34,7 @@ tableextension 64000 TransferHeaderExt extends "Transfer Header"
             MinValue = 0;
             MaxValue = 100;
         }
-        field(64003; BackupRouteNo.; Code[20])
+        field(64003; PTEBackupRouteNo.; Code[20])
         {
             Caption = 'Backup Route No.';
             ToolTip = 'Specifies the backup route to use if the primary route fails.';

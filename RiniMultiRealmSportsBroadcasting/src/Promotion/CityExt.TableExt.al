@@ -6,35 +6,35 @@ tableextension 55010 CityExt extends City
 {
     fields
     {
-        field(55010; ArenaPromotionPreference; Enum "Promotion Preference")
+        field(55010; PTEArenaPromotionPreference; Enum "Promotion Preference")
         {
             Caption = 'Arena Promotion Preference';
             ToolTip = 'Specifies the preferred promotion style for this city.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(55011; CulturalEventCalendar; Blob)
+        field(55011; PTECulturalEventCalendar; Blob)
         {
             Caption = 'Cultural Event Calendar';
             ToolTip = 'Specifies cultural events and restrictions for promotional timing.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(55012; MourningPeriodActive; Boolean)
+        field(55012; PTEMourningPeriodActive; Boolean)
         {
             Caption = 'Mourning Period Active';
             ToolTip = 'Specifies whether the city is currently in a mourning period.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(55013; MourningEndDate; Date)
+        field(55013; PTEMourningEndDate; Date)
         {
             Caption = 'Mourning End Date';
             ToolTip = 'Specifies when the current mourning period ends.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(55014; PreferredCommunicationChannel; Enum "Broadcast Channel")
+        field(55014; PTEPreferredCommunicationChannel; Enum "Broadcast Channel")
         {
             Caption = 'Preferred Communication Channel';
             ToolTip = 'Specifies the preferred communication channel for this city.';

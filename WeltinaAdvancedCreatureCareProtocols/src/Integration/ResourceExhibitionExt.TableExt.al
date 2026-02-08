@@ -6,19 +6,19 @@ tableextension 56002 ResourceExhibitionExt. extends Resource
 {
     fields
     {
-        field(56050; CreatureProfileRef.; Code[20])
+        field(56050; PTECreatureProfileRef.; Code[20])
         {
             Caption = 'Creature Profile Ref.';
             ToolTip = 'Specifies the creature profile reference for exhibition scheduling.';
             DataClassification = CustomerContent;
         }
-        field(56051; AvailableforEvents; Boolean)
+        field(56051; PTEAvailableforEvents; Boolean)
         {
             Caption = 'Available for Events';
             ToolTip = 'Specifies whether this creature is available for educational events and exhibitions.';
             DataClassification = CustomerContent;
         }
-        field(56052; EventRestrictionNotes; Text[250])
+        field(56052; PTEEventRestrictionNotes; Text[250])
         {
             Caption = 'Event Restriction Notes';
             ToolTip = 'Specifies any restrictions on this creature participating in events.';

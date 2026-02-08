@@ -10,7 +10,7 @@ tableextension 82030 EducationalProgramHeader extends "Service Header"
 {
     fields
     {
-        field(82020; ProgramType; Option)
+        field(82020; NIMProgramType; Option)
         {
             Caption = 'Program Type';
             ToolTip = 'Specifies the type of educational program (Workshop, Course, Seminar, or Field Study).';
@@ -18,19 +18,19 @@ tableextension 82030 EducationalProgramHeader extends "Service Header"
             OptionMembers = " ",Workshop,Course,Seminar,FieldStudy;
             OptionCaption = ' ,Workshop,Course,Seminar,Field Study';
         }
-        field(82021; CurriculumCode; Code[20])
+        field(82021; NIMCurriculumCode; Code[20])
         {
             Caption = 'Curriculum Code';
             ToolTip = 'Specifies the curriculum code for this educational program.';
             DataClassification = CustomerContent;
         }
-        field(82022; InstitutionalPartner; Text[100])
+        field(82022; NIMInstitutionalPartner; Text[100])
         {
             Caption = 'Institutional Partner';
             ToolTip = 'Specifies the name of the institutional partner collaborating on this program.';
             DataClassification = CustomerContent;
         }
-        field(82023; MaxEnrollment; Integer)
+        field(82023; NIMMaxEnrollment; Integer)
         {
             Caption = 'Max Enrollment';
             ToolTip = 'Specifies the maximum number of participants allowed to enroll in this program.';

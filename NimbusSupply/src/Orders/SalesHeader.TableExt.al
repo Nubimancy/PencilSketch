@@ -7,14 +7,14 @@ tableextension 81021 SalesHeader extends "Sales Header"
 {
     fields
     {
-        field(81010; FulfillmentLocationCode; Code[10])
+        field(81010; NIMFulfillmentLocationCode; Code[10])
         {
             Caption = 'Fulfillment Location Code';
             ToolTip = 'Specifies the location code from which the sales order will be fulfilled.';
             DataClassification = CustomerContent;
             TableRelation = Location.Code;
         }
-        field(81011; ShippingPriority; Option)
+        field(81011; NIMShippingPriority; Option)
         {
             Caption = 'Shipping Priority';
             ToolTip = 'Specifies the shipping priority level for this sales order.';

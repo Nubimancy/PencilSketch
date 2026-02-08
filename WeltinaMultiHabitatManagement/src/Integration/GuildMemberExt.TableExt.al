@@ -7,26 +7,26 @@ tableextension 58001 GuildMemberExt. extends "Guild Member"
 {
     fields
     {
-        field(58000; WardenTerritoryCode; Code[20])
+        field(58000; PTEWardenTerritoryCode; Code[20])
         {
             Caption = 'Warden Territory Code';
             DataClassification = CustomerContent;
             TableRelation = "Warden Territory".Code;
             ToolTip = 'Specifies the Warden territory this guild member is assigned to.';
         }
-        field(58001; SpeciesExpertise; Text[250])
+        field(58001; PTESpeciesExpertise; Text[250])
         {
             Caption = 'Species Expertise';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the species this Warden has expertise handling.';
         }
-        field(58002; WardenCertifications; Text[250])
+        field(58002; PTEWardenCertifications; Text[250])
         {
             Caption = 'Warden Certifications';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the Warden certifications held (e.g., Arctic Survival, Ice Drake Handling).';
         }
-        field(58003; IsWarden; Boolean)
+        field(58003; PTEIsWarden; Boolean)
         {
             Caption = 'Is Warden';
             DataClassification = CustomerContent;

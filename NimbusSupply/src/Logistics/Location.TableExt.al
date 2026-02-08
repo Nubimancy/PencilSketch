@@ -10,13 +10,13 @@ tableextension 81000 Location extends Location
 {
     fields
     {
-        field(81000; LocationType; Enum LocationType)
+        field(81000; NIMLocationType; Enum LocationType)
         {
             Caption = 'Location Type';
             ToolTip = 'Specifies the type of location in the supply chain (Distribution Center, Regional Hub, etc.).';
             DataClassification = CustomerContent;
         }
-        field(81001; Capacity; Integer)
+        field(81001; NIMCapacity; Integer)
         {
             Caption = 'Capacity';
             ToolTip = 'Specifies the storage or handling capacity for this location.';
@@ -36,7 +36,7 @@ tableextension 81000 Location extends Location
                 end;
             end;
         }
-        field(81002; GeographicChallengeRef; Code[20])
+        field(81002; NIMGeographicChallengeRef; Code[20])
         {
             Caption = 'Geographic Challenge Ref';
             ToolTip = 'Specifies the geographic challenge or route difficulty reference for accessing this location.';

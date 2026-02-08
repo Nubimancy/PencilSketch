@@ -7,7 +7,7 @@ tableextension 59001 ProductionOrderExt. extends "Production Order"
 {
     fields
     {
-        field(59000; DimensionalWorkCenterCode; Code[20])
+        field(59000; PTEDimensionalWorkCenterCode; Code[20])
         {
             Caption = 'Dimensional Work Center Code';
             ToolTip = 'Specifies the dimensional work center used for this production order.';
@@ -15,21 +15,21 @@ tableextension 59001 ProductionOrderExt. extends "Production Order"
             DataClassification = CustomerContent;
             TableRelation = "Dimensional Work Center".Code;
         }
-        field(59001; RealWorldDeliveryDate; Date)
+        field(59001; PTERealWorldDeliveryDate; Date)
         {
             Caption = 'Real World Delivery Date';
             ToolTip = 'Specifies the expected delivery date in real-world time.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(59002; PocketDim.CompletionDate; Date)
+        field(59002; PTEPocketDim.CompletionDate; Date)
         {
             Caption = 'Pocket Dimension Completion Date';
             ToolTip = 'Specifies the completion date in pocket dimension time.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(59003; UsesTemporalAcceleration; Boolean)
+        field(59003; PTEUsesTemporalAcceleration; Boolean)
         {
             Caption = 'Uses Temporal Acceleration';
             ToolTip = 'Specifies whether this production order uses temporal acceleration.';

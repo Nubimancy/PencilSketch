@@ -6,19 +6,19 @@ tableextension 63003 ResourceCourierExt extends Resource
 {
     fields
     {
-        field(63010; IsAleboundCourier; Boolean)
+        field(63010; PTEIsAleboundCourier; Boolean)
         {
             Caption = 'Is Alebound Courier';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies whether this resource is an Alebound Courier.';
         }
-        field(63011; CourierTerritory; Text[250])
+        field(63011; PTECourierTerritory; Text[250])
         {
             Caption = 'Courier Territory';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the delivery territory assigned to this courier.';
         }
-        field(63012; CourierCertification; Enum "Courier Certification")
+        field(63012; PTECourierCertification; Enum "Courier Certification")
         {
             Caption = 'Courier Certification';
             DataClassification = CustomerContent;
@@ -32,7 +32,7 @@ tableextension 63003 ResourceCourierExt extends Resource
             MinValue = 0;
             ToolTip = 'Specifies the average route length in miles for this courier.';
         }
-        field(63014; TavernsinTerritory; Integer)
+        field(63014; PTETavernsinTerritory; Integer)
         {
             Caption = 'Taverns in Territory';
             DataClassification = CustomerContent;
@@ -54,7 +54,7 @@ tableextension 63003 ResourceCourierExt extends Resource
             MaxValue = 100;
             ToolTip = 'Specifies the lifetime on-time delivery rate for this courier.';
         }
-        field(63017; BasePayRate; Decimal)
+        field(63017; PTEBasePayRate; Decimal)
         {
             Caption = 'Base Pay Rate';
             DataClassification = CustomerContent;

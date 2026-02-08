@@ -8,32 +8,32 @@ tableextension 58002 CreatureProfileExt. extends "Creature Profile"
 {
     fields
     {
-        field(58000; CurrentHabitatCode; Code[20])
+        field(58000; PTECurrentHabitatCode; Code[20])
         {
             Caption = 'Current Habitat Code';
             DataClassification = CustomerContent;
             TableRelation = "Habitat Profile".Code;
             ToolTip = 'Specifies the habitat this creature is currently assigned to.';
         }
-        field(58001; CurrentHabitatName; Text[100])
+        field(58001; PTECurrentHabitatName; Text[100])
         {
             Caption = 'Current Habitat Name';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the name of the current habitat.';
         }
-        field(58010; EducationalInteractionEligible; Boolean)
+        field(58010; PTEEducationalInteractionEligible; Boolean)
         {
             Caption = 'Educational Interaction Eligible';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies whether this creature is eligible for educational program interactions.';
         }
-        field(58011; EducationalEligibilityReason; Text[250])
+        field(58011; PTEEducationalEligibilityReason; Text[250])
         {
             Caption = 'Educational Eligibility Reason';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the reason for the current educational eligibility status.';
         }
-        field(58012; LastEligibilityCheckDate; Date)
+        field(58012; PTELastEligibilityCheckDate; Date)
         {
             Caption = 'Last Eligibility Check Date';
             DataClassification = CustomerContent;

@@ -4,13 +4,13 @@ tableextension 82001 InteractionLogEntryExt extends "Interaction Log Entry"
 {
     fields
     {
-        field(82000; InteractionType; Enum InteractionType)
+        field(82000; NIMInteractionType; Enum InteractionType)
         {
             Caption = 'Interaction Type';
             ToolTip = 'Specifies the type of interaction that occurred.';
             DataClassification = CustomerContent;
         }
-        field(82001; RelationshipTierContext; Text[50])
+        field(82001; NIMRelationshipTierContext; Text[50])
         {
             Caption = 'Relationship Tier Context';
             ToolTip = 'Specifies the relationship tier context at the time of the interaction.';

@@ -6,7 +6,7 @@ tableextension 61001 CustomerPortalExt extends Customer
 {
     fields
     {
-        field(61000; PreferredLocationCode; Code[10])
+        field(61000; PTEPreferredLocationCode; Code[10])
         {
             Caption = 'Preferred Location Code';
             ToolTip = 'Specifies the customer preferred shop location for pickups and orders.';
@@ -22,7 +22,7 @@ tableextension 61001 CustomerPortalExt extends Customer
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(61002; LastPortalPickupDate; Date)
+        field(61002; PTELastPortalPickupDate; Date)
         {
             Caption = 'Last Portal Pickup Date';
             ToolTip = 'Specifies the date of the last portal pickup by this customer.';

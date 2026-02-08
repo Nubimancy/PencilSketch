@@ -7,7 +7,7 @@ tableextension 64001 ShippingAgentExt extends "Shipping Agent"
 {
     fields
     {
-        field(64000; TransportModeCode; Code[20])
+        field(64000; PTETransportModeCode; Code[20])
         {
             Caption = 'Transport Mode Code';
             ToolTip = 'Specifies the transport mode classification for this shipping agent.';
@@ -24,14 +24,14 @@ tableextension 64001 ShippingAgentExt extends "Shipping Agent"
             MinValue = 0;
             MaxValue = 100;
         }
-        field(64002; ClimateControlAvailable; Boolean)
+        field(64002; PTEClimateControlAvailable; Boolean)
         {
             Caption = 'Climate Control Available';
             ToolTip = 'Specifies if this shipping agent has climate control capability.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(64003; WeatherDependent; Boolean)
+        field(64003; PTEWeatherDependent; Boolean)
         {
             Caption = 'Weather Dependent';
             ToolTip = 'Specifies if this shipping agent is affected by weather conditions.';

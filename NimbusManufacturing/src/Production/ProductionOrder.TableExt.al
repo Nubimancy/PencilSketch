@@ -4,13 +4,13 @@ tableextension 83010 ProductionOrder extends "Production Order"
 {
     fields
     {
-        field(83010; CustomOrderNo.; Code[20])
+        field(83010; NIMCustomOrderNo.; Code[20])
         {
             Caption = 'Custom Order No.';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the custom commission order number associated with this production order.';
         }
-        field(83011; EnchantmentLevel; Integer)
+        field(83011; NIMEnchantmentLevel; Integer)
         {
             Caption = 'Enchantment Level';
             DataClassification = CustomerContent;
@@ -18,13 +18,13 @@ tableextension 83010 ProductionOrder extends "Production Order"
             MinValue = 0;
             MaxValue = 10;
         }
-        field(83012; MagicalComponentRequired; Boolean)
+        field(83012; NIMMagicalComponentRequired; Boolean)
         {
             Caption = 'Magical Component Required';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies whether this production order requires magical components during manufacturing.';
         }
-        field(83013; PriorityRating; Integer)
+        field(83013; NIMPriorityRating; Integer)
         {
             Caption = 'Priority Rating';
             DataClassification = CustomerContent;
@@ -32,7 +32,7 @@ tableextension 83010 ProductionOrder extends "Production Order"
             MinValue = 1;
             MaxValue = 5;
         }
-        field(83014; ProductionNotes; Text[250])
+        field(83014; NIMProductionNotes; Text[250])
         {
             Caption = 'Production Notes';
             DataClassification = CustomerContent;

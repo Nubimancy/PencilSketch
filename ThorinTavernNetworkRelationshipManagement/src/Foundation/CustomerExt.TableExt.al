@@ -6,28 +6,28 @@ tableextension 63000 Customer-TavernProfile extends Customer
 {
     fields
     {
-        field(63000; IsTavern; Boolean)
+        field(63000; PTEIsTavern; Boolean)
         {
             Caption = 'Is Tavern';
             ToolTip = 'Specifies if this customer is a tavern in the distribution network.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(63001; ClienteleDemographics; Text[250])
+        field(63001; PTEClienteleDemographics; Text[250])
         {
             Caption = 'Clientele Demographics';
             ToolTip = 'Describes the typical customer base of this tavern (e.g., academics, laborers, travelers).';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(63002; CulturalContext; Text[250])
+        field(63002; PTECulturalContext; Text[250])
         {
             Caption = 'Cultural Context';
             ToolTip = 'Describes the cultural setting and local preferences of the tavern location.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(63003; StorageCapacityBarrels; Decimal)
+        field(63003; PTEStorageCapacityBarrels; Decimal)
         {
             Caption = 'Storage Capacity (Barrels)';
             ToolTip = 'The maximum number of barrels the tavern can store at once.';
@@ -35,14 +35,14 @@ tableextension 63000 Customer-TavernProfile extends Customer
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
         }
-        field(63004; TapCount; Integer)
+        field(63004; PTETapCount; Integer)
         {
             Caption = 'Tap Count';
             ToolTip = 'The number of ale taps available at the tavern.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(63005; PartnershipTier; Enum PartnershipLevel)
+        field(63005; PTEPartnershipTier; Enum PartnershipLevel)
         {
             Caption = 'Partnership Tier';
             ToolTip = 'The partnership tier level: Basic, Curated, or Premium.';
@@ -58,7 +58,7 @@ tableextension 63000 Customer-TavernProfile extends Customer
             DecimalPlaces = 0 : 2;
             Editable = false;
         }
-        field(63007; SatisfactionRating; Decimal)
+        field(63007; PTESatisfactionRating; Decimal)
         {
             Caption = 'Satisfaction Rating';
             ToolTip = 'Average satisfaction rating from tavern feedback (0-5 scale).';

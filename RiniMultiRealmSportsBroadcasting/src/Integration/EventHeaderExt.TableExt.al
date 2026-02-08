@@ -8,14 +8,14 @@ tableextension 55040 EventHeaderExt extends "Event Header"
 {
     fields
     {
-        field(55040; BroadcastDistributionList; Text[250])
+        field(55040; PTEBroadcastDistributionList; Text[250])
         {
             Caption = 'Broadcast Distribution List';
             ToolTip = 'Specifies the distribution list for broadcast messages related to this event.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(55041; PromotionalCampaignNo.; Code[20])
+        field(55041; PTEPromotionalCampaignNo.; Code[20])
         {
             Caption = 'Promotional Campaign No.';
             ToolTip = 'Specifies the promotional campaign linked to this event.';
@@ -30,14 +30,14 @@ tableextension 55040 EventHeaderExt extends "Event Header"
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(55043; BroadcastPriority; Enum "Broadcast Priority")
+        field(55043; PTEBroadcastPriority; Enum "Broadcast Priority")
         {
             Caption = 'Broadcast Priority';
             ToolTip = 'Specifies the priority for broadcast messages from this event.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(55044; LastBroadcastMessageNo.; Code[20])
+        field(55044; PTELastBroadcastMessageNo.; Code[20])
         {
             Caption = 'Last Broadcast Message No.';
             ToolTip = 'Specifies the last broadcast message sent for this event.';
@@ -46,14 +46,14 @@ tableextension 55040 EventHeaderExt extends "Event Header"
             TableRelation = "Broadcast Message"."Message No.";
             Editable = false;
         }
-        field(55045; IncludeinTavernNetwork; Boolean)
+        field(55045; PTEIncludeinTavernNetwork; Boolean)
         {
             Caption = 'Include in Tavern Network';
             ToolTip = 'Specifies whether to include this event in tavern network broadcasts.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(55046; ExpectedFanEngagement; Decimal)
+        field(55046; PTEExpectedFanEngagement; Decimal)
         {
             Caption = 'Expected Fan Engagement';
             ToolTip = 'Specifies the expected fan engagement percentage for this event.';

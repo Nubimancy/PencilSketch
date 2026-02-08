@@ -4,14 +4,14 @@ tableextension 62031 ItemAleExt extends Item
 {
     fields
     {
-        field(62000; AleTypeCode; Code[20])
+        field(62000; PTEAleTypeCode; Code[20])
         {
             Caption = 'Ale Type Code';
             DataClassification = CustomerContent;
             TableRelation = "Ale Type Profile".Code;
             ToolTip = 'Specifies the ale type profile for preservation compatibility and quality tracking.';
         }
-        field(62001; PreservationCompatibility; Text[50])
+        field(62001; PTEPreservationCompatibility; Text[50])
         {
             Caption = 'Preservation Compatibility';
             DataClassification = CustomerContent;
@@ -24,7 +24,7 @@ tableextension 62031 ItemAleExt extends Item
             ToolTip = 'Specifies the optimal delivery window in days after sealing for peak quality.';
             MinValue = 0;
         }
-        field(62003; AleCategory; Enum "Ale Category")
+        field(62003; PTEAleCategory; Enum "Ale Category")
         {
             Caption = 'Ale Category';
             DataClassification = CustomerContent;

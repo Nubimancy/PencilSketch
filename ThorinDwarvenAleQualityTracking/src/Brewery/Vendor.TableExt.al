@@ -15,31 +15,31 @@ tableextension 62034 VendorAleQualityExt extends Vendor
             MaxValue = 100;
             DecimalPlaces = 1;
         }
-        field(62011; BreweryCertificationStatus; Text[30])
+        field(62011; PTEBreweryCertificationStatus; Text[30])
         {
             Caption = 'Brewery Certification Status';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the Caskwarden certification status (e.g., Certified - High Quality, Under Review).';
         }
-        field(62012; BrewingSpecializations; Text[250])
+        field(62012; PTEBrewingSpecializations; Text[250])
         {
             Caption = 'Brewing Specializations';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the brewing specializations of this brewery partner (e.g., Traditional Dwarven, Fire-Brewed).';
         }
-        field(62013; IsBreweryPartner; Boolean)
+        field(62013; PTEIsBreweryPartner; Boolean)
         {
             Caption = 'Is Brewery Partner';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies whether this vendor is a brewery partner in the Port & Pour network.';
         }
-        field(62014; LastQualityReviewDate; Date)
+        field(62014; PTELastQualityReviewDate; Date)
         {
             Caption = 'Last Quality Review Date';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the date of the last quality review for this brewery partner.';
         }
-        field(62015; TotalBatchesDelivered; Integer)
+        field(62015; PTETotalBatchesDelivered; Integer)
         {
             Caption = 'Total Batches Delivered';
             DataClassification = CustomerContent;

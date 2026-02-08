@@ -1,4 +1,4 @@
-namespace Nubimancy.EnchantRefresh.Integration;
+﻿namespace Nubimancy.EnchantRefresh.Integration;
 
 using Nubimancy.EnchantRefresh.CoreModel;
 
@@ -6,20 +6,20 @@ tableextension 60004 ItemEnchantmentExt extends Item
 {
     fields
     {
-        field(60000; EnchantmentTypeCode; Code[20])
+        field(60000; PTEEnchantmentTypeCode; Code[20])
         {
             Caption = 'Enchantment Type Code';
             DataClassification = CustomerContent;
             TableRelation = EnchantmentType.Code;
             ToolTip = 'Specifies the enchantment type applied to this item.';
         }
-        field(60001; LastRefreshDate; Date)
+        field(60001; PTELastRefreshDate; Date)
         {
             Caption = 'Last Refresh Date';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the date of the most recent enchantment refresh for this item.';
         }
-        field(60002; DegradationStatus; Enum DegradationLevel)
+        field(60002; PTEDegradationStatus; Enum DegradationLevel)
         {
             Caption = 'Degradation Status';
             DataClassification = CustomerContent;

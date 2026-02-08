@@ -1,4 +1,4 @@
-namespace Nubimancy.Tournament.Qualification;
+﻿namespace Nubimancy.Tournament.Qualification;
 
 using Nubimancy.Exhibition.Event;
 using Nubimancy.Tournament.Arena;
@@ -7,7 +7,7 @@ tableextension 53030 RegEntryQualificationExt extends "Registration Entry"
 {
     fields
     {
-        field(53030; TotalQualificationPoints; Decimal)
+        field(53030; PTETotalQualificationPoints; Decimal)
         {
             Caption = 'Total Qualification Points';
             ToolTip = 'Specifies the total qualification points for this fighter across all arenas.';
@@ -15,42 +15,42 @@ tableextension 53030 RegEntryQualificationExt extends "Registration Entry"
             DataClassification = CustomerContent;
             DecimalPlaces = 2;
         }
-        field(53031; QualificationStatus; Enum QualificationStatus)
+        field(53031; PTEQualificationStatus; Enum QualificationStatus)
         {
             Caption = 'Qualification Status';
             ToolTip = 'Specifies the current qualification status of this fighter.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(53032; PreferredArenaType; Enum ArenaType)
+        field(53032; PTEPreferredArenaType; Enum ArenaType)
         {
             Caption = 'Preferred Arena Type';
             ToolTip = 'Specifies the fighter preferred arena type.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(53033; SecondaryArenaType; Enum ArenaType)
+        field(53033; PTESecondaryArenaType; Enum ArenaType)
         {
             Caption = 'Secondary Arena Type';
             ToolTip = 'Specifies the fighter secondary arena preference.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(53034; CombatStyle; Text[100])
+        field(53034; PTECombatStyle; Text[100])
         {
             Caption = 'Combat Style';
             ToolTip = 'Specifies the fighter primary combat style.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(53035; WeightClass; Text[50])
+        field(53035; PTEWeightClass; Text[50])
         {
             Caption = 'Weight Class';
             ToolTip = 'Specifies the fighter weight class.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(53036; SeasonCode; Code[20])
+        field(53036; PTESeasonCode; Code[20])
         {
             Caption = 'Season Code';
             ToolTip = 'Specifies the qualification season.';

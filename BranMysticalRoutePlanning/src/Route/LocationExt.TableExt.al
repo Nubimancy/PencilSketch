@@ -10,31 +10,31 @@ tableextension 50000 LocationExt extends Location
 {
     fields
     {
-        field(50000; RealmCode; Code[20])
+        field(50000; PTERealmCode; Code[20])
         {
             Caption = 'Realm Code';
             ToolTip = 'Specifies the realm (kingdom) this location belongs to.';
             DataClassification = CustomerContent;
         }
-        field(50001; RealmName; Text[100])
+        field(50001; PTERealmName; Text[100])
         {
             Caption = 'Realm Name';
             ToolTip = 'Specifies the name of the realm this location belongs to.';
             DataClassification = CustomerContent;
         }
-        field(50002; GeographicChallengeType; Enum "Geographic Challenge Type")
+        field(50002; PTEGeographicChallengeType; Enum "Geographic Challenge Type")
         {
             Caption = 'Geographic Challenge Type';
             ToolTip = 'Specifies the geographic challenge type affecting access to this location.';
             DataClassification = CustomerContent;
         }
-        field(50003; PortalAccessible; Boolean)
+        field(50003; PTEPortalAccessible; Boolean)
         {
             Caption = 'Portal Accessible';
             ToolTip = 'Specifies whether this location is accessible via portal transport.';
             DataClassification = CustomerContent;
         }
-        field(50004; PortalGatewayCode; Code[20])
+        field(50004; PTEPortalGatewayCode; Code[20])
         {
             Caption = 'Portal Gateway Code';
             ToolTip = 'Specifies the portal gateway code servicing this location.';
@@ -47,13 +47,13 @@ tableextension 50000 LocationExt extends Location
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 0;
         }
-        field(50006; HasMagicalBarriers; Boolean)
+        field(50006; PTEHasMagicalBarriers; Boolean)
         {
             Caption = 'Has Magical Barriers';
             ToolTip = 'Specifies whether this location has magical barriers affecting access.';
             DataClassification = CustomerContent;
         }
-        field(50007; CityCode; Code[20])
+        field(50007; PTECityCode; Code[20])
         {
             Caption = 'City Code';
             ToolTip = 'Specifies the city associated with this location.';

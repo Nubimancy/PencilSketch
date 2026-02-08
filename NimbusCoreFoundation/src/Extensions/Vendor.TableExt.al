@@ -6,7 +6,7 @@ tableextension 80003 VendorExt extends Vendor
 {
     fields
     {
-        field(80000; CityCode; Code[20])
+        field(80000; NIMCityCode; Code[20])
         {
             Caption = 'City Code';
             DataClassification = CustomerContent;

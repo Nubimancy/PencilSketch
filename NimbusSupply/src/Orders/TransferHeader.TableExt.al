@@ -10,26 +10,26 @@ tableextension 81020 TransferHeader extends "Transfer Header"
 {
     fields
     {
-        field(81010; RouteCode; Code[20])
+        field(81010; NIMRouteCode; Code[20])
         {
             Caption = 'Route Code';
             ToolTip = 'Specifies the route code for this transfer order, defining the path between locations.';
             DataClassification = CustomerContent;
             TableRelation = "Route Header".Code;
         }
-        field(81011; EstimatedDeliveryDate; Date)
+        field(81011; NIMEstimatedDeliveryDate; Date)
         {
             Caption = 'Estimated Delivery Date';
             ToolTip = 'Specifies the estimated delivery date based on route transit time and difficulty.';
             DataClassification = CustomerContent;
         }
-        field(81012; DifficultyRating; Enum RouteDifficultyLevel)
+        field(81012; NIMDifficultyRating; Enum RouteDifficultyLevel)
         {
             Caption = 'Difficulty Rating';
             ToolTip = 'Specifies the difficulty rating of the assigned route.';
             DataClassification = CustomerContent;
         }
-        field(81013; ShipmentNo.; Code[20])
+        field(81013; NIMShipmentNo.; Code[20])
         {
             Caption = 'Shipment No.';
             ToolTip = 'Specifies the shipment number created from this transfer order.';

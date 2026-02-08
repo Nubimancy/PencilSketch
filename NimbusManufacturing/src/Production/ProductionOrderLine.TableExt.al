@@ -4,19 +4,19 @@ tableextension 83011 Prod.OrderLine extends "Prod. Order Line"
 {
     fields
     {
-        field(83010; QualityCheckpointRequired; Boolean)
+        field(83010; NIMQualityCheckpointRequired; Boolean)
         {
             Caption = 'Quality Checkpoint Required';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies whether a quality checkpoint is required for this production order line.';
         }
-        field(83011; EnchantmentSpecification; Text[250])
+        field(83011; NIMEnchantmentSpecification; Text[250])
         {
             Caption = 'Enchantment Specification';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the magical enchantment specifications and requirements for this production line.';
         }
-        field(83012; EstimatedMagicalYield; Decimal)
+        field(83012; NIMEstimatedMagicalYield; Decimal)
         {
             Caption = 'Estimated Magical Yield';
             DataClassification = CustomerContent;

@@ -6,7 +6,7 @@ tableextension 80004 LocationExt extends Location
 {
     fields
     {
-        field(80000; CityCode; Code[20])
+        field(80000; NIMCityCode; Code[20])
         {
             Caption = 'City Code';
             DataClassification = CustomerContent;
@@ -23,7 +23,7 @@ tableextension 80004 LocationExt extends Location
                 end;
             end;
         }
-        field(80001; ClimateZone; Enum "Climate Zone")
+        field(80001; NIMClimateZone; Enum "Climate Zone")
         {
             Caption = 'Climate Zone';
             DataClassification = CustomerContent;

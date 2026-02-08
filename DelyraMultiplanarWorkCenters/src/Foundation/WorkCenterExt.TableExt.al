@@ -6,7 +6,7 @@ tableextension 59000 WorkCenterExt. extends "Work Center"
 {
     fields
     {
-        field(59000; TimeAccelerationRatio; Decimal)
+        field(59000; PTETimeAccelerationRatio; Decimal)
         {
             Caption = 'Time Acceleration Ratio';
             ToolTip = 'Specifies the time acceleration ratio for this work center when used as a dimensional workshop.';
@@ -15,21 +15,21 @@ tableextension 59000 WorkCenterExt. extends "Work Center"
             MinValue = 0;
             DecimalPlaces = 1 : 2;
         }
-        field(59001; DimensionalStatus; Enum "Dimensional Status")
+        field(59001; PTEDimensionalStatus; Enum "Dimensional Status")
         {
             Caption = 'Dimensional Status';
             ToolTip = 'Specifies the dimensional status of this work center.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(59002; LastDimensionalSafetyCheck; Date)
+        field(59002; PTELastDimensionalSafetyCheck; Date)
         {
             Caption = 'Last Dimensional Safety Check';
             ToolTip = 'Specifies the date of the last dimensional safety check.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(59003; DimensionalWorkCenterCode; Code[20])
+        field(59003; PTEDimensionalWorkCenterCode; Code[20])
         {
             Caption = 'Dimensional Work Center Code';
             ToolTip = 'Specifies the linked dimensional work center.';

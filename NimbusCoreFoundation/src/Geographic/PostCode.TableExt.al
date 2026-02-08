@@ -4,7 +4,7 @@ tableextension 80001 PostCodeExt extends "Post Code"
 {
     fields
     {
-        field(80000; CityCode; Code[20])
+        field(80000; NIMCityCode; Code[20])
         {
             Caption = 'City Code';
             DataClassification = CustomerContent;

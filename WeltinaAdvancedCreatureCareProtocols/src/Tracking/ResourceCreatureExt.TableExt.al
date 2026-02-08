@@ -7,62 +7,62 @@ tableextension 56000 ResourceCreatureExt. extends Resource
 {
     fields
     {
-        field(56000; SpeciesCode; Code[20])
+        field(56000; PTESpeciesCode; Code[20])
         {
             Caption = 'Species Code';
             ToolTip = 'Specifies the species of this creature.';
             DataClassification = CustomerContent;
             TableRelation = "Species Profile"."Species Code";
         }
-        field(56001; CreatureName; Text[100])
+        field(56001; PTECreatureName; Text[100])
         {
             Caption = 'Creature Name';
             ToolTip = 'Specifies the individual name of the creature.';
             DataClassification = CustomerContent;
         }
-        field(56002; LifecycleStage; Enum "Lifecycle Stage")
+        field(56002; PTELifecycleStage; Enum "Lifecycle Stage")
         {
             Caption = 'Lifecycle Stage';
             ToolTip = 'Specifies the current lifecycle stage of the creature.';
             DataClassification = CustomerContent;
         }
-        field(56003; HealthStatus; Enum "Health Status")
+        field(56003; PTEHealthStatus; Enum "Health Status")
         {
             Caption = 'Health Status';
             ToolTip = 'Specifies the current health status of the creature.';
             DataClassification = CustomerContent;
         }
-        field(56004; BehavioralState; Enum "Behavioral State")
+        field(56004; PTEBehavioralState; Enum "Behavioral State")
         {
             Caption = 'Behavioral State';
             ToolTip = 'Specifies the current behavioral state of the creature.';
             DataClassification = CustomerContent;
         }
-        field(56005; ConservationPriority; Enum "Conservation Priority")
+        field(56005; PTEConservationPriority; Enum "Conservation Priority")
         {
             Caption = 'Conservation Priority';
             ToolTip = 'Specifies the conservation priority of this creature species.';
             DataClassification = CustomerContent;
         }
-        field(56010; DateofBirth; Date)
+        field(56010; PTEDateofBirth; Date)
         {
             Caption = 'Date of Birth';
             ToolTip = 'Specifies the date of birth or hatch date of the creature.';
             DataClassification = CustomerContent;
         }
-        field(56011; DateAcquired; Date)
+        field(56011; PTEDateAcquired; Date)
         {
             Caption = 'Date Acquired';
             ToolTip = 'Specifies when this creature was acquired.';
             DataClassification = CustomerContent;
         }
-        field(56012; AcquisitionMethod; Text[100])
+        field(56012; PTEAcquisitionMethod; Text[100])
         {
             Caption = 'Acquisition Method';
             ToolTip = 'Specifies how the creature was acquired (bred, rescued, traded, donated).';
             DataClassification = CustomerContent;
         }
-        field(56013; OriginProvenance; Text[250])
+        field(56013; PTEOriginProvenance; Text[250])
         {
             Caption = 'Origin Provenance';
             ToolTip = 'Specifies the provenance and origin history of the creature.';
@@ -74,37 +74,37 @@ tableextension 56000 ResourceCreatureExt. extends Resource
             ToolTip = 'Specifies the gender of the creature.';
             DataClassification = CustomerContent;
         }
-        field(56021; BreedingEligible; Boolean)
+        field(56021; PTEBreedingEligible; Boolean)
         {
             Caption = 'Breeding Eligible';
             ToolTip = 'Specifies whether this creature is eligible for breeding programs.';
             DataClassification = CustomerContent;
         }
-        field(56022; ReproductiveStatus; Text[50])
+        field(56022; PTEReproductiveStatus; Text[50])
         {
             Caption = 'Reproductive Status';
             ToolTip = 'Specifies the current reproductive status of the creature.';
             DataClassification = CustomerContent;
         }
-        field(56030; ChronicConditions; Text[250])
+        field(56030; PTEChronicConditions; Text[250])
         {
             Caption = 'Chronic Conditions';
             ToolTip = 'Specifies any chronic health conditions this creature has.';
             DataClassification = CustomerContent;
         }
-        field(56031; LastVetExamDate; Date)
+        field(56031; PTELastVetExamDate; Date)
         {
             Caption = 'Last Vet Exam Date';
             ToolTip = 'Specifies the date of the most recent veterinary examination.';
             DataClassification = CustomerContent;
         }
-        field(56032; MedicalClearance; Boolean)
+        field(56032; PTEMedicalClearance; Boolean)
         {
             Caption = 'Medical Clearance';
             ToolTip = 'Specifies whether this creature has current medical clearance.';
             DataClassification = CustomerContent;
         }
-        field(56040; StressLevel; Integer)
+        field(56040; PTEStressLevel; Integer)
         {
             Caption = 'Stress Level';
             ToolTip = 'Specifies the current stress level indicator (0-10).';

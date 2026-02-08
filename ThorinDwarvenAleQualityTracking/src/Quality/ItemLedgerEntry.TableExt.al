@@ -6,7 +6,7 @@ tableextension 62032 ItemLedgerEntryAleExt extends "Item Ledger Entry"
 {
     fields
     {
-        field(62000; BatchQualityRecordNo.; Integer)
+        field(62000; PTEBatchQualityRecordNo.; Integer)
         {
             Caption = 'Batch Quality Record No.';
             DataClassification = CustomerContent;
@@ -22,13 +22,13 @@ tableextension 62032 ItemLedgerEntryAleExt extends "Item Ledger Entry"
             MaxValue = 100;
             DecimalPlaces = 1;
         }
-        field(62002; PreservationLevel; Enum "Preservation Level")
+        field(62002; PTEPreservationLevel; Enum "Preservation Level")
         {
             Caption = 'Preservation Level';
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the preservation level at the time of this transaction.';
         }
-        field(62003; QualityGrade; Enum "Quality Grade")
+        field(62003; PTEQualityGrade; Enum "Quality Grade")
         {
             Caption = 'Quality Grade';
             DataClassification = CustomerContent;
