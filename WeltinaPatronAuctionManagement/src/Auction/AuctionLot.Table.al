@@ -130,6 +130,7 @@ table 57021 AuctionLot
         }
         key(AuctionKey; "Auction Event No.")
         {
+            SumIndexFields = "Quantity", "Reserve Price", "Opening Bid", "Current High Bid", "Settlement Amount";
         }
     }
 }

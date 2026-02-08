@@ -68,11 +68,9 @@ table 60030 MaterialPotencyRecord
             DecimalPlaces = 2 : 5;
             ToolTip = 'Specifies the daily potency decay rate percentage.';
         }
-        field(30; DimensionalStability; Option)
+        field(30; DimensionalStability; Enum DimensionalStability)
         {
             Caption = 'Dimensional Stability';
-            OptionCaption = 'Stable,Sensitive,Volatile';
-            OptionMembers = Stable,Sensitive,Volatile;
             ToolTip = 'Specifies the dimensional stability classification of this material.';
         }
         field(40; QuantityonHand; Decimal)

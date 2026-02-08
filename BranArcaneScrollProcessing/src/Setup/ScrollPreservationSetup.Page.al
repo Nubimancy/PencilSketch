@@ -40,6 +40,11 @@ page 51099 "Scroll Preservation Setup"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the preservation percentage below which alerts are triggered.';
                 }
+                field("Default Degradation Rate"; Rec."Default Degradation Rate")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the default degradation rate per month when insufficient requirement data exists.';
+                }
             }
             group(ClimateSettings)
             {

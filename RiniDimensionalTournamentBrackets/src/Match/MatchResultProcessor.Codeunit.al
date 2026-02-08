@@ -2,6 +2,7 @@
 
 using Nubimancy.Tournament.Arena;
 using Nubimancy.Tournament.Qualification;
+using Nubimancy.Tournament.Setup;
 using Nubimancy.Exhibition.Event;
 using Rini.Tournament.Integration;
 
@@ -10,6 +11,7 @@ codeunit 53020 MatchResultProcessor
     Caption = 'Match Result Processor';
 
     var
+        TournamentSetup: Record "Tournament Setup";
         CulturalViolationQst: Label 'Technique ''%1'' may violate %2 honor code. Confirm or adjust?', Comment = '%1=Technique, %2=City name';
         MatchNotFoundErr: Label 'Match record %1 not found.', Comment = '%1=Entry No.';
 
@@ -68,9 +70,10 @@ codeunit 53020 MatchResultProcessor
         Weighting: Decimal;
         IsHandled: Boolean;
     begin
-        WinBasePoints := 15;
-        LossBasePoints := 5;
-        DrawBasePoints := 8;
+        TournamentSetup.GetRecordOnce();
+        WinBasePoints := TournamentSetup."Win Base Points";
+        LossBasePoints := TournamentSetup."Loss Base Points";
+        DrawBasePoints := TournamentSetup."Draw Base Points";
         Weighting := 1.0;
 
         if ArenaProfile.Get(MatchRecord."Arena Profile Code") then

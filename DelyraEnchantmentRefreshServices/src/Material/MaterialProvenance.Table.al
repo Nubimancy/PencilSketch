@@ -80,11 +80,9 @@ table 60031 MaterialProvenance
             Caption = 'Ethically Sourced';
             ToolTip = 'Specifies whether this material meets ethical sourcing standards.';
         }
-        field(41; EndangeredStatus; Option)
+        field(41; EndangeredStatus; Enum EndangeredStatus)
         {
             Caption = 'Endangered Status';
-            OptionCaption = 'None,Watch,Limited,Endangered';
-            OptionMembers = "None",Watch,Limited,Endangered;
             ToolTip = 'Specifies the conservation status of the material source.';
         }
         field(50; QualityGrade; Text[20])

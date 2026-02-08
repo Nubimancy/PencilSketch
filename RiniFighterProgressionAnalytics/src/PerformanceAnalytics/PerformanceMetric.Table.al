@@ -126,12 +126,22 @@ table 54000 PerformanceMetric
         }
         key(FighterArena; "Fighter Resource No.", "Arena Code", "Season Code")
         {
+            SumIndexFields = "Raw Score", "Normalized Score";
         }
         key(MatchDate; "Match Date")
         {
         }
         key(FighterSeason; "Fighter Resource No.", "Season Code")
         {
+            SumIndexFields = "Raw Score", "Normalized Score";
+        }
+        key(ByFighter; "Fighter Resource No.")
+        {
+            SumIndexFields = "Raw Score", "Normalized Score";
+        }
+        key(ByPeerRankTier; "Peer Rank Tier", "Season Code")
+        {
+            SumIndexFields = "Normalized Score";
         }
     }
 

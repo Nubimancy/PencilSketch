@@ -47,14 +47,12 @@ table 59005 DimensionalQualityTest
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(11; TestType; Option)
+        field(11; TestType; Enum QualityTestType)
         {
             Caption = 'Test Type';
             ToolTip = 'Specifies the type of quality test performed.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = ' ',"Dimension Function","Real World Function","Temporal Aging","Cross-Dimensional";
-            OptionCaption = ' ,Dimension Function,Real World Function,Temporal Aging,Cross-Dimensional';
         }
         field(12; TestResult; Enum "Temporal Test Result")
         {
@@ -106,14 +104,12 @@ table 59005 DimensionalQualityTest
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(33; QualityGrade; Option)
+        field(33; QualityGrade; Enum QualityGrade)
         {
             Caption = 'Quality Grade';
             ToolTip = 'Specifies the quality grade assigned based on test results.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = ' ',Premium,Standard,Economy,Rejected;
-            OptionCaption = ' ,Premium,Standard,Economy,Rejected';
         }
     }
 

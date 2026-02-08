@@ -12,12 +12,10 @@ tableextension 60005 BOMLineEnchantmentExt extends "Production BOM Line"
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the date until which this BOM component retains full potency.';
         }
-        field(60001; PTEDimensionalStability; Option)
+        field(60001; PTEDimensionalStability; Enum DimensionalStability)
         {
             Caption = 'Dimensional Stability';
             DataClassification = CustomerContent;
-            OptionCaption = 'Stable,Sensitive,Volatile';
-            OptionMembers = Stable,Sensitive,Volatile;
             ToolTip = 'Specifies the dimensional stability classification of this BOM component.';
         }
         field(60002; PTEProvenanceEntryNo; Integer)

@@ -83,6 +83,14 @@ table 51099 "Scroll Preservation Setup"
             MinValue = 0;
             MaxValue = 100;
         }
+        field(100; "Default Degradation Rate"; Decimal)
+        {
+            Caption = 'Default Degradation Rate';
+            ToolTip = 'Specifies the default degradation rate per month when insufficient requirement data exists.';
+            InitValue = 2;
+            DecimalPlaces = 2 : 2;
+            MinValue = 0;
+        }
     }
 
     keys

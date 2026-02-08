@@ -1,15 +1,14 @@
 namespace Nubimancy.ArcaneScroll.Climate;
 
 using Bran.ScrollProcessing;
+using Nubimancy.ArcaneScroll.Setup;
 
 codeunit 51001 PreservationManager
 {
     Caption = 'Preservation Manager';
 
     var
-        FullThreshold: Label '95', Locked = true;
-        GoodThreshold: Label '90', Locked = true;
-        DegradedThreshold: Label '50', Locked = true;
+        ScrollPreservationSetup: Record "Scroll Preservation Setup";
         RenewalAlertMsg: Label 'Preservation renewal recommended within 30 days for item %1 at location %2. Current effectiveness: %3%.', Comment = '%1 = Item No., %2 = Location, %3 = Effectiveness';
         CriticalAlertMsg: Label 'Critical preservation mismatch for item %1 at location %2 - immediate action required. Effectiveness: %3%.', Comment = '%1 = Item No., %2 = Location, %3 = Effectiveness';
         IncompatibleClimateMsg: Label 'Item %1 requires %2 preservation, incompatible with %3 climate (zone %4).', Comment = '%1 = Item No., %2 = Preservation Type, %3 = Climate Type, %4 = Zone Code';
@@ -79,11 +78,12 @@ codeunit 51001 PreservationManager
         if IsHandled then
             exit(Status);
 
-        if EffectivenessPct >= 95 then
+        ScrollPreservationSetup.GetRecordOnce();
+        if EffectivenessPct >= ScrollPreservationSetup."Full Threshold %" then
             exit("Preservation Status"::Full);
-        if EffectivenessPct >= 90 then
+        if EffectivenessPct >= ScrollPreservationSetup."Good Threshold %" then
             exit("Preservation Status"::Good);
-        if EffectivenessPct >= 50 then
+        if EffectivenessPct >= ScrollPreservationSetup."Degraded Threshold %" then
             exit("Preservation Status"::Degraded);
         if EffectivenessPct > 0 then
             Status := "Preservation Status"::Critical
@@ -143,8 +143,9 @@ codeunit 51001 PreservationManager
         if IsHandled then
             exit;
 
+        ScrollPreservationSetup.GetRecordOnce();
         AlertCount := 0;
-        PreservationEffectiveness.SetFilter("Current Effectiveness Pct", '<%1', 95);
+        PreservationEffectiveness.SetFilter("Current Effectiveness Pct", '<%1', ScrollPreservationSetup."Full Threshold %");
         PreservationEffectiveness.SetLoadFields("Current Effectiveness Pct", "Item No.", "Location Code", "Is Climate Compatible");
         if PreservationEffectiveness.FindSet() then
             repeat
@@ -155,7 +156,7 @@ codeunit 51001 PreservationManager
                         PreservationEffectiveness."Current Effectiveness Pct");
                     AlertCount += 1;
                 end else
-                    if PreservationEffectiveness."Current Effectiveness Pct" < 90 then begin
+                    if PreservationEffectiveness."Current Effectiveness Pct" < ScrollPreservationSetup."Alert Threshold %" then begin
                         Message(RenewalAlertMsg,
                             PreservationEffectiveness."Item No.",
                             PreservationEffectiveness."Location Code",

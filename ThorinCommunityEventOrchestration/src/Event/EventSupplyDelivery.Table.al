@@ -137,6 +137,7 @@ table 64021 EventSupplyDelivery
         }
         key(Contract; ContractNo)
         {
+            SumIndexFields = "Quantity Contracted", "Quantity Delivered", "Quantity Returned", "Quantity Consumed", "Line Amount";
         }
     }
 }

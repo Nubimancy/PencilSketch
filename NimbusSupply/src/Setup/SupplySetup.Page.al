@@ -51,6 +51,52 @@ page 81000 SupplySetup
                     ApplicationArea = All;
                 }
             }
+            group(RouteCostMultipliers)
+            {
+                Caption = 'Route Cost Multipliers';
+
+                field("Green Difficulty Cost Multiplier"; Rec."Green Difficulty Cost Multiplier")
+                {
+                    ApplicationArea = All;
+                }
+                field("Yellow Difficulty Cost Multiplier"; Rec."Yellow Difficulty Cost Multiplier")
+                {
+                    ApplicationArea = All;
+                }
+                field("Orange Difficulty Cost Multiplier"; Rec."Orange Difficulty Cost Multiplier")
+                {
+                    ApplicationArea = All;
+                }
+                field("Red Difficulty Cost Multiplier"; Rec."Red Difficulty Cost Multiplier")
+                {
+                    ApplicationArea = All;
+                }
+            }
+            group(ShipmentCostMultipliers)
+            {
+                Caption = 'Shipment Cost Multipliers';
+
+                field("Easy Difficulty Cost Multiplier"; Rec."Easy Difficulty Cost Multiplier")
+                {
+                    ApplicationArea = All;
+                }
+                field("Moderate Difficulty Cost Multiplier"; Rec."Moderate Difficulty Cost Multiplier")
+                {
+                    ApplicationArea = All;
+                }
+                field("Difficult Cost Multiplier"; Rec."Difficult Cost Multiplier")
+                {
+                    ApplicationArea = All;
+                }
+                field("Hazardous Cost Multiplier"; Rec."Hazardous Cost Multiplier")
+                {
+                    ApplicationArea = All;
+                }
+                field("Extreme Cost Multiplier"; Rec."Extreme Cost Multiplier")
+                {
+                    ApplicationArea = All;
+                }
+            }
         }
     }
 

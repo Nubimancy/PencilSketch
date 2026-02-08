@@ -85,5 +85,9 @@ table 81011 RouteSegment
         key(Key2; "Route Code", "Sequence Order")
         {
         }
+        key(ByRoute; "Route Code")
+        {
+            SumIndexFields = "Distance (km)", "Transit Time (Hours)";
+        }
     }
 }

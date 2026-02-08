@@ -49,11 +49,9 @@ table 60020 RefreshScheduleEntry
             Caption = 'Refresh Method';
             ToolTip = 'Specifies the planned refresh method.';
         }
-        field(20; Status; Option)
+        field(20; Status; Enum RefreshScheduleStatus)
         {
             Caption = 'Status';
-            OptionCaption = 'Scheduled,Confirmed,In Progress,Completed,Cancelled,Rescheduled';
-            OptionMembers = Scheduled,Confirmed,"In Progress",Completed,Cancelled,Rescheduled;
             ToolTip = 'Specifies the status of this schedule entry.';
         }
         field(21; RefreshOrderNo; Code[20])
@@ -77,11 +75,9 @@ table 60020 RefreshScheduleEntry
             Caption = 'Materials Reserved';
             ToolTip = 'Specifies whether required materials have been reserved for this refresh.';
         }
-        field(41; MaterialReadiness; Option)
+        field(41; MaterialReadiness; Enum MaterialReadiness)
         {
             Caption = 'Material Readiness';
-            OptionCaption = 'Unknown,Ready,Partial,Not Available';
-            OptionMembers = Unknown,Ready,Partial,"Not Available";
             ToolTip = 'Specifies the readiness status of required materials.';
         }
         field(50; NotificationSent; Boolean)
@@ -94,11 +90,9 @@ table 60020 RefreshScheduleEntry
             Caption = 'Notification Date';
             ToolTip = 'Specifies the date the notification was sent.';
         }
-        field(60; PriorityLevel; Option)
+        field(60; PriorityLevel; Enum PriorityLevel)
         {
             Caption = 'Priority Level';
-            OptionCaption = 'Standard,High,Rush';
-            OptionMembers = Standard,High,Rush;
             ToolTip = 'Specifies the priority level from the service contract.';
         }
     }

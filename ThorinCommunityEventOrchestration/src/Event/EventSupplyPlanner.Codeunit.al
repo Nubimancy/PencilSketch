@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.CommunityEvent.Event;
 
 using Nubimancy.CommunityEvent.Event;
+using Nubimancy.CommunityEvent.Setup;
 using Thorin.EventOrchestration;
 
 codeunit 64010 EventSupplyPlanner
@@ -43,17 +44,7 @@ codeunit 64010 EventSupplyPlanner
         end;
 
         // Determine staging timeline based on event type
-        case EventContract."Event Type" of
-            EventContract."Event Type"::Tournament:
-                StagingDays := 3; // Tournament: 3 days pre-event
-            EventContract."Event Type"::Festival,
-            EventContract."Event Type"::Celebration:
-                StagingDays := 7; // Festival: 7 days pre-event
-            EventContract."Event Type"::Diplomatic:
-                StagingDays := 5; // Diplomatic: 5 days pre-event
-            else
-                StagingDays := 3; // Default: 3 days
-        end;
+        StagingDays := GetStagingDays(EventContract."Event Type");
 
         // Update contract with staging requirements
         EventContract."Staging Required Days" := StagingDays;
@@ -119,13 +110,7 @@ codeunit 64010 EventSupplyPlanner
             until EventDelivery.Next() = 0;
 
         // Calculate total costs (simplified - in production would include all cost components)
-        TotalCosts := 0;
-        // Transport costs
-        TotalCosts += EventContract."Total Barrels Delivered" * 10; // Assume $10 per barrel transport
-        // Breakage costs
-        TotalCosts += EventContract."Breakage Count" * 50; // Assume $50 per broken barrel
-        // Staging costs
-        TotalCosts += EventContract."Staging Required Days" * 20; // Assume $20 per day staging
+        TotalCosts := CalculateEventCosts(EventContract);
 
         // Calculate profitability
         Profitability := TotalRevenue - TotalCosts;
@@ -186,10 +171,52 @@ codeunit 64010 EventSupplyPlanner
         EventDelivery."Quantity Contracted" := Quantity;
         EventDelivery."Delivery Date" := DeliveryDate;
         EventDelivery."Delivery Status" := EventDelivery."Delivery Status"::Planned;
-        EventDelivery."Unit Price" := 100; // Simplified pricing
-        EventDelivery."Line Amount" := Quantity * 100;
+        EventDelivery."Unit Price" := GetDefaultUnitPrice();
+        EventDelivery."Line Amount" := Quantity * EventDelivery."Unit Price";
         EventDelivery.Insert(true);
 
         IntEvents.OnAfterCreateEventDelivery(EventDelivery);
+    end;
+
+    local procedure GetStagingDays(EventType: Enum "Event Type"): Integer
+    var
+        EventOrchestrationSetup: Record "Event Orchestration Setup";
+    begin
+        EventOrchestrationSetup.GetRecordOnce();
+        case EventType of
+            EventType::Tournament:
+                exit(EventOrchestrationSetup."Tournament Staging Days");
+            EventType::Festival,
+            EventType::Celebration:
+                exit(EventOrchestrationSetup."Festival Staging Days");
+            EventType::Diplomatic:
+                exit(EventOrchestrationSetup."Diplomatic Staging Days");
+            else
+                exit(EventOrchestrationSetup."Default Staging Days");
+        end;
+    end;
+
+    local procedure CalculateEventCosts(EventContract: Record "Event Supply Contract"): Decimal
+    var
+        EventOrchestrationSetup: Record "Event Orchestration Setup";
+        TotalCosts: Decimal;
+    begin
+        EventOrchestrationSetup.GetRecordOnce();
+        TotalCosts := 0;
+        // Transport costs
+        TotalCosts += EventContract."Total Barrels Delivered" * EventOrchestrationSetup."Transport Cost per Barrel";
+        // Breakage costs
+        TotalCosts += EventContract."Breakage Count" * EventOrchestrationSetup."Breakage Cost per Barrel";
+        // Staging costs
+        TotalCosts += EventContract."Staging Required Days" * EventOrchestrationSetup."Staging Cost per Day";
+        exit(TotalCosts);
+    end;
+
+    local procedure GetDefaultUnitPrice(): Decimal
+    var
+        EventOrchestrationSetup: Record "Event Orchestration Setup";
+    begin
+        EventOrchestrationSetup.GetRecordOnce();
+        exit(EventOrchestrationSetup."Default Unit Price");
     end;
 }

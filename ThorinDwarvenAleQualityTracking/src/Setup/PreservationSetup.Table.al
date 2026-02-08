@@ -118,6 +118,42 @@ table 62099 "Preservation Setup"
             DecimalPlaces = 2 : 2;
             MinValue = 0;
         }
+        field(200; "Critical Threshold %"; Decimal)
+        {
+            Caption = 'Critical Threshold %';
+            ToolTip = 'Specifies the preservation percentage at which a barrel is considered critical and requires re-enchantment.';
+            InitValue = 50;
+            MinValue = 0;
+            MaxValue = 100;
+        }
+        field(210; "Reenchantment Lead Time Days"; Integer)
+        {
+            Caption = 'Reenchantment Lead Time Days';
+            ToolTip = 'Specifies the number of days lead time needed to arrange re-enchantment with Delyra.';
+            InitValue = 30;
+            MinValue = 0;
+        }
+        field(220; "Reenchantment Buffer Days"; Integer)
+        {
+            Caption = 'Reenchantment Buffer Days';
+            ToolTip = 'Specifies the buffer days before critical threshold to schedule re-enchantment.';
+            InitValue = 5;
+            MinValue = 0;
+        }
+        field(230; "Max Reenchantment Count"; Integer)
+        {
+            Caption = 'Max Reenchantment Count';
+            ToolTip = 'Specifies the maximum number of re-enchantments before retirement is recommended.';
+            InitValue = 10;
+            MinValue = 0;
+        }
+        field(240; "Max Barrel Age Days"; Integer)
+        {
+            Caption = 'Max Barrel Age Days';
+            ToolTip = 'Specifies the maximum barrel age in days before retirement is recommended.';
+            InitValue = 1800;
+            MinValue = 0;
+        }
     }
 
     keys

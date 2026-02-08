@@ -2,6 +2,7 @@
 
 using Nubimancy.AleQuality.BarrelTracking;
 using Nubimancy.AleQuality.Preservation;
+using Nubimancy.AleQuality.Setup;
 using Thorin.AleQuality;
 
 /// Optimizes re-enchantment timing for enchanted barrels and coordinates
@@ -138,35 +139,50 @@ codeunit 62063 BarrelReenchant.Scheduler
             until BarrelAsset.Next() = 0;
     end;
 
-    // Configuration constants
+    // Configuration helpers
 
     /// The preservation percentage at which a barrel is considered critical.
     local procedure CriticalThresholdPct(): Decimal
+    var
+        PreservationSetup: Record "Preservation Setup";
     begin
-        exit(50);
+        PreservationSetup.GetRecordOnce();
+        exit(PreservationSetup."Critical Threshold %");
     end;
 
     /// Number of days lead time needed to arrange re-enchantment with Delyra.
     local procedure ReenchantmentLeadTimeDays(): Integer
+    var
+        PreservationSetup: Record "Preservation Setup";
     begin
-        exit(30);
+        PreservationSetup.GetRecordOnce();
+        exit(PreservationSetup."Reenchantment Lead Time Days");
     end;
 
     /// Buffer days before critical threshold to schedule re-enchantment.
     local procedure ReenchantmentBufferDays(): Integer
+    var
+        PreservationSetup: Record "Preservation Setup";
     begin
-        exit(5);
+        PreservationSetup.GetRecordOnce();
+        exit(PreservationSetup."Reenchantment Buffer Days");
     end;
 
     /// Maximum number of re-enchantments before retirement is recommended.
     local procedure MaxReenchantmentCount(): Integer
+    var
+        PreservationSetup: Record "Preservation Setup";
     begin
-        exit(10);
+        PreservationSetup.GetRecordOnce();
+        exit(PreservationSetup."Max Reenchantment Count");
     end;
 
     /// Maximum barrel age in days before retirement is recommended.
     local procedure MaxBarrelAgeDays(): Integer
+    var
+        PreservationSetup: Record "Preservation Setup";
     begin
-        exit(1800); // ~5 years
+        PreservationSetup.GetRecordOnce();
+        exit(PreservationSetup."Max Barrel Age Days");
     end;
 }

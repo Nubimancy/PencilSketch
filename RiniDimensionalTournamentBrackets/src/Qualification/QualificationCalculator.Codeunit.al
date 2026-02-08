@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.Tournament.Qualification;
 
 using Nubimancy.Tournament.Arena;
+using Nubimancy.Tournament.Setup;
 using Rini.Tournament.Integration;
 
 codeunit 53030 QualificationCalculator
@@ -8,61 +9,37 @@ codeunit 53030 QualificationCalculator
     Caption = 'Qualification Calculator';
 
     var
-        // Arena difficulty weighting constants
-        VolcanicWeighting: Decimal;
-        SeaWeighting: Decimal;
-        DesertWeighting: Decimal;
-        UndergroundWeighting: Decimal;
-        MountainWeighting: Decimal;
-        // Qualification threshold
-        PeakQualificationThreshold: Decimal;
-        PeakCapacity: Integer;
-
-    trigger OnRun()
-    begin
-        InitializeConstants();
-    end;
-
-    local procedure InitializeConstants()
-    begin
-        VolcanicWeighting := 1.5;
-        SeaWeighting := 1.3;
-        DesertWeighting := 1.2;
-        UndergroundWeighting := 1.1;
-        MountainWeighting := 1.0;
-        PeakQualificationThreshold := 400;
-        PeakCapacity := 16;
-    end;
+        TournamentSetup: Record "Tournament Setup";
 
     procedure GetArenaWeighting(ArenaType: Enum "Arena Type"): Decimal
     begin
-        InitializeConstants();
+        TournamentSetup.GetRecordOnce();
         case ArenaType of
             "Arena Type"::Volcanic:
-                exit(VolcanicWeighting);
+                exit(TournamentSetup."Volcanic Arena Weighting");
             "Arena Type"::Sea:
-                exit(SeaWeighting);
+                exit(TournamentSetup."Sea Arena Weighting");
             "Arena Type"::Desert:
-                exit(DesertWeighting);
+                exit(TournamentSetup."Desert Arena Weighting");
             "Arena Type"::Underground:
-                exit(UndergroundWeighting);
+                exit(TournamentSetup."Underground Arena Weighting");
             "Arena Type"::Mountain:
-                exit(MountainWeighting);
+                exit(TournamentSetup."Mountain Arena Weighting");
             else
-                exit(1.0);
+                exit(TournamentSetup."Mountain Arena Weighting");
         end;
     end;
 
     procedure GetQualificationThreshold(): Decimal
     begin
-        InitializeConstants();
-        exit(PeakQualificationThreshold);
+        TournamentSetup.GetRecordOnce();
+        exit(TournamentSetup."Peak Qualification Threshold");
     end;
 
     procedure GetPeakCapacity(): Integer
     begin
-        InitializeConstants();
-        exit(PeakCapacity);
+        TournamentSetup.GetRecordOnce();
+        exit(TournamentSetup."Peak Bracket Capacity");
     end;
 
     procedure CalculateTotalPoints(FighterContactNo: Code[20]; SeasonCode: Code[20]): Decimal
@@ -104,16 +81,16 @@ codeunit 53030 QualificationCalculator
         Status: Enum "Qualification Status";
         IsHandled: Boolean;
     begin
-        InitializeConstants();
         TotalPoints := CalculateTotalPoints(FighterContactNo, SeasonCode);
 
         IntEvents.OnBeforeDetermineQualificationStatus(FighterContactNo, TotalPoints, Status, IsHandled);
         if IsHandled then
             exit(Status);
 
+        TournamentSetup.GetRecordOnce();
         if TotalPoints = 0 then
             Status := "Qualification Status"::Unranked
-        else if TotalPoints >= PeakQualificationThreshold then
+        else if TotalPoints >= TournamentSetup."Peak Qualification Threshold" then
             Status := "Qualification Status"::Qualified
         else
             Status := "Qualification Status"::Qualifying;
@@ -127,9 +104,9 @@ codeunit 53030 QualificationCalculator
         TotalPoints: Decimal;
         Threshold: Decimal;
     begin
-        InitializeConstants();
+        TournamentSetup.GetRecordOnce();
         TotalPoints := CalculateTotalPoints(FighterContactNo, SeasonCode);
-        Threshold := PeakQualificationThreshold;
+        Threshold := TournamentSetup."Peak Qualification Threshold";
 
         if TotalPoints >= Threshold then
             exit(0);
@@ -143,14 +120,14 @@ codeunit 53030 QualificationCalculator
         FighterContactNo: Code[20];
         QualifiedCount: Integer;
     begin
-        InitializeConstants();
+        TournamentSetup.GetRecordOnce();
         QualPointLedger.SetRange("Season Code", SeasonCode);
         QualPointLedger.SetLoadFields("Fighter Contact No.");
         if QualPointLedger.FindSet() then
             repeat
                 if QualPointLedger."Fighter Contact No." <> FighterContactNo then begin
                     FighterContactNo := QualPointLedger."Fighter Contact No.";
-                    if CalculateTotalPoints(FighterContactNo, SeasonCode) >= PeakQualificationThreshold then
+                    if CalculateTotalPoints(FighterContactNo, SeasonCode) >= TournamentSetup."Peak Qualification Threshold" then
                         QualifiedCount += 1;
                 end;
             until QualPointLedger.Next() = 0;
@@ -163,9 +140,9 @@ codeunit 53030 QualificationCalculator
         QualifiedCount: Integer;
         WildcardSlots: Integer;
     begin
-        InitializeConstants();
+        TournamentSetup.GetRecordOnce();
         QualifiedCount := GetQualifiedFighterCount(SeasonCode);
-        WildcardSlots := PeakCapacity - QualifiedCount;
+        WildcardSlots := TournamentSetup."Peak Bracket Capacity" - QualifiedCount;
         if WildcardSlots < 0 then
             WildcardSlots := 0;
         exit(WildcardSlots);

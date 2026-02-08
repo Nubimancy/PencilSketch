@@ -35,12 +35,10 @@ tableextension 60000 ServiceContractEnchantExt extends "Service Contract Header"
             DataClassification = CustomerContent;
             ToolTip = 'Specifies whether the contract includes all required materials at no additional charge.';
         }
-        field(60002; PTEEnchantPriorityLevel; Option)
+        field(60002; PTEEnchantPriorityLevel; Enum PriorityLevel)
         {
             Caption = 'Enchantment Priority Level';
             DataClassification = CustomerContent;
-            OptionCaption = 'Standard,High,Rush';
-            OptionMembers = Standard,High,Rush;
             ToolTip = 'Specifies the priority level for enchantment refresh services under this contract.';
         }
         field(60003; PTEEnchantContractStatus; Enum EnchantContractStatus)

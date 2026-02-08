@@ -75,7 +75,7 @@ codeunit 60010 RefreshProcessEngine
         // Check if current step requires client approval
         if CurrentStep.Get(RefreshOrder."Template Code", RefreshOrder."Current Step No.") then
             if CurrentStep."Requires Client Approval" then begin
-                RefreshOrder.Status := RefreshOrder.Status::"Pending Approval";
+                RefreshOrder.Status := RefreshOrderStatus::"Pending Approval";
                 RefreshOrder.Modify(true);
                 if CurrentStep."Send Notification" then
                     SendStepNotification(RefreshOrder, CurrentStep);
@@ -85,7 +85,7 @@ codeunit 60010 RefreshProcessEngine
         // Advance to next step
         RefreshOrder."Current Step No." := NextStep."Step No.";
         RefreshOrder."Current Step Name" := NextStep."Step Name";
-        RefreshOrder.Status := RefreshOrder.Status::"In Progress";
+        RefreshOrder.Status := RefreshOrderStatus::"In Progress";
         RefreshOrder."Step Started DateTime" := CurrentDateTime();
 
         if RefreshOrder."Rush Processing" then
@@ -133,7 +133,7 @@ codeunit 60010 RefreshProcessEngine
     var
         IntEvents: Codeunit IntegrationEvents;
     begin
-        RefreshOrder.Status := RefreshOrder.Status::Completed;
+        RefreshOrder.Status := RefreshOrderStatus::Completed;
         RefreshOrder."Actual Completion Date" := Today();
         RefreshOrder."Current Step Name" := 'Completed';
         RefreshOrder.Modify(true);

@@ -81,6 +81,10 @@ table 81030 WarehouseZone
         key(LocationZoneType; "Location Code", "Zone Type")
         {
         }
+        key(ByLocation; "Location Code")
+        {
+            SumIndexFields = "Capacity", "Current Utilization", "Cost Allocation Pct";
+        }
     }
 
     fieldgroups

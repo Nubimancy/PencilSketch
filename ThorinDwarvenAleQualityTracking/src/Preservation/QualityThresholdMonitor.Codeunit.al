@@ -1,13 +1,17 @@
 ﻿namespace Nubimancy.AleQuality.Preservation;
 
 using Nubimancy.AleQuality.BarrelTracking;
+using Nubimancy.AleQuality.Setup;
 using Thorin.AleQuality;
 
 /// Checks preservation and quality measurements against defined thresholds
 /// and triggers alerts when barrels approach minimum acceptable levels.
-/// Threshold constants: Full >= 95%, Good >= 80%, Adequate >= 65%, Low >= 50%, Critical < 50%.
+/// Thresholds are read from Preservation Setup.
 codeunit 62061 QualityThresholdMonitor
 {
+    var
+        PreservationSetup: Record "Preservation Setup";
+
     /// Evaluates all active barrels and returns a count of barrels below the alert threshold.
     procedure EvaluateFleetPreservation(): Integer
     var
@@ -76,30 +80,35 @@ codeunit 62061 QualityThresholdMonitor
         BarrelAsset.Modify(true);
     end;
 
-    // Threshold constants
+    // Threshold accessors - read from Preservation Setup
     procedure FullThresholdPct(): Decimal
     begin
-        exit(95);
+        PreservationSetup.GetRecordOnce();
+        exit(PreservationSetup."Full Threshold %");
     end;
 
     procedure GoodThresholdPct(): Decimal
     begin
-        exit(80);
+        PreservationSetup.GetRecordOnce();
+        exit(PreservationSetup."Good Threshold %");
     end;
 
     procedure AdequateThresholdPct(): Decimal
     begin
-        exit(65);
+        PreservationSetup.GetRecordOnce();
+        exit(PreservationSetup."Adequate Threshold %");
     end;
 
     procedure LowThresholdPct(): Decimal
     begin
-        exit(50);
+        PreservationSetup.GetRecordOnce();
+        exit(PreservationSetup."Low Threshold %");
     end;
 
-    /// The alert threshold is the Adequate boundary: below 65% triggers concern.
+    /// The alert threshold is configured in Preservation Setup.
     procedure AlertThresholdPct(): Decimal
     begin
-        exit(65);
+        PreservationSetup.GetRecordOnce();
+        exit(PreservationSetup."Alert Threshold %");
     end;
 }

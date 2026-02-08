@@ -1,6 +1,7 @@
 ﻿namespace Nubimancy.CommunityEvent.Collaboration;
 
 using Nubimancy.CommunityEvent.Collaboration;
+using Nubimancy.CommunityEvent.Setup;
 using Thorin.EventOrchestration;
 
 codeunit 64001 SharedLogisticsCostAllocator
@@ -128,17 +129,19 @@ codeunit 64001 SharedLogisticsCostAllocator
     procedure AllocateSecurityCosts(ConvoyNo: Code[20]; SecurityCost: Decimal)
     var
         CostAllocation: Record "Shared Logistics Cost Allocation";
-        SecurityCostsAllocatedMsg: Label 'Security costs allocated equally: Thorin=50%%, Bran=50%%';
+        SecuritySplitPct: Decimal;
+        SecurityCostsAllocatedMsg: Label 'Security costs allocated equally: Thorin=%1%%, Bran=%2%%', Comment = '%1 = Thorin Percentage, %2 = Bran Percentage';
     begin
         // Security is typically split equally as both parties benefit equally
+        SecuritySplitPct := GetSecuritySplitPercentage();
         CreateCostAllocation(ConvoyNo,
             CostAllocation."Allocation Type"::Security,
             SecurityCost,
             CostAllocation."Allocation Method"::"Equal Split",
-            50, // Thorin 50%
-            50); // Bran 50%
+            SecuritySplitPct,
+            100 - SecuritySplitPct);
 
-        Message(SecurityCostsAllocatedMsg);
+        Message(SecurityCostsAllocatedMsg, SecuritySplitPct, 100 - SecuritySplitPct);
     end;
 
     local procedure CreateCostAllocation(ConvoyNo: Code[20]; AllocationType: Option; TotalCost: Decimal; AllocationMethod: Option; ThorinPct: Decimal; BranPct: Decimal)
@@ -157,5 +160,13 @@ codeunit 64001 SharedLogisticsCostAllocator
         CostAllocation."Allocation Date" := Today;
         CostAllocation."Posted to G/L" := false;
         CostAllocation.Insert(true);
+    end;
+
+    local procedure GetSecuritySplitPercentage(): Decimal
+    var
+        EventOrchestrationSetup: Record "Event Orchestration Setup";
+    begin
+        EventOrchestrationSetup.GetRecordOnce();
+        exit(EventOrchestrationSetup."Security Split %");
     end;
 }

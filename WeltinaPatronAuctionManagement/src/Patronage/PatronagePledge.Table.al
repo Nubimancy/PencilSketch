@@ -119,6 +119,7 @@ table 57001 PatronagePledge
         }
         key(PatronKey; "Patron No.", "Pledge Date")
         {
+            SumIndexFields = "Pledged Amount", "Amount Received";
         }
     }
 }

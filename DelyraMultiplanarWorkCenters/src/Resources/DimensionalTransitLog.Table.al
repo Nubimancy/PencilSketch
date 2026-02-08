@@ -32,14 +32,12 @@ table 59003 DimensionalTransitLog
             ApplicationArea = All;
             DataClassification = CustomerContent;
         }
-        field(10; TransitType; Option)
+        field(10; TransitType; Enum TransitType)
         {
             Caption = 'Transit Type';
             ToolTip = 'Specifies whether this is a material or staff transit.';
             ApplicationArea = All;
             DataClassification = CustomerContent;
-            OptionMembers = ' ',Material,Staff,Equipment;
-            OptionCaption = ' ,Material,Staff,Equipment';
         }
         field(11; ItemNo.; Code[20])
         {

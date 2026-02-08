@@ -81,5 +81,9 @@ table 81021 ShipmentLine
         key(Item; "Item No.")
         {
         }
+        key(ByShipment; "Shipment No.")
+        {
+            SumIndexFields = "Quantity", "Weight", "Line Cost";
+        }
     }
 }

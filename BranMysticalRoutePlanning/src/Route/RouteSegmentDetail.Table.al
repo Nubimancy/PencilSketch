@@ -193,6 +193,10 @@ table 50001 RouteSegmentDetail
         key(DifficultyKey; DifficultyLevel)
         {
         }
+        key(ByRoute; RouteCode)
+        {
+            SumIndexFields = "Distance (km)", "Base Transit Time (Hours)", "Adjusted Transit Time (Hours)", "Elevation Gain (m)", "Estimated Cost";
+        }
     }
 
     fieldgroups

@@ -2,6 +2,7 @@
 
 using Nubimancy.CommunityEvent.Collaboration;
 using Nubimancy.CommunityEvent.Transport;
+using Nubimancy.CommunityEvent.Setup;
 using Thorin.EventOrchestration;
 
 codeunit 64002 ConvoyCoordinationEngine
@@ -25,7 +26,7 @@ codeunit 64002 ConvoyCoordinationEngine
         ConvoySchedule."Convoy No." := ConvoyNo;
         ConvoySchedule.Description := 'Proposed Shared Convoy';
         ConvoySchedule.Status := ConvoySchedule.Status::Proposed;
-        ConvoySchedule."Departure Date" := CalcDate('<+7D>', Today); // Propose 7 days from now
+        ConvoySchedule."Departure Date" := CalcDate(StrSubstNo('<+%1D>', GetConvoyProposalLeadDays()), Today);
         ConvoySchedule."Shared Security Level" := ConvoySchedule."Shared Security Level"::Medium;
         ConvoySchedule.Insert(true);
 
@@ -136,5 +137,13 @@ codeunit 64002 ConvoyCoordinationEngine
         ConvoySchedule.Modify(true);
 
         Message(ThreatAssessmentUpdatedMsg, ConvoySchedule."Convoy No.", ThreatLevel);
+    end;
+
+    local procedure GetConvoyProposalLeadDays(): Integer
+    var
+        EventOrchestrationSetup: Record "Event Orchestration Setup";
+    begin
+        EventOrchestrationSetup.GetRecordOnce();
+        exit(EventOrchestrationSetup."Convoy Proposal Lead Days");
     end;
 }

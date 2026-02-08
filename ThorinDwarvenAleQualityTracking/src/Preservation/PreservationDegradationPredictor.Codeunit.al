@@ -2,6 +2,7 @@
 
 using Nubimancy.AleQuality.BarrelTracking;
 using Nubimancy.AleQuality.AleType;
+using Nubimancy.AleQuality.Setup;
 using Thorin.AleQuality;
 
 /// Forecasts preservation degradation based on barrel contents,
@@ -9,6 +10,9 @@ using Thorin.AleQuality;
 /// Integrates with climate zone data from Supply Location extensions.
 codeunit 62060 PreservationDegradationPred.
 {
+    var
+        PreservationSetup: Record "Preservation Setup";
+
     /// Predicts the preservation effectiveness percentage after a given number of days
     /// for a specific barrel, accounting for ale type and climate zone.
     procedure PredictEffectiveness(BarrelNo: Code[20]; DaysAhead: Integer): Decimal
@@ -97,23 +101,24 @@ codeunit 62060 PreservationDegradationPred.
         if IsHandled then
             exit(DegradationFactor);
 
+        PreservationSetup.GetRecordOnce();
         case AleCategory of
             AleCategory::Herbal:
-                DegradationFactor := 1.3;
+                DegradationFactor := PreservationSetup."Herbal Degradation Factor";
             AleCategory::FireBrewed:
-                DegradationFactor := 0.8;
+                DegradationFactor := PreservationSetup."Fire Brewed Degradation Factor";
             AleCategory::IceAle:
-                DegradationFactor := 1.1;
+                DegradationFactor := PreservationSetup."Ice Ale Degradation Factor";
             AleCategory::Alchemical:
-                DegradationFactor := 1.5;
+                DegradationFactor := PreservationSetup."Alchemical Degradation Factor";
             AleCategory::Traditional:
-                DegradationFactor := 1.0;
+                DegradationFactor := PreservationSetup."Traditional Degradation Factor";
             AleCategory::Seasonal:
-                DegradationFactor := 1.2;
+                DegradationFactor := PreservationSetup."Seasonal Degradation Factor";
             AleCategory::LimitedEdition:
-                DegradationFactor := 1.2;
+                DegradationFactor := PreservationSetup."Limited Edition Degradation Factor";
             else
-                DegradationFactor := 1.0;
+                DegradationFactor := PreservationSetup."Traditional Degradation Factor";
         end;
 
         IntEvents.OnAfterCalculateDegradationRate(AleCategory, DegradationFactor);
@@ -144,7 +149,7 @@ codeunit 62060 PreservationDegradationPred.
     /// Returns the default degradation rate when insufficient measurement data exists.
     local procedure DefaultDegradationRatePerDay(): Decimal
     begin
-        // Default: ~0.5% per day = ~60 days from 100% to 65% Adequate threshold
-        exit(0.5);
+        PreservationSetup.GetRecordOnce();
+        exit(PreservationSetup."Default Degradation Rate");
     end;
 }

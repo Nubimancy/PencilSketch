@@ -53,7 +53,7 @@ codeunit 60021 ServiceContractScheduler
         // Check if entry already exists
         ScheduleEntry.SetRange("Service Contract No.", ContractHeader."Contract No.");
         ScheduleEntry.SetRange("Scheduled Date", NextRefreshDate);
-        ScheduleEntry.SetFilter(Status, '%1|%2', ScheduleEntry.Status::Scheduled, ScheduleEntry.Status::Confirmed);
+        ScheduleEntry.SetFilter(Status, '%1|%2', RefreshScheduleStatus::Scheduled, RefreshScheduleStatus::Confirmed);
         if not ScheduleEntry.IsEmpty() then
             exit;
 
@@ -62,7 +62,7 @@ codeunit 60021 ServiceContractScheduler
         ScheduleEntry."Service Contract No." := ContractHeader."Contract No.";
         ScheduleEntry."Customer No." := ContractHeader."Customer No.";
         ScheduleEntry."Scheduled Date" := NextRefreshDate;
-        ScheduleEntry.Status := ScheduleEntry.Status::Scheduled;
+        ScheduleEntry.Status := RefreshScheduleStatus::Scheduled;
         ScheduleEntry."Priority Level" := ContractHeader."Enchant Priority Level";
         ScheduleEntry.Insert(true);
 

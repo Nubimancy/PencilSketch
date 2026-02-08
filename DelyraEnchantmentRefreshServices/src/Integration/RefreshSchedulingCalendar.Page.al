@@ -2,6 +2,7 @@
 
 using Nubimancy.EnchantRefresh.CoreModel;
 using Nubimancy.EnchantRefresh.Degradation;
+using Nubimancy.EnchantRefresh.Process;
 
 page 60050 RefreshSchedulingCalendar
 {
@@ -160,10 +161,10 @@ page 60050 RefreshSchedulingCalendar
                     RefreshOrder."Enchantment Type Code" := Rec."Enchantment Type Code";
                     RefreshOrder."Refresh Method" := Rec."Refresh Method";
                     RefreshOrder."Order Date" := Today();
-                    RefreshOrder.Status := RefreshOrder.Status::Open;
+                    RefreshOrder.Status := RefreshOrderStatus::Open;
                     RefreshOrder.Insert(true);
 
-                    Rec.Status := Rec.Status::"In Progress";
+                    Rec.Status := RefreshScheduleStatus::"In Progress";
                     Rec."Refresh Order No." := RefreshOrder."No.";
                     Rec.Modify(true);
 

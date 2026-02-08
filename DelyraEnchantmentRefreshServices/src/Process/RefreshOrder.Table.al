@@ -65,11 +65,9 @@ table 60012 RefreshOrder
             Caption = 'Refresh Method';
             ToolTip = 'Specifies the refresh method selected for this order.';
         }
-        field(30; Status; Option)
+        field(30; Status; Enum RefreshOrderStatus)
         {
             Caption = 'Status';
-            OptionCaption = 'Open,In Progress,Pending Approval,On Hold,Completed,Cancelled';
-            OptionMembers = Open,"In Progress","Pending Approval","On Hold",Completed,Cancelled;
             ToolTip = 'Specifies the current status of this refresh order.';
         }
         field(31; CurrentStepNo; Integer)
@@ -211,7 +209,7 @@ table 60012 RefreshOrder
 
         // Default approval logic
         if IsApproved then begin
-            Rec.Status := Rec.Status::"In Progress";
+            Rec.Status := RefreshOrderStatus::"In Progress";
             Rec.Modify(true);
         end;
 
