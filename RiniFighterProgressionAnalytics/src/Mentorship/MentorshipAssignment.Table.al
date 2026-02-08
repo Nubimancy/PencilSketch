@@ -130,10 +130,10 @@ table 54005 MentorshipAssignment
             Caption = 'Compensation Currency';
             ToolTip = 'Specifies the currency for mentor compensation.';
         }
-        field(42; CompensationFrequency; Text[20])
+        field(42; CompensationFrequency; Enum CompensationFrequency)
         {
             Caption = 'Compensation Frequency';
-            ToolTip = 'Specifies the compensation frequency (Monthly, Per Session, Milestone-Based).';
+            ToolTip = 'Specifies the compensation frequency (Monthly, Weekly, Per Session, Milestone-Based).';
         }
         field(50; MilestonesCompleted; Integer)
         {

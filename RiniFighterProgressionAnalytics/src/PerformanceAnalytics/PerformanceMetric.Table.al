@@ -105,10 +105,10 @@ table 54000 PerformanceMetric
             DecimalPlaces = 2;
             ToolTip = 'Specifies the fighters weakness rating at this specific arena.';
         }
-        field(50; PeerRankTier; Text[50])
+        field(50; PeerRankTier; Enum PeerRankTier)
         {
             Caption = 'Peer Rank Tier';
-            ToolTip = 'Specifies the peer rank tier for comparative analytics.';
+            ToolTip = 'Specifies the peer rank tier for comparative analytics (Bronze, Silver, Gold, Platinum, Diamond).';
         }
         field(51; PeerAverageScore; Decimal)
         {

@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.FighterProgression.FighterProfile;
 
+using Nubimancy.CoreFoundation.Cultural;
+
 tableextension 54000 ResourceFighterExt extends Resource
 {
     fields
@@ -47,16 +49,17 @@ tableextension 54000 ResourceFighterExt extends Resource
             DataClassification = CustomerContent;
             ToolTip = 'Specifies the overall assessed skill level of the fighter.';
         }
-        field(54006; PTEFightingStyle; Text[100])
+        field(54006; PTEFightingStyle; Enum FightingStyle)
         {
             Caption = 'Fighting Style';
             DataClassification = CustomerContent;
-            ToolTip = 'Specifies the primary cultural fighting style of the fighter.';
+            ToolTip = 'Specifies the primary fighting style of the fighter (Close Combat, Long Range, Grappling, etc.).';
         }
-        field(54007; PTECulturalTradition; Text[100])
+        field(54007; PTECulturalTradition; Code[20])
         {
             Caption = 'Cultural Tradition';
             DataClassification = CustomerContent;
+            TableRelation = CulturalTradition;
             ToolTip = 'Specifies the cultural fighting tradition (e.g., Dwarven, Elven, Nomadic).';
         }
         field(54008; PTEActiveInjuries; Integer)

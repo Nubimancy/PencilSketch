@@ -149,9 +149,6 @@ table 54003 InjuryRecord
         InjuryRecord: Record "Injury Record";
         PatternCount: Integer;
     begin
-        if "Body Region" = "Body Region"::" " then
-            exit;
-
         InjuryRecord.SetRange("Fighter Resource No.", "Fighter Resource No.");
         InjuryRecord.SetRange("Body Region", "Body Region");
         InjuryRecord.SetFilter("Injury Date", '%1..%2', CalcDate('<-12M>', "Injury Date"), "Injury Date");

@@ -35,7 +35,7 @@ table 54002 SkillTranslationRule
             Caption = 'Target Arena Type';
             ToolTip = 'Specifies the target arena type for the translation.';
         }
-        field(11; ArenaCompatibility; Text[20])
+        field(11; ArenaCompatibility; Enum ArenaCompatibility)
         {
             Caption = 'Arena Compatibility';
             ToolTip = 'Specifies the compatibility level (Strong, Moderate, Weak).';

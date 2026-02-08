@@ -1,7 +1,7 @@
 namespace Nubimancy.FighterProgression.HealthInjury;
 
 /// <summary>
-/// Defines the classification of injury types based on their nature and onset.
+/// Defines the specific types of injuries for medical vocabulary classification.
 /// Used in injury tracking and pattern detection for fighter health management.
 /// </summary>
 enum 54002 InjuryType
@@ -9,20 +9,36 @@ enum 54002 InjuryType
     Extensible = true;
     Caption = 'Injury Type';
 
-    value(0; " ")
+    value(0; Fracture)
     {
-        Caption = ' ';
+        Caption = 'Fracture';
     }
-    value(1; Acute)
+    value(1; Sprain)
     {
-        Caption = 'Acute';
+        Caption = 'Sprain';
     }
-    value(2; Chronic)
+    value(2; Strain)
     {
-        Caption = 'Chronic';
+        Caption = 'Strain';
     }
-    value(3; Overuse)
+    value(3; Laceration)
     {
-        Caption = 'Overuse';
+        Caption = 'Laceration';
+    }
+    value(4; Contusion)
+    {
+        Caption = 'Contusion';
+    }
+    value(5; Concussion)
+    {
+        Caption = 'Concussion';
+    }
+    value(6; Dislocation)
+    {
+        Caption = 'Dislocation';
+    }
+    value(7; Other)
+    {
+        Caption = 'Other';
     }
 }

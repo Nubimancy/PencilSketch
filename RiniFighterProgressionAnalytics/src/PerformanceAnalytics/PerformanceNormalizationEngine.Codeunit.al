@@ -112,7 +112,7 @@ codeunit 54000 Perf.NormalizationEngine
     end;
 
     /// Calculates peer average score for a given rank tier and season.
-    procedure CalculatePeerAverageScore(PeerRankTier: Text[50]; SeasonCode: Code[20]): Decimal
+    procedure CalculatePeerAverageScore(PeerRankTier: Enum PeerRankTier; SeasonCode: Code[20]): Decimal
     var
         PerformanceMetric: Record "Performance Metric";
         TotalScore: Decimal;

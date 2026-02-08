@@ -1,5 +1,6 @@
 ﻿namespace Nubimancy.FighterProgression.SkillTranslation;
 
+using Nubimancy.CoreFoundation.Cultural;
 using Nubimancy.FighterProgression.FighterProfile;
 
 table 54001 SkillAssessment
@@ -31,10 +32,10 @@ table 54001 SkillAssessment
             Caption = 'Skill Name';
             ToolTip = 'Specifies the name of the combat skill.';
         }
-        field(5; SkillCategory; Text[50])
+        field(5; SkillCategory; Enum SkillCategory)
         {
             Caption = 'Skill Category';
-            ToolTip = 'Specifies the category of the skill (e.g., Offensive, Defensive, Mobility, Tactical).';
+            ToolTip = 'Specifies the category of the skill (Offensive, Defensive, Mobility, Tactical).';
         }
         field(10; SkillLevel; Enum SkillLevel)
         {
@@ -52,9 +53,10 @@ table 54001 SkillAssessment
             Caption = 'Assessment Date';
             ToolTip = 'Specifies the date this skill was last assessed.';
         }
-        field(20; CulturalTradition; Text[100])
+        field(20; CulturalTradition; Code[20])
         {
             Caption = 'Cultural Tradition';
+            TableRelation = CulturalTradition;
             ToolTip = 'Specifies the cultural fighting tradition this skill belongs to (e.g., Dwarven, Elven, Nomadic).';
         }
         field(21; CulturalStyleClassification; Text[100])

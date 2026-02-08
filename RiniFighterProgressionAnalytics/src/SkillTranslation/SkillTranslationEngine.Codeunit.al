@@ -30,9 +30,9 @@ codeunit 54001 SkillTranslationEngine
                 TranslationRule.SetLoadFields("Arena Compatibility");
                 if TranslationRule.FindFirst() then
                     case TranslationRule."Arena Compatibility" of
-                        'Strong':
+                        TranslationRule."Arena Compatibility"::Strong:
                             StrongCount += 1;
-                        'Weak':
+                        TranslationRule."Arena Compatibility"::Weak:
                             WeakCount += 1;
                     end;
             until SkillAssessment.Next() = 0;
@@ -70,7 +70,7 @@ codeunit 54001 SkillTranslationEngine
                 TranslationRule.SetRange("Target Arena Type", TargetArenaType);
                 TranslationRule.SetLoadFields("Arena Compatibility", "Gap Description", "Training Recommendation");
                 if TranslationRule.FindFirst() then
-                    if TranslationRule."Arena Compatibility" = 'Weak' then begin
+                    if TranslationRule."Arena Compatibility" = TranslationRule."Arena Compatibility"::Weak then begin
                         EntryNo += 1;
                         TempSkillAssessment.Init();
                         TempSkillAssessment."Entry No." := EntryNo;
