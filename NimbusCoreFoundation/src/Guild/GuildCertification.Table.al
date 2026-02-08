@@ -35,7 +35,7 @@ table 80012 GuildCertification
             MinValue = 0;
             ToolTip = 'Specifies how many months this certification remains valid before renewal is required.';
         }
-        field(40; SkillLevel; Enum "Skill Level")
+        field(40; SkillLevel; Enum SkillLevel)
         {
             Caption = 'Skill Level';
             ToolTip = 'Specifies the minimum skill level required for this certification.';

@@ -4,7 +4,7 @@ namespace Nubimancy.ArcaneScroll.ScrollOrder;
 /// Priority levels for scroll orders to indicate urgency of processing.
 /// Higher priority orders should be processed first.
 /// </summary>
-enum 51008 "Scroll Order Priority"
+enum 51008 ScrollOrderPriority
 {
     Extensible = true;
     Caption = 'Scroll Order Priority';

@@ -134,13 +134,13 @@ codeunit 54003 CareerTransitionEvaluator
     local procedure CalculateSkillsFactor(Resource: Record Resource): Decimal
     begin
         case Resource."Overall Skill Level" of
-            "Skill Level"::Master:
+            SkillLevel::Master:
                 exit(100);
-            "Skill Level"::Expert:
+            SkillLevel::Expert:
                 exit(75);
-            "Skill Level"::Journeyman:
+            SkillLevel::Journeyman:
                 exit(50);
-            "Skill Level"::Apprentice:
+            SkillLevel::Apprentice:
                 exit(25);
             else
                 exit(0);
@@ -168,7 +168,7 @@ codeunit 54003 CareerTransitionEvaluator
             TransitionPlan."Recommended Career Stage" := "Career Stage"::Transitioning;
 
             case Resource."Overall Skill Level" of
-                "Skill Level"::Master, "Skill Level"::Expert:
+                SkillLevel::Master, SkillLevel::Expert:
                     if Resource."Is Mentor" then
                         TransitionPlan."Transition Recommendation" := 'Consider transitioning to Trainer role (high skill level + mentorship experience).'
                     else

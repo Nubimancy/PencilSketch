@@ -16,7 +16,7 @@ table 52011 ComplianceCheckLog
             AutoIncrement = true;
             DataClassification = CustomerContent;
         }
-        field(10; DocumentType; Enum "Compliance Document Type")
+        field(10; DocumentType; Enum ComplianceDocumentType)
         {
             Caption = 'Document Type';
             ToolTip = 'Specifies the type of document that was checked.';

@@ -36,7 +36,7 @@ table 54001 SkillAssessment
             Caption = 'Skill Category';
             ToolTip = 'Specifies the category of the skill (e.g., Offensive, Defensive, Mobility, Tactical).';
         }
-        field(10; SkillLevel; Enum "Skill Level")
+        field(10; SkillLevel; Enum SkillLevel)
         {
             Caption = 'Skill Level';
             ToolTip = 'Specifies the current assessed level of this skill.';

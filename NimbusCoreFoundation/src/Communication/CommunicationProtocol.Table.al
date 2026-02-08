@@ -17,7 +17,7 @@ table 80052 CommunicationProtocol
             Caption = 'Description';
             ToolTip = 'Specifies a description of this communication protocol.';
         }
-        field(10; ProtocolType; Enum "Protocol Type")
+        field(10; ProtocolType; Enum ProtocolType)
         {
             Caption = 'Protocol Type';
             ToolTip = 'Specifies the type of communication channel.';

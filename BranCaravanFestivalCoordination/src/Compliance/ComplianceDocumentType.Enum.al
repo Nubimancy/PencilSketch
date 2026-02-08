@@ -4,7 +4,7 @@ namespace Nubimancy.CaravanFestival.Compliance;
 /// Types of business documents that can be checked for cultural compliance.
 /// Used to identify which document triggered a compliance check.
 /// </summary>
-enum 52007 "Compliance Document Type"
+enum 52007 ComplianceDocumentType
 {
     Extensible = true;
     Caption = 'Compliance Document Type';

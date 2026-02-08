@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Cultural;
 
-enum 80008 "Trade Risk Level"
+enum 80008 TradeRiskLevel
 {
     Extensible = true;
 

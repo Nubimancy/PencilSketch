@@ -44,7 +44,7 @@ table 80050 TradeRelationship
             DecimalPlaces = 1;
             ToolTip = 'Specifies the distance between the cities in kilometers.';
         }
-        field(50; RiskLevel; Enum "Trade Risk Level")
+        field(50; RiskLevel; Enum TradeRiskLevel)
         {
             Caption = 'Risk Level';
             ToolTip = 'Specifies the risk level for trade along this route.';

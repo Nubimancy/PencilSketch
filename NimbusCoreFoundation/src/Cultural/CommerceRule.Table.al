@@ -26,7 +26,7 @@ table 80021 CommerceRule
             TableRelation = City.Code;
             ToolTip = 'Specifies the city this rule applies to. If blank, applies to the entire realm.';
         }
-        field(20; RuleType; Enum "Commerce Rule Type")
+        field(20; RuleType; Enum CommerceRuleType)
         {
             Caption = 'Rule Type';
             ToolTip = 'Specifies the type of commerce rule.';

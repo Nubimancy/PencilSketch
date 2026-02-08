@@ -71,27 +71,27 @@ table 54007 PlacementOpportunity
             Caption = 'Compensation Currency';
             ToolTip = 'Specifies the compensation currency.';
         }
-        field(30; RequiredSkill:Endurance; Enum "Skill Level")
+        field(30; RequiredSkill:Endurance; Enum SkillLevel)
         {
             Caption = 'Required Skill: Endurance';
             ToolTip = 'Specifies the minimum endurance skill level required.';
         }
-        field(31; RequiredSkill:Perception; Enum "Skill Level")
+        field(31; RequiredSkill:Perception; Enum SkillLevel)
         {
             Caption = 'Required Skill: Perception';
             ToolTip = 'Specifies the minimum perception skill level required.';
         }
-        field(32; RequiredSkill:Combat; Enum "Skill Level")
+        field(32; RequiredSkill:Combat; Enum SkillLevel)
         {
             Caption = 'Required Skill: Combat';
             ToolTip = 'Specifies the minimum combat skill level required.';
         }
-        field(33; RequiredSkill:Leadership; Enum "Skill Level")
+        field(33; RequiredSkill:Leadership; Enum SkillLevel)
         {
             Caption = 'Required Skill: Leadership';
             ToolTip = 'Specifies the minimum leadership skill level required.';
         }
-        field(34; RequiredSkill:Teaching; Enum "Skill Level")
+        field(34; RequiredSkill:Teaching; Enum SkillLevel)
         {
             Caption = 'Required Skill: Teaching';
             ToolTip = 'Specifies the minimum teaching skill level required (for trainer roles).';

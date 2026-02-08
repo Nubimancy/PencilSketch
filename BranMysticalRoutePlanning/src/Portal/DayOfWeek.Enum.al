@@ -4,7 +4,7 @@ namespace Nubimancy.MysticalRoute.Portal;
 /// Days of the week for scheduling purposes.
 /// Used for portal maintenance schedules and other recurring weekly activities.
 /// </summary>
-enum 50003 "Day of Week"
+enum 50003 DayOfWeek
 {
     Extensible = true;
     Caption = 'Day of Week';

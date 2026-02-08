@@ -139,7 +139,7 @@ table 50002 PortalService
             ToolTip = 'Specifies the end of operating hours for this portal service.';
             DataClassification = CustomerContent;
         }
-        field(90; MaintenanceDay; Enum "Day of Week")
+        field(90; MaintenanceDay; Enum DayOfWeek)
         {
             Caption = 'Maintenance Day';
             ToolTip = 'Specifies the regular maintenance day when this portal is offline.';

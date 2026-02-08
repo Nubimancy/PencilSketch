@@ -53,7 +53,7 @@ table 52031 CompetitiveIntelligence
             MinValue = 0;
             MaxValue = 100;
         }
-        field(40; CompetitorPriceLevel; Enum "Competitor Price Level")
+        field(40; CompetitorPriceLevel; Enum CompetitorPriceLevel)
         {
             Caption = 'Competitor Price Level';
             ToolTip = 'Specifies the competitor pricing level relative to market average.';

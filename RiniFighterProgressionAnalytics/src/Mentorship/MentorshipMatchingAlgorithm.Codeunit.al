@@ -36,11 +36,11 @@ codeunit 54002 MentorshipMatchingAlgorithm
 
         // Skill level appropriateness (30% weight) - Mentor should be Expert or Master
         case MentorResource."Overall Skill Level" of
-            "Skill Level"::Master:
+            SkillLevel::Master:
                 Score += 30;
-            "Skill Level"::Expert:
+            SkillLevel::Expert:
                 Score += 25;
-            "Skill Level"::Journeyman:
+            SkillLevel::Journeyman:
                 Score += 15;
         end;
 

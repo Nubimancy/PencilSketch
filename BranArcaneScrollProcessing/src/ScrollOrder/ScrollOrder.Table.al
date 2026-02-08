@@ -120,7 +120,7 @@ table 51006 ScrollOrder
             ToolTip = 'Specifies the realm the scroll was sent from.';
             DataClassification = CustomerContent;
         }
-        field(19; "Priority"; Enum "Scroll Order Priority")
+        field(19; "Priority"; Enum ScrollOrderPriority)
         {
             Caption = 'Priority';
             ToolTip = 'Specifies the priority of this scroll order.';

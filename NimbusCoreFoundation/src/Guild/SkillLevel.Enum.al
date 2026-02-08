@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Guild;
 
-enum 80009 "Skill Level"
+enum 80009 SkillLevel
 {
     Extensible = true;
 

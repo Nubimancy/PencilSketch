@@ -61,7 +61,7 @@ table 54002 SkillTranslationRule
             Caption = 'Target Tradition';
             ToolTip = 'Specifies the cultural fighting tradition of the target skill.';
         }
-        field(30; MinimumSkillLevelRequired; Enum "Skill Level")
+        field(30; MinimumSkillLevelRequired; Enum SkillLevel)
         {
             Caption = 'Minimum Skill Level Required';
             ToolTip = 'Specifies the minimum skill level required for the translation to be effective.';

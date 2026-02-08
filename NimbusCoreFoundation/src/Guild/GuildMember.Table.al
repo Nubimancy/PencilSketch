@@ -34,7 +34,7 @@ table 80011 GuildMember
             Caption = 'Join Date';
             ToolTip = 'Specifies the date this member joined the guild.';
         }
-        field(30; Status; Enum "Guild Member Status")
+        field(30; Status; Enum GuildMemberStatus)
         {
             Caption = 'Status';
             ToolTip = 'Specifies the current membership status.';

@@ -4,7 +4,7 @@ namespace Nubimancy.CaravanFestival.Opportunity;
 /// Relative price positioning of competitors compared to market average.
 /// Used in competitive intelligence analysis to understand competitor pricing strategies.
 /// </summary>
-enum 52006 "Competitor Price Level"
+enum 52006 CompetitorPriceLevel
 {
     Extensible = true;
     Caption = 'Competitor Price Level';

@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Guild;
 
-enum 80012 "Guild Member Status"
+enum 80012 GuildMemberStatus
 {
     Extensible = true;
 

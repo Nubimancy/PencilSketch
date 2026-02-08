@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Communication;
 
-enum 80006 "Protocol Type"
+enum 80006 ProtocolType
 {
     Extensible = true;
 

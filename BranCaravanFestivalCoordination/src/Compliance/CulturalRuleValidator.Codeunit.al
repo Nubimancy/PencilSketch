@@ -34,7 +34,7 @@ codeunit 52010 CulturalRuleValidator
                     '',
                     SalesLine."No.",
                     SalesLine."Item Category Code",
-                    "Compliance Document Type"::"Sales Order",
+                    ComplianceDocumentType::"Sales Order",
                     SalesHeader."No.")
                 then
                     IsCompliant := false;
@@ -54,7 +54,7 @@ codeunit 52010 CulturalRuleValidator
     /// Validates a specific item against cultural compliance rules for a realm/city.
     /// Logs the result and returns true if compliant.
     /// </summary>
-    procedure ValidateItemCompliance(CountryRegionCode: Code[10]; CityCode: Code[20]; ItemNo: Code[20]; ItemCategoryCode: Code[20]; DocumentType: Enum "Compliance Document Type"; DocumentNo: Code[20]): Boolean
+    procedure ValidateItemCompliance(CountryRegionCode: Code[10]; CityCode: Code[20]; ItemNo: Code[20]; ItemCategoryCode: Code[20]; DocumentType: Enum ComplianceDocumentType; DocumentNo: Code[20]): Boolean
     var
         ComplianceRule: Record "Cultural Compliance Rule";
         ComplianceLog: Record "Compliance Check Log";
@@ -147,7 +147,7 @@ codeunit 52010 CulturalRuleValidator
         exit(false);
     end;
 
-    local procedure LogComplianceCheck(DocumentType: Enum "Compliance Document Type"; DocumentNo: Code[20]; Status: Enum "Compliance Status"; RuleNo: Code[20]; CountryRegionCode: Code[10]; CityCode: Code[20]; ItemNo: Code[20]; ItemCategoryCode: Code[20]; ReasonText: Text[250])
+    local procedure LogComplianceCheck(DocumentType: Enum ComplianceDocumentType; DocumentNo: Code[20]; Status: Enum "Compliance Status"; RuleNo: Code[20]; CountryRegionCode: Code[10]; CityCode: Code[20]; ItemNo: Code[20]; ItemCategoryCode: Code[20]; ReasonText: Text[250])
     var
         ComplianceLog: Record "Compliance Check Log";
     begin

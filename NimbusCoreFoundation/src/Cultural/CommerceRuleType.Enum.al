@@ -1,6 +1,6 @@
 namespace Nubimancy.CoreFoundation.Cultural;
 
-enum 80007 "Commerce Rule Type"
+enum 80007 CommerceRuleType
 {
     Extensible = true;
 

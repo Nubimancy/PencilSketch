@@ -73,7 +73,7 @@ page 62050 BreweryQualityScorecard
                     ApplicationArea = All;
                     ToolTip = 'Specifies the certification status.';
                 }
-                field("Trend Direction"; Rec."Trend Direction")
+                field("Trend Direction"; Rec.TrendDirection)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the trend direction.';

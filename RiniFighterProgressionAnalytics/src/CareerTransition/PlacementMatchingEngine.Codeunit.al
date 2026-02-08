@@ -84,23 +84,23 @@ codeunit 54004 PlacementMatchingEngine
     end;
 
     /// Matches a fighter's skill assessment against the required level.
-    local procedure GetSkillMatchScore(FighterResourceNo: Code[20]; SkillCode: Code[20]; RequiredLevel: Enum "Skill Level"): Decimal
+    local procedure GetSkillMatchScore(FighterResourceNo: Code[20]; SkillCode: Code[20]; RequiredLevel: Enum SkillLevel): Decimal
     var
         SkillAssessment: Record "Skill Assessment";
-        FighterLevel: Enum "Skill Level";
+        FighterLevel: Enum SkillLevel;
     begin
         SkillAssessment.SetRange("Fighter Resource No.", FighterResourceNo);
         SkillAssessment.SetRange("Skill Code", SkillCode);
         if SkillAssessment.FindFirst() then
             FighterLevel := SkillAssessment."Skill Level"
         else
-            FighterLevel := "Skill Level"::Novice;
+            FighterLevel := SkillLevel::Novice;
 
         exit(CalculateLevelMatchScore(FighterLevel, RequiredLevel));
     end;
 
     /// Converts a skill level comparison to a score.
-    local procedure CalculateLevelMatchScore(FighterLevel: Enum "Skill Level"; RequiredLevel: Enum "Skill Level"): Decimal
+    local procedure CalculateLevelMatchScore(FighterLevel: Enum SkillLevel; RequiredLevel: Enum SkillLevel): Decimal
     var
         FighterScore: Decimal;
         RequiredScore: Decimal;
@@ -117,18 +117,18 @@ codeunit 54004 PlacementMatchingEngine
     end;
 
     /// Converts skill level enum to numeric score.
-    local procedure SkillLevelToScore(Level: Enum "Skill Level"): Decimal
+    local procedure SkillLevelToScore(Level: Enum SkillLevel): Decimal
     begin
         case Level of
-            "Skill Level"::Master:
+            SkillLevel::Master:
                 exit(100);
-            "Skill Level"::Expert:
+            SkillLevel::Expert:
                 exit(80);
-            "Skill Level"::Journeyman:
+            SkillLevel::Journeyman:
                 exit(60);
-            "Skill Level"::Apprentice:
+            SkillLevel::Apprentice:
                 exit(40);
-            "Skill Level"::Novice:
+            SkillLevel::Novice:
                 exit(20);
             else
                 exit(0);

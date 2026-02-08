@@ -115,7 +115,7 @@ table 52020 RouteProfitability
             ToolTip = 'Specifies whether this route uses portal transportation.';
             DataClassification = CustomerContent;
         }
-        field(70; TrendDirection; Enum "Trend Direction")
+        field(70; TrendDirection; Enum TrendDirection)
         {
             Caption = 'Trend Direction';
             ToolTip = 'Specifies the profitability trend direction over the rolling window.';

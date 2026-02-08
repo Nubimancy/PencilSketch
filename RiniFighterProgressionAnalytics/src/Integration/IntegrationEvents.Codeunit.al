@@ -249,7 +249,7 @@ codeunit 54799 IntegrationEvents
     /// Use this event to apply custom progression thresholds or qualification criteria.
     /// </summary>
     [IntegrationEvent(false, false)]
-    procedure OnBeforeRecommendSkillLevel(FighterCode: Code[20]; SkillCode: Code[20]; var RecommendedLevel: Enum "Skill Level"; var IsHandled: Boolean)
+    procedure OnBeforeRecommendSkillLevel(FighterCode: Code[20]; SkillCode: Code[20]; var RecommendedLevel: Enum SkillLevel; var IsHandled: Boolean)
     begin
     end;
 
@@ -258,7 +258,7 @@ codeunit 54799 IntegrationEvents
     /// Use this event to update fighter profiles or trigger training recommendations.
     /// </summary>
     [IntegrationEvent(false, false)]
-    procedure OnAfterRecommendSkillLevel(FighterCode: Code[20]; SkillCode: Code[20]; RecommendedLevel: Enum "Skill Level")
+    procedure OnAfterRecommendSkillLevel(FighterCode: Code[20]; SkillCode: Code[20]; RecommendedLevel: Enum SkillLevel)
     begin
     end;
 

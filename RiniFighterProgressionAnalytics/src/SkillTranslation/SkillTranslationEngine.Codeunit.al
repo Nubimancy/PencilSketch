@@ -87,10 +87,10 @@ codeunit 54001 SkillTranslationEngine
 
     /// Determines the recommended skill level based on match count.
     /// Novice < 20 matches, Apprentice 20-50, Journeyman 50-100, Expert 100-200, Master > 200
-    procedure GetRecommendedSkillLevel(MatchCount: Integer): Enum "Skill Level"
+    procedure GetRecommendedSkillLevel(MatchCount: Integer): Enum SkillLevel
     var
         IntEvents: Codeunit IntegrationEvents;
-        RecommendedLevel: Enum "Skill Level";
+        RecommendedLevel: Enum SkillLevel;
         IsHandled: Boolean;
     begin
         IntEvents.OnBeforeRecommendSkillLevel('', '', RecommendedLevel, IsHandled);
@@ -98,15 +98,15 @@ codeunit 54001 SkillTranslationEngine
             exit(RecommendedLevel);
 
         if MatchCount > 200 then
-            RecommendedLevel := "Skill Level"::Master
+            RecommendedLevel := SkillLevel::Master
         else if MatchCount > 100 then
-            RecommendedLevel := "Skill Level"::Expert
+            RecommendedLevel := SkillLevel::Expert
         else if MatchCount > 50 then
-            RecommendedLevel := "Skill Level"::Journeyman
+            RecommendedLevel := SkillLevel::Journeyman
         else if MatchCount >= 20 then
-            RecommendedLevel := "Skill Level"::Apprentice
+            RecommendedLevel := SkillLevel::Apprentice
         else
-            RecommendedLevel := "Skill Level"::Novice;
+            RecommendedLevel := SkillLevel::Novice;
 
         IntEvents.OnAfterRecommendSkillLevel('', '', RecommendedLevel);
         exit(RecommendedLevel);

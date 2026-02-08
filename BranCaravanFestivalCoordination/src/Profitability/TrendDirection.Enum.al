@@ -4,7 +4,7 @@ namespace Nubimancy.CaravanFestival.Profitability;
 /// Indicates the profitability trend direction over a rolling time window.
 /// Used to track whether route profitability is improving, stable, or declining.
 /// </summary>
-enum 52005 "Trend Direction"
+enum 52005 TrendDirection
 {
     Extensible = true;
     Caption = 'Trend Direction';

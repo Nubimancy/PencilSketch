@@ -130,9 +130,9 @@ page 52020 RouteProfitabilityWorkspace
                 ProfitStyleTxt := 'Standard';
 
         case Rec."Trend Direction" of
-            Rec."Trend Direction"::Improving:
+            Rec.TrendDirection::Improving:
                 TrendStyleTxt := 'Favorable';
-            Rec."Trend Direction"::Declining:
+            Rec.TrendDirection::Declining:
                 TrendStyleTxt := 'Unfavorable';
             else
                 TrendStyleTxt := 'Standard';
