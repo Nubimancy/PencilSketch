@@ -335,4 +335,34 @@ codeunit 57799 IntegrationEvents
     procedure OnCalculatePatronLifetimeValue(CustomerNo: Code[20]; var LifetimeValue: Decimal)
     begin
     end;
+
+    // ================================================================================================
+    // CROSS-EXTENSION INTEGRATION EVENTS (GAP-003)
+    // ================================================================================================
+
+    /// <summary>
+    /// Raised when an auction lot's component provenance documentation is complete and ready for
+    /// authentication by DelyraEnchantmentRefreshServices.
+    /// Subscribers (e.g., ProvenanceAuthSubscriber in DelyraEnchantmentRefreshServices) create a
+    /// ProvenanceAuthRecord and initiate the DIM-CERT certification workflow so that buyers receive
+    /// a Delyra-authenticated certificate of provenance alongside their auction purchase.
+    /// </summary>
+    /// <param name="LotNo">The auction lot number whose provenance is being published.</param>
+    /// <param name="SpeciesCode">The species code of the primary component in the lot.</param>
+    /// <param name="ComponentType">The type of magical component (e.g., "Feather", "Scale", "Horn").</param>
+    /// <param name="HarvestDate">The date the component was harvested from the source creature.</param>
+    /// <param name="SustainabilityCertified">Whether the component has sustainability certification from Weltina's team.</param>
+    /// <param name="CollectionMethod">The method used to collect the component (e.g., "Natural molting", "Ethical extraction").</param>
+    /// <param name="OriginRegion">The geographic region where the source creature originates.</param>
+    [IntegrationEvent(false, false)]
+    procedure OnAuctionLotProvenanceReady(
+        LotNo: Code[20];
+        SpeciesCode: Code[20];
+        ComponentType: Text[50];
+        HarvestDate: Date;
+        SustainabilityCertified: Boolean;
+        CollectionMethod: Text[100];
+        OriginRegion: Text[100])
+    begin
+    end;
 }

@@ -1,5 +1,7 @@
 ﻿namespace Nubimancy.MultiHabitat.Warden;
 
+using Nubimancy.MultiHabitat.Emergency;
+
 table 58007 WardenMission
 {
     Caption = 'Warden Mission';
@@ -151,4 +153,11 @@ table 58007 WardenMission
         {
         }
     }
+
+    trigger OnInsert()
+    var
+        Notifier: Codeunit EmergencyAlertNotifier;
+    begin
+        Notifier.NotifyEmergencyMission(Rec);
+    end;
 }

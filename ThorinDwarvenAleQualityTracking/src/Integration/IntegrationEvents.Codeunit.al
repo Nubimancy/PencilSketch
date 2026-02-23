@@ -1,5 +1,7 @@
 namespace Thorin.AleQuality;
 
+using Nubimancy.AleQuality.Quality;
+
 /// <summary>
 /// Central integration event publisher for ThorinDwarvenAleQualityTracking extension.
 /// All integration events are defined here to provide a single contract point for dependent extensions.
@@ -257,6 +259,41 @@ codeunit 62799 IntegrationEvents
     /// </summary>
     [IntegrationEvent(false, false)]
     procedure OnAfterLogBarrelEnchantment(var BarrelEnchantmentRecord: Record BarrelEnchantmentRecord)
+    begin
+    end;
+
+    // ================================================================================================
+    // CLERICAL BLESSING MODULE EVENTS
+    // ================================================================================================
+
+    /// <summary>
+    /// Raised before recording a clerical purification blessing.
+    /// Use this event to add additional credential validation or pre-blessing workflows.
+    /// </summary>
+    [IntegrationEvent(false, false)]
+    procedure OnBeforeRecordClericalBlessing(BarrelNo: Code[20]; BatchNo: Code[20]; ClericCredentialCode: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    /// <summary>
+    /// Raised after recording a clerical purification blessing.
+    /// Use this event to trigger downstream certification workflows or notify stakeholders.
+    /// </summary>
+    [IntegrationEvent(false, false)]
+    procedure OnAfterRecordClericalBlessing(var ClericalPurificationLog: Record ClericalPurificationLog)
+    begin
+    end;
+
+    // ================================================================================================
+    // RE-ENCHANTMENT ORDER PUBLISHER EVENTS
+    // ================================================================================================
+
+    /// <summary>
+    /// Raised when a barrel re-enchantment has been scheduled.
+    /// Subscriber in DelyraEnchantmentRefreshServices uses this to create an InboundServiceRequest.
+    /// </summary>
+    [IntegrationEvent(false, false)]
+    procedure OnBarrelReEnchantmentScheduled(BarrelNo: Code[20]; BarrelDescription: Text[100]; ReEnchantmentDate: Date; EnchantmentType: Text[50]; RequestedByUserID: Text[50])
     begin
     end;
 

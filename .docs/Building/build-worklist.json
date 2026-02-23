@@ -1,0 +1,1024 @@
+{
+  "metadata": {
+    "generatedFrom": "mission-review.json",
+    "generatedDate": "2026-02-23",
+    "purpose": "Agent-ready build tasks derived from gap analysis of all 5 heroes' Primary Services and Specialized Offerings against actual AL extension code",
+    "totalTasks": 53,
+    "priorityLevels": {
+      "P1": "Cross-hero integrations — data flows between hero apps; highest priority because they prove the multi-hero ecosystem",
+      "P2": "Core missing entities — fundamental tables/enums that multiple workflows depend on",
+      "P3": "Workflow gaps — logic, scheduling, and process gaps",
+      "P4": "Enhancement gaps — refinements, edge cases, nice-to-haves"
+    },
+    "extensionRanges": {
+      "BranMysticalRoutePlanning": "50000-50799",
+      "BranArcaneScrollProcessing": "51000-51799",
+      "BranCaravanFestivalCoordination": "52000-52799",
+      "RiniDimensionalTournamentBrackets": "53000-53799",
+      "RiniFighterProgressionAnalytics": "54000-54799",
+      "RiniMultiRealmSportsBroadcasting": "55000-55799",
+      "WeltinaAdvancedCreatureCareProtocols": "56000-56799",
+      "WeltinaPatronAuctionManagement": "57000-57799",
+      "WeltinaMultiHabitatManagement": "58000-58799",
+      "DelyraMultiplanarWorkCenters": "59000-59799",
+      "DelyraEnchantmentRefreshServices": "60000-60799",
+      "DelyraPortalShopManagement": "61000-61799",
+      "ThorinDwarvenAleQualityTracking": "62000-62799",
+      "ThorinTavernNetworkRelationshipManagement": "63000-63799",
+      "ThorinCommunityEventOrchestration": "64000-64799",
+      "NimbusCoreFoundation": "80000-80799",
+      "NimbusSupply": "81000-81799",
+      "NimbusExhibition": "82000-82799",
+      "NimbusManufacturing": "83000-83799"
+    }
+  },
+  "tasks": [
+    {
+      "id": "GAP-001",
+      "priority": "P1",
+      "type": "cross-hero-integration",
+      "hero": ["weltina", "bran"],
+      "extensions": ["WeltinaMultiHabitatManagement", "BranMysticalRoutePlanning"],
+      "service": "Threat-Aware Route Planning",
+      "gap": "Weltina creature migration data exists but no integration feed between the two apps",
+      "title": "Add creature migration event publisher to WeltinaMultiHabitatManagement and subscriber to BranMysticalRoutePlanning",
+      "description": "WeltinaMultiHabitatManagement needs a MigrationEventPublisher codeunit that fires an integration event when a creature migration pattern is updated or a new migration corridor is recorded. BranMysticalRoutePlanning subscribes to this event via a MigrationAlertSubscriber codeunit and creates CreatureMigrationAlert records linked to affected route segments. The outcome is that Bran's route planners automatically see active migration corridors as hazard flags on their routes without manual data entry.",
+      "suggestedObjects": [
+        { "extension": "WeltinaMultiHabitatManagement", "type": "codeunit", "name": "MigrationEventPublisher", "note": "Raises integration event OnCreatureMigrationUpdated with migration corridor data" },
+        { "extension": "BranMysticalRoutePlanning", "type": "table", "name": "CreatureMigrationAlert", "note": "Stores inbound migration alerts; fields: Alert No., Species, Corridor From, Corridor To, Severity, Received DateTime, Route Segment No." },
+        { "extension": "BranMysticalRoutePlanning", "type": "codeunit", "name": "MigrationAlertSubscriber", "note": "Subscribes to OnCreatureMigrationUpdated and inserts CreatureMigrationAlert records" },
+        { "extension": "BranMysticalRoutePlanning", "type": "page", "name": "CreatureMigrationAlertList", "note": "List page for reviewing active migration alerts; surfaced as FactBox on Route Card" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-002",
+      "priority": "P1",
+      "type": "cross-hero-integration",
+      "hero": ["thorin", "delyra"],
+      "extensions": ["ThorinDwarvenAleQualityTracking", "DelyraEnchantmentRefreshServices"],
+      "service": "Magical Preservation Services",
+      "gap": "Delyra integration is referenced in scheduler logic but there is no cross-app data link — re-enchantment scheduling does not raise an actual order in DelyraEnchantmentRefreshServices",
+      "title": "Add barrel re-enchantment order creation from ThorinDwarvenAleQualityTracking to DelyraEnchantmentRefreshServices",
+      "description": "ThorinDwarvenAleQualityTracking needs a ReEnchantmentOrderPublisher codeunit that creates an external service order record in DelyraEnchantmentRefreshServices whenever a barrel's re-enchantment is scheduled. DelyraEnchantmentRefreshServices needs an InboundServiceRequest table and a subscriber codeunit to receive and queue these orders. The outcome is that Delyra's team sees pending barrel re-enchantment jobs directly in their workflow without manual coordination from Thorin's side.",
+      "suggestedObjects": [
+        { "extension": "ThorinDwarvenAleQualityTracking", "type": "codeunit", "name": "ReEnchantmentOrderPublisher", "note": "Fires integration event OnBarrelReEnchantmentScheduled with barrel and schedule data" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "table", "name": "InboundServiceRequest", "note": "Receives cross-app service requests; fields: Request No., Source Hero, Source Record ID, Service Type, Requested Date, Status" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "codeunit", "name": "InboundServiceRequestSubscriber", "note": "Subscribes to OnBarrelReEnchantmentScheduled and inserts InboundServiceRequest records" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "page", "name": "InboundServiceRequestList", "note": "List page for Delyra staff to manage incoming cross-hero service requests" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-003",
+      "priority": "P1",
+      "type": "cross-hero-integration",
+      "hero": ["weltina", "delyra"],
+      "extensions": ["WeltinaPatronAuctionManagement", "DelyraEnchantmentRefreshServices"],
+      "service": "Creature-Sourced Magical Component Auctions",
+      "gap": "No cross-app integration with DelyraEnchantmentRefreshServices for authentication — provenance is tracked internally but not fed to Delyra's workflow",
+      "title": "Add component provenance authentication feed from WeltinaPatronAuctionManagement to DelyraEnchantmentRefreshServices",
+      "description": "WeltinaPatronAuctionManagement needs a ProvenanceAuthPublisher codeunit that sends component provenance records to DelyraEnchantmentRefreshServices when an auction lot containing magical components is created or finalised. DelyraEnchantmentRefreshServices receives the provenance payload via InboundServiceRequest (from GAP-002) or a dedicated ProvenanceAuthRecord table and issues a DIM-CERT equivalent for Weltina-sourced components. The outcome is that buyers receive a Delyra-authenticated certificate of provenance alongside their auction purchase.",
+      "suggestedObjects": [
+        { "extension": "WeltinaPatronAuctionManagement", "type": "codeunit", "name": "ProvenanceAuthPublisher", "note": "Fires integration event OnAuctionLotProvenanceReady with component, species, harvest date, and chain-of-custody data" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "table", "name": "ProvenanceAuthRecord", "note": "Stores inbound provenance data for authentication; fields: Auth No., Source Hero, Component Type, Species, Harvest Date, Certification Status, Certificate No." },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "codeunit", "name": "ProvenanceAuthSubscriber", "note": "Subscribes to OnAuctionLotProvenanceReady and creates ProvenanceAuthRecord for certification workflow" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-004",
+      "priority": "P1",
+      "type": "cross-hero-integration",
+      "hero": ["bran", "delyra"],
+      "extensions": ["BranArcaneScrollProcessing", "DelyraEnchantmentRefreshServices"],
+      "service": "Hazardous Cargo Handling",
+      "gap": "No cross-app order to DelyraEnchantmentRefreshServices for warding magical cargo",
+      "title": "Add hazardous magical cargo warding order creation from BranArcaneScrollProcessing to DelyraEnchantmentRefreshServices",
+      "description": "BranArcaneScrollProcessing needs a WardingOrderPublisher codeunit that fires an integration event when a shipment is confirmed with a magical or hazardous cargo classification. DelyraEnchantmentRefreshServices receives the event via InboundServiceRequest (from GAP-002) with service type 'CargoWarding' and assigns it to the enchantment workflow. The outcome is that Delyra's team is automatically notified and can schedule warding work before the shipment departs, eliminating manual coordination.",
+      "suggestedObjects": [
+        { "extension": "BranArcaneScrollProcessing", "type": "codeunit", "name": "WardingOrderPublisher", "note": "Fires OnMagicalCargoShipmentConfirmed with shipment no., cargo classification, departure date" },
+        { "extension": "BranArcaneScrollProcessing", "type": "tableextension", "name": "ShipmentHeaderWardingExt", "note": "Adds WardingRequired boolean and WardingOrderNo. fields to the shipment header table" }
+      ],
+      "blockedBy": ["GAP-002"],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-005",
+      "priority": "P1",
+      "type": "cross-hero-integration",
+      "hero": ["bran", "weltina"],
+      "extensions": ["BranMysticalRoutePlanning", "WeltinaMultiHabitatManagement"],
+      "service": "Hazardous Cargo Handling",
+      "gap": "No creature transport workflow or integration with WeltinaMultiHabitatManagement",
+      "title": "Add living-cargo creature transport request from BranMysticalRoutePlanning to WeltinaMultiHabitatManagement",
+      "description": "BranMysticalRoutePlanning needs a CreatureTransportPublisher codeunit that fires an integration event when a shipment with living-cargo type is booked. WeltinaMultiHabitatManagement subscribes and creates a CreatureTransportRequest record that triggers Weltina's intake and care preparation workflow. The outcome is that Weltina's warden team is automatically alerted to prepare habitat and care protocols before the creature arrives, and Bran's team can track handoff status.",
+      "suggestedObjects": [
+        { "extension": "BranMysticalRoutePlanning", "type": "codeunit", "name": "CreatureTransportPublisher", "note": "Fires OnLivingCargoShipmentBooked with species, quantity, origin, destination, expected arrival" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "CreatureTransportRequest", "note": "Receives inbound transport requests; fields: Request No., Source Shipment No., Species, Quantity, Origin, Expected Arrival, Care Status" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "codeunit", "name": "CreatureTransportSubscriber", "note": "Subscribes to OnLivingCargoShipmentBooked and creates CreatureTransportRequest records" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "page", "name": "CreatureTransportRequestList", "note": "List page for warden team to manage inbound transport requests" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-006",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["bran"],
+      "extensions": ["BranMysticalRoutePlanning"],
+      "service": "Cross-Realm Caravan Logistics",
+      "gap": "No squad/team entity - Captains tracked as guild members but no wagon squad grouping",
+      "title": "Add CaravanSquad table to BranMysticalRoutePlanning and link to captains and route headers",
+      "description": "Add a CaravanSquad table to BranMysticalRoutePlanning that groups guild-member captains into named squads with an assigned base location and active status. Extend the route header to reference a CaravanSquad No. so that each active route is clearly owned by a specific squad. Add a CaravanSquadCard page and a CaravanSquadList page. The outcome is that captains have a formal squad grouping that downstream tasks like nearest-squad routing (GAP-023) and guard assignment (GAP-043) can reference.",
+      "suggestedObjects": [
+        { "extension": "BranMysticalRoutePlanning", "type": "table", "name": "CaravanSquad", "note": "Fields: Squad No., Squad Name, Base Location, Captain No., Active, Formation Date" },
+        { "extension": "BranMysticalRoutePlanning", "type": "table", "name": "CaravanSquadMember", "note": "Junction table: Squad No., Guild Member No., Role, Joined Date" },
+        { "extension": "BranMysticalRoutePlanning", "type": "page", "name": "CaravanSquadCard", "note": "Card page for managing a single squad and its members" },
+        { "extension": "BranMysticalRoutePlanning", "type": "page", "name": "CaravanSquadList", "note": "List page for all squads" },
+        { "extension": "BranMysticalRoutePlanning", "type": "tableextension", "name": "RouteHeaderSquadExt", "note": "Adds Squad No. field to the route header table" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-007",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["bran"],
+      "extensions": ["BranCaravanFestivalCoordination"],
+      "service": "Insured Cargo Protection",
+      "gap": "No insurance policy, claim, or compensation tracking found anywhere in the extension family",
+      "title": "Add CargoInsurancePolicy and CargoInsuranceClaim tables to BranCaravanFestivalCoordination",
+      "description": "Add CargoInsurancePolicy and CargoInsuranceClaim tables to BranCaravanFestivalCoordination to cover the complete insured cargo protection service. CargoInsurancePolicy links to a shipment or cargo type and stores coverage amount, premium, and policy period. CargoInsuranceClaim links to a policy and tracks incident description, claimed amount, assessor, and settlement status. Add corresponding card and list pages. The outcome is that Bran can issue, manage, and settle cargo insurance as a billable service.",
+      "suggestedObjects": [
+        { "extension": "BranCaravanFestivalCoordination", "type": "table", "name": "CargoInsurancePolicy", "note": "Fields: Policy No., Shipment No., Coverage Amount, Premium, Policy Start, Policy End, Status" },
+        { "extension": "BranCaravanFestivalCoordination", "type": "table", "name": "CargoInsuranceClaim", "note": "Fields: Claim No., Policy No., Incident Date, Incident Description, Claimed Amount, Settled Amount, Assessor, Claim Status" },
+        { "extension": "BranCaravanFestivalCoordination", "type": "enum", "name": "ClaimStatus", "note": "Values: Open, UnderReview, Approved, Rejected, Settled" },
+        { "extension": "BranCaravanFestivalCoordination", "type": "page", "name": "CargoInsurancePolicyCard", "note": "Card page for a single policy with claims FactBox" },
+        { "extension": "BranCaravanFestivalCoordination", "type": "page", "name": "CargoInsuranceClaimCard", "note": "Card page for a single claim" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-008",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["bran"],
+      "extensions": ["BranMysticalRoutePlanning", "NimbusCoreFoundation"],
+      "service": "Contested Route Service",
+      "gap": "No contested route type or dual-kingdom permit entity; no hero neutral status as a system variable affecting permit access; specific contested route locations are not modelled as named entities",
+      "title": "Add ContestedRouteType enum, DualKingdomPermit table, and hero diplomatic status to BranMysticalRoutePlanning and NimbusCoreFoundation",
+      "description": "Add a ContestedRouteType enum value to the existing route type enum in BranMysticalRoutePlanning and create a DualKingdomPermit table that links a permit to a route header and two kingdom entities with validity dates. Add a HeroDiplomaticStatus field or table to NimbusCoreFoundation's HeroProfile so that permit-access logic can read it as a system variable. Add a ContestedRouteLocation table (see also GAP-045 for enhancement). The outcome is that contested routes are formally typed and permit issuance is governed by diplomatic status.",
+      "suggestedObjects": [
+        { "extension": "BranMysticalRoutePlanning", "type": "table", "name": "DualKingdomPermit", "note": "Fields: Permit No., Route No., Kingdom A, Kingdom B, Issue Date, Expiry Date, Issuing Authority, Status" },
+        { "extension": "BranMysticalRoutePlanning", "type": "enum", "name": "ContestedRouteType", "note": "Extend existing route type enum with Contested value" },
+        { "extension": "NimbusCoreFoundation", "type": "tableextension", "name": "HeroProfileDiplomaticExt", "note": "Adds Diplomatic Status Code and Neutral Status Flag to HeroProfile" },
+        { "extension": "NimbusCoreFoundation", "type": "table", "name": "HeroDiplomaticStatus", "note": "Fields: Hero No., Kingdom Code, Status, Recognised Since, Notes" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-009",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["delyra"],
+      "extensions": ["DelyraEnchantmentRefreshServices"],
+      "service": "Authentication & Certification Services",
+      "gap": "No external authentication service — DIM-CERT certification only applies to items Delyra herself produced, not customer-submitted items to be verified",
+      "title": "Add ExternalAuthRequest and AuthenticationCertificate tables to DelyraEnchantmentRefreshServices for customer-submitted items",
+      "description": "Add ExternalAuthRequest and AuthenticationCertificate tables to DelyraEnchantmentRefreshServices so the extension can handle authentication of items not produced by Delyra. ExternalAuthRequest captures item description, submitting customer, submission date, and authentication scope. AuthenticationCertificate links to a completed request and records the result, certificate number, authenticating enchanter, and validity period. Add card pages and a status workflow codeunit. The outcome is that Delyra can offer authentication as a standalone billable service.",
+      "suggestedObjects": [
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "table", "name": "ExternalAuthRequest", "note": "Fields: Request No., Customer No., Item Description, Submission Date, Authentication Scope, Assigned Enchanter, Status" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "table", "name": "AuthenticationCertificate", "note": "Fields: Certificate No., Auth Request No., Result, Certificate Date, Issued By, Valid Until, Revoked" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "enum", "name": "AuthRequestStatus", "note": "Values: Submitted, InReview, AwaitingPhysicalInspection, Certified, Rejected, Revoked" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "codeunit", "name": "AuthRequestWorkflow", "note": "Manages status transitions and certificate issuance" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "page", "name": "ExternalAuthRequestCard", "note": "Card page with status workflow actions and certificate FactBox" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-010",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["delyra"],
+      "extensions": ["DelyraMultiplanarWorkCenters", "NimbusCoreFoundation"],
+      "service": "Apprenticeship & Training",
+      "gap": "No enchanting-specific apprenticeship module — no apprentice registration, multi-year progression tracking, or supervision records; NimbusCore GuildCertification and NimbusExhibition ProgramSession provide generic frameworks but nothing is wired up for enchanting specifically; no pocket-dimension supervision or apprentice work-hour tracking",
+      "title": "Add enchanting apprenticeship module to DelyraMultiplanarWorkCenters with registration, progression, and supervision tables",
+      "description": "Add ApprenticeRegistration, ApprenticeProgressionRecord, and PocketDimensionSupervisionLog tables to DelyraMultiplanarWorkCenters. ApprenticeRegistration stores the apprentice guild member, start date, programme tier, and supervising enchanter. ApprenticeProgressionRecord tracks stage completions, skill assessments, and date milestones over the multi-year programme. PocketDimensionSupervisionLog records individual supervision sessions with work hours and work centre used. Wire ApprenticeRegistration to NimbusCoreFoundation GuildCertification so completing the programme triggers a certification record. The outcome is that the full apprenticeship lifecycle is managed within the Delyra extension family.",
+      "suggestedObjects": [
+        { "extension": "DelyraMultiplanarWorkCenters", "type": "table", "name": "ApprenticeRegistration", "note": "Fields: Registration No., Guild Member No., Supervisor Enchanter No., Programme Tier, Start Date, Expected Completion, Status" },
+        { "extension": "DelyraMultiplanarWorkCenters", "type": "table", "name": "ApprenticeProgressionRecord", "note": "Fields: Record No., Registration No., Stage, Assessment Score, Completed Date, Notes" },
+        { "extension": "DelyraMultiplanarWorkCenters", "type": "table", "name": "PocketDimensionSupervisionLog", "note": "Fields: Log Entry No., Registration No., Supervision Date, Work Centre Code, Hours Worked, Supervisor Sign-off" },
+        { "extension": "DelyraMultiplanarWorkCenters", "type": "page", "name": "ApprenticeRegistrationCard", "note": "Card page with progression lines and supervision log FactBox" },
+        { "extension": "DelyraMultiplanarWorkCenters", "type": "codeunit", "name": "ApprenticeCompletionHandler", "note": "Triggers NimbusCore GuildCertification record on programme completion" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-011",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["delyra"],
+      "extensions": ["DelyraEnchantmentRefreshServices", "NimbusManufacturing"],
+      "service": "Bulk Institutional Orders",
+      "gap": "No bulk/institutional order type, volume pricing tier, or institutional account structure — CustomOrder handles individual commissions but not bulk contracts with governments or guilds",
+      "title": "Add InstitutionalAccount, BulkOrderHeader/Line, and VolumePricingTier tables for bulk institutional orders",
+      "description": "Add InstitutionalAccount, BulkOrderHeader, BulkOrderLine, and VolumePricingTier tables to DelyraEnchantmentRefreshServices or NimbusManufacturing to support bulk contracts with governments, guilds, and academies. InstitutionalAccount stores the account type, contact, credit limit, and assigned pricing tier. BulkOrderHeader links to an InstitutionalAccount and records contract period and total commitment. BulkOrderLines itemise individual enchantment types and quantities. VolumePricingTier defines discount percentages by volume band. The outcome is that Delyra can accept and manage large-scale institutional commissions distinct from individual custom orders.",
+      "suggestedObjects": [
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "table", "name": "InstitutionalAccount", "note": "Fields: Account No., Account Name, Account Type, Contact No., Assigned Pricing Tier, Credit Limit, Status" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "table", "name": "BulkOrderHeader", "note": "Fields: Order No., Institutional Account No., Contract Start, Contract End, Total Order Value, Status" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "table", "name": "BulkOrderLine", "note": "Fields: Order No., Line No., Enchantment Type, Quantity, Unit Price, Line Discount %, Status" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "table", "name": "VolumePricingTier", "note": "Fields: Tier Code, Tier Name, Min Quantity, Max Quantity, Discount Percent" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "enum", "name": "InstitutionalAccountType", "note": "Values: GovernmentBody, MagesGuild, Academy, MilitaryOrder, TradingHouse" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-012",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["delyra"],
+      "extensions": ["DelyraPortalShopManagement"],
+      "service": "Pocket Dimension Workshop Tours",
+      "gap": "No tour scheduling, visitor management, VIP experience, or dimensional access control workflow of any kind",
+      "title": "Add DimensionTour, TourVisitor, and DimensionalAccessSlot tables to DelyraPortalShopManagement",
+      "description": "Add DimensionTour, TourVisitor, and DimensionalAccessSlot tables to DelyraPortalShopManagement to cover the full pocket dimension workshop tour offering. DimensionTour defines a scheduled tour with date, capacity, tour type, and guide. DimensionalAccessSlot manages time-bounded portal access credentials for each tour group. TourVisitor links individual visitors to a tour and records VIP tier, special accommodations, and check-in status. Add a tour booking workflow codeunit. The outcome is that Delyra can schedule, sell, and operationally manage public and VIP dimension tours.",
+      "suggestedObjects": [
+        { "extension": "DelyraPortalShopManagement", "type": "table", "name": "DimensionTour", "note": "Fields: Tour No., Tour Date, Tour Type, Capacity, Guide Staff No., Status, Price Per Visitor" },
+        { "extension": "DelyraPortalShopManagement", "type": "table", "name": "TourVisitor", "note": "Fields: Entry No., Tour No., Visitor Name, Customer No., VIP Tier, Special Requirements, Check-In Status" },
+        { "extension": "DelyraPortalShopManagement", "type": "table", "name": "DimensionalAccessSlot", "note": "Fields: Slot No., Tour No., Access Start, Access End, Portal Credential Code, Revoked" },
+        { "extension": "DelyraPortalShopManagement", "type": "enum", "name": "TourType", "note": "Values: PublicGroupTour, VIPPrivateTour, ScholarAccess, PressVisit" },
+        { "extension": "DelyraPortalShopManagement", "type": "codeunit", "name": "TourBookingWorkflow", "note": "Handles booking confirmation, access slot generation, and capacity enforcement" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-013",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["rini"],
+      "extensions": ["RiniDimensionalTournamentBrackets"],
+      "service": "Exhibition Matches",
+      "gap": "No exhibition match type distinct from sanctioned tournament matches; no charity or fundraising event workflow",
+      "title": "Add ExhibitionMatch table with ExhibitionType enum and fundraising fields to RiniDimensionalTournamentBrackets",
+      "description": "Add an ExhibitionMatch table to RiniDimensionalTournamentBrackets that is distinct from sanctioned tournament bracket entries. ExhibitionMatch references participating fighters, arena, date, and an ExhibitionType enum covering CrossArenaChampion, CulturalFestival, Charity, and CorporateSponsored. For charity events add a FundraisingTarget field and FundraisingActual field linked to a beneficiary record. Add card and list pages with status workflow actions. The outcome is that Rini can schedule, promote, and report on non-sanctioned exhibition events as a separate business line.",
+      "suggestedObjects": [
+        { "extension": "RiniDimensionalTournamentBrackets", "type": "table", "name": "ExhibitionMatch", "note": "Fields: Exhibition No., Exhibition Type, Arena Code, Event Date, Fighter A No., Fighter B No., Status, Fundraising Target, Fundraising Actual, Beneficiary" },
+        { "extension": "RiniDimensionalTournamentBrackets", "type": "enum", "name": "ExhibitionType", "note": "Values: CrossArenaChampion, CulturalFestival, Charity, CorporateSponsored" },
+        { "extension": "RiniDimensionalTournamentBrackets", "type": "page", "name": "ExhibitionMatchCard", "note": "Card page with fundraising FactBox for charity events" },
+        { "extension": "RiniDimensionalTournamentBrackets", "type": "page", "name": "ExhibitionMatchList", "note": "List page filterable by ExhibitionType" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-014",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["rini"],
+      "extensions": ["RiniFighterProgressionAnalytics"],
+      "service": "Arena-Specific Training Camps",
+      "gap": "No training camp as a bookable event with scheduling and pricing — skill translation and arena compatibility tracking exist but camps are not schedulable or purchasable",
+      "title": "Add TrainingCamp table as a bookable, schedulable event to RiniFighterProgressionAnalytics",
+      "description": "Add a TrainingCamp table to RiniFighterProgressionAnalytics with arena, start/end date, capacity, price per fighter, and camp status fields. Link TrainingCamp to the existing ArenaCompatibilityMatrix so that camp content is informed by arena-specific skill requirements. Add a TrainingCampRegistration table to manage fighter enrolments and payments. Add scheduling and booking codeunit logic. The outcome is that Rini can sell and operate arena-specific training camps as a bookable product with revenue tracking.",
+      "suggestedObjects": [
+        { "extension": "RiniFighterProgressionAnalytics", "type": "table", "name": "TrainingCamp", "note": "Fields: Camp No., Arena Code, Camp Name, Start Date, End Date, Capacity, Price Per Fighter, Lead Coach, Status" },
+        { "extension": "RiniFighterProgressionAnalytics", "type": "table", "name": "TrainingCampRegistration", "note": "Fields: Registration No., Camp No., Fighter No., Registration Date, Fee Paid, Attendance Status" },
+        { "extension": "RiniFighterProgressionAnalytics", "type": "page", "name": "TrainingCampCard", "note": "Card page with registrations subpage and arena compatibility FactBox" },
+        { "extension": "RiniFighterProgressionAnalytics", "type": "codeunit", "name": "TrainingCampBookingEngine", "note": "Handles capacity checks, registration confirmation, and fee posting" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-015",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["thorin"],
+      "extensions": ["ThorinDwarvenAleQualityTracking"],
+      "service": "Brewery Partnership Management",
+      "gap": "No sourcing agreement or contract entity for brewery partnerships; no exclusivity arrangement tracking; no brewery consultation workflow or record",
+      "title": "Add BrewerySourcingContract table to ThorinDwarvenAleQualityTracking",
+      "description": "Add a BrewerySourcingContract table to ThorinDwarvenAleQualityTracking that formalises the relationship between Thorin and a brewery vendor. Fields include brewery vendor number, contract type, quality standards reference, volume commitments, exclusivity flag, contract period, and status. Add a BreweryConsultationRecord table for logging consultation visits. Add card and list pages. The outcome is that brewery partnerships have formal contractual records rather than being tracked only as informal quality scores.",
+      "suggestedObjects": [
+        { "extension": "ThorinDwarvenAleQualityTracking", "type": "table", "name": "BrewerySourcingContract", "note": "Fields: Contract No., Brewery Vendor No., Contract Type, Quality Standard Code, Min Volume Commitment, Exclusivity Flag, Contract Start, Contract End, Status" },
+        { "extension": "ThorinDwarvenAleQualityTracking", "type": "table", "name": "BreweryConsultationRecord", "note": "Fields: Consultation No., Brewery Vendor No., Contract No., Consultation Date, Consultant, Findings, Follow-up Required" },
+        { "extension": "ThorinDwarvenAleQualityTracking", "type": "page", "name": "BrewerySourcingContractCard", "note": "Card page with consultation records FactBox" },
+        { "extension": "ThorinDwarvenAleQualityTracking", "type": "page", "name": "BrewerySourcingContractList", "note": "List page for all sourcing contracts" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-016",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["thorin"],
+      "extensions": ["ThorinTavernNetworkRelationshipManagement"],
+      "service": "Ale Distribution Network",
+      "gap": "No proactive recurring delivery schedule — delivery is tracked after the fact via courier performance, not managed as a forward schedule per tavern",
+      "title": "Add TavernDeliverySchedule table and forward delivery order generation to ThorinTavernNetworkRelationshipManagement",
+      "description": "Add a TavernDeliverySchedule table to ThorinTavernNetworkRelationshipManagement that records delivery frequency, preferred route, and next scheduled date per tavern relationship. Add a DeliveryOrderGenerator codeunit that runs on schedule and creates forward delivery order records for upcoming dates within a configurable horizon. Link generated orders to the existing courier performance tracking. The outcome is that Thorin's distribution network is managed proactively rather than reactively.",
+      "suggestedObjects": [
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "table", "name": "TavernDeliverySchedule", "note": "Fields: Schedule No., Tavern No., Frequency, Preferred Route Code, Next Scheduled Date, Ale Types Covered, Active" },
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "table", "name": "ForwardDeliveryOrder", "note": "Fields: Order No., Schedule No., Tavern No., Planned Date, Status, Courier No., Generated On" },
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "codeunit", "name": "DeliveryOrderGenerator", "note": "Reads active schedules and creates ForwardDeliveryOrder records within a rolling horizon; intended for job queue execution" },
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "page", "name": "TavernDeliveryScheduleCard", "note": "Card page for managing a single tavern delivery schedule" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-017",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["weltina"],
+      "extensions": ["WeltinaAdvancedCreatureCareProtocols"],
+      "service": "Magical Creature Conservation",
+      "gap": "Rehabilitation is tracked via VeterinaryRecord and MedicationRecord but there is no dedicated rehabilitation workflow or discharge/release process",
+      "title": "Add RehabilitationCase and DischargeAssessment tables to WeltinaAdvancedCreatureCareProtocols",
+      "description": "Add a RehabilitationCase table linked to individual creature records with stage, assigned warden, goal, and start date. Add a RehabStage enum covering Intake, Stabilisation, ActiveRehabilitation, PreRelease, and Closed. Add a DischargeAssessment table that records the final evaluation with outcome enum values of Released, Transferred, or PermanentResident. Add status workflow actions and a page for managing active rehabilitation cases. The outcome is that creature rehabilitation has a formal lifecycle distinct from routine veterinary care.",
+      "suggestedObjects": [
+        { "extension": "WeltinaAdvancedCreatureCareProtocols", "type": "table", "name": "RehabilitationCase", "note": "Fields: Case No., Creature No., Assigned Warden, Rehab Stage, Rehab Goal, Start Date, Target Release Date, Status" },
+        { "extension": "WeltinaAdvancedCreatureCareProtocols", "type": "table", "name": "DischargeAssessment", "note": "Fields: Assessment No., Case No., Assessment Date, Assessor, Outcome, Release Location, Transfer Destination, Notes" },
+        { "extension": "WeltinaAdvancedCreatureCareProtocols", "type": "enum", "name": "RehabStage", "note": "Values: Intake, Stabilisation, ActiveRehabilitation, PreRelease, Closed" },
+        { "extension": "WeltinaAdvancedCreatureCareProtocols", "type": "enum", "name": "DischargeOutcome", "note": "Values: Released, Transferred, PermanentResident" },
+        { "extension": "WeltinaAdvancedCreatureCareProtocols", "type": "page", "name": "RehabilitationCaseCard", "note": "Card page with stage workflow actions and discharge assessment subpage" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-018",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["weltina"],
+      "extensions": ["WeltinaMultiHabitatManagement"],
+      "service": "Magical Creature Conservation",
+      "gap": "Population monitoring covers creatures inside the preserve only; no wild population census or field count tracking",
+      "title": "Add WildPopulationCensus table to WeltinaMultiHabitatManagement for field population tracking",
+      "description": "Add a WildPopulationCensus table to WeltinaMultiHabitatManagement that records field population surveys independent of in-preserve creature records. Fields include species, territory, survey date, count methodology, observer warden, population estimate, and confidence rating. Link census records to WardenTerritory for geographic context. Add a CensusObservationLine table for individual sighting entries. The outcome is that Weltina's conservation data includes wild population trends, not just in-preserve counts.",
+      "suggestedObjects": [
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "WildPopulationCensus", "note": "Fields: Census No., Species Code, Territory Code, Survey Date, Methodology, Observer Warden No., Population Estimate, Confidence Rating, Notes" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "CensusObservationLine", "note": "Fields: Census No., Line No., Observation Time, Count, Location Description, Supporting Evidence" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "page", "name": "WildPopulationCensusCard", "note": "Card page with observation lines subpage and WardenTerritory FactBox" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-019",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["weltina"],
+      "extensions": ["WeltinaPatronAuctionManagement"],
+      "service": "Patron-Funded Conservation Programs",
+      "gap": "No named enclosure or program entity linked to a specific patron sponsorship; no exclusive access control for VIP patron experiences or research finding delivery",
+      "title": "Add NamedEnclosureSponsorship table to WeltinaPatronAuctionManagement linking patrons to enclosures and conservation programs",
+      "description": "Add a NamedEnclosureSponsorship table to WeltinaPatronAuctionManagement that links a patron record to a specific enclosure or conservation programme with sponsorship amount, naming rights, term dates, and impact reporting schedule. Add an ImpactReport table for delivering conservation updates to sponsors. VIP access control for patron experiences is addressed in GAP-052. The outcome is that named enclosure sponsorships are tracked end-to-end and sponsors receive structured impact reports.",
+      "suggestedObjects": [
+        { "extension": "WeltinaPatronAuctionManagement", "type": "table", "name": "NamedEnclosureSponsorship", "note": "Fields: Sponsorship No., Patron No., Enclosure Code, Programme Description, Sponsorship Amount, Naming Rights Text, Term Start, Term End, Status" },
+        { "extension": "WeltinaPatronAuctionManagement", "type": "table", "name": "ImpactReport", "note": "Fields: Report No., Sponsorship No., Report Date, Period Start, Period End, Summary, Delivered To Patron, Delivered Date" },
+        { "extension": "WeltinaPatronAuctionManagement", "type": "page", "name": "NamedEnclosureSponsorshipCard", "note": "Card page with impact report history subpage" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-020",
+      "priority": "P2",
+      "type": "new-entity",
+      "hero": ["weltina"],
+      "extensions": ["WeltinaMultiHabitatManagement"],
+      "service": "Sustainable Magical Component Harvesting",
+      "gap": "No creature yield schedule — nothing maps a species or individual creature to the items it naturally produces or the cadence at which components become available for collection",
+      "title": "Add SpeciesYieldProfile and CreatureYieldEvent tables to WeltinaMultiHabitatManagement",
+      "description": "Add a SpeciesYieldProfile table that maps a species to its harvestable components with yield cadence, seasonal modifiers, and ethical harvesting notes. Add a CreatureYieldEvent table for recording actual yield instances against individual creatures, referencing the species profile for baseline expectations. Link yield events to component inventory records. The outcome is that sustainable harvesting schedules are data-driven and actual yields are tracked against species profiles.",
+      "suggestedObjects": [
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "SpeciesYieldProfile", "note": "Fields: Species Code, Component Type, Yield Cadence Days, Seasonal Modifier, Ethical Harvesting Notes, Max Annual Yield" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "CreatureYieldEvent", "note": "Fields: Event No., Creature No., Species Code, Component Type, Yield Date, Quantity, Harvested By, Quality Grade" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "page", "name": "SpeciesYieldProfileList", "note": "List page for managing yield profiles per species" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "page", "name": "CreatureYieldEventList", "note": "List page for reviewing yield history by creature or species" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-021",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["bran"],
+      "extensions": ["BranMysticalRoutePlanning"],
+      "service": "Threat-Aware Route Planning",
+      "gap": "No bandit activity tracking or monitoring workflow",
+      "title": "Add BanditActivityReport table and route-adjustment trigger to BranMysticalRoutePlanning",
+      "description": "Add a BanditActivityReport table with territory, severity, source, and date fields. Add a RouteHazardMonitor codeunit that checks active bandit reports against route segments and flags or proposes alternative routing when an overlap is detected. Add a list page for intelligence officers to enter and review bandit reports. The outcome is that Bran's route planners have a structured threat-intelligence feed that automatically surfaces hazard alerts on affected routes.",
+      "suggestedObjects": [
+        { "extension": "BranMysticalRoutePlanning", "type": "table", "name": "BanditActivityReport", "note": "Fields: Report No., Territory Code, Severity, Source, Reported Date, Resolved, Route Segment No., Notes" },
+        { "extension": "BranMysticalRoutePlanning", "type": "enum", "name": "ThreatSeverity", "note": "Values: Low, Moderate, High, Critical" },
+        { "extension": "BranMysticalRoutePlanning", "type": "codeunit", "name": "RouteHazardMonitor", "note": "Cross-references active BanditActivityReport records against route segments; sets hazard flag and optionally triggers re-routing suggestion" },
+        { "extension": "BranMysticalRoutePlanning", "type": "page", "name": "BanditActivityReportList", "note": "List page for reviewing and entering threat intelligence" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-022",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["bran"],
+      "extensions": ["BranCaravanFestivalCoordination", "NimbusCoreFoundation"],
+      "service": "Multi-Kingdom Customs Navigation",
+      "gap": "No modelling of hero/diplomatic status as a variable that affects customs processing speed or border access",
+      "title": "Add hero diplomatic status consumption to customs processing engine in BranCaravanFestivalCoordination",
+      "description": "Using the HeroDiplomaticStatus table added in GAP-008, add a CustomsProcessingEngine codeunit to BranCaravanFestivalCoordination that reads the active hero's diplomatic status for each kingdom border crossing and computes a processing-time multiplier. Extend the customs clearance record with a DiplomaticStatusCode field and a ComputedProcessingHours field. The outcome is that customs processing time estimates and border-access eligibility are dynamically governed by diplomatic standing.",
+      "suggestedObjects": [
+        { "extension": "BranCaravanFestivalCoordination", "type": "codeunit", "name": "CustomsProcessingEngine", "note": "Reads HeroDiplomaticStatus for crossing kingdom, applies time multiplier to base processing hours, evaluates access eligibility" },
+        { "extension": "BranCaravanFestivalCoordination", "type": "tableextension", "name": "CustomsClearanceStatusExt", "note": "Adds Diplomatic Status Code and Computed Processing Hours to the customs clearance table" }
+      ],
+      "blockedBy": ["GAP-008"],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-023",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["bran"],
+      "extensions": ["BranArcaneScrollProcessing"],
+      "service": "Magical Scroll Order Processing",
+      "gap": "No nearest-squad routing logic — orders are parsed and authenticated but spatial routing to the closest active squad is not implemented",
+      "title": "Add SquadProximityRouter codeunit to BranArcaneScrollProcessing for nearest-squad order assignment",
+      "description": "Add a SquadProximityRouter codeunit to BranArcaneScrollProcessing that scores all active CaravanSquads (from GAP-006) by their distance from the order origin location and assigns the closest available squad to the scroll delivery order. Add a SquadAssignment field to the order header and a routing log table for traceability. The outcome is that magical scroll orders are automatically dispatched to the geographically optimal squad, reducing manual assignment overhead.",
+      "suggestedObjects": [
+        { "extension": "BranArcaneScrollProcessing", "type": "codeunit", "name": "SquadProximityRouter", "note": "Reads active CaravanSquad records, scores by proximity to order origin, assigns closest squad to order header" },
+        { "extension": "BranArcaneScrollProcessing", "type": "table", "name": "SquadRoutingLog", "note": "Fields: Log Entry No., Order No., Evaluated Squad No., Proximity Score, Assigned, Routing Date" },
+        { "extension": "BranArcaneScrollProcessing", "type": "tableextension", "name": "ScrollOrderSquadExt", "note": "Adds Assigned Squad No. field to scroll order header" }
+      ],
+      "blockedBy": ["GAP-006"],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-024",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["bran"],
+      "extensions": ["BranMysticalRoutePlanning"],
+      "service": "Rush Delivery Options",
+      "gap": "No rush delivery mode or expedited flag on shipments — portal routing exists but there is no concept of bypassing or reducing safety verification steps; no rush premium pricing tier specifically for delivery",
+      "title": "Add rush delivery mode flag, RushPricingTier enum, and ExpediteShipment codeunit to BranMysticalRoutePlanning",
+      "description": "Add a RushDelivery boolean and RushPricingTier enum field to the shipment header. Add an ExpediteShipment codeunit that, when invoked, marks optional safety-check steps as skipped and applies the appropriate rush surcharge to the shipment cost. Add a RushPricingTier table to define surcharge percentages per tier. The outcome is that rush deliveries are formally modelled as a premium service with traceable surcharges and auditable step-skipping.",
+      "suggestedObjects": [
+        { "extension": "BranMysticalRoutePlanning", "type": "table", "name": "RushPricingTier", "note": "Fields: Tier Code, Tier Name, Surcharge Percent, Max Delivery Hours, Portal Priority" },
+        { "extension": "BranMysticalRoutePlanning", "type": "enum", "name": "RushPricingTierEnum", "note": "Values: Standard, Express, Priority, Emergency" },
+        { "extension": "BranMysticalRoutePlanning", "type": "codeunit", "name": "ExpediteShipment", "note": "Sets RushDelivery flag, skips optional safety steps, applies surcharge from RushPricingTier" },
+        { "extension": "BranMysticalRoutePlanning", "type": "tableextension", "name": "ShipmentHeaderRushExt", "note": "Adds Rush Delivery boolean and Rush Pricing Tier Code to shipment header" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-025",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["bran"],
+      "extensions": ["BranCaravanFestivalCoordination"],
+      "service": "Cultural Commerce Consulting",
+      "gap": "No consulting engagement entity or billable service workflow; cultural data exists as internal reference data but cannot be packaged or delivered to an external client",
+      "title": "Add ConsultingEngagement and ConsultingDeliverable tables to BranCaravanFestivalCoordination",
+      "description": "Add a ConsultingEngagement table to BranCaravanFestivalCoordination to track client, engagement type, status, and billable hours. Add a ConsultingDeliverable table that packages CultureAffinity, CommerceRule, and BusinessEtiquetteNotes data into a named deliverable with delivery date and client acceptance status. Add a billing export codeunit. The outcome is that cultural commerce consulting is a formally trackable, billable engagement with structured deliverables.",
+      "suggestedObjects": [
+        { "extension": "BranCaravanFestivalCoordination", "type": "table", "name": "ConsultingEngagement", "note": "Fields: Engagement No., Client No., Engagement Type, Assigned Consultant, Status, Total Billable Hours, Invoiced" },
+        { "extension": "BranCaravanFestivalCoordination", "type": "table", "name": "ConsultingDeliverable", "note": "Fields: Deliverable No., Engagement No., Deliverable Type, Content Summary, Delivery Date, Client Accepted" },
+        { "extension": "BranCaravanFestivalCoordination", "type": "enum", "name": "ConsultingEngagementType", "note": "Values: CulturalBriefing, CommerceRulesAdvisory, NegotiationSupport, MarketEntryReport" },
+        { "extension": "BranCaravanFestivalCoordination", "type": "page", "name": "ConsultingEngagementCard", "note": "Card page with deliverables subpage and billable hours tracking" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-026",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["bran"],
+      "extensions": ["BranCaravanFestivalCoordination"],
+      "service": "Intelligence Services",
+      "gap": "Intelligence data exists but there is no client-facing report generation, delivery workflow, or premium subscription entity",
+      "title": "Add IntelligenceSubscription and IntelligenceReport tables with report generation codeunit to BranCaravanFestivalCoordination",
+      "description": "Add an IntelligenceSubscription table to BranCaravanFestivalCoordination that defines client subscriptions with covered territories and subscription tier. Add an IntelligenceReport table for generated reports linked to a subscription. Add a ReportGenerationEngine codeunit that assembles route, market analysis, competitor tracking, and cultural data into a structured client-facing report document. The outcome is that intelligence services become a subscription-based revenue stream with automated report production.",
+      "suggestedObjects": [
+        { "extension": "BranCaravanFestivalCoordination", "type": "table", "name": "IntelligenceSubscription", "note": "Fields: Subscription No., Client No., Subscription Tier, Territory Coverage, Start Date, Renewal Date, Active" },
+        { "extension": "BranCaravanFestivalCoordination", "type": "table", "name": "IntelligenceReport", "note": "Fields: Report No., Subscription No., Report Period Start, Report Period End, Generated Date, Delivered, Report Content BLOB" },
+        { "extension": "BranCaravanFestivalCoordination", "type": "codeunit", "name": "ReportGenerationEngine", "note": "Reads route difficulty, market analysis, competitor, and cultural data for subscribed territories; assembles and stores IntelligenceReport" },
+        { "extension": "BranCaravanFestivalCoordination", "type": "enum", "name": "IntelligenceSubscriptionTier", "note": "Values: Basic, Standard, Premium, Exclusive" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-027",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["delyra"],
+      "extensions": ["DelyraPortalShopManagement"],
+      "service": "Multi-Dimensional Retail",
+      "gap": "No staff consultation scheduling or tracking — no appointment entity or record of which staff member handles a consultation at which location",
+      "title": "Add ConsultationAppointment table and appointment list page to DelyraPortalShopManagement",
+      "description": "Add a ConsultationAppointment table to DelyraPortalShopManagement that records shop location, assigned staff member, customer, date and time slot, consultation topic, and outcome. Add an availability check codeunit to prevent double-booking a staff member at a location. Add a consultation appointment list page grouped by shop location and date. The outcome is that Delyra's multi-location consultation service is schedulable and each appointment is traceable to a specific staff member.",
+      "suggestedObjects": [
+        { "extension": "DelyraPortalShopManagement", "type": "table", "name": "ConsultationAppointment", "note": "Fields: Appointment No., Shop Location Code, Staff Member No., Customer No., Appointment Date, Time Slot, Topic, Outcome, Status" },
+        { "extension": "DelyraPortalShopManagement", "type": "codeunit", "name": "AppointmentAvailabilityChecker", "note": "Validates that staff member is not double-booked at location for requested time slot" },
+        { "extension": "DelyraPortalShopManagement", "type": "page", "name": "ConsultationAppointmentList", "note": "List page filterable by shop location, staff member, and date" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-028",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["delyra"],
+      "extensions": ["DelyraEnchantmentRefreshServices"],
+      "service": "Authentication & Certification Services",
+      "gap": "No fraud reporting workflow or public awareness campaign tracking",
+      "title": "Add FraudReport table and public-awareness notice flag to DelyraEnchantmentRefreshServices",
+      "description": "Add a FraudReport table linked to a failed ExternalAuthRequest (from GAP-009) that records the fraudulent item description, submitting party, fraud type, and case status via a FraudCaseStatus enum. Add a PublicAwarenessNotice boolean field to allow flagging high-risk fraud patterns for public communication. Add a fraud case management page. The outcome is that authentication failures that indicate fraud are formally escalated and, where appropriate, communicated to the public to protect the market.",
+      "suggestedObjects": [
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "table", "name": "FraudReport", "note": "Fields: Fraud Report No., Auth Request No., Fraud Type, Description, Submitting Party, Filed Date, Case Status, Public Awareness Notice" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "enum", "name": "FraudCaseStatus", "note": "Values: Reported, UnderInvestigation, ConfirmedFraud, Dismissed, PublicNoticeIssued" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "page", "name": "FraudReportCard", "note": "Card page with links to source ExternalAuthRequest and public notice actions" }
+      ],
+      "blockedBy": ["GAP-009"],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-029",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["delyra"],
+      "extensions": ["DelyraEnchantmentRefreshServices"],
+      "service": "Authentication & Certification Services",
+      "gap": "No expert witness case management",
+      "title": "Add ExpertWitnessCase table to DelyraEnchantmentRefreshServices for dispute and testimony management",
+      "description": "Add an ExpertWitnessCase table to DelyraEnchantmentRefreshServices that references a legal or regulatory dispute, lists items under dispute, tracks testimony preparation status, and records fee billing. Link the case to one or more ExternalAuthRequest records as evidence. Add case status workflow actions and a list page. The outcome is that Delyra's expert witness work is formally case-managed with fee tracking and evidence linkage.",
+      "suggestedObjects": [
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "table", "name": "ExpertWitnessCase", "note": "Fields: Case No., Dispute Reference, Requesting Party, Items Under Dispute, Testimony Status, Agreed Fee, Invoiced, Case Date, Closed Date" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "table", "name": "ExpertWitnessCaseItem", "note": "Fields: Case No., Line No., Auth Request No., Item Description, Assessment Conclusion" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "enum", "name": "TestimonyStatus", "note": "Values: Engaged, InPreparation, StatementSubmitted, TestimonyGiven, CaseClosed" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "page", "name": "ExpertWitnessCaseCard", "note": "Card page with items subpage and fee billing FactBox" }
+      ],
+      "blockedBy": ["GAP-009"],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-030",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["delyra"],
+      "extensions": ["DelyraMultiplanarWorkCenters"],
+      "service": "Rare Material Sourcing",
+      "gap": "No cross-realm sourcing vendor catalog or procurement workflow — materials already in inventory are well tracked but there is no process for finding or onboarding new exotic material sources",
+      "title": "Add RareMaterialVendor and ProcurementRequest tables to DelyraMultiplanarWorkCenters",
+      "description": "Add a RareMaterialVendor table to DelyraMultiplanarWorkCenters that catalogs exotic material suppliers with realm, specialisation, ethical-sourcing certification, and reliability rating. Add a ProcurementRequest table for formally initiating the sourcing of new materials, linking to a vendor candidate once identified. Add an onboarding workflow codeunit. The outcome is that Delyra has a structured process for discovering and vetting new exotic material sources rather than relying on ad-hoc outreach.",
+      "suggestedObjects": [
+        { "extension": "DelyraMultiplanarWorkCenters", "type": "table", "name": "RareMaterialVendor", "note": "Fields: Vendor No., Realm, Specialisation, Ethical Sourcing Certified, Reliability Rating, Contact, Status" },
+        { "extension": "DelyraMultiplanarWorkCenters", "type": "table", "name": "ProcurementRequest", "note": "Fields: Request No., Material Type, Quantity Required, Target Realm, Candidate Vendor No., Status, Requester, Request Date" },
+        { "extension": "DelyraMultiplanarWorkCenters", "type": "codeunit", "name": "VendorOnboardingWorkflow", "note": "Manages vendor evaluation, certification check, and approval status transitions" },
+        { "extension": "DelyraMultiplanarWorkCenters", "type": "page", "name": "RareMaterialVendorList", "note": "List page for browsing and managing the exotic material vendor catalog" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-031",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["rini"],
+      "extensions": ["RiniDimensionalTournamentBrackets"],
+      "service": "The Peak Championship",
+      "gap": "No prize purse or championship award/belt tracking entity",
+      "title": "Add ChampionshipAward table to RiniDimensionalTournamentBrackets for prize purse and title tracking",
+      "description": "Add a ChampionshipAward table to RiniDimensionalTournamentBrackets that records the tournament reference, winner fighter, award type (Belt, Purse, or Trophy), purse amount, currency, and presentation date. Link awards to existing tournament bracket records. Add an award issuance codeunit that fires when a tournament is closed and a champion is determined. The outcome is that championship awards and prize purses are formally recorded and attributable to the correct tournament and fighter.",
+      "suggestedObjects": [
+        { "extension": "RiniDimensionalTournamentBrackets", "type": "table", "name": "ChampionshipAward", "note": "Fields: Award No., Tournament No., Fighter No., Award Type, Purse Amount, Currency Code, Presentation Date, Presented" },
+        { "extension": "RiniDimensionalTournamentBrackets", "type": "enum", "name": "ChampionshipAwardType", "note": "Values: Belt, Purse, Trophy, HonoraryTitle" },
+        { "extension": "RiniDimensionalTournamentBrackets", "type": "codeunit", "name": "AwardIssuanceHandler", "note": "Triggered on tournament close; creates ChampionshipAward records for the winner based on tournament award configuration" },
+        { "extension": "RiniDimensionalTournamentBrackets", "type": "page", "name": "ChampionshipAwardList", "note": "List page for reviewing all issued awards by tournament and fighter" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-032",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["rini"],
+      "extensions": ["RiniFighterProgressionAnalytics"],
+      "service": "Security Consultation",
+      "gap": "No consulting engagement entity or billable security advisory service; no non-fighter security training program; no event security planning workflow",
+      "title": "Add SecurityConsultingEngagement table to RiniFighterProgressionAnalytics for billable security advisory work",
+      "description": "Add a SecurityConsultingEngagement table to RiniFighterProgressionAnalytics that records client, engagement scope, threat assessment status, and billable hours, following the same consulting pattern established in GAP-025. Add a ThreatAssessmentReport linked to the engagement. Non-fighter security training and event security planning are addressed in GAP-048 and GAP-049. The outcome is that Rini's security consulting work is tracked as a structured, billable engagement.",
+      "suggestedObjects": [
+        { "extension": "RiniFighterProgressionAnalytics", "type": "table", "name": "SecurityConsultingEngagement", "note": "Fields: Engagement No., Client No., Scope Description, Assigned Consultant, Threat Assessment Status, Billable Hours, Invoiced, Status" },
+        { "extension": "RiniFighterProgressionAnalytics", "type": "table", "name": "ThreatAssessmentReport", "note": "Fields: Report No., Engagement No., Assessment Date, Threat Level, Findings, Recommendations, Delivered" },
+        { "extension": "RiniFighterProgressionAnalytics", "type": "page", "name": "SecurityConsultingEngagementCard", "note": "Card page with threat assessment FactBox and billable hours tracking" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-033",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["thorin"],
+      "extensions": ["ThorinDwarvenAleQualityTracking"],
+      "service": "Quality Assurance & Certification",
+      "gap": "No modelling of the clerical purification blessing as a distinct process or premium certification tier",
+      "title": "Add ClericalPurificationLog and PremiumCertificationTier enum to ThorinDwarvenAleQualityTracking",
+      "description": "Add a ClericalPurificationLog table to ThorinDwarvenAleQualityTracking that records the officiating cleric, blessing date, ritual performed, and result for each blessed barrel or batch. Extend the existing certification tier enum with a ClericalBlessing value. Add a blessing workflow trigger on the quality check page so that certifications can be escalated to clerical tier. The outcome is that clerical purification is a formally modelled, auditable premium certification distinct from standard quality grading.",
+      "suggestedObjects": [
+        { "extension": "ThorinDwarvenAleQualityTracking", "type": "table", "name": "ClericalPurificationLog", "note": "Fields: Log No., Barrel No., Batch No., Officiating Cleric, Blessing Date, Ritual Performed, Result, Certification Tier Assigned" },
+        { "extension": "ThorinDwarvenAleQualityTracking", "type": "enum", "name": "PremiumCertificationTier", "note": "Extend existing certification enum with ClericalBlessing value; other values: Standard, MasterBrewer, Reserve" },
+        { "extension": "ThorinDwarvenAleQualityTracking", "type": "codeunit", "name": "ClericalBlessingWorkflow", "note": "Validates cleric credentials, creates ClericalPurificationLog, updates certification tier on quality record" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-034",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["thorin"],
+      "extensions": ["ThorinDwarvenAleQualityTracking"],
+      "service": "Brewery Partnership Management",
+      "gap": "No exclusivity arrangement tracking",
+      "title": "Add ExclusivityArrangement table to ThorinDwarvenAleQualityTracking for brewery exclusivity contracts",
+      "description": "Add an ExclusivityArrangement table to ThorinDwarvenAleQualityTracking linked to a brewery vendor record that defines the brew category covered, exclusivity type (Full, Regional, or Category), territory, and effective dates. Add a conflict-check codeunit that warns when a new sourcing contract overlaps an existing exclusivity arrangement. The outcome is that exclusivity agreements are formally modelled and enforced during sourcing contract creation.",
+      "suggestedObjects": [
+        { "extension": "ThorinDwarvenAleQualityTracking", "type": "table", "name": "ExclusivityArrangement", "note": "Fields: Arrangement No., Brewery Vendor No., Brew Category, Exclusivity Type, Territory, Effective Date, Expiry Date, Status" },
+        { "extension": "ThorinDwarvenAleQualityTracking", "type": "enum", "name": "ExclusivityType", "note": "Values: Full, Regional, Category" },
+        { "extension": "ThorinDwarvenAleQualityTracking", "type": "codeunit", "name": "ExclusivityConflictChecker", "note": "Validates that a new sourcing contract does not violate existing exclusivity arrangements for the territory and brew category" }
+      ],
+      "blockedBy": ["GAP-015"],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-035",
+      "priority": "P3",
+      "type": "enhancement",
+      "hero": ["thorin"],
+      "extensions": ["ThorinTavernNetworkRelationshipManagement"],
+      "service": "Tavern Supply Coordination",
+      "gap": "Delivery scheduling is optimised for routes but tavern storage capacity is not a modelled field",
+      "title": "Add StorageCapacityBarrels field to TavernProfile and integrate with delivery scheduling in ThorinTavernNetworkRelationshipManagement",
+      "description": "Add a StorageCapacityBarrels field to the existing TavernProfile table in ThorinTavernNetworkRelationshipManagement. Update the DeliveryOrderGenerator codeunit (from GAP-016) to read this capacity when generating forward delivery orders, capping order size at available storage and suggesting split deliveries when a single order would exceed capacity. Add a capacity utilisation indicator to the tavern card page. The outcome is that delivery scheduling respects physical storage limits and taverns are not over-supplied.",
+      "suggestedObjects": [
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "tableextension", "name": "TavernProfileCapacityExt", "note": "Adds Storage Capacity (Barrels) and Current Stock Level (Barrels) to TavernProfile" },
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "codeunit", "name": "CapacityAwareDeliveryPlanner", "note": "Extends DeliveryOrderGenerator to cap order quantities against available storage capacity and flag split-delivery suggestions" }
+      ],
+      "blockedBy": ["GAP-016"],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-036",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["thorin"],
+      "extensions": ["ThorinTavernNetworkRelationshipManagement"],
+      "service": "Seasonal & Limited-Edition Programs",
+      "gap": "No allocation management entity for limited editions — AleTypeProfile has a Limited Edition category but no allocation or waitlist workflow; no collector or premium customer allocation tracking for rare brews",
+      "title": "Add LimitedEditionAllocation and AllocationWaitlist tables to ThorinTavernNetworkRelationshipManagement",
+      "description": "Add a LimitedEditionAllocation table to ThorinTavernNetworkRelationshipManagement that tracks total units, allocated units, and remaining units per limited-edition ale type linked to AleTypeProfile. Add an AllocationWaitlist table for overflow requests with position and request date. Add allocation management workflow logic to handle first-come priority and premium customer pre-allocation (the premium customer entity is in GAP-051). The outcome is that rare brews are formally allocated through a managed process rather than first-come delivery.",
+      "suggestedObjects": [
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "table", "name": "LimitedEditionAllocation", "note": "Fields: Allocation No., Ale Type Code, Total Units, Allocated Units, Remaining Units, Release Date, Status" },
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "table", "name": "AllocationWaitlist", "note": "Fields: Waitlist No., Allocation No., Customer No., Requested Quantity, Request Date, Position, Fulfilled" },
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "codeunit", "name": "AllocationManager", "note": "Handles allocation reservations, waitlist position management, and fulfilment notifications" },
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "page", "name": "LimitedEditionAllocationCard", "note": "Card page showing allocation status and waitlist subpage" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-037",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["weltina"],
+      "extensions": ["WeltinaMultiHabitatManagement"],
+      "service": "Magical Creature Conservation",
+      "gap": "No habitat restoration consultation workflow or service record",
+      "title": "Add HabitatRestorationConsultation table and deliverable output to WeltinaMultiHabitatManagement",
+      "description": "Add a HabitatRestorationConsultation table to WeltinaMultiHabitatManagement that records the requesting client, ecosystem type, assessment status, lead warden, and recommendations. Add a RestorationRecommendationLine table for structured deliverable content. Add a consultation workflow with status transitions from Requested through Assessed to Delivered. The outcome is that Weltina can offer habitat restoration consulting as a formal, billable service with trackable deliverables.",
+      "suggestedObjects": [
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "HabitatRestorationConsultation", "note": "Fields: Consultation No., Client No., Ecosystem Type, Request Date, Lead Warden No., Assessment Status, Delivered Date" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "RestorationRecommendationLine", "note": "Fields: Consultation No., Line No., Recommendation Category, Description, Priority, Estimated Cost" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "enum", "name": "RestorationAssessmentStatus", "note": "Values: Requested, InProgress, DraftComplete, ClientReview, Delivered" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "page", "name": "HabitatRestorationConsultationCard", "note": "Card page with recommendation lines subpage and status workflow actions" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-038",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["weltina"],
+      "extensions": ["WeltinaMultiHabitatManagement"],
+      "service": "Educational Programs",
+      "gap": "No public awareness campaign management — no campaign entity, outreach tracking, or audience measurement outside the preserve itself",
+      "title": "Add ConservationCampaign table and audience measurement to WeltinaMultiHabitatManagement",
+      "description": "Add a ConservationCampaign table to WeltinaMultiHabitatManagement with target audience, channel, conservation topic, linked species or habitat, and reach metrics. Add a CampaignActivity line table for tracking individual outreach actions with dates and outcomes. Link campaigns to relevant species or habitat records for conservation context. The outcome is that Weltina's public awareness activities are managed and measured within the same system as her conservation operations.",
+      "suggestedObjects": [
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "ConservationCampaign", "note": "Fields: Campaign No., Campaign Name, Conservation Topic, Target Audience, Channel, Linked Species Code, Linked Habitat Code, Start Date, End Date, Status, Reach Count" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "CampaignActivity", "note": "Fields: Campaign No., Line No., Activity Date, Activity Description, Outcome, Audience Reached" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "page", "name": "ConservationCampaignCard", "note": "Card page with campaign activity subpage and reach metrics FactBox" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-039",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["weltina"],
+      "extensions": ["WeltinaMultiHabitatManagement"],
+      "service": "Warden Services",
+      "gap": "No ecological survey form or structured assessment output — WardenTerritory captures risk levels but not a formal survey workflow or deliverable",
+      "title": "Add EcologicalSurvey and SurveyFinding tables to WeltinaMultiHabitatManagement",
+      "description": "Add an EcologicalSurvey table to WeltinaMultiHabitatManagement linked to WardenTerritory, with fields for surveyor warden, methodology, survey date, and findings summary. Add a SurveyFinding line table for structured findings entries with category, severity, and recommended action. Add a survey workflow with status transitions. The outcome is that warden ecological assessments produce formal, structured deliverables that can be shared with clients or researchers.",
+      "suggestedObjects": [
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "EcologicalSurvey", "note": "Fields: Survey No., Territory Code, Survey Date, Surveyor Warden No., Methodology, Status, Findings Summary" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "SurveyFinding", "note": "Fields: Survey No., Line No., Finding Category, Severity, Description, Recommended Action, Follow-up Required" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "enum", "name": "SurveyStatus", "note": "Values: Planned, InField, DataCapture, DraftReport, Finalised" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "page", "name": "EcologicalSurveyCard", "note": "Card page with findings subpage linked to WardenTerritory FactBox" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-040",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["weltina"],
+      "extensions": ["WeltinaMultiHabitatManagement"],
+      "service": "Warden Services",
+      "gap": "Emergency response is a MissionType option but no escalation, SLA, or alert protocol exists",
+      "title": "Add EmergencyResponseProtocol table and alert notification codeunit to WeltinaMultiHabitatManagement",
+      "description": "Add an EmergencyResponseProtocol table to WeltinaMultiHabitatManagement that defines SLA hours, escalation chain, and notification targets per incident type. Add an EmergencyAlertNotifier codeunit that is triggered automatically when a mission with emergency MissionType is created, reads the applicable protocol, and dispatches alerts to the escalation chain. Add protocol configuration page. The outcome is that emergency warden responses have formally defined SLAs and automatic escalation rather than relying on manual communication.",
+      "suggestedObjects": [
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "EmergencyResponseProtocol", "note": "Fields: Protocol No., Incident Type, SLA Hours, Escalation Level 1, Escalation Level 2, Escalation Level 3, Notification Method" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "EmergencyAlertLog", "note": "Fields: Alert No., Mission No., Protocol No., Alert Sent DateTime, Recipients, Acknowledged" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "codeunit", "name": "EmergencyAlertNotifier", "note": "Triggered on emergency mission creation; reads EmergencyResponseProtocol, logs EmergencyAlertLog entries, dispatches notifications" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "page", "name": "EmergencyResponseProtocolList", "note": "Configuration list page for managing response protocols by incident type" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-041",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["weltina"],
+      "extensions": ["WeltinaAdvancedCreatureCareProtocols", "WeltinaMultiHabitatManagement"],
+      "service": "Research Collaboration",
+      "gap": "No explicit link between ResearchProject and WardenMission — field expeditions and warden operations exist as separate records with no join",
+      "title": "Add ResearchProjectMission junction table linking ResearchProject to WardenMission records",
+      "description": "Add a ResearchProjectMission junction table to WeltinaAdvancedCreatureCareProtocols or WeltinaMultiHabitatManagement that links a ResearchProject record to one or more WardenMission records with a role description for each mission in the project context. Add a related-list FactBox on the ResearchProject card and the WardenMission card so each can surface its linked counterparts. The outcome is that field expeditions and research projects are formally correlated and researchers can trace which warden operations supported their work.",
+      "suggestedObjects": [
+        { "extension": "WeltinaAdvancedCreatureCareProtocols", "type": "table", "name": "ResearchProjectMission", "note": "Fields: Research Project No., Warden Mission No., Mission Role Description, Linked Date" },
+        { "extension": "WeltinaAdvancedCreatureCareProtocols", "type": "page", "name": "ResearchProjectMissionFactBox", "note": "FactBox page listing linked WardenMission records for a ResearchProject card" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "page", "name": "LinkedResearchProjectsFactBox", "note": "FactBox page listing linked ResearchProject records for a WardenMission card" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-042",
+      "priority": "P3",
+      "type": "new-workflow",
+      "hero": ["weltina"],
+      "extensions": ["WeltinaMultiHabitatManagement"],
+      "service": "Creature Intelligence Services",
+      "gap": "Raw data exists but no intelligence service delivery mechanism; no subscription model, client-facing report generation, or data feed to BranMysticalRoutePlanning; no emergency alert system or notification workflow",
+      "title": "Add IntelligenceSubscription table and report generation codeunit to WeltinaMultiHabitatManagement",
+      "description": "Add an IntelligenceSubscription table to WeltinaMultiHabitatManagement for external clients with subscription tier and subscribed territory or species coverage. Add an IntelligenceReportGenerator codeunit that reads WardenTerritory risk levels and CreatureBehavioralLog data for subscribed areas and produces client-facing intelligence reports. Wire unusual-activity alerts to the EmergencyAlertNotifier from GAP-040. The Bran data feed integration is covered by GAP-001. The outcome is that creature intelligence is a structured, subscription-based service with automated report generation.",
+      "suggestedObjects": [
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "IntelligenceSubscription", "note": "Fields: Subscription No., Client No., Subscription Tier, Covered Territory Codes, Covered Species Codes, Start Date, Renewal Date, Active" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "table", "name": "WeltinaIntelligenceReport", "note": "Fields: Report No., Subscription No., Report Period Start, Report Period End, Generated Date, Delivered, Report Content BLOB" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "codeunit", "name": "IntelligenceReportGenerator", "note": "Reads WardenTerritory and CreatureBehavioralLog for subscribed areas, assembles WeltinaIntelligenceReport, triggers unusual-activity alert via EmergencyAlertNotifier" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "enum", "name": "WeltinaIntelligenceSubscriptionTier", "note": "Values: Basic, Standard, Premium — full tier including emergency alerts covered in GAP-053" }
+      ],
+      "blockedBy": ["GAP-040"],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-043",
+      "priority": "P4",
+      "type": "enhancement",
+      "hero": ["bran"],
+      "extensions": ["BranMysticalRoutePlanning"],
+      "service": "Cross-Realm Caravan Logistics",
+      "gap": "No armed guard assignment or magical defense tracking per shipment",
+      "title": "Add ShipmentGuardAssignment table to BranMysticalRoutePlanning linking guards and magical defense to shipments",
+      "description": "Add a ShipmentGuardAssignment table to BranMysticalRoutePlanning that links a shipment to one or more guild-member guards with their assigned role and a magical defense type from a MagicalDefenseType enum. Add a guard assignment list subpage to the shipment card. The outcome is that each shipment has a traceable defensive complement with both personnel and magical protection documented.",
+      "suggestedObjects": [
+        { "extension": "BranMysticalRoutePlanning", "type": "table", "name": "ShipmentGuardAssignment", "note": "Fields: Assignment No., Shipment No., Guild Member No., Role, Magical Defense Type, Assigned Date" },
+        { "extension": "BranMysticalRoutePlanning", "type": "enum", "name": "MagicalDefenseType", "note": "Values: None, ArcaneShield, WardingRune, BindingCircle, CurseDeflection, InvisibilityCloak" },
+        { "extension": "BranMysticalRoutePlanning", "type": "page", "name": "ShipmentGuardAssignmentSubpage", "note": "Subpage listing guard assignments for embedding in shipment card" }
+      ],
+      "blockedBy": ["GAP-006"],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-044",
+      "priority": "P4",
+      "type": "enhancement",
+      "hero": ["bran"],
+      "extensions": ["BranMysticalRoutePlanning"],
+      "service": "Threat-Aware Route Planning",
+      "gap": "Weather tracking is a status flag on routes, not a real-time monitoring system",
+      "title": "Replace weather status flag with WeatherObservation records on BranMysticalRoutePlanning route segments",
+      "description": "Add a WeatherObservation table to BranMysticalRoutePlanning that records weather condition type, severity, observed date, route segment, and observer. Replace the existing single weather status flag on routes with a link to active WeatherObservation records so that multiple concurrent weather events per segment can be tracked. Add a weather observation list FactBox to the route card. The outcome is that weather hazard tracking is event-driven and historically auditable rather than a single overwritten status.",
+      "suggestedObjects": [
+        { "extension": "BranMysticalRoutePlanning", "type": "table", "name": "WeatherObservation", "note": "Fields: Observation No., Route Segment No., Condition Type, Severity, Observed Date, Observer, Resolved, Notes" },
+        { "extension": "BranMysticalRoutePlanning", "type": "enum", "name": "WeatherConditionType", "note": "Values: Clear, Rain, Storm, MagicalDisruption, ExtremeCold, ArcaneWinds, Fog" },
+        { "extension": "BranMysticalRoutePlanning", "type": "page", "name": "WeatherObservationList", "note": "List page filterable by route segment and date; shown as FactBox on Route Card" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-045",
+      "priority": "P4",
+      "type": "enhancement",
+      "hero": ["bran"],
+      "extensions": ["BranMysticalRoutePlanning"],
+      "service": "Contested Route Service",
+      "gap": "Specific contested route locations (Ashen Marches, Coral Straits, etc.) are not modelled as named entities",
+      "title": "Add ContestedRouteLocation table to BranMysticalRoutePlanning for named contested territories",
+      "description": "Add a ContestedRouteLocation table to BranMysticalRoutePlanning that names specific contested locations such as Ashen Marches and Coral Straits, recording the two kingdoms in contention and an active-conflict flag. Link ContestedRouteLocation records to route segments and to DualKingdomPermit records from GAP-008 so that permit requirements are automatically associated with known contested zones. The outcome is that contested geography is explicitly modelled and reused across routing, permitting, and intelligence workflows.",
+      "suggestedObjects": [
+        { "extension": "BranMysticalRoutePlanning", "type": "table", "name": "ContestedRouteLocation", "note": "Fields: Location Code, Location Name, Kingdom A Code, Kingdom B Code, Active Conflict, Conflict Start Date, Notes" },
+        { "extension": "BranMysticalRoutePlanning", "type": "tableextension", "name": "RouteSegmentContestedExt", "note": "Adds Contested Location Code to route segment table" }
+      ],
+      "blockedBy": ["GAP-008"],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-046",
+      "priority": "P4",
+      "type": "enhancement",
+      "hero": ["delyra"],
+      "extensions": ["DelyraEnchantmentRefreshServices"],
+      "service": "Hazardous Cargo Handling",
+      "gap": "No dangerous materials classification, handling protocol, or special certification requirement",
+      "title": "Add DangerousMaterialClass enum, HandlingProtocol table, and certification check to DelyraEnchantmentRefreshServices",
+      "description": "Add a DangerousMaterialClass enum to DelyraEnchantmentRefreshServices and a classification field on material records. Add a HandlingProtocol table that maps a danger class to required handling steps, containment type, and specialist certification. Add a certification requirement check on order confirmation that blocks orders involving dangerous materials if the assigned enchanter lacks the required certification. The outcome is that hazardous enchantment work is safety-gated by material classification and personnel certification.",
+      "suggestedObjects": [
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "enum", "name": "DangerousMaterialClass", "note": "Values: Inert, MildlyUnstable, Volatile, ExtremeDanger, ContainedCurse" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "table", "name": "HandlingProtocol", "note": "Fields: Protocol Code, Danger Class, Required Steps, Containment Type, Specialist Certification Required" },
+        { "extension": "DelyraEnchantmentRefreshServices", "type": "codeunit", "name": "MaterialCertificationChecker", "note": "On order confirmation, verifies assigned enchanter holds required certification for any dangerous material on the order" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-047",
+      "priority": "P4",
+      "type": "enhancement",
+      "hero": ["delyra"],
+      "extensions": ["DelyraPortalShopManagement"],
+      "service": "Hero-Partner Services",
+      "gap": "Portal maintenance in DelyraPortalShopManagement covers only Delyra's own shop network, not other heroes' portals",
+      "title": "Add PortalMaintenanceContract table to DelyraPortalShopManagement supporting third-party hero portal coverage",
+      "description": "Add a PortalMaintenanceContract table to DelyraPortalShopManagement that can reference portals owned by any business or hero, not just Delyra's shop network. Fields include portal owner, portal location code, contract type, service level, and renewal date. Add a portal owner type enum to distinguish Delyra-owned from third-party portals. Add a list page for managing all maintenance contracts. The outcome is that Delyra can formally service and bill for maintaining portals across the hero ecosystem.",
+      "suggestedObjects": [
+        { "extension": "DelyraPortalShopManagement", "type": "table", "name": "PortalMaintenanceContract", "note": "Fields: Contract No., Portal Owner Type, Portal Owner Code, Portal Location Code, Contract Type, Service Level, Start Date, Renewal Date, Monthly Fee, Status" },
+        { "extension": "DelyraPortalShopManagement", "type": "enum", "name": "PortalOwnerType", "note": "Values: DelyraOwned, HeroPartner, GuildOwned, MunicipalPortal, PrivateClient" },
+        { "extension": "DelyraPortalShopManagement", "type": "page", "name": "PortalMaintenanceContractList", "note": "List page for browsing all maintenance contracts by owner type and location" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-048",
+      "priority": "P4",
+      "type": "enhancement",
+      "hero": ["rini"],
+      "extensions": ["RiniFighterProgressionAnalytics"],
+      "service": "Security Consultation",
+      "gap": "No non-fighter security training program",
+      "title": "Add SecurityTrainingProgram and TrainingCurriculum tables for non-combat personnel to RiniFighterProgressionAnalytics",
+      "description": "Add a SecurityTrainingProgram table to RiniFighterProgressionAnalytics for training programmes targeting non-combat security personnel, with curriculum modules distinct from fighter progression tracks. Add a TrainingCurriculumModule line table defining module name, learning objectives, duration, and pass criteria. Link completed programmes to participant records. The outcome is that Rini can deliver and track security training for venue staff, event marshals, and similar non-fighter audiences.",
+      "suggestedObjects": [
+        { "extension": "RiniFighterProgressionAnalytics", "type": "table", "name": "SecurityTrainingProgram", "note": "Fields: Program No., Program Name, Target Audience, Duration Days, Status, Capacity, Price Per Participant" },
+        { "extension": "RiniFighterProgressionAnalytics", "type": "table", "name": "TrainingCurriculumModule", "note": "Fields: Program No., Module No., Module Name, Learning Objectives, Duration Hours, Pass Criteria" },
+        { "extension": "RiniFighterProgressionAnalytics", "type": "table", "name": "SecurityTrainingEnrolment", "note": "Fields: Enrolment No., Program No., Participant Name, Customer No., Enrolment Date, Completion Date, Passed" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-049",
+      "priority": "P4",
+      "type": "enhancement",
+      "hero": ["rini"],
+      "extensions": ["RiniFighterProgressionAnalytics"],
+      "service": "Security Consultation",
+      "gap": "No event security planning workflow",
+      "title": "Add EventSecurityPlan table to RiniFighterProgressionAnalytics linked to tournament or exhibition events",
+      "description": "Add an EventSecurityPlan table to RiniFighterProgressionAnalytics that links to a tournament or exhibition event record with venue, threat level, guard assignments, perimeter zones, and emergency contact fields. Add a guard assignment line table for enumerating individual security personnel and their assigned zones. Add a plan approval workflow action. The outcome is that event security planning is formalised within the Rini extension family and each event has a traceable security record.",
+      "suggestedObjects": [
+        { "extension": "RiniFighterProgressionAnalytics", "type": "table", "name": "EventSecurityPlan", "note": "Fields: Plan No., Event Type, Event No., Venue, Threat Level, Lead Security Officer, Emergency Contact, Approved, Approval Date" },
+        { "extension": "RiniFighterProgressionAnalytics", "type": "table", "name": "SecurityGuardAssignment", "note": "Fields: Plan No., Line No., Guard Name, Guild Member No., Assigned Zone, Shift Start, Shift End" },
+        { "extension": "RiniFighterProgressionAnalytics", "type": "enum", "name": "EventThreatLevel", "note": "Values: Routine, Elevated, High, Critical" },
+        { "extension": "RiniFighterProgressionAnalytics", "type": "page", "name": "EventSecurityPlanCard", "note": "Card page with guard assignment subpage and approval workflow actions" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-050",
+      "priority": "P4",
+      "type": "enhancement",
+      "hero": ["thorin"],
+      "extensions": ["ThorinTavernNetworkRelationshipManagement"],
+      "service": "Tavern Supply Coordination",
+      "gap": "No tap management or serving best practices tracking",
+      "title": "Add TavernTapConfiguration and ServingBestPractice tables to ThorinTavernNetworkRelationshipManagement",
+      "description": "Add a TavernTapConfiguration table to ThorinTavernNetworkRelationshipManagement recording number of taps, ale assignments per tap, and serving temperature per tavern. Add a ServingBestPractice reference table keyed by ale type with recommended serving temperature, pour technique, glassware, and tasting notes. Link TavernTapConfiguration to TavernProfile and ServingBestPractice to AleTypeProfile. The outcome is that Thorin's supply coordination includes guidance on optimal serving to protect ale quality after delivery.",
+      "suggestedObjects": [
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "table", "name": "TavernTapConfiguration", "note": "Fields: Configuration No., Tavern No., Number of Taps, Configured Date; lines: Tap No., Ale Type Code, Serving Temperature" },
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "table", "name": "TavernTapLine", "note": "Fields: Configuration No., Tap No., Ale Type Code, Serving Temperature, Last Cleaned Date" },
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "table", "name": "ServingBestPractice", "note": "Fields: Ale Type Code, Recommended Serving Temp, Pour Technique, Glassware Type, Tasting Notes, Last Reviewed Date" }
+      ],
+      "blockedBy": [],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-051",
+      "priority": "P4",
+      "type": "enhancement",
+      "hero": ["thorin"],
+      "extensions": ["ThorinTavernNetworkRelationshipManagement"],
+      "service": "Seasonal & Limited-Edition Programs",
+      "gap": "No collector or premium customer allocation tracking for rare brews",
+      "title": "Add PremiumCustomerProfile table to ThorinTavernNetworkRelationshipManagement for collector allocation priority",
+      "description": "Add a PremiumCustomerProfile table to ThorinTavernNetworkRelationshipManagement with a tier enum of Collector or Exclusive that grants priority allocation access for limited-edition brews. Link PremiumCustomerProfile to the LimitedEditionAllocation table from GAP-036 so that allocation managers can prioritise high-tier customers. Add a priority allocation workflow action on the allocation card. The outcome is that Thorin can reward premium collectors with guaranteed access to rare brews ahead of general availability.",
+      "suggestedObjects": [
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "table", "name": "PremiumCustomerProfile", "note": "Fields: Profile No., Customer No., Tier, Member Since, Preferred Ale Types, Allocation Priority Score" },
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "enum", "name": "PremiumCustomerTier", "note": "Values: Collector, Exclusive" },
+        { "extension": "ThorinTavernNetworkRelationshipManagement", "type": "page", "name": "PremiumCustomerProfileCard", "note": "Card page with allocation history FactBox and tier management actions" }
+      ],
+      "blockedBy": ["GAP-036"],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-052",
+      "priority": "P4",
+      "type": "enhancement",
+      "hero": ["weltina"],
+      "extensions": ["WeltinaPatronAuctionManagement"],
+      "service": "Patron-Funded Conservation Programs",
+      "gap": "No exclusive access control for VIP patron experiences or research finding delivery",
+      "title": "Add PatronAccessTier enum and VIPAccessEvent table to WeltinaPatronAuctionManagement",
+      "description": "Add a PatronAccessTier enum to WeltinaPatronAuctionManagement covering Standard, VIP, and Founding tiers. Add a VIPAccessEvent table for scheduling exclusive patron experiences such as research briefings, private habitat tours, and creature introduction events, linked to NamedEnclosureSponsorship from GAP-019. Add an access-control check codeunit that enforces tier eligibility for each event type. The outcome is that VIP patron experiences are formally managed and access-controlled within the patron management system.",
+      "suggestedObjects": [
+        { "extension": "WeltinaPatronAuctionManagement", "type": "enum", "name": "PatronAccessTier", "note": "Values: Standard, VIP, Founding" },
+        { "extension": "WeltinaPatronAuctionManagement", "type": "table", "name": "VIPAccessEvent", "note": "Fields: Event No., Event Type, Sponsorship No., Event Date, Capacity, Min Access Tier, Description, Status" },
+        { "extension": "WeltinaPatronAuctionManagement", "type": "table", "name": "VIPEventAttendee", "note": "Fields: Event No., Patron No., Registered Date, Attended, Access Tier at Registration" },
+        { "extension": "WeltinaPatronAuctionManagement", "type": "codeunit", "name": "PatronAccessChecker", "note": "Validates patron tier eligibility against Min Access Tier on VIPAccessEvent before allowing registration" }
+      ],
+      "blockedBy": ["GAP-019"],
+      "status": "completed"
+    },
+    {
+      "id": "GAP-053",
+      "priority": "P4",
+      "type": "enhancement",
+      "hero": ["weltina"],
+      "extensions": ["WeltinaMultiHabitatManagement"],
+      "service": "Creature Intelligence Services",
+      "gap": "No subscription model with tiered access — needs Basic/Premium/Emergency tiers with renewal workflow",
+      "title": "Add IntelligenceSubscriptionTier enum and renewal workflow to WeltinaMultiHabitatManagement intelligence subscriptions",
+      "description": "Extend the IntelligenceSubscription table from GAP-042 with a subscription tier field using an IntelligenceSubscriptionTier enum covering Basic, Premium, and Emergency tiers. Emergency tier subscribers receive real-time alert notifications from EmergencyAlertNotifier (GAP-040). Add a subscription renewal workflow codeunit that triggers renewal notices before expiry and handles tier upgrade or downgrade transitions. The outcome is that creature intelligence is a structured SaaS-style offering with differentiated tiers and automated lifecycle management.",
+      "suggestedObjects": [
+        { "extension": "WeltinaMultiHabitatManagement", "type": "enum", "name": "IntelligenceSubscriptionTier", "note": "Values: Basic, Premium, Emergency; Emergency tier receives alert notifications from EmergencyAlertNotifier" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "codeunit", "name": "SubscriptionRenewalWorkflow", "note": "Reads active subscriptions approaching expiry, sends renewal notices, handles tier changes on renewal" },
+        { "extension": "WeltinaMultiHabitatManagement", "type": "tableextension", "name": "IntelligenceSubscriptionTierExt", "note": "Adds Subscription Tier and Last Renewal Date fields to IntelligenceSubscription from GAP-042" }
+      ],
+      "blockedBy": ["GAP-042", "GAP-040"],
+      "status": "completed"
+    }
+  ]
+}

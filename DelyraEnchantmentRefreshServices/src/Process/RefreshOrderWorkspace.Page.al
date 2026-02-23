@@ -1,6 +1,7 @@
 namespace Nubimancy.EnchantRefresh.Process;
 
 using Nubimancy.EnchantRefresh.CoreModel;
+using Nubimancy.EnchantRefresh.HazardousMaterials;
 
 page 60010 RefreshOrderWorkspace
 {
@@ -236,6 +237,24 @@ page 60010 RefreshOrderWorkspace
                     Rec.TestField("Template Code");
                     Engine.InitializeFromTemplate(Rec, Rec.TemplateCode);
                     CurrPage.Update(false);
+                end;
+            }
+            action(ConfirmOrder)
+            {
+                ApplicationArea = All;
+                Caption = 'Confirm Order';
+                Image = Confirm;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ToolTip = 'Verifies that the assigned enchanter holds all required certifications for any hazardous materials on this order. Blocks confirmation if a required certification is missing.';
+
+                trigger OnAction()
+                var
+                    CertChecker: Codeunit MaterialCertificationChecker;
+                begin
+                    CertChecker.CheckOrderCertifications(Rec);
+                    Message('Order %1 has passed certification checks and is confirmed for processing.', Rec.No);
                 end;
             }
         }
