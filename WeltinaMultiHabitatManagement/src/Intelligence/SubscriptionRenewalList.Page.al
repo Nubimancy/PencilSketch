@@ -155,6 +155,40 @@ page 58030 SubscriptionRenewalList
                 RunObject = page SubscriptionRenewalLogList;
                 RunPageLink = SubscriptionNo. = field(SubscriptionNo.);
             }
+            action(SetupJobQueue)
+            {
+                Caption = 'Create Job Queue Entry';
+                Image = Setup;
+                ApplicationArea = 'Nubimancy-Conservation';
+                ToolTip = 'Creates a Job Queue Entry for the automated subscription renewal scan (codeunit 58008). If an entry already exists no action is taken. Enable and schedule the entry in Job Queue Entries after creation.';
+
+                trigger OnAction()
+                var
+                    JobQueueEntry: Record "Job Queue Entry";
+                begin
+                    JobQueueEntry.SetRange("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
+                    JobQueueEntry.SetRange("Object ID to Run", 58008);
+                    if not JobQueueEntry.IsEmpty() then begin
+                        Message('A Job Queue Entry for the Subscription Renewal Engine (codeunit 58008) already exists.');
+                        exit;
+                    end;
+
+                    JobQueueEntry.Init();
+                    JobQueueEntry.Validate("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
+                    JobQueueEntry.Validate("Object ID to Run", 58008);
+                    JobQueueEntry.Description :=
+                        CopyStr('Nubimancy: Subscription Renewal Scan', 1, MaxStrLen(JobQueueEntry.Description));
+                    JobQueueEntry."Recurring Job" := true;
+                    JobQueueEntry."Run on Mondays" := true;
+                    JobQueueEntry."Run on Tuesdays" := true;
+                    JobQueueEntry."Run on Wednesdays" := true;
+                    JobQueueEntry."Run on Thursdays" := true;
+                    JobQueueEntry."Run on Fridays" := true;
+                    JobQueueEntry."No. of Minutes between Runs" := 1440;
+                    JobQueueEntry.Insert(true);
+                    Message('Job Queue Entry created for the Subscription Renewal Engine. Open Job Queue Entries to set the start time and enable it.');
+                end;
+            }
         }
         area(Navigation)
         {
@@ -176,6 +210,9 @@ page 58030 SubscriptionRenewalList
             {
             }
             actionref(ViewRenewalLog_Promoted; ViewRenewalLog)
+            {
+            }
+            actionref(SetupJobQueue_Promoted; SetupJobQueue)
             {
             }
         }

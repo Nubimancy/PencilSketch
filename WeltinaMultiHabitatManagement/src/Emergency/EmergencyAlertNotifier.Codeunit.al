@@ -15,9 +15,9 @@ codeunit 58005 EmergencyAlertNotifier
     /// Main entry point. Call this from the WardenMission table OnInsert trigger (or an
     /// event subscriber) whenever a new mission with MissionType::EmergencyResponse is inserted.
     /// </summary>
-    procedure NotifyEmergencyMission(var WardenMission: Record "Warden Mission")
+    procedure NotifyEmergencyMission(var WardenMission: Record WardenMission)
     var
-        Protocol: Record "Emergency Response Protocol";
+        Protocol: Record EmergencyResponseProtocol;
     begin
         if WardenMission.MissionType <> WardenMission.MissionType::EmergencyResponse then
             exit;
@@ -38,7 +38,7 @@ codeunit 58005 EmergencyAlertNotifier
     /// for emergency missions).
     /// Returns true if a matching protocol was found, false otherwise.
     /// </summary>
-    local procedure FindProtocol(IncidentType: Text[100]; var Protocol: Record "Emergency Response Protocol"): Boolean
+    local procedure FindProtocol(IncidentType: Text[100]; var Protocol: Record EmergencyResponseProtocol): Boolean
     begin
         Protocol.SetRange(Active, true);
         Protocol.SetFilter(IncidentType, '@*' + IncidentType + '*');
@@ -50,29 +50,29 @@ codeunit 58005 EmergencyAlertNotifier
     /// integration event so downstream subscribers (e.g., notification systems) can
     /// deliver the actual notification via their own channel.
     /// </summary>
-    local procedure DispatchAlert(var WardenMission: Record "Warden Mission"; var Protocol: Record "Emergency Response Protocol")
+    local procedure DispatchAlert(var WardenMission: Record WardenMission; var Protocol: Record EmergencyResponseProtocol)
     var
-        AlertLog: Record "Emergency Alert Log";
+        AlertLog: Record EmergencyAlertLog;
         AlertNo: Code[20];
     begin
         AlertNo := GenerateAlertNo();
 
         AlertLog.Init();
-        AlertLog."Alert No." := AlertNo;
-        AlertLog."Mission No." := WardenMission.MissionNo.;
-        AlertLog."Protocol No." := Protocol.ProtocolNo.;
-        AlertLog."Alert Sent Date/Time" := CurrentDateTime();
+        AlertLog.AlertNo. := AlertNo;
+        AlertLog.MissionNo. := WardenMission.MissionNo.;
+        AlertLog.ProtocolNo. := Protocol.ProtocolNo.;
+        AlertLog.AlertSentDateTime := CurrentDateTime();
         AlertLog.Recipients := BuildRecipientList(Protocol);
-        AlertLog."Notification Method" := Protocol.NotificationMethod;
-        AlertLog."Incident Type" := Protocol.IncidentType;
-        AlertLog."SLA Hours" := Protocol.SLAHours;
+        AlertLog.NotificationMethod := Protocol.NotificationMethod;
+        AlertLog.IncidentType := Protocol.IncidentType;
+        AlertLog.SLAHours := Protocol.SLAHours;
         AlertLog.Acknowledged := false;
         AlertLog.Insert(true);
 
         OnEmergencyAlertDispatched(AlertLog, Protocol, WardenMission);
     end;
 
-    local procedure BuildRecipientList(var Protocol: Record "Emergency Response Protocol"): Text[250]
+    local procedure BuildRecipientList(var Protocol: Record EmergencyResponseProtocol): Text[250]
     var
         Recipients: Text[250];
     begin
@@ -86,11 +86,11 @@ codeunit 58005 EmergencyAlertNotifier
 
     local procedure GenerateAlertNo(): Code[20]
     var
-        AlertLog: Record "Emergency Alert Log";
+        AlertLog: Record EmergencyAlertLog;
     begin
-        AlertLog.SetCurrentKey("Alert No.");
+        AlertLog.SetCurrentKey(AlertNo.);
         if AlertLog.FindLast() then
-            exit(IncStr(AlertLog."Alert No."));
+            exit(IncStr(AlertLog.AlertNo.));
         exit('EMRG-000001');
     end;
 
@@ -100,7 +100,7 @@ codeunit 58005 EmergencyAlertNotifier
     /// via magical scroll, rune beacon, portal message, or other notification channels.
     /// </summary>
     [IntegrationEvent(false, false)]
-    procedure OnEmergencyAlertDispatched(var EmergencyAlertLog: Record "Emergency Alert Log"; var Protocol: Record "Emergency Response Protocol"; var WardenMission: Record "Warden Mission")
+    procedure OnEmergencyAlertDispatched(var EmergencyAlertLog: Record EmergencyAlertLog; var Protocol: Record EmergencyResponseProtocol; var WardenMission: Record WardenMission)
     begin
     end;
 }

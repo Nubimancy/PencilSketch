@@ -4,7 +4,7 @@ namespace Nubimancy.CoreFoundation.Hero;
 /// List page for managing hero diplomatic standing per kingdom.
 /// Used by permit-access logic to evaluate contested route eligibility.
 /// </summary>
-page 80054 HeroDiplomaticStatusList
+page 80055 HeroDiplomaticStatusList
 {
     ApplicationArea = 'Nubimancy-Core';
     Caption = 'Hero Diplomatic Status';
