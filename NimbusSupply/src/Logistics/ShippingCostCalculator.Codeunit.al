@@ -20,6 +20,7 @@ codeunit 81020 ShippingCostCalculator
         ShipmentLine.SetLoadFields("Line Cost");
         if ShipmentLine.FindSet() then
             repeat
+                ApplyCargoSpecialHandlers(ShipmentLine);
                 TotalCost += ShipmentLine."Line Cost";
             until ShipmentLine.Next() = 0;
 
@@ -32,6 +33,19 @@ codeunit 81020 ShippingCostCalculator
             end;
 
         exit(TotalCost);
+    end;
+
+    local procedure ApplyCargoSpecialHandlers(var ShipmentLine: Record ShipmentLine)
+    var
+        HandlerOrdinal: Integer;
+        HandlerEnum: Enum CargoSpecialHandler;
+        Handler: Interface ICargoSpecialHandler;
+    begin
+        foreach HandlerOrdinal in Enum::CargoSpecialHandler.Ordinals() do begin
+            HandlerEnum := Enum::CargoSpecialHandler.FromInteger(HandlerOrdinal);
+            Handler := HandlerEnum;
+            Handler.ValidateCargo(ShipmentLine);
+        end;
     end;
 
     procedure GetDifficultyMultiplier(DifficultyLevel: Enum "Route Difficulty Level"): Decimal

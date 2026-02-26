@@ -10,7 +10,20 @@
   "help": "https://nubimancy.com/help/nimbus-core",
   "url": "https://nubimancy.com",
   "logo": "logo.png",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "id": "2ed328c3-0c3f-4d51-a8d4-1d8677ed3f49",
+      "name": "Nimbus Core Foundation",
+      "publisher": "Aethernet Assembly",
+      "version": "1.0.0.0"
+    },
+    {
+      "id": "2eabad7c-8e84-4267-a87f-ec1074d3b0af",
+      "name": "Nimbus Exhibition - Events & Services Suite",
+      "publisher": "Aethernet Assembly",
+      "version": "1.0.0.0"
+    }
+  ],
   "screenshots": [],
   "platform": "1.0.0.0",
   "application": "22.0.0.0",

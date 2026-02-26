@@ -1,18 +1,20 @@
 namespace Nubimancy.MysticalRoute.Integration;
 
+using Nubimancy.CoreFoundation.Integration;
 using Nubimancy.Supply.Logistics;
 
 /// <summary>
-/// Fires an integration event when a shipment with living-cargo type is booked.
-/// WeltinaMultiHabitatManagement subscribes to this event to create CreatureTransportRequest
-/// records, alerting warden staff to prepare habitat and care protocols before the creature arrives.
+/// Fires a cross-hero relay event when a shipment with living-cargo type is booked.
+/// WeltinaMultiHabitatManagement subscribes to CrossHeroRelayEvents.OnCreatureTransportNotified
+/// to create CreatureTransportRequest records, alerting warden staff to prepare habitat and
+/// care protocols before the creature arrives.
 /// </summary>
 codeunit 50024 CreatureTransportPublisher
 {
     /// <summary>
     /// Call this from the shipment booking workflow whenever a shipment line or header
-    /// is flagged as living-cargo. Raises OnLivingCargoShipmentBooked so that Weltina's
-    /// extension can react without a direct dependency on this extension.
+    /// is flagged as living-cargo. Raises CrossHeroRelayEvents.OnCreatureTransportNotified
+    /// so that Weltina's extension can react without a direct dependency on this extension.
     /// </summary>
     procedure NotifyLivingCargoBooked(
         ShipmentNo: Code[20];
@@ -22,9 +24,9 @@ codeunit 50024 CreatureTransportPublisher
         DestinationLocationCode: Code[10];
         ExpectedArrival: Date)
     var
-        IntEvents: Codeunit CreatureTransportIntegrationEvents;
+        RelayEvents: Codeunit CrossHeroRelayEvents;
     begin
-        IntEvents.OnLivingCargoShipmentBooked(
+        RelayEvents.OnCreatureTransportNotified(
             ShipmentNo,
             SpeciesCode,
             Quantity,

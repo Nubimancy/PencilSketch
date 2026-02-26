@@ -71,6 +71,7 @@ codeunit 83040 CustomOrderProcessor
             "Approval Status" := "Approval Status"::Approved;
             "Order Status" := "Order Status"::Approved;
 
+            ApplyCustomOrderProcessors(CustomOrder);
             Modify(true);
             Message(OrderApprovedMsg, "No.");
         end;
@@ -156,6 +157,19 @@ codeunit 83040 CustomOrderProcessor
                 CustomOrder."Deposit Amount" := CalculatedDeposit;
                 CustomOrder.Modify(true);
             end;
+        end;
+    end;
+
+    local procedure ApplyCustomOrderProcessors(var CustomOrder: Record "Custom Order")
+    var
+        ProcessorOrdinal: Integer;
+        ProcessorEnum: Enum CustomOrderProcessorStrategy;
+        Processor: Interface ICustomOrderProcessor;
+    begin
+        foreach ProcessorOrdinal in Enum::CustomOrderProcessorStrategy.Ordinals() do begin
+            ProcessorEnum := Enum::CustomOrderProcessorStrategy.FromInteger(ProcessorOrdinal);
+            Processor := ProcessorEnum;
+            Processor.ProcessOrder(CustomOrder);
         end;
     end;
 

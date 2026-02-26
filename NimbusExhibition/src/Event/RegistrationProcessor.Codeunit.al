@@ -41,6 +41,9 @@ codeunit 82011 RegistrationProcessor
         RegistrationEntry."Registration Status" := RegistrationEntry."Registration Status"::Pending;
         RegistrationEntry.Insert(true);
 
+        // Fan out to all registered validators before confirming
+        ApplyRegistrationValidators(RegistrationEntry);
+
         // Auto-confirm if capacity available
         if not EventManagement.IsEventAtCapacity(EventNo) then begin
             RegistrationEntry."Registration Status" := RegistrationEntry."Registration Status"::Confirmed;
@@ -55,5 +58,18 @@ codeunit 82011 RegistrationProcessor
 
         IntEvents.OnAfterProcessRegistration(RegistrationEntry);
         exit(RegistrationEntry."Entry No.");
+    end;
+
+    local procedure ApplyRegistrationValidators(var RegistrationEntry: Record RegistrationEntry)
+    var
+        ValidatorOrdinal: Integer;
+        ValidatorEnum: Enum RegistrationValidator;
+        Validator: Interface IEventRegistrationValidator;
+    begin
+        foreach ValidatorOrdinal in Enum::RegistrationValidator.Ordinals() do begin
+            ValidatorEnum := Enum::RegistrationValidator.FromInteger(ValidatorOrdinal);
+            Validator := ValidatorEnum;
+            Validator.ValidateRegistration(RegistrationEntry);
+        end;
     end;
 }

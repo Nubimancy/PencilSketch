@@ -1,0 +1,981 @@
+{
+  "description": "Task list for implementing the Dependency-Adding.md plan. Waves: pre → 1 → 2. Wave 2 tasks are grouped by hero and can run in parallel once Wave 1 is complete.",
+  "tasks": [
+
+    // ─── PRE-WORK ─────────────────────────────────────────────────────────────
+
+    {
+      "id": "PRE-001",
+      "wave": "pre",
+      "app": "all",
+      "pattern": "pre-work",
+      "description": "Audit free object IDs in all 19 hero PTE ranges. Confirm the planned IDs (e.g. 50005, 50070, 50071, 62040–62041, 62003, 62070–62071, etc.) are not already taken. Also verify field-ID non-overlap on tables extended by multiple PTEs: CustomOrder (Delyra ×3), City (Bran/Weltina/Thorin ×3 each), RouteHeader (Bran ×2, Thorin ×2), RegistrationEntry (Rini + Weltina).",
+      "creates": [],
+      "edits": [],
+      "done": true
+    },
+    {
+      "id": "PRE-002",
+      "wave": "pre",
+      "app": "NimbusSupply",
+      "pattern": "pre-work",
+      "description": "Read the NimbusSupply shipment confirmation / processing codeunit to identify the exact insertion point for the Pattern D CargoSpecialHandler fan-out loop. Confirm which codeunit handles the main ShipmentLine confirm/validate path.",
+      "creates": [],
+      "edits": [],
+      "done": true
+    },
+    {
+      "id": "PRE-003",
+      "wave": "pre",
+      "app": "NimbusExhibition",
+      "pattern": "pre-work",
+      "description": "Read the NimbusExhibition registration processing codeunit to identify the insertion point for the Pattern D RegistrationValidator fan-out loop.",
+      "creates": [],
+      "edits": [],
+      "done": true
+    },
+    {
+      "id": "PRE-004",
+      "wave": "pre",
+      "app": "NimbusManufacturing",
+      "pattern": "pre-work",
+      "description": "Read the NimbusManufacturing custom order finalization codeunit to identify the insertion point for the Pattern D CustomOrderProcessor fan-out loop.",
+      "creates": [],
+      "edits": [],
+      "done": true
+    },
+    {
+      "id": "PRE-005",
+      "wave": "pre",
+      "app": "BranMysticalRoutePlanning",
+      "pattern": "pre-work",
+      "description": "Verify nothing else in the codebase subscribes to or calls CreatureTransportIntegrationEvents codeunit (50025) other than the two known files (BranMysticalRoutePlanning CreatureTransportPublisher and WeltinaMultiHabitatManagement CreatureTransportSubscriber). Safe to retire/repurpose once confirmed.",
+      "creates": [],
+      "edits": [],
+      "done": true
+    },
+
+    // ─── WAVE 1 — NIMBUS APPSOURCE APPS + ALL APP.JSON ───────────────────────
+
+    {
+      "id": "W1-001",
+      "wave": 1,
+      "app": "NimbusCoreFoundation",
+      "pattern": "C",
+      "description": "Add CrossHeroRelayEvents codeunit (ID 80060) with two IntegrationEvent procedures: OnCreatureTransportNotified and OnCreatureMigrationHazardAlerted. This is the relay point for the Bran↔Weltina bidirectional integration.",
+      "creates": [
+        "NimbusCoreFoundation/src/Integration/CrossHeroRelayEvents.Codeunit.al"
+      ],
+      "edits": [],
+      "done": true
+    },
+    {
+      "id": "W1-002",
+      "wave": 1,
+      "app": "NimbusSupply",
+      "pattern": "D",
+      "description": "Add ICargoSpecialHandler interface, CargoSpecialHandler enum (Extensible=true, Implements ICargoSpecialHandler, base Standard value), StandardCargoHandler codeunit (pass-through implementation).",
+      "creates": [
+        "NimbusSupply/src/Logistics/ICargoSpecialHandler.Interface.al",
+        "NimbusSupply/src/Logistics/CargoSpecialHandler.Enum.al",
+        "NimbusSupply/src/Logistics/StandardCargoHandler.Codeunit.al"
+      ],
+      "edits": [],
+      "done": true
+    },
+    {
+      "id": "W1-003",
+      "wave": 1,
+      "app": "NimbusSupply",
+      "pattern": "D",
+      "description": "Insert CargoSpecialHandler fan-out loop into the NimbusSupply shipment processing codeunit (identified in PRE-002). Loop iterates Enum::CargoSpecialHandler.Ordinals(), resolves Interface ICargoSpecialHandler, calls ValidateCargo(ShipmentLine).",
+      "creates": [],
+      "edits": [
+        "NimbusSupply/src/[shipment-processing-codeunit — identified in PRE-002]"
+      ],
+      "blockedBy": ["PRE-002", "W1-002"],
+      "done": true
+    },
+    {
+      "id": "W1-004",
+      "wave": 1,
+      "app": "NimbusExhibition",
+      "pattern": "D",
+      "description": "Add IEventRegistrationValidator interface, RegistrationValidator enum (Extensible=true, Implements IEventRegistrationValidator, base Standard value), StandardRegistrationValidator codeunit (pass-through).",
+      "creates": [
+        "NimbusExhibition/src/Event/IEventRegistrationValidator.Interface.al",
+        "NimbusExhibition/src/Event/RegistrationValidator.Enum.al",
+        "NimbusExhibition/src/Event/StandardRegistrationValidator.Codeunit.al"
+      ],
+      "edits": [],
+      "done": true
+    },
+    {
+      "id": "W1-005",
+      "wave": 1,
+      "app": "NimbusExhibition",
+      "pattern": "D",
+      "description": "Insert RegistrationValidator fan-out loop into the NimbusExhibition registration processing codeunit (identified in PRE-003).",
+      "creates": [],
+      "edits": [
+        "NimbusExhibition/src/[registration-processing-codeunit — identified in PRE-003]"
+      ],
+      "blockedBy": ["PRE-003", "W1-004"],
+      "done": true
+    },
+    {
+      "id": "W1-006",
+      "wave": 1,
+      "app": "NimbusManufacturing",
+      "pattern": "D",
+      "description": "Add ICustomOrderProcessor interface, CustomOrderProcessor enum (Extensible=true, Implements ICustomOrderProcessor, base Standard value), StandardOrderProcessor codeunit (pass-through).",
+      "creates": [
+        "NimbusManufacturing/src/CustomOrder/ICustomOrderProcessor.Interface.al",
+        "NimbusManufacturing/src/CustomOrder/CustomOrderProcessorStrategy.Enum.al",
+        "NimbusManufacturing/src/CustomOrder/StandardOrderProcessor.Codeunit.al"
+      ],
+      "edits": [],
+      "note": "Enum renamed CustomOrderProcessor → CustomOrderProcessorStrategy (83070) to avoid intellisense collision with existing codeunit 83040 of the same name. File renamed accordingly.",
+      "done": true
+    },
+    {
+      "id": "W1-007",
+      "wave": 1,
+      "app": "NimbusManufacturing",
+      "pattern": "D",
+      "description": "Insert CustomOrderProcessor fan-out loop into the NimbusManufacturing order finalization codeunit (identified in PRE-004).",
+      "creates": [],
+      "edits": [
+        "NimbusManufacturing/src/[order-finalization-codeunit — identified in PRE-004]"
+      ],
+      "blockedBy": ["PRE-004", "W1-006"],
+      "done": true
+    },
+    {
+      "id": "W1-008",
+      "wave": 1,
+      "app": "NimbusManufacturing",
+      "pattern": "A",
+      "description": "Add Guild tableextension to NimbusManufacturing (now that it has a Core dep). Fields: ManufacturingCertificationRequired (Boolean), WorkshopType (Code[20]).",
+      "creates": [
+        "NimbusManufacturing/src/Setup/Guild.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-001"],
+      "done": true
+    },
+
+    // ─── WAVE 1 — APP.JSON CHANGES ────────────────────────────────────────────
+
+    {
+      "id": "W1-APP-001",
+      "wave": 1,
+      "app": "NimbusManufacturing",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation dependency to NimbusManufacturing app.json.",
+      "creates": [],
+      "edits": ["NimbusManufacturing/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-002",
+      "wave": 1,
+      "app": "BranArcaneScrollProcessing",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusSupply dependencies to app.json.",
+      "creates": [],
+      "edits": ["BranArcaneScrollProcessing/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-003",
+      "wave": 1,
+      "app": "BranCaravanFestivalCoordination",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusSupply dependencies to app.json.",
+      "creates": [],
+      "edits": ["BranCaravanFestivalCoordination/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-004",
+      "wave": 1,
+      "app": "RiniDimensionalTournamentBrackets",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusExhibition dependencies to app.json. (Code already uses City and EventHeader types — this makes those compile-valid.)",
+      "creates": [],
+      "edits": ["RiniDimensionalTournamentBrackets/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-005",
+      "wave": 1,
+      "app": "RiniFighterProgressionAnalytics",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusExhibition dependencies to app.json.",
+      "creates": [],
+      "edits": ["RiniFighterProgressionAnalytics/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-006",
+      "wave": 1,
+      "app": "RiniMultiRealmSportsBroadcasting",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusExhibition dependencies to app.json. (Code already uses Event Header type — this makes it compile-valid.)",
+      "creates": [],
+      "edits": ["RiniMultiRealmSportsBroadcasting/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-007",
+      "wave": 1,
+      "app": "WeltinaAdvancedCreatureCareProtocols",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusExhibition dependencies to app.json.",
+      "creates": [],
+      "edits": ["WeltinaAdvancedCreatureCareProtocols/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-008",
+      "wave": 1,
+      "app": "WeltinaPatronAuctionManagement",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusExhibition dependencies to app.json.",
+      "creates": [],
+      "edits": ["WeltinaPatronAuctionManagement/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-009",
+      "wave": 1,
+      "app": "WeltinaMultiHabitatManagement",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusExhibition dependencies to app.json.",
+      "creates": [],
+      "edits": ["WeltinaMultiHabitatManagement/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-010",
+      "wave": 1,
+      "app": "DelyraMultiplanarWorkCenters",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusManufacturing dependencies to app.json.",
+      "creates": [],
+      "edits": ["DelyraMultiplanarWorkCenters/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-011",
+      "wave": 1,
+      "app": "DelyraEnchantmentRefreshServices",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusManufacturing dependencies to app.json.",
+      "creates": [],
+      "edits": ["DelyraEnchantmentRefreshServices/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-012",
+      "wave": 1,
+      "app": "DelyraPortalShopManagement",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusManufacturing dependencies to app.json.",
+      "creates": [],
+      "edits": ["DelyraPortalShopManagement/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-013",
+      "wave": 1,
+      "app": "ThorinDwarvenAleQualityTracking",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusSupply dependencies to app.json.",
+      "creates": [],
+      "edits": ["ThorinDwarvenAleQualityTracking/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-014",
+      "wave": 1,
+      "app": "ThorinTavernNetworkRelationshipManagement",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusSupply dependencies to app.json.",
+      "creates": [],
+      "edits": ["ThorinTavernNetworkRelationshipManagement/app.json"],
+      "done": true
+    },
+    {
+      "id": "W1-APP-015",
+      "wave": 1,
+      "app": "ThorinCommunityEventOrchestration",
+      "pattern": "app.json",
+      "description": "Add NimbusCoreFoundation + NimbusSupply dependencies to app.json.",
+      "creates": [],
+      "edits": ["ThorinCommunityEventOrchestration/app.json"],
+      "done": true
+    },
+
+    // ─── WAVE 2 — BRAN ────────────────────────────────────────────────────────
+
+    {
+      "id": "BRN-001",
+      "wave": 2,
+      "app": "BranMysticalRoutePlanning",
+      "pattern": "C",
+      "description": "Fix lateral: update CreatureTransportPublisher (50024) to call CrossHeroRelayEvents.OnCreatureTransportNotified instead of its own CreatureTransportIntegrationEvents. Add 'using Nubimancy.CoreFoundation.Integration'. Remove call to old event codeunit.",
+      "creates": [],
+      "edits": [
+        "BranMysticalRoutePlanning/src/Integration/CreatureTransportPublisher.Codeunit.al"
+      ],
+      "blockedBy": ["W1-001"],
+      "done": true
+    },
+    {
+      "id": "BRN-002",
+      "wave": 2,
+      "app": "BranMysticalRoutePlanning",
+      "pattern": "C",
+      "description": "Retire CreatureTransportIntegrationEvents codeunit (50025) — its event declaration moves to CrossHeroRelayEvents in Core. Delete the file or gut the event procedure body and add a deprecation comment. Verify PRE-005 confirms no other callers.",
+      "creates": [],
+      "edits": [
+        "BranMysticalRoutePlanning/src/Integration/CreatureTransportIntegrationEvents.Codeunit.al"
+      ],
+      "blockedBy": ["PRE-005", "W1-001"],
+      "done": true
+    },
+    {
+      "id": "BRN-003",
+      "wave": 2,
+      "app": "BranMysticalRoutePlanning",
+      "pattern": "C",
+      "description": "Fix lateral: update MigrationAlertSubscriber (50004) to subscribe to Codeunit::CrossHeroRelayEvents 'OnCreatureMigrationHazardAlerted' instead of Codeunit::MigrationEventPublisher 'OnCreatureMigrationUpdated'. Replace 'using Nubimancy.MultiHabitat.Integration' with 'using Nubimancy.CoreFoundation.Integration'.",
+      "creates": [],
+      "edits": [
+        "BranMysticalRoutePlanning/src/Migration/MigrationAlertSubscriber.Codeunit.al"
+      ],
+      "blockedBy": ["W1-001"],
+      "done": true
+    },
+    {
+      "id": "BRN-004",
+      "wave": 2,
+      "app": "BranMysticalRoutePlanning",
+      "pattern": "C",
+      "description": "Fix vertical subscriber: convert LivingCargoShipmentSubscriber (50041) from numeric ID 81799 to Codeunit::IntegrationEvents type-name reference (dep already declared). Update EventSubscriber attribute.",
+      "creates": [],
+      "edits": [
+        "BranMysticalRoutePlanning/src/Integration/LivingCargoShipmentSubscriber.Codeunit.al"
+      ],
+      "note": "Left as numeric 81799 — type-name conversion would be ambiguous. Both BranMysticalRoutePlanning (50799) and NimbusSupply (81799) have codeunits named IntegrationEvents. Numeric ID is valid AL and unambiguous here.",
+      "done": true
+    },
+    {
+      "id": "BRN-005",
+      "wave": 2,
+      "app": "BranMysticalRoutePlanning",
+      "pattern": "B",
+      "description": "Add GeographicChallengeType enumextension: values LivingCargoHazard (50005), MigrationCorridor (50006), PortalInstability (50007).",
+      "creates": [
+        "BranMysticalRoutePlanning/src/Geographic/GeographicChallengeType.EnumExt.al"
+      ],
+      "edits": [],
+      "done": true
+    },
+    {
+      "id": "BRN-006",
+      "wave": 2,
+      "app": "BranMysticalRoutePlanning",
+      "pattern": "D",
+      "description": "Add CargoSpecialHandler enumextension (value 50070 LivingCargo) + LivingCargoHandler codeunit (50071) implementing ICargoSpecialHandler. Validates SpeciesCode is populated when LivingCargo=true on ShipmentLine.",
+      "creates": [
+        "BranMysticalRoutePlanning/src/Integration/CargoSpecialHandler.EnumExt.al",
+        "BranMysticalRoutePlanning/src/Integration/LivingCargoHandler.Codeunit.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-002"],
+      "done": true
+    },
+    {
+      "id": "BRN-007",
+      "wave": 2,
+      "app": "BranArcaneScrollProcessing",
+      "pattern": "A",
+      "description": "Add ShipmentHeader tableextension. Fields: ScrollPreservationRequired (Boolean, 51040), ScrollType Code[20] (51041), ClimateCompatibilityChecked (Boolean, 51042).",
+      "creates": [
+        "BranArcaneScrollProcessing/src/ScrollOrder/ShipmentHeader.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-002"],
+      "done": true
+    },
+    {
+      "id": "BRN-008",
+      "wave": 2,
+      "app": "BranArcaneScrollProcessing",
+      "pattern": "B",
+      "description": "Add RouteDifficultyLevel enumextension: value ArcaneInterference (51001) — scroll delivery routes affected by magical turbulence.",
+      "creates": [
+        "BranArcaneScrollProcessing/src/Climate/RouteDifficultyLevel.EnumExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-002"],
+      "done": true
+    },
+    {
+      "id": "BRN-009",
+      "wave": 2,
+      "app": "BranCaravanFestivalCoordination",
+      "pattern": "A",
+      "description": "Add RouteHeader tableextension. Fields: FestivalCode Code[20] (52040), FestivalRouteEnabled Boolean (52041), MerchantNetworkSize Integer (52042).",
+      "creates": [
+        "BranCaravanFestivalCoordination/src/Consulting/RouteHeader.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-003"],
+      "done": true
+    },
+    {
+      "id": "BRN-010",
+      "wave": 2,
+      "app": "BranCaravanFestivalCoordination",
+      "pattern": "A",
+      "description": "Add City tableextension (via NimbusCoreFoundation dep). Fields: MarketActivityLevel Option Low,Normal,High,Festival (52043), PeakSeasonStart Date (52044), PeakSeasonEnd Date (52045).",
+      "creates": [
+        "BranCaravanFestivalCoordination/src/MarketAnalysis/City.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-003"],
+      "done": true
+    },
+    {
+      "id": "BRN-011",
+      "wave": 2,
+      "app": "BranCaravanFestivalCoordination",
+      "pattern": "B",
+      "description": "Add TransportMode enumextension: value FestivalCaravan (52002) — large coordinated multi-merchant convoy.",
+      "creates": [
+        "BranCaravanFestivalCoordination/src/Consulting/TransportMode.EnumExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-003"],
+      "done": true
+    },
+
+    // ─── WAVE 2 — RINI ────────────────────────────────────────────────────────
+
+    {
+      "id": "RNI-001",
+      "wave": 2,
+      "app": "RiniDimensionalTournamentBrackets",
+      "pattern": "A",
+      "description": "Add EventHeader tableextension. Fields: TournamentBracketCode Code[20] (53040), QualificationRequired Boolean (53041), EnvironmentalRiskClass Integer 1-5 (53042).",
+      "creates": [
+        "RiniDimensionalTournamentBrackets/src/Integration/EventHeader.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-004"],
+      "done": true
+    },
+    {
+      "id": "RNI-002",
+      "wave": 2,
+      "app": "RiniDimensionalTournamentBrackets",
+      "pattern": "A",
+      "description": "Add FacilityProfile tableextension. Fields: ArenaHazardRating Integer (53043), PortalAccessEnabled Boolean (53044), UnderwaterCombatCapable Boolean (53045).",
+      "creates": [
+        "RiniDimensionalTournamentBrackets/src/Arena/FacilityProfile.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-004"],
+      "done": true
+    },
+    {
+      "id": "RNI-003",
+      "wave": 2,
+      "app": "RiniDimensionalTournamentBrackets",
+      "pattern": "B",
+      "description": "Add EventStatus enumextension: values BracketSeeding (53000), TournamentActive (53001), ChampionshipFinals (53002).",
+      "creates": [
+        "RiniDimensionalTournamentBrackets/src/Structure/EventStatus.EnumExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-004"],
+      "done": true
+    },
+    {
+      "id": "RNI-004",
+      "wave": 2,
+      "app": "RiniDimensionalTournamentBrackets",
+      "pattern": "D",
+      "description": "Add RegistrationValidator enumextension (value 53070 TournamentQualification) + TournamentQualificationValidator codeunit (53071). Validates bracket qualification scores, arena cultural requirements, fighter safety classifications.",
+      "creates": [
+        "RiniDimensionalTournamentBrackets/src/Qualification/RegistrationValidator.EnumExt.al",
+        "RiniDimensionalTournamentBrackets/src/Qualification/TournamentQualificationValidator.Codeunit.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-004", "W1-APP-004"],
+      "done": true
+    },
+    {
+      "id": "RNI-005",
+      "wave": 2,
+      "app": "RiniFighterProgressionAnalytics",
+      "pattern": "A",
+      "description": "Add RegistrationEntry tableextension. Fields: FighterCode Code[20] (54040), QualificationScore Decimal (54041), PreferredArenaType Code[20] (54042), CareerPhase Code[20] (54043).",
+      "creates": [
+        "RiniFighterProgressionAnalytics/src/FighterProfile/RegistrationEntry.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-005"],
+      "done": true
+    },
+    {
+      "id": "RNI-006",
+      "wave": 2,
+      "app": "RiniFighterProgressionAnalytics",
+      "pattern": "B",
+      "description": "Add RegistrationStatus enumextension: values QualificationAssessment (54001), MedicalClearancePending (54002).",
+      "creates": [
+        "RiniFighterProgressionAnalytics/src/FighterProfile/RegistrationStatus.EnumExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-005"],
+      "done": true
+    },
+    {
+      "id": "RNI-007",
+      "wave": 2,
+      "app": "RiniMultiRealmSportsBroadcasting",
+      "pattern": "A",
+      "description": "Add EventHeader tableextension. Fields: BroadcastEnabled Boolean (55040), BroadcastPriority Option Normal,High,Urgent (55041), TavernNetworkIncluded Boolean (55042), LastBroadcastMessageNo Code[20] (55043).",
+      "creates": [
+        "RiniMultiRealmSportsBroadcasting/src/Integration/EventHeader.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-006"],
+      "note": "Object ID adjusted to 55047 (field IDs 55047–55050) — Wave 1 had already created EventHeaderExt.TableExt.al at object ID 55040 with field IDs 55040–55046.",
+      "done": true
+    },
+    {
+      "id": "RNI-008",
+      "wave": 2,
+      "app": "RiniMultiRealmSportsBroadcasting",
+      "pattern": "B",
+      "description": "Add ExhibitionEventType enumextension: values LiveTournamentBroadcast (55010), MultiRealmSimulcast (55011).",
+      "creates": [
+        "RiniMultiRealmSportsBroadcasting/src/Integration/ExhibitionEventType.EnumExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-006"],
+      "done": true
+    },
+
+    // ─── WAVE 2 — WELTINA ─────────────────────────────────────────────────────
+
+    {
+      "id": "WLT-001",
+      "wave": 2,
+      "app": "WeltinaAdvancedCreatureCareProtocols",
+      "pattern": "A",
+      "description": "Add FacilityProfile tableextension. Fields: HabitatType Code[20] (56040), ClimateControlEnabled Boolean (56041), MaxCreatureCapacity Integer (56042), SpeciesCompatibilityGroupCode Code[20] (56043).",
+      "creates": [
+        "WeltinaAdvancedCreatureCareProtocols/src/Species/FacilityProfile.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-007"],
+      "done": true
+    },
+    {
+      "id": "WLT-002",
+      "wave": 2,
+      "app": "WeltinaAdvancedCreatureCareProtocols",
+      "pattern": "A",
+      "description": "Add ProgramSession tableextension. Fields: CreatureInteractionType Code[20] (56044), MaxVisitorGroup Integer (56045), SafetyBriefingRequired Boolean (56046).",
+      "creates": [
+        "WeltinaAdvancedCreatureCareProtocols/src/Veterinary/ProgramSession.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-007"],
+      "done": true
+    },
+    {
+      "id": "WLT-003",
+      "wave": 2,
+      "app": "WeltinaAdvancedCreatureCareProtocols",
+      "pattern": "B",
+      "description": "Add FacilityType enumextension: values NaturalHabitat (56003), QuarantineZone (56004), BreedingEnclosure (56005).",
+      "creates": [
+        "WeltinaAdvancedCreatureCareProtocols/src/Species/FacilityType.EnumExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-007"],
+      "done": true
+    },
+    {
+      "id": "WLT-004",
+      "wave": 2,
+      "app": "WeltinaPatronAuctionManagement",
+      "pattern": "A",
+      "description": "Add RegistrationEntry tableextension. Fields: PatronClassification Enum PatronClassification (57040), ConservationPledgeAmount Decimal (57041), EthicalHarvestingCertified Boolean (57042).",
+      "creates": [
+        "WeltinaPatronAuctionManagement/src/Patronage/RegistrationEntry.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-008"],
+      "done": true
+    },
+    {
+      "id": "WLT-005",
+      "wave": 2,
+      "app": "WeltinaPatronAuctionManagement",
+      "pattern": "D",
+      "description": "Add RegistrationValidator enumextension (value 57070 PatronCreatureSafety) + CreatureSafetyValidator codeunit (57071). Validates patron safety prerequisites, age requirements, warden-approved interaction protocols before auction lot registration.",
+      "creates": [
+        "WeltinaPatronAuctionManagement/src/Compliance/RegistrationValidator.EnumExt.al",
+        "WeltinaPatronAuctionManagement/src/Compliance/CreatureSafetyValidator.Codeunit.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-004", "W1-APP-008"],
+      "done": true
+    },
+    {
+      "id": "WLT-006",
+      "wave": 2,
+      "app": "WeltinaMultiHabitatManagement",
+      "pattern": "C",
+      "description": "Fix lateral: update MigrationEventPublisher (58004) to call CrossHeroRelayEvents.OnCreatureMigrationHazardAlerted instead of its own integration event. Add 'using Nubimancy.CoreFoundation.Integration'.",
+      "creates": [],
+      "edits": [
+        "WeltinaMultiHabitatManagement/src/Integration/MigrationEventPublisher.Codeunit.al"
+      ],
+      "blockedBy": ["W1-001"],
+      "done": true
+    },
+    {
+      "id": "WLT-007",
+      "wave": 2,
+      "app": "WeltinaMultiHabitatManagement",
+      "pattern": "C",
+      "description": "Fix lateral: update CreatureTransportSubscriber (58006) to subscribe to Codeunit::CrossHeroRelayEvents 'OnCreatureTransportNotified' instead of Codeunit::CreatureTransportIntegrationEvents. Replace 'using Nubimancy.MysticalRoute.Integration' with 'using Nubimancy.CoreFoundation.Integration'.",
+      "creates": [],
+      "edits": [
+        "WeltinaMultiHabitatManagement/src/Integration/CreatureTransportSubscriber.Codeunit.al"
+      ],
+      "blockedBy": ["W1-001"],
+      "done": true
+    },
+    {
+      "id": "WLT-008",
+      "wave": 2,
+      "app": "WeltinaMultiHabitatManagement",
+      "pattern": "A",
+      "description": "Add City tableextension (via NimbusCoreFoundation dep). Fields: ConservationPriorityZone Boolean (58040), HabitatCorridorActive Boolean (58041), BiodiversityRating Integer (58042).",
+      "creates": [
+        "WeltinaMultiHabitatManagement/src/Habitat/City.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-009"],
+      "done": true
+    },
+    {
+      "id": "WLT-009",
+      "wave": 2,
+      "app": "WeltinaMultiHabitatManagement",
+      "pattern": "A",
+      "description": "Add ConservationContext tableextension (via NimbusExhibition dep). Fields: CreatureDensityScore Decimal (58043), BiodiversityIndex Decimal (58044), WildfireRiskLevel Option Low,Moderate,High,Critical (58045).",
+      "creates": [
+        "WeltinaMultiHabitatManagement/src/Conservation/ConservationContext.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-009"],
+      "done": true
+    },
+    {
+      "id": "WLT-010",
+      "wave": 2,
+      "app": "WeltinaMultiHabitatManagement",
+      "pattern": "B",
+      "description": "Add ProjectStatus enumextension: values ConservationImpactAssessment (58002), WildlifeRescueActive (58003).",
+      "creates": [
+        "WeltinaMultiHabitatManagement/src/Conservation/ProjectStatus.EnumExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-009"],
+      "done": true
+    },
+
+    // ─── WAVE 2 — DELYRA ──────────────────────────────────────────────────────
+
+    {
+      "id": "DLR-001",
+      "wave": 2,
+      "app": "DelyraMultiplanarWorkCenters",
+      "pattern": "A",
+      "description": "Add QualityCheckpoint tableextension. Fields: DimensionalStabilityRequired Boolean (59040), TemporalAccelerationFactor Decimal (59041), PlanarAnchorCode Code[20] (59042).",
+      "creates": [
+        "DelyraMultiplanarWorkCenters/src/Quality/QualityCheckpoint.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-010"],
+      "done": true
+    },
+    {
+      "id": "DLR-002",
+      "wave": 2,
+      "app": "DelyraMultiplanarWorkCenters",
+      "pattern": "A",
+      "description": "Add CustomOrderSpecification tableextension. Fields: DimensionalPlaneRequirement Code[20] (59043), TemporalAnchorCode Code[20] (59044), TimeStreamSyncRequired Boolean (59045).",
+      "creates": [
+        "DelyraMultiplanarWorkCenters/src/Scheduling/CustomOrderSpecification.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-010"],
+      "done": true
+    },
+    {
+      "id": "DLR-003",
+      "wave": 2,
+      "app": "DelyraMultiplanarWorkCenters",
+      "pattern": "B",
+      "description": "Add QualityCheckType enumextension: values TemporalStabilityTest (59030), DimensionalResonanceCheck (59031), PlanarAlignmentVerify (59032).",
+      "creates": [
+        "DelyraMultiplanarWorkCenters/src/Quality/QualityCheckType.EnumExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-010"],
+      "done": true
+    },
+    {
+      "id": "DLR-004",
+      "wave": 2,
+      "app": "DelyraMultiplanarWorkCenters",
+      "pattern": "D",
+      "description": "Add CustomOrderProcessor enumextension (value 59070 DimensionalStability) + DimensionalStabilityProcessor codeunit (59071). Validates temporal anchor integrity and planar alignment before committing a pocket-dimension work order.",
+      "creates": [
+        "DelyraMultiplanarWorkCenters/src/Stability/CustomOrderProcessor.EnumExt.al",
+        "DelyraMultiplanarWorkCenters/src/Stability/DimensionalStabilityProcessor.Codeunit.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-006", "W1-APP-010"],
+      "done": true
+    },
+    {
+      "id": "DLR-005",
+      "wave": 2,
+      "app": "DelyraEnchantmentRefreshServices",
+      "pattern": "A",
+      "description": "Add QualityMeasurement tableextension. Fields: EnchantmentPotencyLevel Decimal (60040), MaterialDecayRate Decimal (60041), HazardClassification Code[10] (60042).",
+      "creates": [
+        "DelyraEnchantmentRefreshServices/src/Material/QualityMeasurement.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-011"],
+      "done": true
+    },
+    {
+      "id": "DLR-006",
+      "wave": 2,
+      "app": "DelyraEnchantmentRefreshServices",
+      "pattern": "A",
+      "description": "Add CustomOrder tableextension. Fields: EnchantmentRefreshRequired Boolean (60043), RefreshComplexityTier Integer (60044), TemporalStabilityVerified Boolean (60045).",
+      "creates": [
+        "DelyraEnchantmentRefreshServices/src/CoreModel/CustomOrder.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-011"],
+      "done": true
+    },
+    {
+      "id": "DLR-007",
+      "wave": 2,
+      "app": "DelyraEnchantmentRefreshServices",
+      "pattern": "D",
+      "description": "Add CustomOrderProcessor enumextension (value 60070 EnchantmentRefresh) + EnchantmentRefreshProcessor codeunit (60071). Enforces refresh complexity tier, rare material availability, and hazard classification checks before order confirmation.",
+      "creates": [
+        "DelyraEnchantmentRefreshServices/src/Process/CustomOrderProcessor.EnumExt.al",
+        "DelyraEnchantmentRefreshServices/src/Process/EnchantmentRefreshProcessor.Codeunit.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-006", "W1-APP-011"],
+      "done": true
+    },
+    {
+      "id": "DLR-008",
+      "wave": 2,
+      "app": "DelyraPortalShopManagement",
+      "pattern": "A",
+      "description": "Add RetailLocationProfile tableextension. Fields: PortalGatewayCode Code[20] (61040), DimensionalAccessEnabled Boolean (61041), CrossLocationInventorySync Boolean (61042).",
+      "creates": [
+        "DelyraPortalShopManagement/src/Inventory/RetailLocationProfile.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-012"],
+      "done": true
+    },
+    {
+      "id": "DLR-009",
+      "wave": 2,
+      "app": "DelyraPortalShopManagement",
+      "pattern": "A",
+      "description": "Add CustomOrder tableextension. Fields: PortalDeliveryAvailable Boolean (61043), CrossLocationPickupEnabled Boolean (61044), PreferredPickupPortalCode Code[20] (61045).",
+      "creates": [
+        "DelyraPortalShopManagement/src/Gateway/CustomOrder.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-012"],
+      "done": true
+    },
+    {
+      "id": "DLR-010",
+      "wave": 2,
+      "app": "DelyraPortalShopManagement",
+      "pattern": "B",
+      "description": "Add DemandPattern enumextension: values PortalRushOrder (61060), CrossDimensionalStanding (61061).",
+      "creates": [
+        "DelyraPortalShopManagement/src/Optimization/DemandPattern.EnumExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-012"],
+      "done": true
+    },
+    {
+      "id": "DLR-011",
+      "wave": 2,
+      "app": "DelyraPortalShopManagement",
+      "pattern": "D",
+      "description": "Add CustomOrderProcessor enumextension (value 61070 PortalDelivery) + PortalDeliveryProcessor codeunit (61071). Coordinates cross-location pickup scheduling and gateway availability checks.",
+      "creates": [
+        "DelyraPortalShopManagement/src/Gateway/CustomOrderProcessor.EnumExt.al",
+        "DelyraPortalShopManagement/src/Gateway/PortalDeliveryProcessor.Codeunit.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-006", "W1-APP-012"],
+      "done": true
+    },
+
+    // ─── WAVE 2 — THORIN ──────────────────────────────────────────────────────
+
+    {
+      "id": "THR-001",
+      "wave": 2,
+      "app": "ThorinDwarvenAleQualityTracking",
+      "pattern": "A",
+      "description": "Add ShipmentLine tableextension. Fields: AleGrade Code[10] (62040), PreservationExpiryDate Date (62041), OptimalDeliveryWindowEnd Date (62042).",
+      "creates": [
+        "ThorinDwarvenAleQualityTracking/src/Preservation/ShipmentLine.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-013"],
+      "done": true
+    },
+    {
+      "id": "THR-002",
+      "wave": 2,
+      "app": "ThorinDwarvenAleQualityTracking",
+      "pattern": "A",
+      "description": "Add WarehouseZone tableextension. Fields: TemperatureZoneCode Code[10] (62043), PreservationEnchantmentActive Boolean (62044), MaxAleStackHeight Integer (62045).",
+      "creates": [
+        "ThorinDwarvenAleQualityTracking/src/BarrelTracking/WarehouseZone.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-013"],
+      "done": true
+    },
+    {
+      "id": "THR-003",
+      "wave": 2,
+      "app": "ThorinDwarvenAleQualityTracking",
+      "pattern": "B",
+      "description": "Add ShipmentStatus enumextension: values PreservationAlert (62003), TemperatureBreached (62004).",
+      "creates": [
+        "ThorinDwarvenAleQualityTracking/src/Preservation/ShipmentStatus.EnumExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-013"],
+      "done": true
+    },
+    {
+      "id": "THR-004",
+      "wave": 2,
+      "app": "ThorinDwarvenAleQualityTracking",
+      "pattern": "D",
+      "description": "Add CargoSpecialHandler enumextension (value 62070 EnchantedBarrel) + AlePreservationHandler codeunit (62071). Warns when PreservationExpiryDate will lapse before OptimalDeliveryWindowEnd.",
+      "creates": [
+        "ThorinDwarvenAleQualityTracking/src/Preservation/CargoSpecialHandler.EnumExt.al",
+        "ThorinDwarvenAleQualityTracking/src/Preservation/AlePreservationHandler.Codeunit.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-002", "W1-APP-013"],
+      "done": true
+    },
+    {
+      "id": "THR-005",
+      "wave": 2,
+      "app": "ThorinTavernNetworkRelationshipManagement",
+      "pattern": "A",
+      "description": "Add RouteHeader tableextension. Fields: CaskwardenHubCode Code[20] (63040), TavernNetworkCode Code[20] (63041), PreservationRouteOptimized Boolean (63042).",
+      "creates": [
+        "ThorinTavernNetworkRelationshipManagement/src/CaskwardenHub/RouteHeader.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-014"],
+      "done": true
+    },
+    {
+      "id": "THR-006",
+      "wave": 2,
+      "app": "ThorinTavernNetworkRelationshipManagement",
+      "pattern": "A",
+      "description": "Add City tableextension (via NimbusCoreFoundation dep). Fields: TavernDensity Integer (63043), AleMarketTier Option Standard,Premium,Luxury (63044).",
+      "creates": [
+        "ThorinTavernNetworkRelationshipManagement/src/TavernProfile/City.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-014"],
+      "done": true
+    },
+    {
+      "id": "THR-007",
+      "wave": 2,
+      "app": "ThorinTavernNetworkRelationshipManagement",
+      "pattern": "B",
+      "description": "Add LocationType enumextension: values CaskwardenHub (63001), TavernDistributionPoint (63002).",
+      "creates": [
+        "ThorinTavernNetworkRelationshipManagement/src/Foundation/LocationType.EnumExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-014"],
+      "done": true
+    },
+    {
+      "id": "THR-008",
+      "wave": 2,
+      "app": "ThorinCommunityEventOrchestration",
+      "pattern": "A",
+      "description": "Add RouteHeader tableextension. Fields: EventCode Code[20] (64040), SharedConvoyEnabled Boolean (64041), CrossGuildCoordinated Boolean (64042), CollaboratingGuildCode Code[20] (64043).",
+      "creates": [
+        "ThorinCommunityEventOrchestration/src/Transport/RouteHeader.TableExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-015"],
+      "done": true
+    },
+    {
+      "id": "THR-009",
+      "wave": 2,
+      "app": "ThorinCommunityEventOrchestration",
+      "pattern": "B",
+      "description": "Add TransportMode enumextension: values SharedGuildConvoy (64002), FestivalSupportCaravan (64003).",
+      "creates": [
+        "ThorinCommunityEventOrchestration/src/Transport/TransportMode.EnumExt.al"
+      ],
+      "edits": [],
+      "blockedBy": ["W1-APP-015"],
+      "done": true
+    }
+
+  ]
+}

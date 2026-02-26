@@ -1,16 +1,16 @@
-namespace Weltina.HabitatManagement.Integration;
+namespace Nubimancy.MultiHabitat.Integration;
 
-using Nubimancy.MysticalRoute.Integration;
+using Nubimancy.CoreFoundation.Integration;
 
 /// <summary>
-/// Subscribes to OnLivingCargoShipmentBooked published by BranMysticalRoutePlanning.
+/// Subscribes to OnCreatureTransportNotified published by CrossHeroRelayEvents.
 /// Creates CreatureTransportRequest records so warden staff can prepare habitat and
 /// care protocols before the creatures arrive.
 /// </summary>
 codeunit 58006 CreatureTransportSubscriber
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::CreatureTransportIntegrationEvents, 'OnLivingCargoShipmentBooked', '', false, false)]
-    local procedure OnLivingCargoShipmentBooked(
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::CrossHeroRelayEvents, 'OnCreatureTransportNotified', '', false, false)]
+    local procedure OnCreatureTransportNotified(
         ShipmentNo: Code[20];
         SpeciesCode: Code[20];
         Quantity: Decimal;

@@ -1,23 +1,21 @@
 namespace Nubimancy.MysticalRoute.Integration;
 
 /// <summary>
-/// Integration event contract for creature transport notifications.
-/// Defined in BranMysticalRoutePlanning so that subscriber extensions such as
-/// WeltinaMultiHabitatManagement can bind without coupling back to publisher internals.
+/// Retired local integration event codeunit for creature transport notifications.
+/// The event has moved to CrossHeroRelayEvents (codeunit 80061) in NimbusCoreFoundation,
+/// which is the shared relay point for cross-hero events between BranMysticalRoutePlanning
+/// and WeltinaMultiHabitatManagement.
 /// </summary>
 codeunit 50025 CreatureTransportIntegrationEvents
 {
     /// <summary>
-    /// Raised when a shipment carrying living cargo is booked.
-    /// Subscribers should create care preparation records for the arriving creatures.
+    /// Obsolete. Use CrossHeroRelayEvents.OnCreatureTransportNotified instead.
+    /// CreatureTransportPublisher now raises the relay event directly via CrossHeroRelayEvents
+    /// in NimbusCoreFoundation. This procedure is retained only to avoid breaking any
+    /// existing compiled objects that reference this codeunit; remove references before
+    /// the next major version.
     /// </summary>
-    /// <param name="ShipmentNo">The source shipment number from BranMysticalRoutePlanning.</param>
-    /// <param name="SpeciesCode">The species code of the creature(s) being transported.</param>
-    /// <param name="Quantity">Number of creatures on this shipment.</param>
-    /// <param name="OriginLocationCode">Departure location code.</param>
-    /// <param name="DestinationLocationCode">Destination location code.</param>
-    /// <param name="ExpectedArrival">Expected date of arrival at the destination.</param>
-    [IntegrationEvent(false, false)]
+    [Obsolete('Event moved to CrossHeroRelayEvents.OnCreatureTransportNotified in NimbusCoreFoundation. Update all subscribers and callers to use Codeunit::CrossHeroRelayEvents.', '2.0')]
     procedure OnLivingCargoShipmentBooked(
         ShipmentNo: Code[20];
         SpeciesCode: Code[20];
